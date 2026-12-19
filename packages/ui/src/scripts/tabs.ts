@@ -1,4 +1,6 @@
 // Accessible tabs (WAI-ARIA pattern): click or arrow keys switch panels.
+// Works on every [role="tablist"] on the page. Import it from a component:
+//   <script>import '@trindade/ui/scripts/tabs';</script>
 function setupTabs(list: HTMLElement): void {
 	const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
 
