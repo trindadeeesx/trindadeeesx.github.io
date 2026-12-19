@@ -1,7 +1,29 @@
 # trindadeeesx.github.io
 
-Portfólio do Trindade: sites e sistemas para negócios do litoral.
+Portfólio do Trindade e sites demonstrativos, num monorepo só (Astro + TypeScript, pnpm workspaces).
+Tudo é publicado no GitHub Pages por uma única Action.
 
-Site estático (HTML, CSS e JS puro), publicado com GitHub Pages.
+| Pasta                   | O que é                                    | Endereço                         |
+| ----------------------- | ------------------------------------------ | -------------------------------- |
+| `apps/portfolio`        | Portfólio                                  | `trindadeeesx.github.io/`        |
+| `apps/<nome>`           | Cada site demonstrativo                    | `trindadeeesx.github.io/<nome>/` |
+| `packages/ui`           | Componentes Astro base, sem estilo         |                                  |
+| `packages/astro-config` | `defineSite({ slug })`: `site`, `base` etc |                                  |
+| `packages/tsconfig`     | TypeScript strict                          |                                  |
+| `packages/*-config`     | ESLint, Prettier e Stylelint               |                                  |
+
+## Comandos
+
+```sh
+pnpm install                         # uma vez
+pnpm --filter cantina-mare-alta dev  # um site em modo dev
+pnpm build                           # builda tudo e junta em _site/
+pnpm serve                           # serve _site/ em http://localhost:4400
+pnpm lint                            # ESLint + Stylelint + Prettier
+pnpm format                          # corrige formatação
+pnpm check                           # typecheck (astro check / tsc)
+```
+
+Commits seguem Conventional Commits (`feat:`, `fix:`, `docs:`...); o hook do commitlint recusa mensagens fora do padrão.
 
 Fotos de bancos de imagem: Unsplash (licença de uso livre), quando indicado no rodapé.
