@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import drinkPhoto from '../assets/images/drink-praia.jpg';
+import Hero from '../components/Hero.astro';
+import Location from '../components/Location.astro';
+import MenuBoard from '../components/MenuBoard.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import UmbrellaBooking from '../components/UmbrellaBooking.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Quiosque Maresia · Pé na areia em Peruíbe"
+	description="Porção de peixe frito, caipirinha gelada e guarda-sol reservado na orla de Peruíbe. Aberto todo dia na temporada."
+	ogImage={drinkPhoto}
+>
+	<Font slot="head" cssVariable="--font-lilita" />
+	<Font slot="head" cssVariable="--font-nunito" />
+	<Hero />
+	<main>
+		<MenuBoard />
+		<UmbrellaBooking />
+		<Location />
+	</main>
+	<SiteFooter />
+</BaseLayout>

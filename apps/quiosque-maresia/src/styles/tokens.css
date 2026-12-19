@@ -1,0 +1,20 @@
+/* Maresia: placa pintada à mão de quiosque. Azul de barco, amarelo de guarda-sol e branco de areia.
+   O que marca é o cardápio em forma de placa, com letra gorda. */
+
+:root {
+	--color-boat: #0f4c81;
+	--color-boat-dark: #0a355a;
+	--color-sun: #ffc93c;
+	--color-sun-shadow: #d9a21c;
+	--color-coral: #ff6b4a;
+	--color-sand: #fbf4e6;
+	--color-ink: #13283a;
+	--color-muted: #55636e;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-heading: var(--font-lilita);
+	--font-body: var(--font-nunito);
+	--wrap-width: 1160px;
+	--space-gutter: clamp(18px, 4vw, 40px);
+	--space-section: clamp(70px, 9vw, 110px);
+}

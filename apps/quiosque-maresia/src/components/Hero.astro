@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import drinkPhoto from '../assets/images/drink-praia.jpg';
+---
+
+<section class="hero">
+	<Image
+		src={drinkPhoto}
+		alt="Mão segurando um drink gelado com limão em frente ao mar"
+		loading="eager"
+		fetchpriority="high"
+		widths={[960, 1900]}
+		sizes="(max-width: 960px) 960px, 100vw"
+	/>
+	<header class="top-bar">
+		<div class="wrap">
+			<a class="brand" href="#top">
+				quiosque <span>maresia</span>
+			</a>
+			<span class="open-badge">Aberto hoje até o pôr do sol</span>
+		</div>
+	</header>
+	<div class="wrap">
+		<h1>Pé na areia, copo gelado.</h1>
+		<p>
+			Porção de peixe frito na hora, caipirinha de fruta da estação e guarda-sol esperando por você
+			na orla de Peruíbe.
+		</p>
+		<a class="btn" href="#guardasol">
+			Reservar guarda-sol
+		</a>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: min(780px, 100svh);
+		display: grid;
+		align-items: end;
+		color: #fff;
+	}
+
+	.hero > img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 60% 50%;
+	}
+
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			0deg,
+			rgb(10 53 90 / 88%) 0%,
+			rgb(10 53 90 / 30%) 50%,
+			rgb(10 53 90 / 5%) 100%
+		);
+	}
+
+	.hero .wrap {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		padding-bottom: clamp(40px, 8vh, 80px);
+	}
+
+	.top-bar {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 3;
+	}
+
+	.top-bar .wrap {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: 80px;
+		padding-bottom: 0;
+	}
+
+	.brand {
+		font-family: var(--font-heading);
+		font-size: 28px;
+		text-decoration: none;
+		color: #fff;
+		text-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+	}
+
+	.brand span {
+		color: var(--color-sun);
+	}
+
+	.open-badge {
+		background: rgb(255 255 255 / 92%);
+		color: var(--color-boat-dark);
+		font-weight: 800;
+		font-size: 14.5px;
+		padding: 8px 14px;
+		border-radius: 999px;
+	}
+
+	.hero h1 {
+		font-size: clamp(54px, 9vw, 120px);
+		max-width: 8em;
+		text-shadow: 0 3px 0 rgb(0 0 0 / 15%);
+	}
+
+	.hero p {
+		font-size: clamp(18px, 1.8vw, 21px);
+		max-width: 30em;
+		margin: 18px 0 28px;
+		color: #eaf2f9;
+	}
+
+	@media (width <= 520px) {
+		.open-badge {
+			font-size: 12.5px;
+			padding: 6px 10px;
+		}
+
+		.brand {
+			font-size: 24px;
+		}
+	}
+</style>

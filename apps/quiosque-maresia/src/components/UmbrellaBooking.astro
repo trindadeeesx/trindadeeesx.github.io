@@ -1,0 +1,102 @@
+---
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
+import { getOrdered } from '../lib/content';
+
+const combos = await getOrdered('combos');
+---
+
+<section class="umbrella" id="guardasol">
+	<div class="wrap umbrella-grid">
+		<div>
+			<h2>Chegou, sentou.</h2>
+			<p>
+				No feriado e no fim de semana a orla lota. Reserva pelo WhatsApp e seu guarda-sol fica
+				montado te esperando, de frente pro mar.
+			</p>
+		</div>
+		{combos.map(({ data }) => (
+			<div class="combo">
+				<h3>{data.name}</h3>
+				<p class="price">R$ {data.price}</p>
+				<p class="price-note">{data.note}</p>
+				<ul>
+					{data.includes.map((item) => (
+						<li>{item}</li>
+					))}
+				</ul>
+				<WhatsAppLink class="btn">Reservar pelo WhatsApp</WhatsAppLink>
+			</div>
+		))}
+	</div>
+</section>
+
+<style>
+	.umbrella {
+		background: var(--color-sun);
+		padding: var(--space-section) 0;
+	}
+
+	.umbrella-grid {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: center;
+	}
+
+	.umbrella h2 {
+		color: var(--color-boat-dark);
+	}
+
+	.umbrella p {
+		color: #4a3a10;
+		margin-top: 16px;
+		max-width: 30em;
+	}
+
+	.combo {
+		background: #fff;
+		border-radius: 20px;
+		padding: 28px;
+	}
+
+	.combo h3 {
+		font-size: 28px;
+		color: var(--color-boat);
+	}
+
+	.combo .price {
+		font-family: var(--font-heading);
+		font-size: 56px;
+		color: var(--color-coral);
+		line-height: 1.1;
+		margin: 8px 0 4px;
+	}
+
+	.combo .price-note {
+		color: var(--color-muted);
+		margin: 0;
+	}
+
+	.combo ul {
+		list-style: none;
+		margin: 14px 0 22px;
+	}
+
+	.combo li {
+		padding: 6px 0;
+		border-bottom: 1px solid #f1e6cc;
+	}
+
+	.combo .btn {
+		background: var(--color-boat);
+		color: #fff;
+		box-shadow: 0 4px 0 var(--color-boat-dark);
+		width: 100%;
+	}
+
+	@media (width <= 900px) {
+		.umbrella-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

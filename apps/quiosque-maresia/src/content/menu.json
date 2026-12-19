@@ -1,0 +1,36 @@
+[
+	{
+		"id": "portions",
+		"order": 1,
+		"title": "Porções",
+		"items": [
+			{ "name": "Isca de peixe", "detail": "com molho tártaro", "price": 68 },
+			{ "name": "Camarão alho e óleo", "price": 89 },
+			{ "name": "Lula à dorê", "price": 72 },
+			{ "name": "Batata frita", "price": 34 },
+			{ "name": "Mandioca frita", "price": 32 }
+		]
+	},
+	{
+		"id": "dishes",
+		"order": 2,
+		"title": "Pratos",
+		"items": [
+			{ "name": "Peixe frito inteiro", "detail": "arroz, feijão e salada, serve 2", "price": 119 },
+			{ "name": "Moqueca de peixe", "detail": "serve 2", "price": 139 },
+			{ "name": "Filé de peixe grelhado", "detail": "com legumes", "price": 58 }
+		]
+	},
+	{
+		"id": "drinks",
+		"order": 3,
+		"title": "Pra beber",
+		"items": [
+			{ "name": "Caipirinha", "detail": "limão, maracujá ou morango", "price": 24 },
+			{ "name": "Cerveja 600 ml", "price": 18 },
+			{ "name": "Água de coco", "price": 10 },
+			{ "name": "Suco natural", "price": 12 },
+			{ "name": "Refrigerante lata", "price": 7 }
+		]
+	}
+]

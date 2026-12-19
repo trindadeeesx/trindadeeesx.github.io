@@ -1,0 +1,15 @@
+[
+	{
+		"id": "season",
+		"order": 1,
+		"label": "Temporada, de dezembro a março",
+		"value": "Todo dia, 8h às 19h"
+	},
+	{
+		"id": "off-season",
+		"order": 2,
+		"label": "Fora da temporada",
+		"value": "Sexta a domingo, 9h às 18h"
+	},
+	{ "id": "payment", "order": 3, "label": "Pagamento", "value": "Pix, cartão e dinheiro" }
+]

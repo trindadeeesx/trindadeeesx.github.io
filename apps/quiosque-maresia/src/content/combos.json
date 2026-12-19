@@ -1,0 +1,15 @@
+[
+	{
+		"id": "areia",
+		"order": 1,
+		"name": "Combo areia",
+		"price": 40,
+		"note": "revertidos em consumação",
+		"includes": [
+			"Guarda-sol montado",
+			"2 cadeiras de praia",
+			"Mesinha com porta-copo",
+			"Garçom na areia"
+		]
+	}
+]

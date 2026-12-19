@@ -1,0 +1,85 @@
+/* Reset, base elements and the button. Section styles live in each component. */
+@import url('./tokens.css');
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: 17px;
+	line-height: 1.6;
+	color: var(--color-ink);
+	background: var(--color-sand);
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-coral);
+	outline-offset: 3px;
+}
+
+.wrap {
+	max-width: var(--wrap-width);
+	margin: 0 auto;
+	padding: 0 var(--space-gutter);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	font-weight: 400;
+	line-height: 1.02;
+}
+
+h2 {
+	font-size: clamp(38px, 5vw, 62px);
+	color: var(--color-boat);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 54px;
+	padding: 0 28px;
+	border-radius: 14px;
+	background: var(--color-sun);
+	color: var(--color-boat-dark);
+	font-weight: 800;
+	font-size: 17px;
+	text-decoration: none;
+	box-shadow: 0 4px 0 var(--color-sun-shadow);
+	transition:
+		transform 0.1s,
+		box-shadow 0.1s;
+}
+
+.btn:active {
+	transform: translateY(3px);
+	box-shadow: 0 1px 0 var(--color-sun-shadow);
+}

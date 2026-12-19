@@ -1,0 +1,62 @@
+---
+import { getOrdered } from '../lib/content';
+
+const hours = await getOrdered('hours');
+---
+
+<section class="location">
+	<div class="wrap location-grid">
+		<div>
+			<h2>Onde a gente fica</h2>
+			<p>Na orla de Peruíbe, perto do posto de salva-vidas. Procura o guarda-sol amarelo e azul.</p>
+		</div>
+		<dl>
+			{hours.map(({ data }) => (
+				<div>
+					<dt>{data.label}</dt>
+					<dd>{data.value}</dd>
+				</div>
+			))}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.location {
+		padding: var(--space-section) 0;
+	}
+
+	.location-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(30px, 6vw, 80px);
+	}
+
+	.location dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 2px dashed #e5d8bd;
+	}
+
+	.location dt {
+		color: var(--color-muted);
+	}
+
+	.location dd {
+		font-weight: 800;
+		text-align: right;
+	}
+
+	.location p {
+		color: var(--color-muted);
+		margin-top: 14px;
+	}
+
+	@media (width <= 900px) {
+		.location-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
