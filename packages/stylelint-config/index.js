@@ -13,6 +13,8 @@ export default {
 		'selector-class-pattern': '^[a-z][a-z0-9]*(-[a-z0-9]+)*$',
 		// Scoped component styles make this rule flag unrelated selectors.
 		'no-descending-specificity': null,
+		// Astro scoped styles reach into child components with :global().
+		'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }],
 		// Google Fonts names keep their capitals ("Lora", "Oswald").
 		'value-keyword-case': [
 			'lower',
