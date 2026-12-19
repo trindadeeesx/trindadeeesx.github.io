@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Código Caiçara · Curso presencial de programação em Peruíbe</title>
+	<meta name="description" content="Aprenda a criar sites e sistemas do zero em turmas presenciais à noite, em Peruíbe. Seis meses, projeto real no final.">
+	<meta property="og:image" content="./images/turma.jpg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&family=Sora:wght@500;600;700&display=swap">
+	<style>
+		/* Código Caiçara: o índigo do site antigo, com um verde de terminal no destaque.
+		   O formulário continua no topo, como no original; o que marca é a trilha dos módulos. */
+		:root {
+			--indigo: #24204a;
+			--indigo-2: #2f2a5e;
+			--verde: #5ee0a0;
+			--tinta: #1b1a2b;
+			--cinza: #5f5d73;
+			--nevoa: #f4f3f8;
+			--f-titulo: "Sora", system-ui, sans-serif;
+			--f-texto: "Nunito Sans", system-ui, sans-serif;
+		}
+		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; }
+		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+		body { font-family: var(--f-texto); font-size: 17px; line-height: 1.65; color: var(--tinta); background: #fff; }
+		img { display: block; max-width: 100%; height: auto; }
+		a { color: inherit; }
+		button, input, select { font: inherit; color: inherit; }
+		:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+		.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+		h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.12; letter-spacing: -.015em; }
+		h2 { font-size: clamp(30px, 3.8vw, 46px); font-weight: 600; }
+		.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: var(--verde); color: var(--indigo); border: 0; border-radius: 10px; font-family: var(--f-titulo); font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; transition: filter .15s; }
+		.btn:hover { filter: brightness(1.08); }
+
+		.abertura { background: var(--indigo); color: #fff; position: relative; overflow: hidden; }
+		.abertura::before { content: ""; position: absolute; inset: 0; background: url("./images/turma.jpg") center / cover; opacity: .16; }
+		.abertura .wrap { position: relative; }
+		.topo { display: flex; justify-content: space-between; align-items: center; height: 78px; }
+		.marca { font-family: var(--f-titulo); font-weight: 700; font-size: 21px; text-decoration: none; }
+		.marca span { color: var(--verde); }
+		.topo a.link { font-size: 15px; color: #cfcbe8; }
+		.abertura-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 6vw, 80px); align-items: center; padding: clamp(30px, 6vw, 70px) 0 clamp(60px, 9vw, 110px); }
+		.abertura h1 { font-size: clamp(38px, 5.4vw, 66px); font-weight: 700; }
+		.abertura p { color: #d6d2ee; margin: 20px 0 26px; max-width: 30em; font-size: 18px; }
+		.fatos { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; }
+		.fatos li { padding: 8px 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 8px; font-size: 15px; color: #e8e5f7; }
+
+		form { background: #fff; color: var(--tinta); border-radius: 16px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 14px; box-shadow: 0 30px 60px rgba(0, 0, 0, .3); }
+		form h2 { font-size: 22px; }
+		form p.sub { color: var(--cinza); font-size: 15px; margin-top: -6px; }
+		label { display: grid; gap: 5px; font-size: 14.5px; font-weight: 600; }
+		input, select { min-height: 46px; padding: 0 12px; border: 1px solid #d5d3e3; border-radius: 8px; background: #fff; }
+		.ok { display: none; padding: 12px 14px; background: #e3f8ee; color: #135c3b; border-radius: 8px; font-size: 15px; }
+		form.enviado .ok { display: block; }
+
+		.porque { padding: clamp(80px, 10vw, 130px) 0; }
+		.porque-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+		.porque img { width: 100%; aspect-ratio: 9 / 11; object-fit: cover; border-radius: 16px; }
+		.porque p { color: var(--cinza); margin-top: 16px; max-width: 32em; }
+		.porque ul { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+		.porque li { padding-left: 30px; position: relative; }
+		.porque li::before { content: ""; position: absolute; left: 0; top: .55em; width: 14px; height: 2px; background: var(--indigo-2); }
+
+		/* módulos: é uma sequência, então leva número */
+		.trilha { background: var(--nevoa); padding: clamp(80px, 10vw, 130px) 0; }
+		.trilha h2 { margin-bottom: 40px; max-width: 16em; }
+		.modulos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+		.modulos li { background: #fff; border-radius: 14px; padding: 24px 22px 26px; position: relative; }
+		.modulos .quando { font-family: var(--f-titulo); font-size: 14px; color: var(--indigo-2); font-weight: 600; }
+		.modulos h3 { font-size: 21px; margin: 8px 0 10px; font-weight: 600; }
+		.modulos p { color: var(--cinza); font-size: 15.5px; }
+		.modulos li:last-child { background: var(--indigo); color: #fff; }
+		.modulos li:last-child .quando { color: var(--verde); }
+		.modulos li:last-child p { color: #d6d2ee; }
+
+		.turma { padding: clamp(80px, 10vw, 120px) 0; }
+		.turma-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+		.turma img { width: 100%; aspect-ratio: 11 / 8; object-fit: cover; border-radius: 16px; }
+		.turma dl { margin-top: 24px; }
+		.turma dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e6e4ef; }
+		.turma dt { color: var(--cinza); }
+		.turma dd { font-weight: 600; text-align: right; }
+		.turma .btn { margin-top: 26px; }
+
+		footer { background: var(--indigo); color: #bdb8dc; font-size: 14.5px; padding: 30px 0; }
+		footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+		footer a { color: #fff; }
+
+		@media (max-width: 960px) {
+			.abertura-grid, .porque-grid, .turma-grid { grid-template-columns: 1fr; }
+			.modulos { grid-template-columns: 1fr 1fr; }
+			.porque img { aspect-ratio: 4 / 3; }
+		}
+		@media (max-width: 560px) {
+			.modulos { grid-template-columns: 1fr; }
+			.topo a.link { display: none; }
+		}
+	</style>
+</head>
+<body>
+	<section class="abertura">
+		<div class="wrap">
+			<header class="topo">
+				<a class="marca" href="#">código<span>caiçara</span></a>
+				<a class="link" href="#trilha">Como é o curso</a>
+			</header>
+			<div class="abertura-grid">
+				<div>
+					<h1>Aprenda a programar sem sair de Peruíbe</h1>
+					<p>Turmas presenciais à noite, com no máximo 16 alunos. Em seis meses você sai criando sites e sistemas de verdade, com projeto no portfólio.</p>
+					<ul class="fatos">
+						<li>Presencial, à noite</li>
+						<li>6 meses</li>
+						<li>Do zero, sem pré-requisito</li>
+					</ul>
+				</div>
+				<form onsubmit="event.preventDefault(); this.classList.add('enviado'); this.reset();">
+					<h2>Garanta sua vaga na próxima turma</h2>
+					<p class="sub">A gente te chama no WhatsApp com datas e valores.</p>
+					<label>Nome<input name="nome" required autocomplete="name"></label>
+					<label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+					<label>WhatsApp<input name="telefone" type="tel" required autocomplete="tel"></label>
+					<label>Melhor turno
+						<select name="turno"><option>Noite, segunda e quarta</option><option>Noite, terça e quinta</option><option>Sábado de manhã</option></select>
+					</label>
+					<button class="btn" type="submit">Quero minha vaga</button>
+					<p class="ok" role="status">Recebido! Esta página é demonstrativa, então nada foi enviado de verdade.</p>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<main>
+		<section class="porque">
+			<div class="wrap porque-grid">
+				<img src="./images/aluno.jpg" alt="Jovem programando num notebook em sala de aula" loading="lazy" width="900" height="1100">
+				<div>
+					<h2>Aprenda com quem está no mercado</h2>
+					<p>Quem dá aula aqui trabalha com desenvolvimento todo dia. Nada de slide decorado: você escreve código desde a primeira aula e tira dúvida olhando pra tela do professor.</p>
+					<ul>
+						<li>Computador da escola disponível pra quem não tem notebook</li>
+						<li>Correção dos exercícios toda semana, um por um</li>
+						<li>Projeto final pra um comércio de verdade da cidade</li>
+						<li>Grupo da turma pra tirar dúvida fora da aula</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="trilha" id="trilha">
+			<div class="wrap">
+				<h2>O que você aprende, mês a mês</h2>
+				<ol class="modulos">
+					<li><span class="quando">Meses 1 e 2</span><h3>Fundamentos da web</h3><p>HTML, CSS e lógica de programação. No fim, seu primeiro site no ar.</p></li>
+					<li><span class="quando">Meses 3 e 4</span><h3>JavaScript de verdade</h3><p>Interatividade, formulários, consumo de APIs e Git pra versionar tudo.</p></li>
+					<li><span class="quando">Mês 5</span><h3>Back-end e banco de dados</h3><p>Como guardar dados, criar login e fazer um sistema que funciona sozinho.</p></li>
+					<li><span class="quando">Mês 6</span><h3>Projeto final</h3><p>Você constrói o site ou sistema de um negócio real de Peruíbe e apresenta pra turma.</p></li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="turma">
+			<div class="wrap turma-grid">
+				<img src="./images/sala.jpg" alt="Sala de aula clara com alunos nas mesas assistindo à projeção" loading="lazy" width="1100" height="800">
+				<div>
+					<h2>Próxima turma</h2>
+					<dl>
+						<div><dt>Início</dt><dd>Março de 2027</dd></div>
+						<div><dt>Duração</dt><dd>6 meses, 2 noites por semana</dd></div>
+						<div><dt>Investimento</dt><dd>6x de R$ 290</dd></div>
+						<div><dt>Onde</dt><dd>Centro de Peruíbe</dd></div>
+					</dl>
+					<a class="btn" href="#">Garantir minha vaga</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<span>código caiçara</span>
+			<span>Projeto demonstrativo: escola fictícia. Fotos do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.</span>
+		</div>
+	</footer>
+</body>
+</html>
