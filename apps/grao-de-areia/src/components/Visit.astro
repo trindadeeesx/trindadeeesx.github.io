@@ -1,0 +1,61 @@
+---
+import { getOrdered } from '../lib/content';
+
+const hours = await getOrdered('hours');
+---
+
+<section class="visit" id="visite">
+	<div class="wrap visit-grid">
+		<div>
+			<h2>Passa aqui</h2>
+			<p>
+				No centro de Peruíbe, a três quadras da praia. Tem bicicletário na porta e mesa na calçada
+				pra quem trouxe o cachorro.
+			</p>
+		</div>
+		<dl>
+			{hours.map(({ data }) => (
+				<div>
+					<dt>{data.label}</dt>
+					<dd>{data.value}</dd>
+				</div>
+			))}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.visit {
+		padding: clamp(70px, 9vw, 110px) 0;
+	}
+
+	.visit-grid {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: center;
+	}
+
+	.visit p {
+		color: var(--color-text-soft);
+		margin-top: 14px;
+		max-width: 28em;
+	}
+
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		padding: 13px 0;
+		border-bottom: 1px solid rgb(255 255 255 / 10%);
+	}
+
+	dt {
+		color: var(--color-muted);
+	}
+
+	@media (width <= 900px) {
+		.visit-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

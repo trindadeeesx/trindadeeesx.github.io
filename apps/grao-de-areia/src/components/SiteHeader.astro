@@ -1,0 +1,67 @@
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" href="#top">
+			Grão de Areia
+		</a>
+		<nav aria-label="Seções">
+			<a href="#cafes">Cafés</a>
+			<a href="#cowork">Cowork</a>
+			<a href="#visite">Visite</a>
+			<a class="btn" href="#cowork">
+				Reservar mesa
+			</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		background: rgb(36 26 21 / 95%);
+		border-bottom: 1px solid rgb(255 255 255 / 7%);
+	}
+
+	.site-header .wrap {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: var(--header-height);
+		gap: 20px;
+	}
+
+	.brand {
+		font-family: var(--font-heading);
+		font-size: 24px;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: 26px;
+		font-weight: 500;
+		font-size: 16px;
+	}
+
+	nav a:not(.btn) {
+		text-decoration: none;
+		color: #e6dbcf;
+	}
+
+	nav a:not(.btn):hover {
+		color: var(--color-crema);
+	}
+
+	.btn {
+		min-height: 42px;
+		padding: 0 18px;
+	}
+
+	@media (width <= 900px) {
+		nav a:not(.btn) {
+			display: none;
+		}
+	}
+</style>

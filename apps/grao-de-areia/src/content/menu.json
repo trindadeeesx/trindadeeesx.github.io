@@ -1,0 +1,45 @@
+[
+	{
+		"id": "espresso",
+		"order": 1,
+		"name": "Espresso",
+		"price": 7,
+		"description": "Curto e encorpado, com o blend da casa de notas de chocolate e caramelo."
+	},
+	{
+		"id": "v60",
+		"order": 2,
+		"name": "Coado no V60",
+		"price": 14,
+		"description": "Filtrado na hora, mais leve e aromático. Melhor jeito de provar um grão novo."
+	},
+	{
+		"id": "cappuccino",
+		"order": 3,
+		"name": "Cappuccino",
+		"price": 13,
+		"description": "Espresso, leite vaporizado e uma camada fina de espuma. Sem chantilly, sem canela, a não ser que você peça."
+	},
+	{
+		"id": "french-press",
+		"order": 4,
+		"name": "Prensa francesa",
+		"price": 18,
+		"description": "Rende duas xícaras e fica mais intenso. Bom pra dividir."
+	},
+	{
+		"id": "cold-brew",
+		"order": 5,
+		"name": "Café gelado",
+		"price": 15,
+		"description": "Extração a frio por 16 horas, servido com gelo. Pra quem chegou da praia."
+	},
+	{
+		"id": "bakery",
+		"order": 6,
+		"name": "Pão de queijo e bolo do dia",
+		"price": 8,
+		"priceFrom": true,
+		"description": "Feitos aqui toda manhã. Acaba cedo, então vem antes das dez."
+	}
+]

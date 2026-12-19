@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import baristaPhoto from '../assets/images/barista.jpg';
+import cappuccinoPhoto from '../assets/images/cappuccino.jpg';
+---
+
+<section class="gallery" aria-label="Fotos do café">
+	<Image src={baristaPhoto} alt="Barista de avental atrás do balcão de madeira" />
+	<Image
+		src={cappuccinoPhoto}
+		alt="Cappuccino com desenho de coração ao lado do teclado de um notebook"
+	/>
+</section>
+
+<style>
+	.gallery {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2px;
+	}
+
+	.gallery img {
+		width: 100%;
+		aspect-ratio: 16 / 11;
+		object-fit: cover;
+	}
+</style>

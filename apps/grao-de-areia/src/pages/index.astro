@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import lattePhoto from '../assets/images/latte.jpg';
+import CoffeeMenu from '../components/CoffeeMenu.astro';
+import Cowork from '../components/Cowork.astro';
+import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Visit from '../components/Visit.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Grão de Areia · Café especial e cowork em Peruíbe"
+	description="Café especial passado na hora e mesas pra trabalhar com Wi-Fi rápido e tomada em todo lugar. Diária com café incluso."
+	ogImage={lattePhoto}
+>
+	<Font slot="head" cssVariable="--font-young-serif" />
+	<Font slot="head" cssVariable="--font-public-sans" />
+	<SiteHeader />
+	<Hero />
+	<main>
+		<CoffeeMenu />
+		<Cowork />
+		<Gallery />
+		<Visit />
+	</main>
+	<SiteFooter />
+</BaseLayout>

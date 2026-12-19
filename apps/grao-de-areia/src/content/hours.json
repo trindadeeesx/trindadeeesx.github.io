@@ -1,0 +1,5 @@
+[
+	{ "id": "weekdays", "order": 1, "label": "Segunda a sexta", "value": "7h às 19h" },
+	{ "id": "saturday", "order": 2, "label": "Sábado", "value": "8h às 18h" },
+	{ "id": "sunday", "order": 3, "label": "Domingo", "value": "8h às 13h" }
+]

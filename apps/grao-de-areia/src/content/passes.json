@@ -1,0 +1,23 @@
+[
+	{
+		"id": "day",
+		"order": 1,
+		"name": "Diária",
+		"price": 35,
+		"description": "Mesa até as 19h e dois cafés coados ou espressos"
+	},
+	{
+		"id": "ten-days",
+		"order": 2,
+		"name": "Pacote de 10 diárias",
+		"price": 290,
+		"description": "Usa quando quiser, vale por 60 dias"
+	},
+	{
+		"id": "monthly",
+		"order": 3,
+		"name": "Mensal",
+		"price": 390,
+		"description": "Mesa todo dia útil e café à vontade"
+	}
+]

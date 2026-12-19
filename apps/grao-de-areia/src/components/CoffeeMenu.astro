@@ -1,0 +1,103 @@
+---
+/** The signature element: the menu organised by brewing method. */
+import { getOrdered } from '../lib/content';
+
+const items = await getOrdered('menu');
+---
+
+<section class="methods" id="cafes">
+	<div class="wrap">
+		<div class="methods-intro">
+			<h2>Escolhe o grão, a gente escolhe o método</h2>
+			<p>
+				Todo café é moído na hora do pedido. Se não souber qual pedir, pergunta no balcão: a gente
+				adora explicar.
+			</p>
+		</div>
+		<div class="list">
+			{items.map(({ data }) => (
+				<div class="item">
+					<div class="item-line">
+						<h3>{data.name}</h3>
+						<span class="price">
+							{data.priceFrom && 'a partir de '}R$ {data.price}
+						</span>
+					</div>
+					<p>{data.description}</p>
+				</div>
+			))}
+		</div>
+		<p class="origin">
+			Grão do mês: Catuaí Amarelo, Fazenda fictícia na Alta Mogiana, torra média. Notas de mel,
+			laranja e castanha.
+		</p>
+	</div>
+</section>
+
+<style>
+	.methods {
+		padding: var(--space-section) 0;
+	}
+
+	.methods-intro {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 30px;
+		align-items: end;
+		margin-bottom: 40px;
+	}
+
+	.methods-intro p {
+		color: var(--color-text-soft);
+		max-width: 30em;
+	}
+
+	.list {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0 clamp(30px, 6vw, 80px);
+	}
+
+	.item {
+		padding: 22px 0;
+		border-top: 1px solid rgb(217 160 102 / 30%);
+	}
+
+	.item-line {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 14px;
+	}
+
+	.item h3 {
+		font-size: 26px;
+	}
+
+	.item .price {
+		color: var(--color-crema);
+		font-weight: 600;
+	}
+
+	.item p {
+		color: var(--color-muted);
+		font-size: 15.5px;
+		margin-top: 4px;
+		max-width: 30em;
+	}
+
+	.origin {
+		margin-top: 36px;
+		padding: 20px 24px;
+		background: var(--color-roast-2);
+		border-left: 3px solid var(--color-crema);
+		color: var(--color-text-soft);
+	}
+
+	@media (width <= 900px) {
+		.methods-intro,
+		.list {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

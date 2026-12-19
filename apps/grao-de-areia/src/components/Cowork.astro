@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import workingPhoto from '../assets/images/trabalhando.jpg';
+import { getOrdered } from '../lib/content';
+
+const passes = await getOrdered('passes');
+---
+
+<section class="cowork" id="cowork">
+	<div class="wrap cowork-grid">
+		<Image src={workingPhoto} alt="Homem tomando café e usando notebook numa mesa de madeira" />
+		<div>
+			<h2>Trabalhar de frente pro café</h2>
+			<p>
+				Dez mesas no mezanino, longe do barulho do balcão. Pague a diária, ganhe o café e fique o
+				quanto precisar.
+			</p>
+			<div class="passes">
+				{passes.map(({ data }) => (
+					<div class="pass">
+						<h3>{data.name}</h3>
+						<span class="price">R$ {data.price}</span>
+						<p>{data.description}</p>
+					</div>
+				))}
+			</div>
+			<p class="amenities">
+				Wi-Fi de 500 mega, tomada em todas as mesas, sala de reunião por hora e ar-condicionado.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cowork {
+		background: var(--color-milk);
+		color: var(--color-roast);
+		padding: var(--space-section) 0;
+	}
+
+	.cowork-grid {
+		display: grid;
+		grid-template-columns: 0.95fr 1.05fr;
+		gap: clamp(30px, 6vw, 90px);
+		align-items: center;
+	}
+
+	.cowork img {
+		width: 100%;
+		aspect-ratio: 10 / 11;
+		object-fit: cover;
+		border-radius: 4px;
+	}
+
+	.cowork p {
+		color: #5c4a3e;
+		margin-top: 16px;
+		max-width: 30em;
+	}
+
+	.passes {
+		margin-top: 30px;
+		display: grid;
+		gap: 12px;
+	}
+
+	.pass {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 4px 20px;
+		padding: 18px 22px;
+		border: 1px solid #d9cbbb;
+		border-radius: 4px;
+		background: #fff;
+	}
+
+	.pass h3 {
+		font-size: 22px;
+	}
+
+	.pass .price {
+		font-family: var(--font-heading);
+		font-size: 26px;
+		grid-row: span 2;
+		align-self: center;
+	}
+
+	.pass p {
+		margin: 0;
+		font-size: 15px;
+		color: #6b594c;
+	}
+
+	.cowork .amenities {
+		margin-top: 22px;
+		color: #5c4a3e;
+		font-size: 15px;
+	}
+
+	@media (width <= 900px) {
+		.cowork-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
