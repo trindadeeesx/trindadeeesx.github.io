@@ -1,0 +1,45 @@
+---
+import { getOrdered } from '../lib/content';
+import { categoryUrl } from '../lib/urls';
+import ProductGrid from './ProductGrid.astro';
+
+const products = (await getOrdered('products')).filter(({ data }) => data.isNew);
+---
+
+<section class="new-arrivals" id="novidades">
+	<div class="wrap">
+		<div class="intro">
+			<h2>Coleção Maresia</h2>
+			<a href={categoryUrl('feminino')}>Ver feminino</a> &nbsp;{' '}
+			<a href={categoryUrl('masculino')}>Ver masculino</a>
+		</div>
+		<ProductGrid products={products} />
+	</div>
+</section>
+
+<style>
+	.new-arrivals {
+		padding: var(--space-section) 0;
+	}
+
+	.intro {
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+		gap: 20px;
+		margin-bottom: 28px;
+		flex-wrap: wrap;
+	}
+
+	h2 {
+		font-stretch: 125%;
+		font-weight: 700;
+		font-size: clamp(32px, 4vw, 56px);
+		letter-spacing: -0.02em;
+		line-height: 1;
+	}
+
+	.intro a {
+		font-size: 15px;
+	}
+</style>

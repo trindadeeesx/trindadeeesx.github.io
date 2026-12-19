@@ -1,0 +1,53 @@
+<section class="store-info" aria-label="Informações de compra">
+	<div>
+		<h3>Frete grátis em Peruíbe</h3>
+		<p>Entrega em até 2 dias úteis na cidade. Para o resto do Brasil, calculado no checkout.</p>
+	</div>
+	<div>
+		<h3>Troca em 30 dias</h3>
+		<p>Não serviu? Troca sem custo, pelos Correios ou direto na loja.</p>
+	</div>
+	<div>
+		<h3>Até 6x sem juros</h3>
+		<p>No cartão de crédito, ou 5% de desconto no Pix.</p>
+	</div>
+</section>
+
+<style>
+	.store-info {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	div {
+		padding: 30px var(--space-gutter);
+		border-left: 1px solid var(--color-line);
+	}
+
+	div:first-child {
+		border-left: 0;
+	}
+
+	h3 {
+		font-size: 17px;
+		font-weight: 600;
+		margin-bottom: 4px;
+	}
+
+	p {
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	@media (width <= 900px) {
+		.store-info {
+			grid-template-columns: 1fr;
+		}
+
+		div {
+			border-left: 0;
+			border-top: 1px solid var(--color-line);
+		}
+	}
+</style>

@@ -1,7 +1,10 @@
 # restinga
 
-Projeto demonstrativo de um negócio fictício, feito por Trindade.
+Loja demonstrativa de roupas de linho. Parte do monorepo dos sites do Trindade.
 
-Site estático (HTML, CSS e JS puro), publicado com GitHub Pages.
+- Páginas: início, `/feminino/`, `/masculino/` e uma página estática por produto em `/produtos/<id>/`.
+- Catálogo em `src/content/products.json` (uma lista alimenta tudo); categorias em `src/content/categories.json`.
+- Sacola demonstrativa em `src/scripts/bag.ts`: só conta peças, guardando no `localStorage` quando o navegador deixa.
+- Filtro por tipo em `src/scripts/category-filter.ts`; sem JS, todas as peças aparecem.
 
-Fotos de bancos de imagem: Unsplash (licença de uso livre), quando indicado no rodapé.
+Comandos (na raiz do repositório): `pnpm --filter restinga dev`, `pnpm --filter restinga build`.

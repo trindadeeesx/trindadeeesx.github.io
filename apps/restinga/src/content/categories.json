@@ -1,0 +1,20 @@
+[
+	{
+		"id": "feminino",
+		"order": 1,
+		"title": "Feminino",
+		"metaDescription": "Vestidos, camisas e sobreposições de linho para o calor do litoral.",
+		"intro": "Vestidos, camisas e sobreposições em linho e tecidos naturais, cortados pra aguentar o dia inteiro de sol.",
+		"image": "../assets/images/vestido-curto-corda.jpg",
+		"alt": "Vestido curto branco de linho com cinto de corda"
+	},
+	{
+		"id": "masculino",
+		"order": 2,
+		"title": "Masculino",
+		"metaDescription": "Camisas, calças e conjuntos de linho para o calor do litoral.",
+		"intro": "Camisas, calças e conjuntos de linho que respiram, amassam do jeito bonito e vão da praia ao jantar.",
+		"image": "../assets/images/camisa-azul-serra.jpg",
+		"alt": "Homem de camisa azul de linho com montanhas ao fundo"
+	}
+]

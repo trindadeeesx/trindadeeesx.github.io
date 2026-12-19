@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import walkPhoto from '../assets/images/caminhada.jpg';
+---
+
+<section class="manifesto" id="sobre">
+	<div class="wrap">
+		<div>
+			<h2>Feita perto do mar, pra usar perto do mar.</h2>
+			<p>
+				A restinga é a vegetação que segura a areia entre o mato e a praia. A gente gosta da ideia:
+				roupa simples, resistente e que aguenta o dia inteiro de sol, maresia e chinelo.
+			</p>
+			<p>
+				Cada peça é costurada em pequenas tiragens por costureiras da região, com tecido natural e
+				sem estampa que enjoa no segundo verão.
+			</p>
+		</div>
+		<Image src={walkPhoto} alt="Homem de camisa azul-clara caminhando na beira da água" />
+	</div>
+</section>
+
+<style>
+	.manifesto {
+		background: var(--color-lilac);
+		padding: clamp(70px, 10vw, 140px) 0;
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(30px, 6vw, 90px);
+		align-items: center;
+	}
+
+	h2 {
+		font-stretch: 125%;
+		font-weight: 700;
+		font-size: clamp(32px, 4vw, 56px);
+		letter-spacing: -0.02em;
+		line-height: 1;
+	}
+
+	p {
+		font-size: clamp(18px, 1.6vw, 21px);
+		max-width: 30em;
+		margin-top: 20px;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+
+	@media (width <= 900px) {
+		.wrap {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

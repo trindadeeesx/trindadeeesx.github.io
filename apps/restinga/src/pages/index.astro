@@ -1,0 +1,23 @@
+---
+import dressPhoto from '../assets/images/vestido.jpg';
+import CategoryTiles from '../components/CategoryTiles.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import NewArrivals from '../components/NewArrivals.astro';
+import StoreInfo from '../components/StoreInfo.astro';
+import StoreLayout from '../layouts/StoreLayout.astro';
+---
+
+<StoreLayout
+	title="Restinga · Linho e moda praia feitos no litoral"
+	description="Roupas de linho e moda praia pensadas pro calor do litoral. Feminino e masculino, frete grátis em Peruíbe."
+	ogImage={dressPhoto}
+>
+	<Hero />
+	<CategoryTiles />
+	<main>
+		<NewArrivals />
+		<Manifesto />
+		<StoreInfo />
+	</main>
+</StoreLayout>

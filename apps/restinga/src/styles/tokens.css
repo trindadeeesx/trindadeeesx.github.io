@@ -1,0 +1,18 @@
+/* Restinga: o lilás da faixa do site antigo vira a cor da marca, junto do cru do linho.
+   O que marca é o nome gigante e largo (Archivo esticado em 125%); as fotos fazem o resto. */
+
+:root {
+	--color-lilac: #d9c8f0;
+	--color-lilac-dark: #5b3f86;
+	--color-linen: #f5f1ea;
+	--color-ink: #1c1a1f;
+	--color-muted: #6a6570;
+	--color-line: #ece8ef;
+	--color-chip-border: #d8d3dc;
+
+	/* Family and fallbacks are set in astro.config.ts (fonts). */
+	--font-main: var(--font-archivo);
+	--wrap-width: 1400px;
+	--space-gutter: clamp(16px, 3vw, 36px);
+	--space-section: clamp(70px, 9vw, 120px);
+}

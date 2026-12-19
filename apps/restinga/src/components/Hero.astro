@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import dressPhoto from '../assets/images/vestido.jpg';
+---
+
+<section class="hero">
+	<div class="photo">
+		<Image
+			src={dressPhoto}
+			alt="Mulher de vestido bege de linho caminhando na areia da praia"
+			loading="eager"
+			fetchpriority="high"
+			widths={[900, 1400]}
+			sizes="(max-width: 900px) 100vw, 55vw"
+		/>
+	</div>
+	<div class="text">
+		<h1>Roupa pra quem mora no verão.</h1>
+		<div class="bottom">
+			<p>
+				Linho, algodão e tecidos que respiram, cortados pro calor do litoral. Coleção Maresia já
+				disponível.
+			</p>
+			<a class="btn" href="#novidades">
+				Ver a coleção
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		min-height: calc(100svh - 100px);
+	}
+
+	.photo {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.photo img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 30%;
+	}
+
+	.text {
+		background: var(--color-linen);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: clamp(28px, 4vw, 56px);
+	}
+
+	h1 {
+		font-stretch: 125%;
+		font-weight: 700;
+		font-size: clamp(46px, 6vw, 104px);
+		line-height: 0.9;
+		letter-spacing: -0.035em;
+	}
+
+	.bottom p {
+		font-size: clamp(18px, 1.8vw, 22px);
+		max-width: 22em;
+		margin-bottom: 26px;
+		font-stretch: 100%;
+	}
+
+	@media (width <= 900px) {
+		.hero {
+			grid-template-columns: 1fr;
+			min-height: 0;
+		}
+
+		.photo {
+			aspect-ratio: 4 / 5;
+		}
+
+		.text {
+			gap: 30px;
+		}
+	}
+</style>

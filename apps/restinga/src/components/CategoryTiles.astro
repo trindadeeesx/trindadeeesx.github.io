@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import womenPhoto from '../assets/images/camisa-linho.jpg';
+import menPhoto from '../assets/images/linho-homem.jpg';
+import trailPhoto from '../assets/images/trilha.jpg';
+import clotheslinePhoto from '../assets/images/varal.jpg';
+import { categoryUrl } from '../lib/urls';
+
+const tiles = [
+	{
+		href: categoryUrl('feminino'),
+		image: womenPhoto,
+		alt: 'Mulher de camisa de linho branca sentada num deque',
+		label: 'Feminino',
+	},
+	{
+		href: categoryUrl('masculino'),
+		image: menPhoto,
+		alt: 'Homem de roupa clara de linho na areia',
+		label: 'Masculino',
+	},
+	{
+		href: `${categoryUrl('masculino')}#Camisas`,
+		image: clotheslinePhoto,
+		alt: 'Camisa branca de linho pendurada num varal',
+		label: 'Camisas',
+	},
+	{
+		href: `${categoryUrl('masculino')}#Conjuntos`,
+		image: trailPhoto,
+		alt: 'Homem de branco caminhando por uma trilha à beira-mar',
+		label: 'Conjuntos',
+	},
+];
+---
+
+<section class="category-tiles" id="categorias" aria-label="Categorias">
+	{tiles.map(({ href, image, alt, label }) => (
+		<a href={href}>
+			<Image src={image} alt={alt} />
+			<span>{label}</span>
+		</a>
+	))}
+</section>
+
+<style>
+	.category-tiles {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 2px;
+		background: #fff;
+	}
+
+	a {
+		position: relative;
+		aspect-ratio: 3 / 4;
+		overflow: hidden;
+		color: #fff;
+		text-decoration: none;
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.6s ease;
+	}
+
+	a:hover img {
+		transform: scale(1.03);
+	}
+
+	span {
+		position: absolute;
+		left: 18px;
+		bottom: 16px;
+		font-stretch: 125%;
+		font-weight: 700;
+		font-size: clamp(22px, 2.4vw, 32px);
+		text-shadow: 0 1px 12px rgb(0 0 0 / 35%);
+	}
+
+	@media (width <= 900px) {
+		.category-tiles {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

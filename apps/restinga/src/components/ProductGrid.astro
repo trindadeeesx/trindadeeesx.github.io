@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProductCard from './ProductCard.astro';
+
+interface Props {
+	products: CollectionEntry<'products'>[];
+	/** "catalog": the filterable grid of a category page, with more spacing. */
+	layout?: 'row' | 'catalog';
+}
+
+const { products, layout = 'row' } = Astro.props;
+const isCatalog = layout === 'catalog';
+---
+
+<div
+	class:list={['product-grid', { 'is-catalog': isCatalog }]}
+	aria-live={isCatalog ? 'polite' : undefined}
+>
+	{products.map((product) => (
+		<ProductCard product={product} />
+	))}
+</div>
+
+<style>
+	.product-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: clamp(12px, 1.6vw, 22px);
+	}
+
+	.is-catalog {
+		padding-bottom: clamp(60px, 8vw, 110px);
+	}
+
+	.is-catalog > :global(.product) {
+		margin-bottom: 18px;
+	}
+
+	@media (width <= 900px) {
+		.product-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

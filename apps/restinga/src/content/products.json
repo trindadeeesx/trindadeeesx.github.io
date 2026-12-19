@@ -1,0 +1,182 @@
+[
+	{
+		"id": "vestido-midi-mare",
+		"order": 1,
+		"name": "Vestido Midi Maré, linho areia",
+		"category": "feminino",
+		"type": "Vestidos",
+		"price": 349,
+		"image": "../assets/images/vestido.jpg",
+		"description": "Midi solto com mangas bufantes e franzido na cintura. Linho lavado que já chega macio e amassa do jeito bonito.",
+		"composition": "100% linho. Lavar à mão ou na máquina em ciclo delicado, secar à sombra.",
+		"isNew": true
+	},
+	{
+		"id": "camisa-linho-cru",
+		"order": 2,
+		"name": "Camisa de Linho Cru",
+		"category": "feminino",
+		"type": "Camisas",
+		"price": 289,
+		"image": "../assets/images/camisa-linho.jpg",
+		"description": "Modelagem ampla, pra usar aberta sobre o biquíni ou fechada com calça. A peça que vai com tudo.",
+		"composition": "100% linho. Lavar em água fria, passar ainda úmida.",
+		"isNew": true
+	},
+	{
+		"id": "vestido-reto-linho",
+		"order": 3,
+		"name": "Vestido Reto de Linho",
+		"category": "feminino",
+		"type": "Vestidos",
+		"price": 319,
+		"image": "../assets/images/vestido-linho-cru.jpg",
+		"description": "Corte reto, sem alças marcadas, com decote canoa. Fresco do almoço ao fim de tarde.",
+		"composition": "100% linho. Lavar à mão, secar à sombra."
+	},
+	{
+		"id": "kimono-listrado",
+		"order": 4,
+		"name": "Kimono Longo Listrado",
+		"category": "feminino",
+		"type": "Sobreposições",
+		"price": 389,
+		"image": "../assets/images/kimono-linho.jpg",
+		"description": "Kimono longo em listras finas, com mangas largas. Funciona como saída de praia ou sobre vestido.",
+		"composition": "55% linho, 45% algodão. Lavar na máquina em ciclo delicado."
+	},
+	{
+		"id": "vestido-alca-salvia",
+		"order": 5,
+		"name": "Vestido de Alça Sálvia",
+		"category": "feminino",
+		"type": "Vestidos",
+		"price": 279,
+		"image": "../assets/images/vestido-alca-salvia.jpg",
+		"description": "Alças finas reguláveis e saia midi com caimento leve. O verde sálvia combina com pele bronzeada.",
+		"composition": "100% viscose de fonte certificada. Lavar à mão em água fria."
+	},
+	{
+		"id": "vestido-curto-corda",
+		"order": 6,
+		"name": "Vestido Curto com Cinto de Corda",
+		"category": "feminino",
+		"type": "Vestidos",
+		"price": 299,
+		"image": "../assets/images/vestido-curto-corda.jpg",
+		"description": "Curto, de mangas curtinhas, com cinto de corda trançada que dá pra amarrar do jeito que quiser.",
+		"composition": "100% linho. Cinto em algodão. Lavar sem o cinto."
+	},
+	{
+		"id": "chemise-terracota",
+		"order": 7,
+		"name": "Chemise Terracota",
+		"category": "feminino",
+		"type": "Vestidos",
+		"price": 309,
+		"image": "../assets/images/chemise-terracota.jpg",
+		"description": "Chemise com botões na frente e faixa na cintura, na cor de telha que fica bonita em foto.",
+		"composition": "100% linho. Lavar separado nas primeiras lavagens."
+	},
+	{
+		"id": "camisa-oversized-ceu",
+		"order": 8,
+		"name": "Camisa Oversized Céu",
+		"category": "masculino",
+		"type": "Camisas",
+		"price": 259,
+		"image": "../assets/images/caminhada.jpg",
+		"description": "Manga longa pra dobrar até o cotovelo, ombro caído e tecido leve que não gruda no corpo.",
+		"composition": "100% linho. Lavar na máquina em água fria.",
+		"isNew": true
+	},
+	{
+		"id": "conjunto-linho-duna",
+		"order": 9,
+		"name": "Conjunto Linho Duna",
+		"category": "masculino",
+		"type": "Conjuntos",
+		"price": 419,
+		"image": "../assets/images/linho-homem.jpg",
+		"description": "Camisa de gola padre e calça com cordão, no mesmo tom cru. Do casamento na praia ao passeio no fim do dia.",
+		"composition": "100% linho. Vendido como conjunto.",
+		"isNew": true
+	},
+	{
+		"id": "camisa-linho-branca",
+		"order": 10,
+		"name": "Camisa de Linho Branca",
+		"category": "masculino",
+		"type": "Camisas",
+		"price": 269,
+		"image": "../assets/images/camisa-branca-homem.jpg",
+		"description": "A camisa branca que todo mundo precisa ter, em linho encorpado e corte reto.",
+		"composition": "100% linho. Passar do avesso."
+	},
+	{
+		"id": "camisa-mare-manga-curta",
+		"order": 11,
+		"name": "Camisa Manga Curta Maré",
+		"category": "masculino",
+		"type": "Camisas",
+		"price": 229,
+		"image": "../assets/images/camisa-azul-varal.jpg",
+		"description": "Manga curta, estampa miúda em azul e gola tradicional. Fresca pro calor de verdade.",
+		"composition": "100% algodão. Lavar na máquina."
+	},
+	{
+		"id": "camisa-indigo",
+		"order": 12,
+		"name": "Camisa Índigo Lavada",
+		"category": "masculino",
+		"type": "Camisas",
+		"price": 279,
+		"image": "../assets/images/camisa-indigo.jpg",
+		"description": "Linho tingido em índigo e lavado depois, pra ganhar aquele desbotado natural desde a primeira vez.",
+		"composition": "100% linho. Lavar separado."
+	},
+	{
+		"id": "camisa-celeste",
+		"order": 13,
+		"name": "Camisa Celeste",
+		"category": "masculino",
+		"type": "Camisas",
+		"price": 249,
+		"image": "../assets/images/camisa-celeste.jpg",
+		"description": "Azul bem clarinho, botões de casca de coco e bolso no peito.",
+		"composition": "100% linho. Lavar em água fria."
+	},
+	{
+		"id": "camisa-azul-serra",
+		"order": 14,
+		"name": "Camisa Azul Serra",
+		"category": "masculino",
+		"type": "Camisas",
+		"price": 259,
+		"image": "../assets/images/camisa-azul-serra.jpg",
+		"description": "Azul médio, manga longa, pra noites mais frescas na serra ou na praia.",
+		"composition": "100% linho. Lavar na máquina em ciclo delicado."
+	},
+	{
+		"id": "calca-linho-cinza",
+		"order": 15,
+		"name": "Calça de Linho Cinza",
+		"category": "masculino",
+		"type": "Calças",
+		"price": 299,
+		"image": "../assets/images/calca-cinza.jpg",
+		"description": "Calça de alfaiataria leve, com pregas e barra italiana. Combina com qualquer camisa da coleção.",
+		"composition": "100% linho. Passar em temperatura média."
+	},
+	{
+		"id": "conjunto-trilha",
+		"order": 16,
+		"name": "Conjunto Trilha Branco",
+		"category": "masculino",
+		"type": "Conjuntos",
+		"price": 399,
+		"image": "../assets/images/trilha.jpg",
+		"description": "Camisa e calça brancas em linho leve, pensadas pra viagem: amassam pouco e secam rápido.",
+		"composition": "100% linho. Vendido como conjunto."
+	}
+]

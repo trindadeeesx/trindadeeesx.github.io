@@ -1,0 +1,263 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import StoreLayout from '../../layouts/StoreLayout.astro';
+import { getOrdered } from '../../lib/content';
+import { brl } from '../../lib/format';
+import { categoryUrl, homeUrl } from '../../lib/urls';
+
+/** One static page per product: /produtos/<id>/. */
+export const getStaticPaths = (async () => {
+	const products = await getOrdered('products');
+	return products.map((product) => ({
+		params: { slug: product.id },
+		props: {
+			product,
+			sameCategory: products.filter(
+				(other) => other.data.category === product.data.category && other.id !== product.id,
+			),
+		},
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	product: CollectionEntry<'products'>;
+	sameCategory: CollectionEntry<'products'>[];
+}
+
+const { product, sameCategory } = Astro.props;
+const { data } = product;
+const category = await getEntry('categories', data.category);
+const categoryTitle = category?.data.title ?? data.category;
+// Gallery: the product plus two other pieces of the same category.
+const gallery = [
+	{ image: data.image, alt: data.name },
+	...sameCategory.slice(0, 2).map((other) => ({
+		image: other.data.image,
+		alt: `Outra peça da coleção: ${other.data.name}`,
+	})),
+];
+const related = sameCategory.slice(2, 6);
+const sizes = ['P', 'M', 'G', 'GG'];
+const installments = `ou 6x de ${brl(Math.ceil(data.price / 6))} sem juros, ou ${brl(Math.round(data.price * 0.95))} no Pix`;
+---
+
+<StoreLayout title={`${data.name} · Restinga`} description={data.description} ogImage={data.image}>
+	<main class="wrap">
+		<div class="product-page">
+			<div class="gallery">
+				{gallery.map(({ image, alt }) => (
+					<Image src={image} alt={alt} loading="eager" />
+				))}
+			</div>
+			<div class="product-info">
+				<Breadcrumb
+					items={[
+						{ label: 'Início', href: homeUrl },
+						{ label: categoryTitle, href: categoryUrl(data.category) },
+						{ label: data.type },
+					]}
+				/>
+				<h1>{data.name}</h1>
+				<p class="price">{brl(data.price)}</p>
+				<p class="installments">{installments}</p>
+				<form data-buy-form>
+					<fieldset>
+						<legend>Tamanho</legend>
+						<div class="sizes">
+							{sizes.map((size) => (
+								<label>
+									<input type="radio" name="tam" value={size} />
+									<span>{size}</span>
+								</label>
+							))}
+						</div>
+					</fieldset>
+					<button class="btn" type="submit">
+						Adicionar à sacola
+					</button>
+					<p class="buy-message" role="status" data-buy-message></p>
+				</form>
+				<details open>
+					<summary>Sobre a peça</summary>
+					<p>{data.description}</p>
+				</details>
+				<details>
+					<summary>Composição e cuidados</summary>
+					<p>{data.composition}</p>
+				</details>
+				<details>
+					<summary>Entrega e troca</summary>
+					<p>
+						Frete grátis em Peruíbe, com entrega em até 2 dias úteis. Troca sem custo em até 30
+						dias, pelos Correios ou na loja.
+					</p>
+				</details>
+			</div>
+		</div>
+		<section class="related">
+			<h2>Combina com</h2>
+			<ProductGrid products={related} />
+		</section>
+	</main>
+</StoreLayout>
+
+<script>
+	import '../../scripts/buy-form';
+</script>
+
+<style>
+	.product-page {
+		display: grid;
+		grid-template-columns: 1.2fr 0.8fr;
+		gap: clamp(24px, 4vw, 60px);
+		padding: clamp(20px, 3vw, 36px) 0 clamp(60px, 8vw, 100px);
+		align-items: start;
+	}
+
+	.gallery {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+
+	.gallery img {
+		width: 100%;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		background: var(--color-linen);
+	}
+
+	.gallery img:first-child {
+		grid-column: 1 / -1;
+		aspect-ratio: 4 / 5;
+	}
+
+	.product-info {
+		position: sticky;
+		top: 90px;
+	}
+
+	h1 {
+		font-stretch: 112%;
+		font-weight: 700;
+		font-size: clamp(28px, 2.6vw, 38px);
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		margin-top: 10px;
+	}
+
+	.price {
+		font-size: 22px;
+		margin: 10px 0 2px;
+	}
+
+	.installments {
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+
+	fieldset {
+		border: 0;
+		margin: 26px 0 18px;
+	}
+
+	legend {
+		font-weight: 600;
+		font-size: 15px;
+		margin-bottom: 10px;
+	}
+
+	.sizes {
+		display: flex;
+		gap: 8px;
+	}
+
+	.sizes label {
+		position: relative;
+	}
+
+	.sizes input {
+		position: absolute;
+		opacity: 0;
+		inset: 0;
+		cursor: pointer;
+	}
+
+	.sizes span {
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 46px;
+		border: 1px solid var(--color-chip-border);
+		font-size: 15px;
+	}
+
+	.sizes input:checked + span {
+		background: var(--color-ink);
+		color: #fff;
+		border-color: var(--color-ink);
+	}
+
+	.sizes input:focus-visible + span {
+		outline: 2px solid var(--color-lilac-dark);
+		outline-offset: 2px;
+	}
+
+	.btn {
+		width: 100%;
+		min-height: 54px;
+	}
+
+	.buy-message {
+		margin-top: 10px;
+		font-size: 14.5px;
+		min-height: 1.6em;
+		color: var(--color-lilac-dark);
+	}
+
+	details {
+		border-top: 1px solid var(--color-line);
+		padding: 16px 0;
+	}
+
+	details:last-of-type {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+	details p {
+		margin-top: 10px;
+		color: var(--color-muted);
+		font-size: 15.5px;
+	}
+
+	.related {
+		padding-bottom: clamp(60px, 8vw, 110px);
+	}
+
+	.related h2 {
+		font-stretch: 125%;
+		font-weight: 700;
+		font-size: clamp(26px, 2.8vw, 38px);
+		letter-spacing: -0.02em;
+		margin-bottom: 22px;
+	}
+
+	@media (width <= 900px) {
+		.product-page {
+			grid-template-columns: 1fr;
+		}
+
+		.product-info {
+			position: static;
+		}
+	}
+</style>

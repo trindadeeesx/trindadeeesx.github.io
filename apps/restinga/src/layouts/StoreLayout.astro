@@ -1,0 +1,26 @@
+---
+/** Shell shared by every page of the store: announcement, header, footer. */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import type { ImageMetadata } from 'astro';
+import { Font } from 'astro:assets';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	ogImage: ImageMetadata;
+	/** Category page being shown, marked in the menu. */
+	current?: string;
+}
+
+const { title, description, ogImage, current } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage}>
+	<Font slot="head" cssVariable="--font-archivo" />
+	<SiteHeader current={current} />
+	<slot />
+	<SiteFooter />
+</BaseLayout>

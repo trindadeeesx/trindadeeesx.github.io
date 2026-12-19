@@ -1,0 +1,35 @@
+---
+/** "Início / Feminino / Vestidos". Items without href are plain text. */
+interface Props {
+	items: { label: string; href?: string }[];
+	/** Category pages show it at body-text size, as the original site did. */
+	size?: 'small' | 'large';
+}
+
+const { items, size = 'small' } = Astro.props;
+---
+
+<p class:list={['breadcrumb', { 'is-large': size === 'large' }]}>
+	{items.map(({ label, href }, index) => (
+		<>
+			{index > 0 && ' / '}
+			{href ? <a href={href}>{label}</a> : label}
+		</>
+	))}
+</p>
+
+<style>
+	.breadcrumb {
+		font-size: 14px;
+		color: var(--color-muted);
+	}
+
+	.is-large {
+		max-width: 28em;
+		font-size: 18px;
+	}
+
+	a {
+		color: var(--color-muted);
+	}
+</style>
