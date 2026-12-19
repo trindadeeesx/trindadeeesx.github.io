@@ -12,14 +12,19 @@ export type SiteOptions = Omit<AstroUserConfig, 'site' | 'base'> & {
 	slug: string;
 };
 
-/** Static Astro config with the right `site` and `base` for one app. */
-export function defineSite({ slug, build, ...rest }: SiteOptions): AstroUserConfig {
+/**
+ * Static Astro config with the right `site` and `base` for one app.
+ * CSS is inlined in the HTML (one request less); scripts always stay in
+ * separate .js files, so pages never carry inline JavaScript.
+ */
+export function defineSite({ slug, build, vite, ...rest }: SiteOptions): AstroUserConfig {
 	return {
 		output: 'static',
 		trailingSlash: 'ignore',
 		...rest,
 		site: SITE_ORIGIN,
 		base: slug ? `/${slug}/` : '/',
-		build: { format: 'directory', ...build },
+		build: { format: 'directory', inlineStylesheets: 'always', ...build },
+		vite: { ...vite, build: { assetsInlineLimit: 0, ...vite?.build } },
 	};
 }
