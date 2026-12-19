@@ -1,0 +1,172 @@
+/* Reset, base elements and the few patterns shared by every section.
+   Section styles live in each component's \3c style>. */
+@import url('./tokens.css');
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: var(--header-height);
+	text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+	}
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: 17px;
+	line-height: 1.7;
+	color: var(--color-ink);
+	background: var(--color-white);
+	-webkit-font-smoothing: antialiased;
+}
+
+@media (width <= 560px) {
+	body {
+		font-size: 16.5px;
+	}
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+}
+
+ul {
+	list-style: none;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+svg {
+	width: 1em;
+	height: 1em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+svg .fill {
+	fill: currentColor;
+	stroke: none;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-tomato);
+	outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: 0.005em;
+}
+
+h2 {
+	font-size: clamp(32px, 4.2vw, 48px);
+}
+
+.wrap {
+	width: 100%;
+	max-width: var(--wrap-width);
+	margin: 0 auto;
+	padding: 0 var(--space-gutter);
+}
+
+.skip-link {
+	position: absolute;
+	left: -999px;
+	top: 8px;
+	background: var(--color-ink);
+	color: #fff;
+	padding: 8px 14px;
+	z-index: 100;
+}
+
+.skip-link:focus {
+	left: 8px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 50px;
+	padding: 0 26px;
+	border-radius: 999px;
+	font-family: var(--font-heading);
+	font-size: 17px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+
+.btn-small {
+	min-height: 42px;
+	padding: 0 20px;
+	font-size: 16px;
+}
+
+.btn-red {
+	background: var(--color-tomato);
+	color: #fff;
+}
+
+.btn-red:hover {
+	background: var(--color-tomato-dark);
+}
+
+.btn-outline {
+	border: 2px solid rgb(255 255 255 / 85%);
+	color: #fff;
+}
+
+.btn-outline:hover {
+	background: #fff;
+	color: var(--color-ink);
+}
+
+.btn-white {
+	background: #fff;
+	color: var(--color-sea);
+}
+
+.btn-white:hover {
+	background: var(--color-linen);
+}

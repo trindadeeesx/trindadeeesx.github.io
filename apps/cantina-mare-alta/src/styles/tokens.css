@@ -1,0 +1,31 @@
+/* Cantina Maré Alta
+   Paleta: vermelho tomate da toalha, azul do mar de Peruíbe, branco de toalha.
+   O elemento marcante é o cardápio impresso em cima da toalha xadrez; o resto fica quieto. */
+
+:root {
+	--color-tomato: #d52a1e;
+	--color-tomato-dark: #b11f15;
+	--color-sea: #12475a;
+	--color-sea-deep: #0d3644;
+	--color-ink: #231f1c;
+	--color-muted: #5c554f;
+	--color-linen: #f4f2ee;
+	--color-paper: #fffdf9;
+	--color-white: #fff;
+	--color-whatsapp: #25d366;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-heading: var(--font-oswald);
+	--font-body: var(--font-lora);
+	--font-logo: var(--font-sacramento);
+	--header-height: 78px;
+	--wrap-width: 1200px;
+	--space-gutter: clamp(18px, 4vw, 40px);
+	--radius-photo: 4px;
+}
+
+@media (width <= 820px) {
+	:root {
+		--header-height: 66px;
+	}
+}

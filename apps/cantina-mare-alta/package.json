@@ -1,0 +1,21 @@
+{
+	"name": "cantina-mare-alta",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"check": "astro check"
+	},
+	"dependencies": {
+		"@trindade/astro-config": "workspace:*",
+		"@trindade/ui": "workspace:*",
+		"astro": "catalog:"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:",
+		"@trindade/tsconfig": "workspace:*",
+		"typescript": "catalog:"
+	}
+}
