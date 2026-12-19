@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Lume Odontologia · Dentista em Peruíbe</title>
+	<meta name="description" content="Clínica odontológica em Peruíbe: limpeza, clareamento, implantes, alinhadores e atendimento infantil. Agende sua avaliação.">
+	<meta property="og:image" content="./images/consulta.jpg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+	<style>
+		/* Lume: azul-ardósia do site antigo, mais claro e calmo. Consultório não pode parecer hospital.
+		   O que marca é o roteiro da primeira consulta, contado em três passos. */
+		:root {
+			--ardosia: #4f6d7a;
+			--ardosia-escuro: #2f4651;
+			--nevoa: #eef3f5;
+			--menta: #d8ece4;
+			--tinta: #1d2a30;
+			--cinza: #5b6b72;
+			--f-titulo: "Newsreader", Georgia, serif;
+			--f-texto: "Figtree", system-ui, sans-serif;
+		}
+		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+		body { font-family: var(--f-texto); font-size: 17px; line-height: 1.65; color: var(--tinta); background: #fff; }
+		img { display: block; max-width: 100%; height: auto; }
+		a { color: inherit; }
+		:focus-visible { outline: 2px solid var(--ardosia); outline-offset: 3px; }
+		.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+		h1, h2, h3 { font-family: var(--f-titulo); font-weight: 400; line-height: 1.1; }
+		h2 { font-size: clamp(34px, 4.2vw, 52px); }
+		.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ardosia-escuro); color: #fff; text-decoration: none; font-weight: 600; transition: background .15s; }
+		.btn:hover { background: var(--tinta); }
+		.btn-claro { background: #fff; color: var(--ardosia-escuro); }
+		.btn-claro:hover { background: var(--nevoa); }
+
+		.topo { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .96); border-bottom: 1px solid #e3eaed; }
+		.topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 20px; }
+		.marca { font-family: var(--f-titulo); font-size: 28px; text-decoration: none; color: var(--ardosia-escuro); }
+		.marca i { font-style: italic; color: var(--ardosia); }
+		.topo nav { display: flex; align-items: center; gap: 26px; font-weight: 500; }
+		.topo nav a:not(.btn) { text-decoration: none; }
+		.topo nav a:not(.btn):hover { color: var(--ardosia); }
+		.topo .btn { min-height: 44px; padding: 0 20px; }
+
+		.abertura { padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 110px); background: var(--nevoa); }
+		.abertura-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+		.abertura h1 { font-size: clamp(42px, 5.6vw, 74px); }
+		.abertura h1 i { color: var(--ardosia); }
+		.abertura p { margin: 22px 0 30px; color: var(--cinza); font-size: 18.5px; max-width: 30em; }
+		.abertura .acoes { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+		.abertura .acoes span { color: var(--cinza); font-size: 15px; }
+		.abertura img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 28px 28px 28px 120px; }
+
+		.servicos { padding: clamp(80px, 10vw, 130px) 0; }
+		.servicos h2 { max-width: 14em; margin-bottom: 40px; }
+		.lista { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #dde6ea; }
+		.lista div { padding: 26px 26px 30px 0; border-bottom: 1px solid #dde6ea; }
+		.lista div:not(:nth-child(3n + 1)) { padding-left: 26px; border-left: 1px solid #dde6ea; }
+		.lista h3 { font-size: 26px; margin-bottom: 8px; }
+		.lista p { color: var(--cinza); font-size: 16px; }
+
+		/* primeira consulta: sequência de verdade, então leva número */
+		.roteiro { background: var(--ardosia-escuro); color: #e8f0f3; padding: clamp(80px, 10vw, 130px) 0; }
+		.roteiro-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 90px); }
+		.roteiro h2 { color: #fff; }
+		.roteiro .intro { color: #c4d4da; margin-top: 18px; max-width: 26em; }
+		.passos { list-style: none; counter-reset: passo; }
+		.passos li { counter-increment: passo; display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 26px 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+		.passos li:first-child { padding-top: 0; }
+		.passos li::before { content: counter(passo); font-family: var(--f-titulo); font-size: 44px; line-height: 1; color: #9fc0cc; }
+		.passos h3 { font-size: 26px; color: #fff; margin-bottom: 6px; }
+		.passos p { color: #c4d4da; }
+
+		.clinica { padding: clamp(80px, 10vw, 130px) 0; }
+		.clinica-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+		.clinica-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+		.clinica-grid .alto { grid-row: span 2; aspect-ratio: 4 / 5; }
+		.clinica-texto { margin-bottom: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; }
+		.clinica-texto p { color: var(--cinza); max-width: 30em; }
+
+		.agenda { padding: 0 0 clamp(80px, 10vw, 120px); }
+		.agenda-caixa { background: var(--menta); border-radius: 28px; padding: clamp(30px, 5vw, 64px); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 60px); align-items: center; }
+		.agenda dl { display: grid; gap: 10px; }
+		.agenda dl div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(29, 42, 48, .15); }
+		.agenda dt { color: var(--cinza); }
+		.agenda dd { font-weight: 600; text-align: right; }
+		.agenda .btn { margin-top: 24px; }
+
+		footer { padding: 30px 0 40px; border-top: 1px solid #e3eaed; color: var(--cinza); font-size: 14.5px; }
+		footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+		footer a { color: var(--tinta); }
+
+		@media (max-width: 900px) {
+			.topo nav a:not(.btn) { display: none; }
+			.abertura-grid, .roteiro-grid, .agenda-caixa, .clinica-texto { grid-template-columns: 1fr; }
+			.abertura img { order: -1; border-radius: 24px 24px 24px 80px; }
+			.lista { grid-template-columns: 1fr 1fr; }
+			.lista div:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+			.lista div:nth-child(even) { padding-left: 22px; border-left: 1px solid #dde6ea; }
+		}
+		@media (max-width: 560px) {
+			.marca { font-size: 22px; }
+			.topo .btn { min-height: 40px; padding: 0 14px; font-size: 15px; }
+			.lista { grid-template-columns: 1fr; }
+			.lista div:nth-child(even) { padding-left: 0; border-left: 0; }
+			.clinica-grid { grid-template-columns: 1fr 1fr; }
+			.clinica-grid .alto { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+		}
+	</style>
+</head>
+<body>
+	<header class="topo">
+		<div class="wrap">
+			<a class="marca" href="#">Lume <i>Odontologia</i></a>
+			<nav aria-label="Seções">
+				<a href="#tratamentos">Tratamentos</a>
+				<a href="#primeira-consulta">Primeira consulta</a>
+				<a href="#clinica">A clínica</a>
+				<a class="btn" href="#agendar">Agendar avaliação</a>
+			</nav>
+		</div>
+	</header>
+
+	<section class="abertura">
+		<div class="wrap abertura-grid">
+			<div>
+				<h1>Dentista sem aquele <i>frio na barriga</i></h1>
+				<p>Consulta com tempo pra conversar, explicação antes de cada procedimento e orçamento fechado antes de começar. Para adultos e crianças, no centro de Peruíbe.</p>
+				<div class="acoes">
+					<a class="btn" href="#agendar">Agendar avaliação</a>
+					<span>Segunda a sábado</span>
+				</div>
+			</div>
+			<img src="./images/consulta.jpg" alt="Dentista conversando com uma paciente sentada na cadeira do consultório">
+		</div>
+	</section>
+
+	<main>
+		<section class="servicos" id="tratamentos">
+			<div class="wrap">
+				<h2>Do check-up ao sorriso novo, tudo no mesmo lugar</h2>
+				<div class="lista">
+					<div><h3>Limpeza e prevenção</h3><p>Profilaxia, aplicação de flúor e o check-up de rotina que evita problema maior lá na frente.</p></div>
+					<div><h3>Clareamento</h3><p>No consultório ou com moldeira em casa, com acompanhamento pra não deixar os dentes sensíveis.</p></div>
+					<div><h3>Implantes</h3><p>Reposição de um ou mais dentes, com planejamento por tomografia antes da cirurgia.</p></div>
+					<div><h3>Alinhadores</h3><p>Ortodontia com placas transparentes, para quem quer alinhar os dentes sem aparelho fixo.</p></div>
+					<div><h3>Odontopediatria</h3><p>Atendimento pensado pras crianças, do primeiro dentinho à adolescência.</p></div>
+					<div><h3>Urgência</h3><p>Dor de dente, dente quebrado ou inchaço: chama no WhatsApp que a gente encaixa no mesmo dia, sempre que possível.</p></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="roteiro" id="primeira-consulta">
+			<div class="wrap roteiro-grid">
+				<div>
+					<h2>Como é a primeira consulta</h2>
+					<p class="intro">Nada de sair com um orçamento que você não entendeu. A avaliação é o momento de tirar todas as dúvidas.</p>
+				</div>
+				<ol class="passos">
+					<li><div><h3>Avaliação</h3><p>Exame clínico completo e, se precisar, radiografia. Você conta o que incomoda e o que quer mudar.</p></div></li>
+					<li><div><h3>Plano de tratamento</h3><p>Mostramos as opções, o tempo de cada uma e o valor fechado, com as formas de pagamento.</p></div></li>
+					<li><div><h3>Tratamento</h3><p>Só começa quando você aprovar. As sessões são marcadas no horário que funciona pra você.</p></div></li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="clinica" id="clinica">
+			<div class="wrap">
+				<div class="clinica-texto">
+					<h2>Um consultório claro e tranquilo</h2>
+					<p>Equipamentos atuais, material esterilizado a cada atendimento e uma recepção onde dá vontade de esperar. Fica no centro, com acesso fácil a pé ou de carro.</p>
+				</div>
+				<div class="clinica-grid">
+					<img class="alto" src="./images/sorriso.jpg" alt="Mulher sorrindo, em close" loading="lazy" width="1000" height="1000">
+					<img src="./images/consultorio.jpg" alt="Consultório odontológico moderno e iluminado" loading="lazy" width="1000" height="800">
+					<img src="./images/recepcao.jpg" alt="Recepção com cadeiras pretas e planta" loading="lazy" width="1000" height="800">
+				</div>
+			</div>
+		</section>
+
+		<section class="agenda" id="agendar">
+			<div class="wrap">
+				<div class="agenda-caixa">
+					<div>
+						<h2>Agende sua avaliação</h2>
+						<p style="color: var(--cinza); margin-top: 14px;">Responde rápido pelo WhatsApp, inclusive pra urgência.</p>
+						<a class="btn" href="#">Chamar no WhatsApp</a>
+					</div>
+					<dl>
+						<div><dt>Segunda a sexta</dt><dd>8h às 19h</dd></div>
+						<div><dt>Sábado</dt><dd>8h às 13h</dd></div>
+						<div><dt>Endereço</dt><dd>Centro, Peruíbe (SP)</dd></div>
+					</dl>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<span>Lume Odontologia. Responsável técnico: CRO-SP 00000.</span>
+			<span>Projeto demonstrativo: clínica fictícia. Fotos do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.</span>
+		</div>
+	</footer>
+</body>
+</html>
