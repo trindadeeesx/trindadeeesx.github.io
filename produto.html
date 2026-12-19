@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Produto · Restinga</title>
+	<meta name="description" content="Peça da coleção Restinga.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+	<link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+	<p class="faixa">Frete grátis em Peruíbe e troca fácil em até 30 dias</p>
+	<header class="topo">
+		<div class="wrap">
+			<nav aria-label="Categorias">
+				<a href="index.html#novidades">Novidades</a>
+				<a href="feminino.html">Feminino</a>
+				<a href="masculino.html">Masculino</a>
+				<a href="index.html#sobre">Sobre</a>
+			</nav>
+			<a class="logo" href="index.html">restinga</a>
+			<p class="sacola">Sacola <b id="qtd">0</b></p>
+		</div>
+	</header>
+
+	<main class="wrap">
+		<div class="pdp">
+			<div class="galeria" id="galeria"></div>
+			<div class="pdp-info">
+				<p class="trilha" id="trilha"></p>
+				<h1 id="nome"></h1>
+				<p class="preco-grande" id="preco"></p>
+				<p class="parcela" id="parcela"></p>
+				<form id="compra">
+					<fieldset>
+						<legend>Tamanho</legend>
+						<div class="tamanhos">
+							<label><input type="radio" name="tam" value="P"><span>P</span></label>
+							<label><input type="radio" name="tam" value="M"><span>M</span></label>
+							<label><input type="radio" name="tam" value="G"><span>G</span></label>
+							<label><input type="radio" name="tam" value="GG"><span>GG</span></label>
+						</div>
+					</fieldset>
+					<button class="btn" type="submit">Adicionar à sacola</button>
+					<p class="aviso" id="aviso" role="status"></p>
+				</form>
+				<details open><summary>Sobre a peça</summary><p id="desc"></p></details>
+				<details><summary>Composição e cuidados</summary><p id="comp"></p></details>
+				<details><summary>Entrega e troca</summary><p>Frete grátis em Peruíbe, com entrega em até 2 dias úteis. Troca sem custo em até 30 dias, pelos Correios ou na loja.</p></details>
+			</div>
+		</div>
+		<section class="relacionados">
+			<h2>Combina com</h2>
+			<div class="produtos" id="relacionados"></div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<span class="logo">restinga</span>
+			<span>Projeto demonstrativo: a Restinga é uma marca fictícia e esta loja não vende de verdade. Fotos do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.</span>
+		</div>
+	</footer>
+
+	<script src="./produtos.js"></script>
+	<script>
+		const id = new URLSearchParams(location.search).get("p");
+		const p = PRODUTOS.find((x) => x.id === id) || PRODUTOS[0];
+		const mesma = PRODUTOS.filter((x) => x.cat === p.cat && x.id !== p.id);
+		const catNome = p.cat === "feminino" ? "Feminino" : "Masculino";
+		document.title = p.nome + " · Restinga";
+		document.getElementById("trilha").innerHTML = `<a href="index.html">Início</a> / <a href="${p.cat}.html">${catNome}</a> / ${p.tipo}`;
+		document.getElementById("nome").textContent = p.nome;
+		document.getElementById("preco").textContent = brl(p.preco);
+		document.getElementById("parcela").textContent = `ou 6x de ${brl(Math.ceil(p.preco / 6))} sem juros, ou ${brl(Math.round(p.preco * .95))} no Pix`;
+		document.getElementById("desc").textContent = p.desc;
+		document.getElementById("comp").textContent = p.comp;
+		const extra = mesma.slice(0, 2);
+		document.getElementById("galeria").innerHTML = [p, ...extra].map((x, i) => `<img src="./images/${x.img}" alt="${i ? "Outra peça da coleção: " + x.nome : p.nome}">`).join("");
+		const rel = document.getElementById("relacionados");
+		rel.innerHTML = mesma.slice(2, 6).map(cartao).join("");
+		ligarBotoes(rel);
+		document.getElementById("compra").addEventListener("submit", (e) => {
+			e.preventDefault();
+			const tam = new FormData(e.target).get("tam");
+			const aviso = document.getElementById("aviso");
+			if (!tam) { aviso.textContent = "Escolhe um tamanho antes de adicionar."; return; }
+			Sacola.somar();
+			aviso.textContent = `Tamanho ${tam} na sacola. Esta loja é demonstrativa, então nada será cobrado.`;
+		});
+	</script>
+</body>
+</html>
