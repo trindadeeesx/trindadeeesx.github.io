@@ -1,0 +1,90 @@
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" href="#top">
+			<strong>Varandas do Atlântico</strong>
+			<span>Costeira Incorporadora</span>
+		</a>
+		<nav aria-label="Seções">
+			<a href="#dentro">O projeto</a>
+			<a href="#plantas">Plantas</a>
+			<a href="#local">Localização</a>
+			<a class="btn" href="#tabela">
+				Receber tabela
+			</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		background: #fff;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.site-header .wrap {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: var(--header-height);
+		gap: 20px;
+	}
+
+	.brand {
+		text-decoration: none;
+		line-height: 1.05;
+	}
+
+	.brand strong {
+		display: block;
+		font-family: var(--font-heading);
+		font-weight: 400;
+		font-size: 25px;
+	}
+
+	.brand span {
+		font-size: 13px;
+		color: var(--color-muted);
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: 28px;
+		font-weight: 500;
+	}
+
+	nav a:not(.btn) {
+		text-decoration: none;
+	}
+
+	nav a:not(.btn):hover {
+		color: var(--color-turquoise);
+	}
+
+	.btn {
+		min-height: 44px;
+		padding: 0 20px;
+	}
+
+	@media (width <= 900px) {
+		nav a:not(.btn) {
+			display: none;
+		}
+	}
+
+	@media (width <= 560px) {
+		.brand strong {
+			font-size: 19px;
+		}
+
+		.btn {
+			padding: 0 12px;
+			font-size: 14px;
+			min-height: 40px;
+			white-space: nowrap;
+		}
+	}
+</style>

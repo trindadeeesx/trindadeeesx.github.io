@@ -1,0 +1,21 @@
+/* Varandas do Atlântico: areia, azul petróleo do mar fundo e o turquesa da água rasa.
+   O que marca é o seletor de plantas; o resto é foto grande e respiro. */
+
+:root {
+	--color-sand: #f3efe8;
+	--color-petrol: #13353f;
+	--color-turquoise: #1f7a8c;
+	--color-turquoise-dark: #17606e;
+	--color-water: #c9eef1;
+	--color-ink: #1f2a2e;
+	--color-muted: #5d6a6e;
+	--color-line: #e6e2da;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-heading: var(--font-marcellus);
+	--font-body: var(--font-karla);
+	--header-height: 76px;
+	--wrap-width: 1240px;
+	--space-gutter: clamp(18px, 4vw, 44px);
+	--space-section: clamp(80px, 10vw, 130px);
+}

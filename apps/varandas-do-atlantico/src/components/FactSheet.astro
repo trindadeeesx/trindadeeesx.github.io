@@ -1,0 +1,66 @@
+---
+import { getOrdered } from '../lib/content';
+
+const facts = await getOrdered('facts');
+---
+
+<section class="fact-sheet" aria-label="Ficha técnica">
+	<div class="wrap">
+		<ul>
+			{facts.map(({ data }) => (
+				<li>
+					<b>{data.value}</b>
+					{data.label}
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.fact-sheet {
+		background: var(--color-petrol);
+		color: #e5eef0;
+	}
+
+	ul {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	li {
+		padding: 26px 22px;
+		border-left: 1px solid rgb(255 255 255 / 14%);
+	}
+
+	li:first-child {
+		border-left: 0;
+		padding-left: 0;
+	}
+
+	b {
+		display: block;
+		font-family: var(--font-heading);
+		font-weight: 400;
+		font-size: 26px;
+		color: #fff;
+	}
+
+	@media (width <= 900px) {
+		ul {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		li:nth-child(3) {
+			border-left: 0;
+			padding-left: 0;
+		}
+	}
+
+	@media (width <= 560px) {
+		li {
+			padding: 18px 14px;
+		}
+	}
+</style>

@@ -1,0 +1,141 @@
+---
+/** The signature element: the floor plan picker (tabs). */
+import { Image } from 'astro:assets';
+import { getOrdered } from '../lib/content';
+
+const plans = await getOrdered('plans');
+---
+
+<section class="plans" id="plantas">
+	<div class="wrap">
+		<div class="plans-intro">
+			<h2>Escolha a sua planta</h2>
+			<div class="types" role="tablist" aria-label="Tipos de apartamento">
+				{plans.map(({ id, data }, index) => (
+					<button
+						role="tab"
+						aria-selected={index === 0 ? 'true' : 'false'}
+						aria-controls={`plan-panel-${id}`}
+						id={`plan-tab-${id}`}
+						tabindex={index === 0 ? undefined : -1}
+					>
+						{data.label}
+					</button>
+				))}
+			</div>
+		</div>
+		{plans.map(({ id, data }, index) => (
+			<div
+				class="plan"
+				role="tabpanel"
+				id={`plan-panel-${id}`}
+				aria-labelledby={`plan-tab-${id}`}
+				hidden={index !== 0}
+			>
+				<Image src={data.image} alt={data.alt} />
+				<div>
+					<p class="area">
+						{data.area}
+						<small> m²</small>
+					</p>
+					<h3>{data.title}</h3>
+					<ul>
+						{data.features.map((feature) => (
+							<li>{feature}</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		))}
+	</div>
+</section>
+
+<script>
+	import '@trindade/ui/scripts/tabs';
+</script>
+
+<style>
+	.plans {
+		background: var(--color-sand);
+		padding: var(--space-section) 0;
+	}
+
+	.plans-intro {
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+		gap: 24px;
+		flex-wrap: wrap;
+		margin-bottom: 34px;
+	}
+
+	.types {
+		display: flex;
+		gap: 6px;
+		flex-wrap: wrap;
+	}
+
+	.types button {
+		padding: 12px 20px;
+		border: 1px solid #cfc8bc;
+		background: transparent;
+		cursor: pointer;
+		font-weight: 500;
+	}
+
+	.types button[aria-selected='true'] {
+		background: var(--color-petrol);
+		border-color: var(--color-petrol);
+		color: #fff;
+	}
+
+	.plan {
+		display: grid;
+		grid-template-columns: 1.25fr 1fr;
+		gap: clamp(26px, 5vw, 70px);
+		align-items: center;
+	}
+
+	.plan[hidden] {
+		display: none;
+	}
+
+	.plan img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.area {
+		font-family: var(--font-heading);
+		font-size: clamp(56px, 7vw, 92px);
+		line-height: 1;
+		color: var(--color-turquoise);
+	}
+
+	.area small {
+		font-size: 0.4em;
+		color: var(--color-ink);
+	}
+
+	.plan h3 {
+		font-size: 30px;
+		margin: 10px 0 14px;
+	}
+
+	.plan ul {
+		list-style: none;
+		color: var(--color-muted);
+	}
+
+	.plan li {
+		padding: 9px 0;
+		border-bottom: 1px solid #ddd6ca;
+	}
+
+	@media (width <= 900px) {
+		.plan {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

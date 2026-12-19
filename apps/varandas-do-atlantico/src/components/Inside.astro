@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import suitePhoto from '../assets/images/suite.jpg';
+import balconyPhoto from '../assets/images/varanda.jpg';
+---
+
+<section class="inside" id="dentro">
+	<div class="wrap inside-grid">
+		<div class="photos">
+			<Image src={balconyPhoto} alt="Varanda com guarda-corpo de vidro e o mar turquesa à frente" />
+			<Image src={suitePhoto} alt="Suíte com cama de casal e janela ampla para a água" />
+		</div>
+		<div>
+			<h2>Pode acreditar: por dentro é ainda mais bonito.</h2>
+			<p>
+				Todas as unidades têm vista para o mar e janelas do piso ao teto. A varanda gourmet já vem
+				com ponto de churrasqueira e fica integrada à sala, pra almoço de domingo com a família
+				inteira olhando a praia.
+			</p>
+			<ul class="amenities">
+				<li>Piscina com raia de 25 metros</li>
+				<li>Academia com vista para o mar</li>
+				<li>Espaço gourmet e salão de festas</li>
+				<li>Bicicletário e lava-pés na saída</li>
+				<li>Brinquedoteca e playground</li>
+				<li>Portaria 24 horas</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.inside {
+		padding: clamp(80px, 10vw, 140px) 0;
+	}
+
+	.inside-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(30px, 6vw, 90px);
+		align-items: center;
+	}
+
+	p {
+		color: var(--color-muted);
+		max-width: 30em;
+		margin-top: 18px;
+	}
+
+	.photos {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: 14px;
+		align-items: end;
+	}
+
+	.photos img:first-child {
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+
+	.photos img:last-child {
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		margin-bottom: 40px;
+	}
+
+	.amenities {
+		list-style: none;
+		margin-top: 30px;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px 26px;
+	}
+
+	.amenities li {
+		padding: 12px 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	@media (width <= 900px) {
+		.inside-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (width <= 560px) {
+		.amenities {
+			grid-template-columns: 1fr;
+		}
+
+		.photos img:last-child {
+			margin-bottom: 20px;
+		}
+	}
+</style>

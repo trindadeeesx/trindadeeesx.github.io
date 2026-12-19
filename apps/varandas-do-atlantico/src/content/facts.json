@@ -1,0 +1,6 @@
+[
+	{ "id": "area", "order": 1, "value": "78 a 220 m²", "label": "área privativa" },
+	{ "id": "suites", "order": 2, "value": "2 e 3 suítes", "label": "e coberturas duplex" },
+	{ "id": "parking", "order": 3, "value": "1 a 3 vagas", "label": "de garagem" },
+	{ "id": "floors", "order": 4, "value": "18 andares", "label": "com 4 apartamentos por andar" }
+]

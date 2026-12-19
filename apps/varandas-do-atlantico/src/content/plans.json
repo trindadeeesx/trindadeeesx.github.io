@@ -1,0 +1,47 @@
+[
+	{
+		"id": "two-suites",
+		"order": 1,
+		"label": "2 suítes",
+		"area": 78,
+		"title": "2 suítes com varanda gourmet",
+		"features": [
+			"Sala de estar e jantar integradas à varanda",
+			"Cozinha americana com área de serviço",
+			"Lavabo",
+			"1 vaga de garagem"
+		],
+		"image": "../assets/images/jantar.jpg",
+		"alt": "Sala com mesa de vidro e coqueiros vistos pela janela"
+	},
+	{
+		"id": "three-suites",
+		"order": 2,
+		"label": "3 suítes",
+		"area": 112,
+		"title": "3 suítes, sendo uma master",
+		"features": [
+			"Suíte master com closet e vista frontal para o mar",
+			"Varanda gourmet de 14 m²",
+			"Cozinha fechada com despensa",
+			"2 vagas de garagem"
+		],
+		"image": "../assets/images/sala-vista.jpg",
+		"alt": "Sala de jantar com janelas amplas para o mar"
+	},
+	{
+		"id": "penthouse",
+		"order": 3,
+		"label": "Cobertura",
+		"area": 220,
+		"title": "Cobertura duplex com piscina",
+		"features": [
+			"3 suítes e escritório",
+			"Terraço com piscina privativa e churrasqueira",
+			"Pé-direito duplo na sala",
+			"3 vagas de garagem"
+		],
+		"image": "../assets/images/varanda.jpg",
+		"alt": "Varanda com vista para o mar turquesa"
+	}
+]

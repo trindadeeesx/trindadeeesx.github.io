@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import livingRoom from '../assets/images/sala-vista.jpg';
+import FactSheet from '../components/FactSheet.astro';
+import FloorPlans from '../components/FloorPlans.astro';
+import Hero from '../components/Hero.astro';
+import Inside from '../components/Inside.astro';
+import Location from '../components/Location.astro';
+import PriceList from '../components/PriceList.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Varandas do Atlântico · Lançamento frente mar em Peruíbe"
+	description="Apartamentos de 2 e 3 suítes e coberturas frente para o mar em Peruíbe. Receba a tabela de lançamento."
+	ogImage={livingRoom}
+>
+	<Font slot="head" cssVariable="--font-marcellus" />
+	<Font slot="head" cssVariable="--font-karla" />
+	<SiteHeader />
+	<Hero />
+	<FactSheet />
+	<Inside />
+	<FloorPlans />
+	<Location />
+	<PriceList />
+	<SiteFooter />
+</BaseLayout>

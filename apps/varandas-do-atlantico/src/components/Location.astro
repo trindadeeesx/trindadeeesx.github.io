@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import towerPhoto from '../assets/images/torre.jpg';
+import { getOrdered } from '../lib/content';
+
+const distances = await getOrdered('distances');
+---
+
+<section class="location" id="local">
+	<div class="wrap location-grid">
+		<Image src={towerPhoto} alt="Prédio residencial alto de frente para o mar" />
+		<div>
+			<h2>Na orla, perto de tudo</h2>
+			<p>
+				Atravessou a rua, tá na areia. E o comércio, as escolas e a saída para a rodovia ficam a
+				poucos minutos.
+			</p>
+			<ul class="distances">
+				{distances.map(({ data }) => (
+					<li>
+						<span>{data.place}</span>
+						<span>{data.time}</span>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.location {
+		padding: var(--space-section) 0;
+	}
+
+	.location-grid {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: clamp(30px, 6vw, 90px);
+		align-items: center;
+	}
+
+	img {
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	p {
+		color: var(--color-muted);
+		margin-top: 16px;
+		max-width: 30em;
+	}
+
+	.distances {
+		list-style: none;
+		margin-top: 26px;
+	}
+
+	.distances li {
+		display: flex;
+		justify-content: space-between;
+		padding: 13px 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.distances li span:last-child {
+		color: var(--color-turquoise);
+		font-weight: 700;
+	}
+
+	@media (width <= 900px) {
+		.location-grid {
+			grid-template-columns: 1fr;
+		}
+
+		img {
+			aspect-ratio: 16 / 10;
+		}
+	}
+</style>

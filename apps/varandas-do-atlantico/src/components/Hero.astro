@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import livingRoom from '../assets/images/sala-vista.jpg';
+---
+
+<section class="hero">
+	<Image
+		src={livingRoom}
+		alt="Sala de jantar integrada com janelas do chão ao teto e vista para a praia"
+		loading="eager"
+		fetchpriority="high"
+		widths={[960, 1900]}
+		sizes="(max-width: 960px) 960px, 100vw"
+	/>
+	<div class="wrap">
+		<span class="badge">Lançamento em Peruíbe</span>
+		<h1>Viva a vida que você sempre sonhou</h1>
+		<div class="hero-line">
+			<p>
+				Apartamentos de 2 e 3 suítes e coberturas com varanda gourmet, de frente para o mar. Entrega
+				prevista para dezembro de 2029.
+			</p>
+			<a class="btn" href="#tabela">
+				Quero receber a tabela
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: min(820px, calc(100svh - var(--header-height)));
+		display: grid;
+		align-items: end;
+		color: #fff;
+	}
+
+	.hero img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			0deg,
+			rgb(10 30 36 / 82%) 0%,
+			rgb(10 30 36 / 35%) 45%,
+			rgb(10 30 36 / 0%) 75%
+		);
+	}
+
+	.hero .wrap {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		padding-bottom: clamp(36px, 7vh, 72px);
+	}
+
+	.badge {
+		display: inline-block;
+		border: 1px solid rgb(255 255 255 / 70%);
+		padding: 6px 14px;
+		font-size: 14px;
+		margin-bottom: 20px;
+	}
+
+	h1 {
+		font-size: clamp(44px, 7vw, 92px);
+		max-width: 11em;
+	}
+
+	.hero-line {
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+		gap: 24px;
+		flex-wrap: wrap;
+		margin-top: 22px;
+	}
+
+	p {
+		max-width: 32em;
+		font-size: 18px;
+		color: #e8f1f2;
+	}
+</style>

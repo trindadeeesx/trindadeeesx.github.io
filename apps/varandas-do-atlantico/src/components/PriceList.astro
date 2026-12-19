@@ -1,0 +1,108 @@
+---
+import { getOrdered } from '../lib/content';
+
+const plans = await getOrdered('plans');
+---
+
+<section class="price-list" id="tabela">
+	<div class="wrap price-list-grid">
+		<div>
+			<h2>Receba a tabela de lançamento</h2>
+			<p>
+				Valores de lançamento, condições de pagamento e plantas completas. Um consultor manda tudo
+				no seu e-mail ou WhatsApp.
+			</p>
+		</div>
+		<form data-demo-form>
+			<label>
+				Nome completo
+				<input name="nome" required autocomplete="name" />
+			</label>
+			<label>
+				E-mail
+				<input name="email" type="email" required autocomplete="email" />
+			</label>
+			<label>
+				Telefone
+				<input name="telefone" type="tel" required autocomplete="tel" />
+			</label>
+			<label>
+				Interesse
+				<select name="tipo">
+					{plans.map(({ data }) => (
+						<option>{`${data.label}, ${data.area} m²`}</option>
+					))}
+				</select>
+			</label>
+			<button class="btn" type="submit">
+				Receber a tabela
+			</button>
+			<p class="sent-message" role="status">
+				Pronto! Esta é uma página de demonstração, então nada foi enviado de verdade.
+			</p>
+		</form>
+	</div>
+</section>
+
+<script>
+	import '@trindade/ui/scripts/demo-form';
+</script>
+
+<style>
+	.price-list {
+		background: var(--color-water);
+		padding: clamp(70px, 9vw, 120px) 0;
+	}
+
+	.price-list-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: start;
+	}
+
+	.price-list-grid > div p {
+		color: #2d4f55;
+		margin-top: 16px;
+		max-width: 28em;
+	}
+
+	form {
+		background: #fff;
+		padding: clamp(22px, 4vw, 40px);
+		display: grid;
+		gap: 16px;
+	}
+
+	label {
+		display: grid;
+		gap: 6px;
+		font-weight: 500;
+		font-size: 15px;
+	}
+
+	input,
+	select {
+		min-height: 48px;
+		padding: 0 14px;
+		border: 1px solid #c9cfd1;
+		background: #fff;
+	}
+
+	.sent-message {
+		display: none;
+		padding: 14px;
+		background: #e4f5ee;
+		color: #13583e;
+	}
+
+	form.is-sent .sent-message {
+		display: block;
+	}
+
+	@media (width <= 900px) {
+		.price-list-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

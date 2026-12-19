@@ -1,0 +1,6 @@
+[
+	{ "id": "beach", "order": 1, "place": "Praia", "time": "em frente" },
+	{ "id": "shopping", "order": 2, "place": "Centro comercial", "time": "5 min" },
+	{ "id": "groceries", "order": 3, "place": "Supermercados e farmácias", "time": "4 min" },
+	{ "id": "highway", "order": 4, "place": "Acesso à rodovia", "time": "10 min" }
+]
