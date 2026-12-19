@@ -11,6 +11,8 @@ export default {
 		// Design tokens and class names are kebab-case English: --color-sea, .menu-item.
 		'custom-property-pattern': '^[a-z][a-z0-9]*(-[a-z0-9]+)*$',
 		'selector-class-pattern': '^[a-z][a-z0-9]*(-[a-z0-9]+)*$',
+		// Scoped component styles make this rule flag unrelated selectors.
+		'no-descending-specificity': null,
 		// Google Fonts names keep their capitals ("Lora", "Oswald").
 		'value-keyword-case': [
 			'lower',
