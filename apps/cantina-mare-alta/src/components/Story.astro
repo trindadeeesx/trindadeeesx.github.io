@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import handsPhoto from '../assets/images/massa-na-mao.jpg';
+---
+
+<section class="story" id="historia">
+	<div class="wrap story-grid">
+		<figure class="story-photo">
+			<Image src={handsPhoto} alt="Mãos puxando fios de massa fresca recém-saídos do cilindro" />
+		</figure>
+		<div class="story-text">
+			<h2>Massa aberta na mão, todo santo dia</h2>
+			<p>
+				A Maré Alta nasceu da cozinha de uma família de descendentes de italianos que trocou a
+				capital pelo litoral e não abriu mão do almoço de domingo. A receita da lasanha é a mesma há
+				três gerações; o que mudou foi a vista.
+			</p>
+			<p>
+				Toda manhã a massa é aberta no cilindro, o ragu vai pro fogo baixo e o camarão chega de
+				pescadores daqui. Pode vir com a família, pode vir de chinelo depois da praia. Só não vale
+				vir sem fome.
+			</p>
+			<p class="signature">Dona Lúcia, a nonna da casa</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.story {
+		padding: clamp(64px, 9vw, 120px) 0;
+	}
+
+	.story-grid {
+		display: grid;
+		grid-template-columns: 5fr 6fr;
+		gap: clamp(32px, 6vw, 90px);
+		align-items: center;
+	}
+
+	.story-photo img {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border-radius: var(--radius-photo);
+	}
+
+	.story-text h2 {
+		margin-bottom: 24px;
+		max-width: 13em;
+	}
+
+	.story-text p {
+		max-width: 34em;
+		margin-bottom: 18px;
+		color: var(--color-muted);
+	}
+
+	.story-text .signature {
+		font-family: var(--font-logo);
+		font-size: 34px;
+		color: var(--color-tomato);
+		line-height: 1.2;
+		margin-top: 10px;
+	}
+
+	@media (width <= 820px) {
+		.story-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.story-photo img {
+			aspect-ratio: 4 / 3;
+		}
+	}
+</style>

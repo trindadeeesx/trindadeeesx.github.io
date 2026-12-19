@@ -1,0 +1,59 @@
+<div class="info-bar">
+	<div class="wrap info-bar-inner">
+		<p>
+			<strong>Terça a domingo</strong> almoço das 11h30 às 15h, jantar das 18h30 às 23h
+		</p>
+		<p>
+			<strong>Centro de Peruíbe</strong> a duas quadras da praia
+		</p>
+		<p>
+			<strong>Delivery</strong> no centro e retirada no balcão
+		</p>
+	</div>
+</div>
+
+<style>
+	.info-bar {
+		background: var(--color-sea);
+		color: #e6eef1;
+		font-size: 15.5px;
+	}
+
+	.info-bar-inner {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr 1fr;
+		gap: 24px;
+		padding-top: 20px;
+		padding-bottom: 20px;
+	}
+
+	.info-bar p {
+		line-height: 1.45;
+	}
+
+	.info-bar strong {
+		display: block;
+		font-family: var(--font-heading);
+		font-weight: 500;
+		font-size: 17px;
+		color: #fff;
+		letter-spacing: 0.02em;
+	}
+
+	@media (width <= 980px) {
+		.info-bar-inner {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.info-bar-inner p:first-child {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (width <= 560px) {
+		.info-bar-inner {
+			grid-template-columns: 1fr;
+			gap: 12px;
+		}
+	}
+</style>

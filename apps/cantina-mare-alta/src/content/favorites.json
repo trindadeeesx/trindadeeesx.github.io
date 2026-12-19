@@ -1,0 +1,26 @@
+[
+	{
+		"id": "carbonara",
+		"order": 1,
+		"name": "Espaguete à Carbonara",
+		"price": 62,
+		"image": "../assets/images/carbonara.jpg",
+		"alt": "Espaguete à carbonara com guanciale crocante"
+	},
+	{
+		"id": "lasanha",
+		"order": 2,
+		"name": "Lasanha da Nonna",
+		"price": 68,
+		"image": "../assets/images/lasanha.jpg",
+		"alt": "Fatia de lasanha à bolonhesa com manjericão"
+	},
+	{
+		"id": "risoto",
+		"order": 3,
+		"name": "Risoto de Camarão",
+		"price": 89,
+		"image": "../assets/images/risoto.jpg",
+		"alt": "Risoto de frutos do mar com camarão e mexilhão"
+	}
+]

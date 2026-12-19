@@ -1,0 +1,117 @@
+---
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
+import { Image } from 'astro:assets';
+import { getOrdered } from '../lib/content';
+import diningRoom from '../assets/images/salao.jpg';
+
+const hours = await getOrdered('hours');
+---
+
+<section class="visit" id="visite">
+	<div class="wrap visit-grid">
+		<div class="visit-text">
+			<h2>Vem sentar com a gente</h2>
+			<dl class="hours">
+				{hours.map(({ data }) => (
+					<div>
+						<dt>{data.label}</dt>
+						<dd>{data.time}</dd>
+					</div>
+				))}
+			</dl>
+			<p>Centro de Peruíbe (SP), a duas quadras da praia. Endereço completo e mapa no WhatsApp.</p>
+			<div class="booking" id="reservar">
+				<p>Reservas para grupos e aniversários, delivery e retirada:</p>
+				<WhatsAppLink class="btn btn-white">Chamar no WhatsApp</WhatsAppLink>
+			</div>
+		</div>
+		<figure class="visit-photo">
+			<Image src={diningRoom} alt="Salão da cantina com mesas de madeira e adega na parede" />
+		</figure>
+	</div>
+</section>
+
+<style>
+	.visit {
+		background: var(--color-sea);
+		color: #fff;
+	}
+
+	.visit-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.1fr;
+		align-items: stretch;
+		gap: 0;
+		max-width: none;
+		padding: 0;
+	}
+
+	.visit-text {
+		padding: clamp(56px, 8vw, 100px) clamp(18px, 5vw, 80px);
+		place-self: center end;
+		max-width: 620px;
+	}
+
+	.visit-text h2 {
+		margin-bottom: 28px;
+	}
+
+	.hours {
+		margin-bottom: 24px;
+	}
+
+	.hours div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 1px solid rgb(255 255 255 / 20%);
+	}
+
+	.hours dt {
+		color: #cfe0e6;
+	}
+
+	.hours dd {
+		font-family: var(--font-heading);
+		font-size: 19px;
+		text-align: right;
+	}
+
+	.visit-text > p {
+		color: #dbe7eb;
+	}
+
+	.booking {
+		margin-top: 30px;
+	}
+
+	.booking p {
+		margin-bottom: 14px;
+		color: #dbe7eb;
+	}
+
+	.visit-photo img {
+		width: 100%;
+		height: 100%;
+		min-height: 420px;
+		object-fit: cover;
+	}
+
+	@media (width <= 980px) {
+		.visit-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.visit-text {
+			justify-self: stretch;
+			max-width: none;
+		}
+
+		.visit-photo img {
+			min-height: 0;
+			height: auto;
+			aspect-ratio: 16 / 10;
+		}
+	}
+</style>

@@ -1,0 +1,123 @@
+---
+import Logo from './Logo.astro';
+
+const links = [
+	{ href: '#historia', label: 'A casa' },
+	{ href: '#cardapio', label: 'Cardápio' },
+	{ href: '#visite', label: 'Visite' },
+];
+---
+
+<header class="site-header" data-site-header>
+	<div class="wrap header-inner">
+		<Logo />
+		<nav class="nav-desktop" aria-label="Menu principal">
+			{links.map((link) => (
+				<a href={link.href}>{link.label}</a>
+			))}
+			<a class="btn btn-red btn-small" href="#reservar">
+				Reservar mesa
+			</a>
+		</nav>
+		<button
+			class="menu-toggle"
+			aria-label="Abrir menu"
+			aria-expanded="false"
+			aria-controls="nav-mobile"
+			data-menu-toggle
+		>
+			<svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M3 7h18M3 12h18M3 17h18"></path>
+			</svg>
+			<svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M5 5l14 14M19 5L5 19"></path>
+			</svg>
+		</button>
+	</div>
+	<nav class="nav-mobile" id="nav-mobile" aria-label="Menu" data-mobile-nav>
+		{links.map((link) => (
+			<a href={link.href}>{link.label}</a>
+		))}
+		<a href="#reservar">Reservar mesa</a>
+	</nav>
+</header>
+
+<script src="../scripts/menu-toggle.ts"></script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: rgb(255 255 255 / 97%);
+		border-bottom: 1px solid #e8e4de;
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: var(--header-height);
+	}
+
+	.nav-desktop {
+		display: flex;
+		align-items: center;
+		gap: 30px;
+	}
+
+	.nav-desktop a:not(.btn) {
+		font-family: var(--font-heading);
+		font-size: 17px;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+	}
+
+	.nav-desktop a:not(.btn):hover {
+		color: var(--color-tomato);
+	}
+
+	.menu-toggle {
+		display: none;
+		font-size: 28px;
+		padding: 8px;
+		margin-right: -8px;
+	}
+
+	.menu-toggle .icon-close,
+	.site-header.is-open .menu-toggle .icon-open {
+		display: none;
+	}
+
+	.site-header.is-open .menu-toggle .icon-close {
+		display: block;
+	}
+
+	.nav-mobile {
+		display: none;
+		padding: 6px 0 18px;
+		border-top: 1px solid #eee;
+	}
+
+	.nav-mobile a {
+		display: block;
+		padding: 14px var(--space-gutter);
+		font-family: var(--font-heading);
+		font-size: 20px;
+		text-decoration: none;
+	}
+
+	@media (width <= 820px) {
+		.nav-desktop {
+			display: none;
+		}
+
+		.menu-toggle {
+			display: block;
+		}
+
+		.site-header.is-open .nav-mobile {
+			display: block;
+		}
+	}
+</style>

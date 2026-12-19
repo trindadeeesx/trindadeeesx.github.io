@@ -1,0 +1,20 @@
+[
+	{
+		"id": "lunch",
+		"order": 1,
+		"label": "Almoço, terça a domingo",
+		"time": "11h30 às 15h"
+	},
+	{
+		"id": "dinner",
+		"order": 2,
+		"label": "Jantar, terça a domingo",
+		"time": "18h30 às 23h"
+	},
+	{
+		"id": "monday",
+		"order": 3,
+		"label": "Segunda",
+		"time": "Fechado"
+	}
+]

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import banner from '../assets/images/banner.jpg';
+import Favorites from '../components/Favorites.astro';
+import FoodMenu from '../components/FoodMenu.astro';
+import Hero from '../components/Hero.astro';
+import InfoBar from '../components/InfoBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Story from '../components/Story.astro';
+import Visit from '../components/Visit.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { HERO_MOBILE_QUERY, heroImage, heroImageMobile } from '../lib/hero-image';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Cantina Maré Alta · Massas artesanais em Peruíbe"
+	description="Massa fresca aberta na mão todo dia, receitas de família e frutos do mar da região. Cantina italiana a duas quadras da praia, em Peruíbe."
+	themeColor="#d52a1e"
+	ogTitle="Cantina Maré Alta"
+	ogDescription="Massa fresca aberta na mão todo dia, a duas quadras da praia."
+	ogImage={banner}
+>
+	<Font slot="head" cssVariable="--font-oswald" />
+	<Font slot="head" cssVariable="--font-lora" />
+	<Font slot="head" cssVariable="--font-sacramento" />
+	<link
+		slot="head"
+		rel="preload"
+		as="image"
+		href={heroImageMobile.src}
+		media={HERO_MOBILE_QUERY}
+		fetchpriority="high"
+	/>
+	<link
+		slot="head"
+		rel="preload"
+		as="image"
+		href={heroImage.src}
+		media={`not ${HERO_MOBILE_QUERY}`}
+		fetchpriority="high"
+	/>
+	<a class="skip-link" href="#conteudo">
+		Pular para o conteúdo
+	</a>
+	<SiteHeader />
+	<Hero />
+	<InfoBar />
+	<main id="conteudo">
+		<Story />
+		<Favorites />
+		<FoodMenu />
+		<Visit />
+	</main>
+	<SiteFooter />
+	<WhatsAppButton href="#reservar" />
+</BaseLayout>

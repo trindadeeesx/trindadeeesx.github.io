@@ -1,0 +1,132 @@
+[
+	{
+		"id": "pasta",
+		"order": 1,
+		"label": "Massas",
+		"items": [
+			{
+				"name": "Espaguete à Carbonara",
+				"price": 62,
+				"description": "Guanciale crocante, pecorino e gema. Do jeito romano, sem creme de leite."
+			},
+			{
+				"name": "Lasanha da Nonna",
+				"price": 68,
+				"description": "Bolonhesa cozida por seis horas, bechamel e parmesão gratinado."
+			},
+			{
+				"name": "Fettuccine ao Ragu de Costela",
+				"price": 72,
+				"description": "Costela desfiada no vinho tinto, fettuccine fresco e pecorino."
+			},
+			{
+				"name": "Nhoque com Burrata",
+				"price": 66,
+				"description": "Nhoque de batata da casa, molho de tomate fresco e burrata inteira por cima."
+			},
+			{
+				"name": "Penne all'Arrabbiata",
+				"price": 54,
+				"description": "Tomate, alho e pimenta calabresa. Avisa a gente se quiser mais ardido."
+			}
+		],
+		"note": "Almoço executivo de terça a sexta: massa do dia, salada e suco por R$ 45."
+	},
+	{
+		"id": "seafood",
+		"order": 2,
+		"label": "Do mar",
+		"items": [
+			{
+				"name": "Risoto de Camarão",
+				"price": 89,
+				"description": "Camarão da região, limão-siciliano e finalização na manteiga."
+			},
+			{
+				"name": "Espaguete ao Vôngole",
+				"price": 84,
+				"description": "Vôngole fresco, vinho branco, alho e salsinha."
+			},
+			{
+				"name": "Linguine com Lula e Limão",
+				"price": 78,
+				"description": "Lula grelhada, raspas de limão e farofa de pão com ervas."
+			},
+			{
+				"name": "Peixe do Dia",
+				"price": 82,
+				"description": "Filé grelhado com purê de batata e legumes na manteiga. Pergunta qual chegou hoje."
+			}
+		]
+	},
+	{
+		"id": "kids",
+		"order": 3,
+		"label": "Crianças",
+		"items": [
+			{
+				"name": "Mini Espaguete ao Sugo",
+				"price": 32,
+				"description": "Molho de tomate fresco e manjericão, porção do tamanho certo."
+			},
+			{
+				"name": "Nhoque na Manteiga",
+				"price": 34,
+				"description": "Nhoque de batata, manteiga e queijo ralado."
+			},
+			{
+				"name": "Frango Empanado com Fettuccine",
+				"price": 38,
+				"description": "Filé de frango crocante e fettuccine na manteiga."
+			}
+		]
+	},
+	{
+		"id": "desserts",
+		"order": 4,
+		"label": "Sobremesas",
+		"items": [
+			{
+				"name": "Tiramisù da Casa",
+				"price": 28,
+				"description": "Biscoito molhado no café, creme de mascarpone e cacau."
+			},
+			{
+				"name": "Panna Cotta com Goiabada",
+				"price": 24,
+				"description": "A italiana com sotaque daqui: calda de goiabada cascão."
+			},
+			{
+				"name": "Cannoli de Ricota",
+				"price": 22,
+				"description": "Casquinha crocante, ricota doce e pistache."
+			}
+		]
+	},
+	{
+		"id": "drinks",
+		"order": 5,
+		"label": "Bebidas",
+		"items": [
+			{
+				"name": "Vinho tinto da casa, taça",
+				"price": 26,
+				"description": "Montepulciano d'Abruzzo. Garrafa por R$ 98."
+			},
+			{
+				"name": "Limonada siciliana",
+				"price": 14,
+				"description": "Feita na hora, com ou sem açúcar."
+			},
+			{
+				"name": "Espresso",
+				"price": 8,
+				"description": "Pra fechar a refeição do jeito certo."
+			},
+			{
+				"name": "Água com ou sem gás",
+				"price": 7
+			}
+		]
+	}
+]

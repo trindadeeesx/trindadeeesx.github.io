@@ -1,0 +1,218 @@
+---
+/**
+ * The signature element: the printed menu lying on a checkered tablecloth.
+ * Sections and dishes come from src/content/menu.json.
+ */
+import { getOrdered } from '../lib/content';
+
+const sections = await getOrdered('menu');
+---
+
+<section class="food-menu" id="cardapio" aria-labelledby="menu-title">
+	<div class="tablecloth">
+		<div class="paper">
+			<p class="paper-logo" aria-hidden="true">
+				Maré Alta
+			</p>
+			<h2 id="menu-title">Cardápio</h2>
+
+			<div class="tabs" role="tablist" aria-label="Seções do cardápio">
+				{sections.map(({ id, data }, index) => (
+					<button
+						role="tab"
+						id={`tab-${id}`}
+						aria-controls={`panel-${id}`}
+						aria-selected={index === 0 ? 'true' : 'false'}
+						tabindex={index === 0 ? undefined : -1}
+					>
+						{data.label}
+					</button>
+				))}
+			</div>
+
+			{sections.map(({ id, data }, index) => (
+				<div
+					class="panel"
+					role="tabpanel"
+					id={`panel-${id}`}
+					aria-labelledby={`tab-${id}`}
+					hidden={index !== 0}
+				>
+					<ul class="items">
+						{data.items.map((item) => (
+							<li>
+								<div class="item-line">
+									<h3>{item.name}</h3>
+									<span class="price">{item.price}</span>
+								</div>
+								{item.description && <p>{item.description}</p>}
+							</li>
+						))}
+					</ul>
+					{data.note && <p class="note">{data.note}</p>}
+				</div>
+			))}
+
+			<p class="paper-footer">Preços em reais. Opções sem glúten sob consulta.</p>
+		</div>
+	</div>
+</section>
+
+<script src="../scripts/tabs.ts"></script>
+
+<style>
+	.tablecloth {
+		padding: clamp(48px, 8vw, 110px) clamp(14px, 4vw, 40px);
+		background-color: #fff;
+		background-image:
+			linear-gradient(90deg, rgb(213 42 30 / 55%) 50%, transparent 50%),
+			linear-gradient(rgb(213 42 30 / 55%) 50%, transparent 50%);
+		background-size: 56px 56px;
+	}
+
+	.paper {
+		max-width: 760px;
+		margin: 0 auto;
+		background: var(--color-paper);
+		padding: clamp(32px, 6vw, 64px) clamp(22px, 6vw, 72px) clamp(28px, 5vw, 48px);
+		box-shadow:
+			0 2px 0 rgb(0 0 0 / 6%),
+			0 24px 50px rgb(60 10 5 / 28%);
+		transform: rotate(-0.6deg);
+	}
+
+	.paper > * {
+		transform: rotate(0.6deg);
+	}
+
+	.paper-logo {
+		font-family: var(--font-logo);
+		font-size: 40px;
+		color: var(--color-tomato);
+		text-align: center;
+		line-height: 1;
+	}
+
+	.paper h2 {
+		text-align: center;
+		font-size: clamp(36px, 5vw, 56px);
+		margin-bottom: 26px;
+	}
+
+	.tabs {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 6px 4px;
+		border-bottom: 1px solid #e6dfd6;
+		margin-bottom: 26px;
+	}
+
+	.tabs button {
+		font-family: var(--font-heading);
+		font-size: 18px;
+		letter-spacing: 0.02em;
+		padding: 8px 14px 12px;
+		color: var(--color-muted);
+		border-bottom: 3px solid transparent;
+		margin-bottom: -1px;
+	}
+
+	.tabs button:hover {
+		color: var(--color-ink);
+	}
+
+	.tabs button[aria-selected='true'] {
+		color: var(--color-tomato);
+		border-bottom-color: var(--color-tomato);
+	}
+
+	.items li {
+		padding: 14px 0;
+	}
+
+	.items li + li {
+		border-top: 1px dashed #e3dbd0;
+	}
+
+	.item-line {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+	}
+
+	.item-line h3 {
+		font-size: 21px;
+		font-weight: 500;
+	}
+
+	.item-line::after {
+		content: '';
+		flex: 1;
+		order: 1;
+		border-bottom: 2px dotted #cfc5b8;
+		transform: translateY(-5px);
+	}
+
+	.item-line .price {
+		order: 2;
+		font-family: var(--font-heading);
+		font-size: 21px;
+		color: var(--color-tomato);
+	}
+
+	.items p {
+		color: var(--color-muted);
+		font-size: 16px;
+		line-height: 1.55;
+		max-width: 36em;
+		margin-top: 2px;
+	}
+
+	.note {
+		margin-top: 18px;
+		padding: 14px 18px;
+		background: var(--color-linen);
+		font-size: 15.5px;
+		font-style: italic;
+	}
+
+	.paper-footer {
+		margin-top: 28px;
+		text-align: center;
+		font-size: 14px;
+		color: var(--color-muted);
+		font-style: italic;
+	}
+
+	@media (width <= 560px) {
+		.tablecloth {
+			background-size: 40px 40px;
+		}
+
+		.paper,
+		.paper > * {
+			transform: none;
+		}
+
+		.tabs {
+			justify-content: flex-start;
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			scrollbar-width: none;
+			margin-left: -6px;
+			margin-right: -6px;
+		}
+
+		.tabs button {
+			white-space: nowrap;
+			font-size: 17px;
+			padding: 8px 10px 12px;
+		}
+
+		.item-line h3,
+		.item-line .price {
+			font-size: 19px;
+		}
+	}
+</style>

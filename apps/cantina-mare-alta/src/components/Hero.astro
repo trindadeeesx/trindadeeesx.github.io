@@ -1,0 +1,91 @@
+---
+import { heroImage, heroImageMobile } from '../lib/hero-image';
+---
+
+<section
+	class="hero"
+	id="inicio"
+	style={`--hero-image: url("${heroImage.src}"); --hero-image-mobile: url("${heroImageMobile.src}")`}
+>
+	<div class="wrap">
+		<div class="hero-text">
+			<h1>Sinta como se estivesse na Itália!</h1>
+			<p>
+				Massa fresca aberta na mão todo dia, molho que cozinha devagar e frutos do mar da região, a
+				duas quadras da praia de Peruíbe.
+			</p>
+			<div class="hero-actions">
+				<a class="btn btn-red" href="#cardapio">
+					Ver o cardápio
+				</a>
+				<a class="btn btn-outline" href="#reservar">
+					Reservar pelo WhatsApp
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		display: flex;
+		align-items: center;
+		min-height: min(760px, calc(100svh - var(--header-height) - 64px));
+		background:
+			linear-gradient(
+				90deg,
+				rgb(20 14 10 / 82%) 0%,
+				rgb(20 14 10 / 55%) 42%,
+				rgb(20 14 10 / 0%) 72%
+			),
+			var(--hero-image) center / cover no-repeat;
+		color: #fff;
+	}
+
+	.hero-text {
+		max-width: 600px;
+		padding: 80px 0;
+	}
+
+	.hero h1 {
+		font-size: clamp(44px, 6.4vw, 80px);
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	.hero p {
+		margin: 22px 0 32px;
+		font-size: clamp(17px, 1.6vw, 19px);
+		max-width: 30em;
+		color: #f3efe9;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	@media (width <= 560px) {
+		.hero {
+			align-items: flex-end;
+			min-height: 82svh;
+			background:
+				linear-gradient(
+					0deg,
+					rgb(20 14 10 / 90%) 0%,
+					rgb(20 14 10 / 60%) 45%,
+					rgb(20 14 10 / 10%) 100%
+				),
+				var(--hero-image-mobile) 64% center / cover no-repeat;
+		}
+
+		.hero-text {
+			padding: 40px 0 34px;
+		}
+
+		.hero-actions .btn {
+			flex: 1 1 100%;
+		}
+	}
+</style>
