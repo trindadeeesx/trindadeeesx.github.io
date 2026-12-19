@@ -1,0 +1,6 @@
+[
+	{ "id": "start", "order": 1, "label": "Início", "value": "Março de 2027" },
+	{ "id": "length", "order": 2, "label": "Duração", "value": "6 meses, 2 noites por semana" },
+	{ "id": "price", "order": 3, "label": "Investimento", "value": "6x de R$ 290" },
+	{ "id": "place", "order": 4, "label": "Onde", "value": "Centro de Peruíbe" }
+]

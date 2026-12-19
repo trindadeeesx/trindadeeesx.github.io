@@ -317,6 +317,28 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  apps/codigo-caicara:
+    dependencies:
+      '@trindade/astro-config':
+        specifier: workspace:*
+        version: link:../../packages/astro-config
+      '@trindade/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      astro:
+        specifier: 'catalog:'
+        version: 7.5.2(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(yaml@2.9.1)
+    devDependencies:
+      '@astrojs/check':
+        specifier: 'catalog:'
+        version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3)(typescript@6.0.3)
+      '@trindade/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   apps/grao-de-areia:
     dependencies:
       '@trindade/astro-config':

@@ -1,0 +1,205 @@
+---
+/** Top bar, headline and the sign-up form, over a faint class photo. */
+import { heroImage } from '../lib/hero-image';
+---
+
+<section class="hero" style={`--hero-image: url("${heroImage.src}")`}>
+	<div class="wrap">
+		<header class="top-bar">
+			<a class="brand" href="#top">
+				código<span>caiçara</span>
+			</a>
+			<a class="link" href="#trilha">
+				Como é o curso
+			</a>
+		</header>
+		<div class="hero-grid">
+			<div>
+				<h1>Aprenda a programar sem sair de Peruíbe</h1>
+				<p>
+					Turmas presenciais à noite, com no máximo 16 alunos. Em seis meses você sai criando sites
+					e sistemas de verdade, com projeto no portfólio.
+				</p>
+				<ul class="facts">
+					<li>Presencial, à noite</li>
+					<li>6 meses</li>
+					<li>Do zero, sem pré-requisito</li>
+				</ul>
+			</div>
+			<form data-demo-form>
+				<h2>Garanta sua vaga na próxima turma</h2>
+				<p class="subtitle">A gente te chama no WhatsApp com datas e valores.</p>
+				<label>
+					Nome
+					<input name="nome" required autocomplete="name" />
+				</label>
+				<label>
+					E-mail
+					<input name="email" type="email" required autocomplete="email" />
+				</label>
+				<label>
+					WhatsApp
+					<input name="telefone" type="tel" required autocomplete="tel" />
+				</label>
+				<label>
+					Melhor turno
+					<select name="turno">
+						<option>Noite, segunda e quarta</option>
+						<option>Noite, terça e quinta</option>
+						<option>Sábado de manhã</option>
+					</select>
+				</label>
+				<button class="btn" type="submit">
+					Quero minha vaga
+				</button>
+				<p class="sent-message" role="status">
+					Recebido! Esta página é demonstrativa, então nada foi enviado de verdade.
+				</p>
+			</form>
+		</div>
+	</div>
+</section>
+
+<script>
+	import '@trindade/ui/scripts/demo-form';
+</script>
+
+<style>
+	.hero {
+		background: var(--color-indigo);
+		color: #fff;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--hero-image) center / cover;
+		opacity: 0.16;
+	}
+
+	.hero .wrap {
+		position: relative;
+	}
+
+	.top-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: 78px;
+	}
+
+	.brand {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 21px;
+		text-decoration: none;
+	}
+
+	.brand span {
+		color: var(--color-terminal);
+	}
+
+	.top-bar .link {
+		font-size: 15px;
+		color: #cfcbe8;
+	}
+
+	.hero-grid {
+		display: grid;
+		grid-template-columns: 1.15fr 0.85fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: center;
+		padding: clamp(30px, 6vw, 70px) 0 clamp(60px, 9vw, 110px);
+	}
+
+	.hero h1 {
+		font-size: clamp(38px, 5.4vw, 66px);
+		font-weight: 700;
+	}
+
+	.hero p {
+		color: var(--color-soft-on-indigo);
+		margin: 20px 0 26px;
+		max-width: 30em;
+		font-size: 18px;
+	}
+
+	.facts {
+		list-style: none;
+		display: flex;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
+
+	.facts li {
+		padding: 8px 14px;
+		border: 1px solid rgb(255 255 255 / 22%);
+		border-radius: 8px;
+		font-size: 15px;
+		color: #e8e5f7;
+	}
+
+	form {
+		background: #fff;
+		color: var(--color-ink);
+		border-radius: 16px;
+		padding: clamp(22px, 3vw, 32px);
+		display: grid;
+		gap: 14px;
+		box-shadow: 0 30px 60px rgb(0 0 0 / 30%);
+	}
+
+	form h2 {
+		font-size: 22px;
+	}
+
+	form .subtitle {
+		color: var(--color-muted);
+		font-size: 15px;
+		margin-top: -6px;
+	}
+
+	label {
+		display: grid;
+		gap: 5px;
+		font-size: 14.5px;
+		font-weight: 600;
+	}
+
+	input,
+	select {
+		min-height: 46px;
+		padding: 0 12px;
+		border: 1px solid #d5d3e3;
+		border-radius: 8px;
+		background: #fff;
+	}
+
+	.sent-message {
+		display: none;
+		padding: 12px 14px;
+		background: #e3f8ee;
+		color: #135c3b;
+		border-radius: 8px;
+		font-size: 15px;
+	}
+
+	form.is-sent .sent-message {
+		display: block;
+	}
+
+	@media (width <= 960px) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (width <= 560px) {
+		.top-bar .link {
+			display: none;
+		}
+	}
+</style>

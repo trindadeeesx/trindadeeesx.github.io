@@ -1,0 +1,90 @@
+---
+/** The signature element: the modules as a numbered track. */
+import { getOrdered } from '../lib/content';
+
+const modules = await getOrdered('modules');
+---
+
+<section class="track" id="trilha">
+	<div class="wrap">
+		<h2>O que você aprende, mês a mês</h2>
+		<ol class="modules">
+			{modules.map(({ data }) => (
+				<li>
+					<span class="when">{data.when}</span>
+					<h3>{data.title}</h3>
+					<p>{data.description}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.track {
+		background: var(--color-mist);
+		padding: var(--space-section) 0;
+	}
+
+	.track h2 {
+		margin-bottom: 40px;
+		max-width: 16em;
+	}
+
+	.modules {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+	}
+
+	.modules li {
+		background: #fff;
+		border-radius: 14px;
+		padding: 24px 22px 26px;
+		position: relative;
+	}
+
+	.when {
+		font-family: var(--font-heading);
+		font-size: 14px;
+		color: var(--color-indigo-2);
+		font-weight: 600;
+	}
+
+	.modules h3 {
+		font-size: 21px;
+		margin: 8px 0 10px;
+		font-weight: 600;
+	}
+
+	.modules p {
+		color: var(--color-muted);
+		font-size: 15.5px;
+	}
+
+	.modules li:last-child {
+		background: var(--color-indigo);
+		color: #fff;
+	}
+
+	.modules li:last-child .when {
+		color: var(--color-terminal);
+	}
+
+	.modules li:last-child p {
+		color: var(--color-soft-on-indigo);
+	}
+
+	@media (width <= 960px) {
+		.modules {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (width <= 560px) {
+		.modules {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

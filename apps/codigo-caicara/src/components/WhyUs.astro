@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import studentPhoto from '../assets/images/aluno.jpg';
+---
+
+<section class="why-us">
+	<div class="wrap why-us-grid">
+		<Image src={studentPhoto} alt="Jovem programando num notebook em sala de aula" />
+		<div>
+			<h2>Aprenda com quem está no mercado</h2>
+			<p>
+				Quem dá aula aqui trabalha com desenvolvimento todo dia. Nada de slide decorado: você
+				escreve código desde a primeira aula e tira dúvida olhando pra tela do professor.
+			</p>
+			<ul>
+				<li>Computador da escola disponível pra quem não tem notebook</li>
+				<li>Correção dos exercícios toda semana, um por um</li>
+				<li>Projeto final pra um comércio de verdade da cidade</li>
+				<li>Grupo da turma pra tirar dúvida fora da aula</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.why-us {
+		padding: var(--space-section) 0;
+	}
+
+	.why-us-grid {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: clamp(30px, 6vw, 90px);
+		align-items: center;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 9 / 11;
+		object-fit: cover;
+		border-radius: 16px;
+	}
+
+	p {
+		color: var(--color-muted);
+		margin-top: 16px;
+		max-width: 32em;
+	}
+
+	ul {
+		list-style: none;
+		margin-top: 26px;
+		display: grid;
+		gap: 14px;
+	}
+
+	li {
+		padding-left: 30px;
+		position: relative;
+	}
+
+	li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.55em;
+		width: 14px;
+		height: 2px;
+		background: var(--color-indigo-2);
+	}
+
+	@media (width <= 960px) {
+		.why-us-grid {
+			grid-template-columns: 1fr;
+		}
+
+		img {
+			aspect-ratio: 4 / 3;
+		}
+	}
+</style>

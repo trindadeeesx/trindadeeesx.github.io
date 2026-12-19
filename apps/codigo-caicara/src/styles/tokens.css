@@ -1,0 +1,19 @@
+/* Código Caiçara: o índigo do site antigo, com um verde de terminal no destaque.
+   O formulário continua no topo, como no original; o que marca é a trilha dos módulos. */
+
+:root {
+	--color-indigo: #24204a;
+	--color-indigo-2: #2f2a5e;
+	--color-terminal: #5ee0a0;
+	--color-ink: #1b1a2b;
+	--color-muted: #5f5d73;
+	--color-mist: #f4f3f8;
+	--color-soft-on-indigo: #d6d2ee;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-heading: var(--font-sora);
+	--font-body: var(--font-nunito-sans);
+	--wrap-width: 1180px;
+	--space-gutter: clamp(18px, 4vw, 40px);
+	--space-section: clamp(80px, 10vw, 130px);
+}

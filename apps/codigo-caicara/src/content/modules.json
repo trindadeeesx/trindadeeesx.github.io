@@ -1,0 +1,30 @@
+[
+	{
+		"id": "web-basics",
+		"order": 1,
+		"when": "Meses 1 e 2",
+		"title": "Fundamentos da web",
+		"description": "HTML, CSS e lógica de programação. No fim, seu primeiro site no ar."
+	},
+	{
+		"id": "javascript",
+		"order": 2,
+		"when": "Meses 3 e 4",
+		"title": "JavaScript de verdade",
+		"description": "Interatividade, formulários, consumo de APIs e Git pra versionar tudo."
+	},
+	{
+		"id": "back-end",
+		"order": 3,
+		"when": "Mês 5",
+		"title": "Back-end e banco de dados",
+		"description": "Como guardar dados, criar login e fazer um sistema que funciona sozinho."
+	},
+	{
+		"id": "final-project",
+		"order": 4,
+		"when": "Mês 6",
+		"title": "Projeto final",
+		"description": "Você constrói o site ou sistema de um negócio real de Peruíbe e apresenta pra turma."
+	}
+]

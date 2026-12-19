@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import classroomPhoto from '../assets/images/sala.jpg';
+import { getOrdered } from '../lib/content';
+
+const details = await getOrdered('nextClass');
+---
+
+<section class="next-class">
+	<div class="wrap next-class-grid">
+		<Image
+			src={classroomPhoto}
+			alt="Sala de aula clara com alunos nas mesas assistindo à projeção"
+		/>
+		<div>
+			<h2>Próxima turma</h2>
+			<dl>
+				{details.map(({ data }) => (
+					<div>
+						<dt>{data.label}</dt>
+						<dd>{data.value}</dd>
+					</div>
+				))}
+			</dl>
+			{/* eslint-disable-next-line astro/jsx-a11y/anchor-is-valid -- demo: no enrolment page */}
+			<a class="btn" href="#">
+				Garantir minha vaga
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.next-class {
+		padding: clamp(80px, 10vw, 120px) 0;
+	}
+
+	.next-class-grid {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: center;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 11 / 8;
+		object-fit: cover;
+		border-radius: 16px;
+	}
+
+	dl {
+		margin-top: 24px;
+	}
+
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 1px solid #e6e4ef;
+	}
+
+	dt {
+		color: var(--color-muted);
+	}
+
+	dd {
+		font-weight: 600;
+		text-align: right;
+	}
+
+	.btn {
+		margin-top: 26px;
+	}
+
+	@media (width <= 960px) {
+		.next-class-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

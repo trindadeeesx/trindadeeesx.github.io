@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import classPhoto from '../assets/images/turma.jpg';
+import CourseTrack from '../components/CourseTrack.astro';
+import Hero from '../components/Hero.astro';
+import NextClass from '../components/NextClass.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import WhyUs from '../components/WhyUs.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Código Caiçara · Curso presencial de programação em Peruíbe"
+	description="Aprenda a criar sites e sistemas do zero em turmas presenciais à noite, em Peruíbe. Seis meses, projeto real no final."
+	ogImage={classPhoto}
+>
+	<Font slot="head" cssVariable="--font-sora" />
+	<Font slot="head" cssVariable="--font-nunito-sans" />
+	<Hero />
+	<main>
+		<WhyUs />
+		<CourseTrack />
+		<NextClass />
+	</main>
+	<SiteFooter />
+</BaseLayout>
