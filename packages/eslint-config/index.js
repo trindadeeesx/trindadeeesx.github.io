@@ -26,9 +26,14 @@ export default tseslint.config(
 					selector: 'JSXAttribute[name.name=/^on[a-z]+$/]',
 					message: 'Inline event handlers are not allowed. Put the code in a .ts file.',
 				},
+				{
+					// Plain <script> tags are bundled by Astro into external .js files
+					// (see astro-config); is:inline would leave the code in the HTML.
+					selector: 'JSXAttribute[name.namespace.name="is"][name.name.name="inline"]',
+					message: 'is:inline keeps JS in the HTML. Use a bundled <script> or a .ts file.',
+				},
 			],
 			'astro/no-set-html-directive': 'error',
-			'astro/no-unsafe-inline-scripts': 'error',
 		},
 	},
 	{
