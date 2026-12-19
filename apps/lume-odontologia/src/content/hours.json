@@ -1,0 +1,5 @@
+[
+	{ "id": "weekdays", "order": 1, "label": "Segunda a sexta", "value": "8h às 19h" },
+	{ "id": "saturday", "order": 2, "label": "Sábado", "value": "8h às 13h" },
+	{ "id": "address", "order": 3, "label": "Endereço", "value": "Centro, Peruíbe (SP)" }
+]

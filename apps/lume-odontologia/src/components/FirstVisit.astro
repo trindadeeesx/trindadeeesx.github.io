@@ -1,0 +1,95 @@
+---
+/** The signature element: the first visit told in numbered steps. */
+import { getOrdered } from '../lib/content';
+
+const steps = await getOrdered('steps');
+---
+
+<section class="first-visit" id="primeira-consulta">
+	<div class="wrap first-visit-grid">
+		<div>
+			<h2>Como é a primeira consulta</h2>
+			<p class="intro">
+				Nada de sair com um orçamento que você não entendeu. A avaliação é o momento de tirar todas
+				as dúvidas.
+			</p>
+		</div>
+		<ol class="steps">
+			{steps.map(({ data }) => (
+				<li>
+					<div>
+						<h3>{data.title}</h3>
+						<p>{data.description}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.first-visit {
+		background: var(--color-slate-dark);
+		color: #e8f0f3;
+		padding: var(--space-section) 0;
+	}
+
+	.first-visit-grid {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: clamp(30px, 6vw, 90px);
+	}
+
+	.first-visit h2 {
+		color: #fff;
+	}
+
+	.intro {
+		color: #c4d4da;
+		margin-top: 18px;
+		max-width: 26em;
+	}
+
+	/* A real sequence, so it gets numbers. */
+	.steps {
+		list-style: none;
+		counter-reset: step;
+	}
+
+	.steps li {
+		counter-increment: step;
+		display: grid;
+		grid-template-columns: 64px 1fr;
+		gap: 10px;
+		padding: 26px 0;
+		border-bottom: 1px solid rgb(255 255 255 / 15%);
+	}
+
+	.steps li:first-child {
+		padding-top: 0;
+	}
+
+	.steps li::before {
+		content: counter(step);
+		font-family: var(--font-heading);
+		font-size: 44px;
+		line-height: 1;
+		color: #9fc0cc;
+	}
+
+	.steps h3 {
+		font-size: 26px;
+		color: #fff;
+		margin-bottom: 6px;
+	}
+
+	.steps p {
+		color: #c4d4da;
+	}
+
+	@media (width <= 900px) {
+		.first-visit-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,79 @@
+---
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
+import { getOrdered } from '../lib/content';
+
+const hours = await getOrdered('hours');
+---
+
+<section class="booking" id="agendar">
+	<div class="wrap">
+		<div class="booking-box">
+			<div>
+				<h2>Agende sua avaliação</h2>
+				<p>Responde rápido pelo WhatsApp, inclusive pra urgência.</p>
+				<WhatsAppLink class="btn">Chamar no WhatsApp</WhatsAppLink>
+			</div>
+			<dl>
+				{hours.map(({ data }) => (
+					<div>
+						<dt>{data.label}</dt>
+						<dd>{data.value}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	</div>
+</section>
+
+<style>
+	.booking {
+		padding: 0 0 clamp(80px, 10vw, 120px);
+	}
+
+	.booking-box {
+		background: var(--color-mint);
+		border-radius: 28px;
+		padding: clamp(30px, 5vw, 64px);
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: clamp(24px, 5vw, 60px);
+		align-items: center;
+	}
+
+	.booking-box p {
+		color: var(--color-muted);
+		margin-top: 14px;
+	}
+
+	dl {
+		display: grid;
+		gap: 10px;
+	}
+
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding-bottom: 10px;
+		border-bottom: 1px solid rgb(29 42 48 / 15%);
+	}
+
+	dt {
+		color: var(--color-muted);
+	}
+
+	dd {
+		font-weight: 600;
+		text-align: right;
+	}
+
+	.btn {
+		margin-top: 24px;
+	}
+
+	@media (width <= 900px) {
+		.booking-box {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

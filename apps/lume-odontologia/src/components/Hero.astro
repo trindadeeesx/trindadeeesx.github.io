@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import consultationPhoto from '../assets/images/consulta.jpg';
+---
+
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div>
+			<h1>
+				Dentista sem aquele <i>frio na barriga</i>
+			</h1>
+			<p>
+				Consulta com tempo pra conversar, explicação antes de cada procedimento e orçamento fechado
+				antes de começar. Para adultos e crianças, no centro de Peruíbe.
+			</p>
+			<div class="actions">
+				<a class="btn" href="#agendar">
+					Agendar avaliação
+				</a>
+				<span>Segunda a sábado</span>
+			</div>
+		</div>
+		<Image
+			src={consultationPhoto}
+			alt="Dentista conversando com uma paciente sentada na cadeira do consultório"
+			loading="eager"
+			fetchpriority="high"
+		/>
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 110px);
+		background: var(--color-mist);
+	}
+
+	.hero-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.05fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: center;
+	}
+
+	.hero h1 {
+		font-size: clamp(42px, 5.6vw, 74px);
+	}
+
+	.hero h1 i {
+		color: var(--color-slate);
+	}
+
+	.hero p {
+		margin: 22px 0 30px;
+		color: var(--color-muted);
+		font-size: 18.5px;
+		max-width: 30em;
+	}
+
+	.actions {
+		display: flex;
+		gap: 14px;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.actions span {
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	.hero img {
+		width: 100%;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+		border-radius: 28px 28px 28px 120px;
+	}
+
+	@media (width <= 900px) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.hero img {
+			order: -1;
+			border-radius: 24px 24px 24px 80px;
+		}
+	}
+</style>

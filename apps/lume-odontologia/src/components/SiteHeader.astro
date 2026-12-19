@@ -1,0 +1,83 @@
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" href="#top">
+			Lume <i>Odontologia</i>
+		</a>
+		<nav aria-label="Seções">
+			<a href="#tratamentos">Tratamentos</a>
+			<a href="#primeira-consulta">Primeira consulta</a>
+			<a href="#clinica">A clínica</a>
+			<a class="btn" href="#agendar">
+				Agendar avaliação
+			</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		background: rgb(255 255 255 / 96%);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.site-header .wrap {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 74px;
+		gap: 20px;
+	}
+
+	.brand {
+		font-family: var(--font-heading);
+		font-size: 28px;
+		text-decoration: none;
+		color: var(--color-slate-dark);
+	}
+
+	.brand i {
+		font-style: italic;
+		color: var(--color-slate);
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: 26px;
+		font-weight: 500;
+	}
+
+	nav a:not(.btn) {
+		text-decoration: none;
+	}
+
+	nav a:not(.btn):hover {
+		color: var(--color-slate);
+	}
+
+	.btn {
+		min-height: 44px;
+		padding: 0 20px;
+	}
+
+	@media (width <= 900px) {
+		nav a:not(.btn) {
+			display: none;
+		}
+	}
+
+	@media (width <= 560px) {
+		.brand {
+			font-size: 22px;
+		}
+
+		.btn {
+			min-height: 40px;
+			padding: 0 14px;
+			font-size: 15px;
+		}
+	}
+</style>

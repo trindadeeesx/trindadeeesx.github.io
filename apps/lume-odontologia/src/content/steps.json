@@ -1,0 +1,20 @@
+[
+	{
+		"id": "evaluation",
+		"order": 1,
+		"title": "Avaliação",
+		"description": "Exame clínico completo e, se precisar, radiografia. Você conta o que incomoda e o que quer mudar."
+	},
+	{
+		"id": "plan",
+		"order": 2,
+		"title": "Plano de tratamento",
+		"description": "Mostramos as opções, o tempo de cada uma e o valor fechado, com as formas de pagamento."
+	},
+	{
+		"id": "treatment",
+		"order": 3,
+		"title": "Tratamento",
+		"description": "Só começa quando você aprovar. As sessões são marcadas no horário que funciona pra você."
+	}
+]

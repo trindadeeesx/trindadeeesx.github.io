@@ -1,0 +1,38 @@
+[
+	{
+		"id": "cleaning",
+		"order": 1,
+		"title": "Limpeza e prevenção",
+		"description": "Profilaxia, aplicação de flúor e o check-up de rotina que evita problema maior lá na frente."
+	},
+	{
+		"id": "whitening",
+		"order": 2,
+		"title": "Clareamento",
+		"description": "No consultório ou com moldeira em casa, com acompanhamento pra não deixar os dentes sensíveis."
+	},
+	{
+		"id": "implants",
+		"order": 3,
+		"title": "Implantes",
+		"description": "Reposição de um ou mais dentes, com planejamento por tomografia antes da cirurgia."
+	},
+	{
+		"id": "aligners",
+		"order": 4,
+		"title": "Alinhadores",
+		"description": "Ortodontia com placas transparentes, para quem quer alinhar os dentes sem aparelho fixo."
+	},
+	{
+		"id": "pediatric",
+		"order": 5,
+		"title": "Odontopediatria",
+		"description": "Atendimento pensado pras crianças, do primeiro dentinho à adolescência."
+	},
+	{
+		"id": "urgent",
+		"order": 6,
+		"title": "Urgência",
+		"description": "Dor de dente, dente quebrado ou inchaço: chama no WhatsApp que a gente encaixa no mesmo dia, sempre que possível."
+	}
+]

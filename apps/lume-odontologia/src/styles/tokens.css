@@ -1,0 +1,20 @@
+/* Lume: azul-ardósia do site antigo, mais claro e calmo. Consultório não pode parecer hospital.
+   O que marca é o roteiro da primeira consulta, contado em três passos. */
+
+:root {
+	--color-slate: #4f6d7a;
+	--color-slate-dark: #2f4651;
+	--color-mist: #eef3f5;
+	--color-mint: #d8ece4;
+	--color-ink: #1d2a30;
+	--color-muted: #5b6b72;
+	--color-line: #dde6ea;
+	--color-border: #e3eaed;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-heading: var(--font-newsreader);
+	--font-body: var(--font-figtree);
+	--wrap-width: 1200px;
+	--space-gutter: clamp(18px, 4vw, 40px);
+	--space-section: clamp(80px, 10vw, 130px);
+}
