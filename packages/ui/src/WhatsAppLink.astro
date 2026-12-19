@@ -1,0 +1,24 @@
+---
+/**
+ * Link that opens a WhatsApp chat. Without a phone number (demo sites)
+ * it points to "#". Styling comes from the class the site passes in.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { whatsappUrl } from './lib/whatsapp';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
+	phone?: string | undefined;
+	message?: string | undefined;
+}
+
+const { phone, message, ...attrs } = Astro.props;
+const external = Boolean(phone);
+---
+
+<a
+	href={whatsappUrl(phone, message)}
+	{...(external ? { target: '_blank', rel: 'noopener' } : {})}
+	{...attrs}
+>
+	<slot />
+</a>

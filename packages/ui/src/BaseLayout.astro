@@ -1,0 +1,23 @@
+---
+/**
+ * Bare HTML shell: <html lang="pt-BR">, the shared <Head> and the page body.
+ * Extra head tags go in the "head" slot.
+ */
+import Head from './Head.astro';
+
+type Props = import('astro/types').ComponentProps<typeof Head>;
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<Head {...props}>
+			<slot name="head" />
+		</Head>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
