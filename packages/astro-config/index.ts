@@ -1,4 +1,5 @@
 import type { AstroUserConfig } from 'astro';
+import { fontProviders } from 'astro/config';
 
 /** Every site is served from the same GitHub Pages account. */
 export const SITE_ORIGIN = 'https://trindadeeesx.github.io';
@@ -26,5 +27,29 @@ export function defineSite({ slug, build, vite, ...rest }: SiteOptions): AstroUs
 		base: slug ? `/${slug}/` : '/',
 		build: { format: 'directory', inlineStylesheets: 'always', ...build },
 		vite: { ...vite, build: { assetsInlineLimit: 0, ...vite?.build } },
+	};
+}
+
+export interface GoogleFontOptions {
+	name: string;
+	/** CSS variable the site's tokens point to, e.g. "--font-oswald". */
+	cssVariable: `--${string}`;
+	weights?: [number | string, ...(number | string)[]];
+	styles?: ['normal' | 'italic' | 'oblique', ...('normal' | 'italic' | 'oblique')[]];
+	/** Shown until the font loads; end with a generic family (serif, sans-serif...). */
+	fallbacks: string[];
+}
+
+/**
+ * A Google Font downloaded at build time and served from the site itself,
+ * so the page never waits on a request to fonts.googleapis.com.
+ */
+export function googleFont({ weights, styles, ...font }: GoogleFontOptions) {
+	return {
+		provider: fontProviders.google(),
+		display: 'swap' as const,
+		...font,
+		...(weights && { weights }),
+		...(styles && { styles }),
 	};
 }
