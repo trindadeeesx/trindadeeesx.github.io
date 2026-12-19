@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Restinga · Linho e moda praia feitos no litoral</title>
+	<meta name="description" content="Roupas de linho e moda praia pensadas pro calor do litoral. Feminino e masculino, frete grátis em Peruíbe.">
+	<meta property="og:image" content="./images/vestido.jpg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+	<link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+	<p class="faixa">Frete grátis em Peruíbe e troca fácil em até 30 dias</p>
+	<header class="topo">
+		<div class="wrap">
+			<nav aria-label="Categorias">
+				<a href="index.html#novidades">Novidades</a>
+				<a href="feminino.html">Feminino</a>
+				<a href="masculino.html">Masculino</a>
+				<a href="index.html#sobre">Sobre</a>
+			</nav>
+			<a class="logo" href="index.html">restinga</a>
+			<p class="sacola">Sacola <b id="qtd">0</b></p>
+		</div>
+	</header>
+
+	<section class="abertura">
+		<div class="foto"><img src="./images/vestido.jpg" alt="Mulher de vestido bege de linho caminhando na areia da praia"></div>
+		<div class="texto">
+			<h1>Roupa pra quem mora no verão.</h1>
+			<div class="baixo">
+				<p>Linho, algodão e tecidos que respiram, cortados pro calor do litoral. Coleção Maresia já disponível.</p>
+				<a class="btn" href="#novidades">Ver a coleção</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="categorias" id="categorias" aria-label="Categorias">
+		<a href="feminino.html"><img src="./images/camisa-linho.jpg" alt="Mulher de camisa de linho branca sentada num deque" loading="lazy" width="900" height="1200"><span>Feminino</span></a>
+		<a href="masculino.html"><img src="./images/linho-homem.jpg" alt="Homem de roupa clara de linho na areia" loading="lazy" width="900" height="1200"><span>Masculino</span></a>
+		<a href="masculino.html#Camisas"><img src="./images/varal.jpg" alt="Camisa branca de linho pendurada num varal" loading="lazy" width="900" height="1200"><span>Camisas</span></a>
+		<a href="masculino.html#Conjuntos"><img src="./images/trilha.jpg" alt="Homem de branco caminhando por uma trilha à beira-mar" loading="lazy" width="900" height="1200"><span>Conjuntos</span></a>
+	</section>
+
+	<main>
+		<section class="novidades" id="novidades">
+			<div class="wrap">
+				<div class="novidades-topo">
+					<h2>Coleção Maresia</h2>
+					<a href="feminino.html">Ver feminino</a> &nbsp; <a href="masculino.html">Ver masculino</a>
+				</div>
+				<div class="produtos" id="lista-novidades"></div>
+			</div>
+		</section>
+
+		<section class="manifesto" id="sobre">
+			<div class="wrap">
+				<div>
+					<h2>Feita perto do mar, pra usar perto do mar.</h2>
+					<p>A restinga é a vegetação que segura a areia entre o mato e a praia. A gente gosta da ideia: roupa simples, resistente e que aguenta o dia inteiro de sol, maresia e chinelo.</p>
+					<p>Cada peça é costurada em pequenas tiragens por costureiras da região, com tecido natural e sem estampa que enjoa no segundo verão.</p>
+				</div>
+				<img src="./images/caminhada.jpg" alt="Homem de camisa azul-clara caminhando na beira da água" loading="lazy" width="900" height="1200">
+			</div>
+		</section>
+
+		<section class="info" aria-label="Informações de compra">
+			<div><h3>Frete grátis em Peruíbe</h3><p>Entrega em até 2 dias úteis na cidade. Para o resto do Brasil, calculado no checkout.</p></div>
+			<div><h3>Troca em 30 dias</h3><p>Não serviu? Troca sem custo, pelos Correios ou direto na loja.</p></div>
+			<div><h3>Até 6x sem juros</h3><p>No cartão de crédito, ou 5% de desconto no Pix.</p></div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<span class="logo">restinga</span>
+			<span>Projeto demonstrativo: a Restinga é uma marca fictícia e esta loja não vende de verdade. Fotos do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.</span>
+		</div>
+	</footer>
+
+	<script src="./produtos.js"></script>
+	<script>
+		const lista = document.getElementById("lista-novidades");
+		lista.innerHTML = PRODUTOS.filter((p) => p.novo).map(cartao).join("");
+		ligarBotoes(lista);
+	</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Feminino · Restinga</title>
+	<meta name="description" content="Vestidos, camisas e sobreposições de linho para o calor do litoral.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+	<link rel="stylesheet" href="./estilo.css">
+</head>
+<body data-cat="feminino">
+	<p class="faixa">Frete grátis em Peruíbe e troca fácil em até 30 dias</p>
+	<header class="topo">
+		<div class="wrap">
+			<nav aria-label="Categorias">
+				<a href="index.html#novidades">Novidades</a>
+				<a href="feminino.html" aria-current="page">Feminino</a>
+				<a href="masculino.html">Masculino</a>
+				<a href="index.html#sobre">Sobre</a>
+			</nav>
+			<a class="logo" href="index.html">restinga</a>
+			<p class="sacola">Sacola <b id="qtd">0</b></p>
+		</div>
+	</header>
+
+	<main data-cat-wrap>
+		<section class="cat-topo">
+			<div class="texto">
+				<p class="trilha"><a href="index.html">Início</a> / Feminino</p>
+				<h1>Feminino</h1>
+				<p>Vestidos, camisas e sobreposições em linho e tecidos naturais, cortados pra aguentar o dia inteiro de sol.</p>
+			</div>
+			<div class="foto"><img src="./images/vestido-curto-corda.jpg" alt="Vestido curto branco de linho com cinto de corda"></div>
+		</section>
+		<div class="wrap">
+			<div class="filtros"><div class="chips" aria-label="Filtrar por tipo"></div><span class="conta"></span></div>
+			<div class="grade" aria-live="polite"></div>
+		</div>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<span class="logo">restinga</span>
+			<span>Projeto demonstrativo: a Restinga é uma marca fictícia e esta loja não vende de verdade. Fotos do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.</span>
+		</div>
+	</footer>
+
+	<script src="./produtos.js"></script>
+	<script>
+		const CAT = document.body.dataset.cat;
+		const itens = PRODUTOS.filter((p) => p.cat === CAT);
+		const tipos = ["Tudo", ...new Set(itens.map((p) => p.tipo))];
+		const chips = document.querySelector(".chips");
+		const grade = document.querySelector(".grade");
+		const conta = document.querySelector(".conta");
+		const mostrar = (tipo) => {
+			const lista = tipo === "Tudo" ? itens : itens.filter((p) => p.tipo === tipo);
+			grade.innerHTML = lista.map(cartao).join("");
+			conta.textContent = lista.length + (lista.length === 1 ? " peça" : " peças");
+			chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tipo === tipo));
+			ligarBotoes(grade);
+		};
+		chips.innerHTML = tipos.map((t) => `<button data-tipo="${t}" aria-pressed="false">${t}</button>`).join("");
+		chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+			mostrar(b.dataset.tipo);
+			history.replaceState(null, "", b.dataset.tipo === "Tudo" ? location.pathname : "#" + b.dataset.tipo);
+		}));
+		const inicial = decodeURIComponent(location.hash.slice(1));
+		mostrar(tipos.includes(inicial) ? inicial : "Tudo");
+	</script>
+</body>
+</html>
