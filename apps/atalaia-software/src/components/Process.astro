@@ -1,0 +1,88 @@
+---
+import { getOrdered } from '../lib/content';
+
+const stages = await getOrdered('process');
+---
+
+<section class="process" id="como">
+	<div class="wrap process-grid">
+		<div>
+			<h2>Como trabalhamos</h2>
+			<p class="intro">
+				Você acompanha tudo e vê o sistema funcionando desde a segunda semana. Sem sumir por seis
+				meses e aparecer com algo que ninguém pediu.
+			</p>
+		</div>
+		<ol class="stages">
+			{stages.map(({ data }) => (
+				<li>
+					<div>
+						<h3>{data.title}</h3>
+						<p>{data.description}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.process {
+		background: var(--color-lavender);
+		padding: var(--space-section) 0;
+	}
+
+	.process-grid {
+		display: grid;
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: clamp(30px, 6vw, 90px);
+	}
+
+	.intro {
+		color: var(--color-muted);
+		margin-top: 16px;
+		max-width: 26em;
+	}
+
+	/* A real sequence, so it gets numbers. */
+	.stages {
+		list-style: none;
+		counter-reset: stage;
+	}
+
+	.stages li {
+		counter-increment: stage;
+		display: grid;
+		grid-template-columns: 70px 1fr;
+		padding: 24px 0;
+		border-bottom: 1px solid #d9cfe9;
+	}
+
+	.stages li:first-child {
+		padding-top: 0;
+	}
+
+	.stages li::before {
+		content: counter(stage, decimal-leading-zero);
+		font-weight: 800;
+		font-size: 30px;
+		color: var(--color-purple-2);
+		line-height: 1.1;
+	}
+
+	.stages h3 {
+		font-size: 24px;
+		font-weight: 700;
+		margin-bottom: 6px;
+	}
+
+	.stages p {
+		color: var(--color-muted);
+	}
+
+	@media (width <= 900px) {
+		.process-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

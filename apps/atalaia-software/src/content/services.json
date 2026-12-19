@@ -1,0 +1,31 @@
+[
+	{
+		"id": "management",
+		"order": 1,
+		"title": "Sistemas de gestão",
+		"description": "Estoque, pedidos, financeiro e equipe num lugar só, acessado do navegador ou do celular.",
+		"examples": [
+			"Controle de estoque e compras",
+			"Pedidos e emissão de notas",
+			"Relatórios que você entende"
+		]
+	},
+	{
+		"id": "integrations",
+		"order": 2,
+		"title": "Integrações",
+		"description": "Seu sistema conversando com a loja virtual, o marketplace e o banco, sem ninguém redigitando dado.",
+		"examples": [
+			"E-commerce e marketplaces",
+			"Meios de pagamento e Pix",
+			"Planilhas e ERPs que você já usa"
+		]
+	},
+	{
+		"id": "apps",
+		"order": 3,
+		"title": "Aplicativos e sites",
+		"description": "Do site institucional ao app de agendamento, com painel pra você mesmo atualizar.",
+		"examples": ["Agendamento online", "Catálogos e cardápios digitais", "Área do cliente"]
+	}
+]

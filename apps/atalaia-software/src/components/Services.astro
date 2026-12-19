@@ -1,0 +1,71 @@
+---
+import { getOrdered } from '../lib/content';
+
+const services = await getOrdered('services');
+---
+
+<section class="services" id="servicos">
+	<div class="wrap">
+		<h2>Desenvolvido por pessoas, para pessoas</h2>
+		<div class="services-grid">
+			{services.map(({ data }) => (
+				<div>
+					<h3>{data.title}</h3>
+					<p>{data.description}</p>
+					<ul>
+						{data.examples.map((example) => (
+							<li>{example}</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.services {
+		padding: var(--space-section) 0;
+	}
+
+	.services h2 {
+		max-width: 13em;
+		margin-bottom: 44px;
+	}
+
+	.services-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(20px, 3vw, 40px);
+	}
+
+	h3 {
+		font-size: 26px;
+		font-weight: 700;
+		margin-bottom: 10px;
+		padding-top: 18px;
+		border-top: 3px solid var(--color-purple);
+	}
+
+	p {
+		color: var(--color-muted);
+	}
+
+	ul {
+		list-style: none;
+		margin-top: 14px;
+		color: var(--color-ink);
+		font-size: 16px;
+	}
+
+	li {
+		padding: 6px 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	@media (width <= 900px) {
+		.services-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

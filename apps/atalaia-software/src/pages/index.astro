@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import teamPhoto from '../assets/images/equipe.jpg';
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import WidePhoto from '../components/WidePhoto.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Atalaia Software · Sistemas sob medida para empresas"
+	description="Sistemas de gestão, integrações com e-commerce e marketplaces e aplicativos sob medida para empresas que já não cabem em planilha."
+	ogImage={teamPhoto}
+>
+	<Font slot="head" cssVariable="--font-bricolage" />
+	<Hero />
+	<main>
+		<Services />
+		<WidePhoto />
+		<Process />
+		<Contact />
+	</main>
+	<SiteFooter />
+</BaseLayout>

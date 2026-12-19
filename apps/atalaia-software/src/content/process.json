@@ -1,0 +1,26 @@
+[
+	{
+		"id": "discovery",
+		"order": 1,
+		"title": "Conversa e diagnóstico",
+		"description": "Visitamos a operação, entendemos onde o tempo e o dinheiro estão escapando e propomos um escopo com prazo e valor fechados."
+	},
+	{
+		"id": "first-version",
+		"order": 2,
+		"title": "Primeira versão",
+		"description": "Em poucas semanas você já usa a parte mais importante do sistema no dia a dia, com dados reais."
+	},
+	{
+		"id": "iterations",
+		"order": 3,
+		"title": "Ajustes em ciclos curtos",
+		"description": "A cada duas semanas entregamos melhorias, a partir do que a sua equipe pediu."
+	},
+	{
+		"id": "support",
+		"order": 4,
+		"title": "Suporte contínuo",
+		"description": "Depois de pronto, o sistema segue com manutenção, backup e alguém pra atender quando precisar."
+	}
+]

@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import teamPhoto from '../assets/images/equipe.jpg';
+---
+
+<section class="wide-photo" aria-label="Equipe">
+	<Image src={teamPhoto} alt="Três desenvolvedores olhando juntos para uma tela de computador" />
+</section>
+
+<style>
+	.wide-photo img {
+		width: 100%;
+		aspect-ratio: 21 / 9;
+		object-fit: cover;
+	}
+
+	@media (width <= 900px) {
+		.wide-photo img {
+			aspect-ratio: 16 / 10;
+		}
+	}
+</style>

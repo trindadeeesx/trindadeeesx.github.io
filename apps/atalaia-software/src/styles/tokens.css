@@ -1,0 +1,20 @@
+/* Atalaia: o roxo e o laranja do site antigo, levados a sério. Uma família só, em vários pesos.
+   O que marca é a abertura em tipografia gigante sobre o roxo. */
+
+:root {
+	--color-purple: #3b1e6e;
+	--color-purple-2: #4b2a86;
+	--color-lavender: #efe9f8;
+	--color-orange: #ff7a3d;
+	--color-orange-dark: #ee6526;
+	--color-ink: #1e1630;
+	--color-muted: #625a73;
+	--color-soft-on-purple: #ddd2f0;
+	--color-line: #ece7f3;
+
+	/* Family and fallbacks are set in astro.config.ts (fonts). */
+	--font-main: var(--font-bricolage);
+	--wrap-width: 1200px;
+	--space-gutter: clamp(18px, 4vw, 40px);
+	--space-section: clamp(80px, 10vw, 130px);
+}
