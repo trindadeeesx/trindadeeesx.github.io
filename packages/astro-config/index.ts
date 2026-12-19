@@ -38,18 +38,21 @@ export interface GoogleFontOptions {
 	styles?: ['normal' | 'italic' | 'oblique', ...('normal' | 'italic' | 'oblique')[]];
 	/** Shown until the font loads; end with a generic family (serif, sans-serif...). */
 	fallbacks: string[];
+	/** Extra variable axes besides weight, e.g. { opsz: [[6, 72]] } for optical size. */
+	variableAxis?: Record<string, ([number, number] | number)[]>;
 }
 
 /**
  * A Google Font downloaded at build time and served from the site itself,
  * so the page never waits on a request to fonts.googleapis.com.
  */
-export function googleFont({ weights, styles, ...font }: GoogleFontOptions) {
+export function googleFont({ weights, styles, variableAxis, ...font }: GoogleFontOptions) {
 	return {
 		provider: fontProviders.google(),
 		display: 'swap' as const,
 		...font,
 		...(weights && { weights }),
 		...(styles && { styles }),
+		...(variableAxis && { options: { experimental: { variableAxis } } }),
 	};
 }
