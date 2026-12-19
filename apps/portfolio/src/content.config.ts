@@ -1,0 +1,42 @@
+import { defineCollection } from 'astro:content';
+import { file } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/** Display position. getCollection() sorts by id, so order is explicit. */
+const order = z.number().int();
+
+/** Works listed in "Trabalhos". */
+const projects = defineCollection({
+	loader: file('src/content/projects.json'),
+	schema: ({ image }) =>
+		z
+			.object({
+				order,
+				name: z.string(),
+				url: z.url(),
+				/** Real client (shown as "Cliente") or a demo of a fictional business. */
+				client: z.boolean(),
+				/** Kind of business: "Restaurante", "Clínica"... */
+				type: z.string(),
+				/** Year for clients; demos show "Demonstração". */
+				note: z.string(),
+				description: z.string(),
+				/** 960×600 screenshot of the site's home page. */
+				image: image().optional(),
+				alt: z.string(),
+				/** false keeps the project out of the page (e.g. waiting for the client's OK). */
+				published: z.boolean().default(true),
+			})
+			.refine((project) => !project.published || project.image, {
+				message: 'A published project needs an image.',
+				path: ['image'],
+			}),
+});
+
+/** "O que eu faço". */
+const services = defineCollection({
+	loader: file('src/content/services.json'),
+	schema: z.object({ order, title: z.string(), description: z.string() }),
+});
+
+export const collections = { projects, services };

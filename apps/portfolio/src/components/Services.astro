@@ -1,0 +1,50 @@
+---
+import { getOrdered } from '../lib/content';
+import SectionTitle from './SectionTitle.astro';
+
+const services = await getOrdered('services');
+---
+
+<section class="services" id="servicos">
+	<div class="wrap">
+		<SectionTitle title="O que eu faço" />
+		<div class="columns">
+			{services.map(({ data }) => (
+				<div>
+					<h3>{data.title}</h3>
+					<p>{data.description}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.services {
+		padding: clamp(80px, 10vw, 130px) 0 0;
+	}
+
+	.columns {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(22px, 4vw, 48px);
+		margin-top: 26px;
+	}
+
+	h3 {
+		font-size: 22px;
+		font-weight: 700;
+		margin-bottom: 8px;
+		letter-spacing: -0.01em;
+	}
+
+	p {
+		color: var(--color-muted);
+	}
+
+	@media (width <= 820px) {
+		.columns {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

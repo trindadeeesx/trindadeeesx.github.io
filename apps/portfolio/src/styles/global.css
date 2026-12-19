@@ -1,0 +1,73 @@
+/* Reset, base elements and the button. Section styles live in each component. */
+@import url('./tokens.css');
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	* {
+		transition: none !important;
+	}
+}
+
+body {
+	font-family: var(--font-main);
+	font-size: 17px;
+	line-height: 1.6;
+	color: var(--color-ink);
+	background: #fff;
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-sun);
+	outline-offset: 3px;
+}
+
+.wrap {
+	max-width: var(--wrap-width);
+	margin: 0 auto;
+	padding: 0 var(--space-gutter);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	padding: 0 26px;
+	border-radius: 999px;
+	background: var(--color-ink);
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.15s;
+}
+
+.btn:hover {
+	background: var(--color-sun);
+}

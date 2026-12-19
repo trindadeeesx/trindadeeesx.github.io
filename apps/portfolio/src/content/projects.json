@@ -1,0 +1,110 @@
+[
+	{
+		"id": "ph-barbearia",
+		"order": 1,
+		"name": "PH Barbearia",
+		"url": "https://trindadeeesx.github.io/ph-barbearia/",
+		"client": true,
+		"type": "Barbearia",
+		"note": "2026",
+		"description": "Site com planos mensais, serviços e horários, e WhatsApp com a mensagem pronta. Agendamento online em desenvolvimento.",
+		"image": "../assets/images/ph-barbearia.jpg",
+		"alt": "Página inicial do site da PH Barbearia"
+	},
+	{
+		"id": "cantina-mare-alta",
+		"order": 2,
+		"name": "Cantina Maré Alta",
+		"url": "https://trindadeeesx.github.io/cantina-mare-alta/",
+		"client": false,
+		"type": "Restaurante",
+		"note": "Demonstração",
+		"description": "Cantina italiana com cardápio em abas sobre a toalha xadrez, reservas e delivery.",
+		"image": "../assets/images/cantina-mare-alta.jpg",
+		"alt": "Página inicial do site da Cantina Maré Alta"
+	},
+	{
+		"id": "varandas-do-atlantico",
+		"order": 3,
+		"name": "Varandas do Atlântico",
+		"url": "https://trindadeeesx.github.io/varandas-do-atlantico/",
+		"client": false,
+		"type": "Lançamento imobiliário",
+		"note": "Demonstração",
+		"description": "Página de lançamento com ficha técnica, seletor de plantas e captação de interessados.",
+		"image": "../assets/images/varandas-do-atlantico.jpg",
+		"alt": "Página inicial do site Varandas do Atlântico"
+	},
+	{
+		"id": "quiosque-maresia",
+		"order": 4,
+		"name": "Quiosque Maresia",
+		"url": "https://trindadeeesx.github.io/quiosque-maresia/",
+		"client": false,
+		"type": "Quiosque de praia",
+		"note": "Demonstração",
+		"description": "Cardápio em forma de placa, reserva de guarda-sol e horários da temporada.",
+		"image": "../assets/images/quiosque-maresia.jpg",
+		"alt": "Página inicial do site do Quiosque Maresia"
+	},
+	{
+		"id": "lume-odontologia",
+		"order": 5,
+		"name": "Lume Odontologia",
+		"url": "https://trindadeeesx.github.io/lume-odontologia/",
+		"client": false,
+		"type": "Clínica",
+		"note": "Demonstração",
+		"description": "Tratamentos, roteiro da primeira consulta e agendamento pelo WhatsApp.",
+		"image": "../assets/images/lume-odontologia.jpg",
+		"alt": "Página inicial do site da Lume Odontologia"
+	},
+	{
+		"id": "restinga",
+		"order": 6,
+		"name": "Restinga",
+		"url": "https://trindadeeesx.github.io/restinga/",
+		"client": false,
+		"type": "Loja de roupas",
+		"note": "Demonstração",
+		"description": "Vitrine de moda com categorias, coleção e sacola de compras.",
+		"image": "../assets/images/restinga.jpg",
+		"alt": "Página inicial da loja Restinga"
+	},
+	{
+		"id": "grao-de-areia",
+		"order": 7,
+		"name": "Grão de Areia",
+		"url": "https://trindadeeesx.github.io/grao-de-areia/",
+		"client": false,
+		"type": "Café e cowork",
+		"note": "Demonstração",
+		"description": "Cardápio por método de preparo e planos de cowork com café incluso.",
+		"image": "../assets/images/grao-de-areia.jpg",
+		"alt": "Página inicial do site do Grão de Areia"
+	},
+	{
+		"id": "atalaia-software",
+		"order": 8,
+		"name": "Atalaia Software",
+		"url": "https://trindadeeesx.github.io/atalaia-software/",
+		"client": false,
+		"type": "Empresa de tecnologia",
+		"note": "Demonstração",
+		"description": "Site institucional com serviços, processo de trabalho e formulário de contato.",
+		"image": "../assets/images/atalaia-software.jpg",
+		"alt": "Página inicial do site da Atalaia Software"
+	},
+	{
+		"id": "codigo-caicara",
+		"order": 9,
+		"name": "Código Caiçara",
+		"url": "https://trindadeeesx.github.io/codigo-caicara/",
+		"client": false,
+		"type": "Escola de programação",
+		"note": "Demonstração",
+		"description": "Landing page de captação de alunos com formulário no topo e trilha do curso.",
+		"image": "../assets/images/codigo-caicara.jpg",
+		"alt": "Página inicial do site da Código Caiçara"
+	}
+]

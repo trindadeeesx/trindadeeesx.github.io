@@ -1,0 +1,50 @@
+<header class="site-header">
+	<div class="wrap">
+		<a class="name" href="#top">
+			Trindade
+		</a>
+		<nav aria-label="Seções">
+			<a href="#trabalhos">Trabalhos</a>
+			<a href="#servicos">Serviços</a>
+			<a href="#contato">Contato</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.wrap {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: 76px;
+		gap: 16px;
+	}
+
+	.name {
+		font-weight: 800;
+		font-size: 20px;
+		text-decoration: none;
+		letter-spacing: -0.02em;
+	}
+
+	nav {
+		display: flex;
+		gap: 24px;
+		font-size: 15.5px;
+	}
+
+	nav a {
+		text-decoration: none;
+		color: var(--color-muted);
+	}
+
+	nav a:hover {
+		color: var(--color-ink);
+	}
+
+	@media (width <= 820px) {
+		nav a:not(:last-child) {
+			display: none;
+		}
+	}
+</style>

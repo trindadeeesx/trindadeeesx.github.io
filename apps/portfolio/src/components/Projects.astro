@@ -1,0 +1,108 @@
+---
+/** The signature element: the works as a big index, each with its screenshot. */
+import { Image } from 'astro:assets';
+import { getOrdered } from '../lib/content';
+import SectionTitle from './SectionTitle.astro';
+
+const projects = (await getOrdered('projects')).filter(({ data }) => data.published);
+---
+
+<section id="trabalhos">
+	<div class="wrap">
+		<SectionTitle
+			title="Trabalhos"
+			note="Clientes reais e projetos demonstrativos de negócios fictícios"
+		/>
+		<ul class="projects">
+			{projects.map(({ data }) => (
+				<li class="project">
+					<a href={data.url}>
+						<div>
+							<h3>{data.name}</h3>
+							<div class="meta">
+								{data.client && <span class="client">Cliente</span>}
+								<span class="type">{data.type}</span>
+								<span>{data.note}</span>
+							</div>
+							<p class="description">{data.description}</p>
+						</div>
+						{data.image && <Image src={data.image} alt={data.alt} />}
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.projects {
+		list-style: none;
+	}
+
+	.project a {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		gap: clamp(20px, 4vw, 56px);
+		align-items: center;
+		padding: clamp(24px, 3vw, 36px) 0;
+		border-bottom: 1px solid var(--color-line);
+		text-decoration: none;
+	}
+
+	h3 {
+		font-size: clamp(30px, 3.6vw, 52px);
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		transition: color 0.15s;
+	}
+
+	.project a:hover h3 {
+		color: var(--color-sun);
+	}
+
+	.meta {
+		display: flex;
+		gap: 8px 18px;
+		flex-wrap: wrap;
+		margin-top: 12px;
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	.type {
+		color: var(--color-ink);
+		font-weight: 500;
+	}
+
+	.client {
+		color: var(--color-sun);
+		font-weight: 700;
+	}
+
+	.description {
+		margin-top: 12px;
+		color: var(--color-muted);
+		max-width: 30em;
+		font-size: 16px;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 8 / 5;
+		object-fit: cover;
+		object-position: top;
+		border-radius: 10px;
+		border: 1px solid var(--color-line);
+	}
+
+	@media (width <= 820px) {
+		.project a {
+			grid-template-columns: 1fr;
+		}
+
+		img {
+			order: -1;
+		}
+	}
+</style>

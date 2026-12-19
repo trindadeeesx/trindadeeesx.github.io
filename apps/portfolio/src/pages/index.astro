@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import cantinaScreenshot from '../assets/images/cantina-mare-alta.jpg';
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Services from '../components/Services.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Trindade · Sites e sistemas para negócios do litoral"
+	description="Sou o Trindade, desenvolvedor em Peruíbe (SP). Faço sites, landing pages e sistemas sob medida para comércio e serviços do litoral."
+	ogTitle="Trindade · Desenvolvedor"
+	ogDescription="Sites e sistemas para negócios do litoral."
+	ogImage={cantinaScreenshot}
+>
+	<Font slot="head" cssVariable="--font-schibsted" />
+	<SiteHeader />
+	<main>
+		<Hero />
+		<Projects />
+		<Services />
+		<Contact />
+	</main>
+</BaseLayout>

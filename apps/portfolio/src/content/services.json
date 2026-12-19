@@ -1,0 +1,20 @@
+[
+	{
+		"id": "websites",
+		"order": 1,
+		"title": "Sites e landing pages",
+		"description": "Do layout à publicação, rápido no celular e com o WhatsApp a um toque. Pra restaurante, clínica, loja, barbearia ou quem mais precisar aparecer."
+	},
+	{
+		"id": "systems",
+		"order": 2,
+		"title": "Sistemas sob medida",
+		"description": "Agendamento, estoque, pedidos e integrações com e-commerce e marketplaces. Back-end em Java, que é a minha área."
+	},
+	{
+		"id": "maintenance",
+		"order": 3,
+		"title": "Manutenção",
+		"description": "Site no ar, atualizado e funcionando. Troca de preço, foto nova ou página extra sem você ter que mexer em nada."
+	}
+]

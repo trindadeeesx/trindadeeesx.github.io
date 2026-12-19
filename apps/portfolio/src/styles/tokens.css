@@ -1,0 +1,15 @@
+/* Portfólio do Trindade: os trabalhos são o destaque. Uma família tipográfica, branco, tinta e o
+   laranja do pôr do sol na praia. O que marca é a lista de projetos como um índice grande, com a
+   foto de cada um. */
+
+:root {
+	--color-ink: #16161b;
+	--color-muted: #6b6b75;
+	--color-line: #e4e3e8;
+	--color-sun: #e2582b;
+
+	/* Family and fallbacks are set in astro.config.ts (fonts). */
+	--font-main: var(--font-schibsted);
+	--wrap-width: 1240px;
+	--space-gutter: clamp(18px, 4vw, 44px);
+}
