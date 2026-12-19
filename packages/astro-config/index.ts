@@ -4,7 +4,9 @@ import { fontProviders } from 'astro/config';
 /** Every site is served from the same GitHub Pages account. */
 export const SITE_ORIGIN = 'https://trindadeeesx.github.io';
 
-export type SiteOptions = Omit<AstroUserConfig, 'site' | 'base'> & {
+export type SiteOptions = Omit<AstroUserConfig, 'site' | 'base' | 'fonts'> & {
+	/** Fonts made with googleFont(). */
+	fonts?: GoogleFont[];
 	/**
 	 * Folder name of the app, which is also its path on GitHub Pages
 	 * (`cantina-mare-alta` → trindadeeesx.github.io/cantina-mare-alta/).
@@ -18,7 +20,7 @@ export type SiteOptions = Omit<AstroUserConfig, 'site' | 'base'> & {
  * CSS is inlined in the HTML (one request less); scripts always stay in
  * separate .js files, so pages never carry inline JavaScript.
  */
-export function defineSite({ slug, build, vite, ...rest }: SiteOptions): AstroUserConfig {
+export function defineSite({ slug, build, vite, fonts, ...rest }: SiteOptions): AstroUserConfig {
 	return {
 		output: 'static',
 		trailingSlash: 'ignore',
@@ -27,6 +29,9 @@ export function defineSite({ slug, build, vite, ...rest }: SiteOptions): AstroUs
 		base: slug ? `/${slug}/` : '/',
 		build: { format: 'directory', inlineStylesheets: 'always', ...build },
 		vite: { ...vite, build: { assetsInlineLimit: 0, ...vite?.build } },
+		// AstroUserConfig's default generics drop provider-specific font options
+		// (variableAxis), so the typed list from googleFont() is widened here.
+		...(fonts && { fonts: fonts as unknown as NonNullable<AstroUserConfig['fonts']> }),
 	};
 }
 
@@ -46,6 +51,8 @@ export interface GoogleFontOptions {
  * A Google Font downloaded at build time and served from the site itself,
  * so the page never waits on a request to fonts.googleapis.com.
  */
+export type GoogleFont = ReturnType<typeof googleFont>;
+
 export function googleFont({ weights, styles, variableAxis, ...font }: GoogleFontOptions) {
 	return {
 		provider: fontProviders.google(),
