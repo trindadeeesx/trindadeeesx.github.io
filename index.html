@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Grão de Areia · Café especial e cowork em Peruíbe</title>
+	<meta name="description" content="Café especial passado na hora e mesas pra trabalhar com Wi-Fi rápido e tomada em todo lugar. Diária com café incluso.">
+	<meta property="og:image" content="./images/latte.jpg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+	<style>
+		/* Grão de Areia: o grafite do site antigo esquenta pro marrom de café torrado, com a crema de destaque.
+		   O que marca é o cardápio por método de preparo. */
+		:root {
+			--torra: #241a15;
+			--torra-2: #2f231d;
+			--crema: #d9a066;
+			--leite: #f4ece2;
+			--cinza: #b5a79a;
+			--f-titulo: "Young Serif", Georgia, serif;
+			--f-texto: "Public Sans", system-ui, sans-serif;
+		}
+		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+		body { font-family: var(--f-texto); font-size: 17px; line-height: 1.65; color: var(--leite); background: var(--torra); }
+		img { display: block; max-width: 100%; height: auto; }
+		a { color: inherit; }
+		:focus-visible { outline: 2px solid var(--crema); outline-offset: 3px; }
+		.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+		h1, h2, h3 { font-family: var(--f-titulo); font-weight: 400; line-height: 1.1; }
+		h2 { font-size: clamp(34px, 4.4vw, 54px); }
+		.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--crema); color: var(--torra); font-weight: 600; text-decoration: none; transition: background .15s; }
+		.btn:hover { background: #e8b67f; }
+
+		.topo { position: sticky; top: 0; z-index: 30; background: rgba(36, 26, 21, .95); border-bottom: 1px solid rgba(255, 255, 255, .07); }
+		.topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
+		.marca { font-family: var(--f-titulo); font-size: 24px; text-decoration: none; }
+		.topo nav { display: flex; align-items: center; gap: 26px; font-weight: 500; font-size: 16px; }
+		.topo nav a:not(.btn) { text-decoration: none; color: #e6dbcf; }
+		.topo nav a:not(.btn):hover { color: var(--crema); }
+		.topo .btn { min-height: 42px; padding: 0 18px; }
+
+		.abertura { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - 70px); }
+		.abertura .texto { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 90px) clamp(18px, 5vw, 80px); }
+		.abertura h1 { font-size: clamp(38px, 4.4vw, 62px); }
+		.abertura p { color: #d8ccbe; margin: 22px 0 30px; max-width: 28em; font-size: 18px; }
+		.abertura .horario { margin-top: 26px; color: var(--cinza); font-size: 15px; }
+		.abertura .horario b { color: var(--leite); font-weight: 600; }
+		.abertura img { width: 100%; height: 100%; object-fit: cover; }
+
+		.metodos { padding: clamp(80px, 10vw, 130px) 0; }
+		.metodos-topo { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; margin-bottom: 40px; }
+		.metodos-topo p { color: #d8ccbe; max-width: 30em; }
+		.lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(30px, 6vw, 80px); }
+		.item { padding: 22px 0; border-top: 1px solid rgba(217, 160, 102, .3); }
+		.item .linha { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+		.item h3 { font-size: 26px; }
+		.item .preco { color: var(--crema); font-weight: 600; }
+		.item p { color: var(--cinza); font-size: 15.5px; margin-top: 4px; max-width: 30em; }
+		.origem { margin-top: 36px; padding: 20px 24px; background: var(--torra-2); border-left: 3px solid var(--crema); color: #d8ccbe; }
+
+		.cowork { background: var(--leite); color: var(--torra); padding: clamp(80px, 10vw, 130px) 0; }
+		.cowork-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+		.cowork img { width: 100%; aspect-ratio: 10 / 11; object-fit: cover; border-radius: 4px; }
+		.cowork p { color: #5c4a3e; margin-top: 16px; max-width: 30em; }
+		.passes { margin-top: 30px; display: grid; gap: 12px; }
+		.passe { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 22px; border: 1px solid #d9cbbb; border-radius: 4px; background: #fff; }
+		.passe h3 { font-size: 22px; }
+		.passe .valor { font-family: var(--f-titulo); font-size: 26px; grid-row: span 2; align-self: center; }
+		.passe p { margin: 0; font-size: 15px; color: #6b594c; }
+		.cowork .comodidades { margin-top: 22px; color: #5c4a3e; font-size: 15px; }
+
+		.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+		.galeria img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
+
+		.visita { padding: clamp(70px, 9vw, 110px) 0; }
+		.visita-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+		.visita dl div { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+		.visita dt { color: var(--cinza); }
+		footer { padding: 26px 0 40px; color: var(--cinza); font-size: 14px; border-top: 1px solid rgba(255, 255, 255, .07); }
+		footer a { color: var(--leite); }
+
+		@media (max-width: 900px) {
+			.topo nav a:not(.btn) { display: none; }
+			.abertura, .metodos-topo, .cowork-grid, .visita-grid { grid-template-columns: 1fr; }
+			.abertura img { order: -1; aspect-ratio: 4 / 3; height: auto; }
+			.lista { grid-template-columns: 1fr; }
+		}
+	</style>
+</head>
+<body>
+	<header class="topo">
+		<div class="wrap">
+			<a class="marca" href="#">Grão de Areia</a>
+			<nav aria-label="Seções">
+				<a href="#cafes">Cafés</a>
+				<a href="#cowork">Cowork</a>
+				<a href="#visite">Visite</a>
+				<a class="btn" href="#cowork">Reservar mesa</a>
+			</nav>
+		</div>
+	</header>
+
+	<section class="abertura">
+		<div class="texto">
+			<h1>Café passado na hora e uma mesa pra trabalhar.</h1>
+			<p>Café especial de fazendas da Mogiana, Wi-Fi que não cai e tomada em toda mesa. A três quadras da praia.</p>
+			<div><a class="btn" href="#cafes">Ver o cardápio</a></div>
+			<p class="horario"><b>Aberto hoje</b> das 7h às 19h</p>
+		</div>
+		<img src="./images/latte.jpg" alt="Mão segurando um latte com desenho de folha ao lado de um notebook">
+	</section>
+
+	<main>
+		<section class="metodos" id="cafes">
+			<div class="wrap">
+				<div class="metodos-topo">
+					<h2>Escolhe o grão, a gente escolhe o método</h2>
+					<p>Todo café é moído na hora do pedido. Se não souber qual pedir, pergunta no balcão: a gente adora explicar.</p>
+				</div>
+				<div class="lista">
+					<div class="item"><div class="linha"><h3>Espresso</h3><span class="preco">R$ 7</span></div><p>Curto e encorpado, com o blend da casa de notas de chocolate e caramelo.</p></div>
+					<div class="item"><div class="linha"><h3>Coado no V60</h3><span class="preco">R$ 14</span></div><p>Filtrado na hora, mais leve e aromático. Melhor jeito de provar um grão novo.</p></div>
+					<div class="item"><div class="linha"><h3>Cappuccino</h3><span class="preco">R$ 13</span></div><p>Espresso, leite vaporizado e uma camada fina de espuma. Sem chantilly, sem canela, a não ser que você peça.</p></div>
+					<div class="item"><div class="linha"><h3>Prensa francesa</h3><span class="preco">R$ 18</span></div><p>Rende duas xícaras e fica mais intenso. Bom pra dividir.</p></div>
+					<div class="item"><div class="linha"><h3>Café gelado</h3><span class="preco">R$ 15</span></div><p>Extração a frio por 16 horas, servido com gelo. Pra quem chegou da praia.</p></div>
+					<div class="item"><div class="linha"><h3>Pão de queijo e bolo do dia</h3><span class="preco">a partir de R$ 8</span></div><p>Feitos aqui toda manhã. Acaba cedo, então vem antes das dez.</p></div>
+				</div>
+				<p class="origem">Grão do mês: Catuaí Amarelo, Fazenda fictícia na Alta Mogiana, torra média. Notas de mel, laranja e castanha.</p>
+			</div>
+		</section>
+
+		<section class="cowork" id="cowork">
+			<div class="wrap cowork-grid">
+				<img src="./images/trabalhando.jpg" alt="Homem tomando café e usando notebook numa mesa de madeira" loading="lazy" width="1000" height="1100">
+				<div>
+					<h2>Trabalhar de frente pro café</h2>
+					<p>Dez mesas no mezanino, longe do barulho do balcão. Pague a diária, ganhe o café e fique o quanto precisar.</p>
+					<div class="passes">
+						<div class="passe"><h3>Diária</h3><span class="valor">R$ 35</span><p>Mesa até as 19h e dois cafés coados ou espressos</p></div>
+						<div class="passe"><h3>Pacote de 10 diárias</h3><span class="valor">R$ 290</span><p>Usa quando quiser, vale por 60 dias</p></div>
+						<div class="passe"><h3>Mensal</h3><span class="valor">R$ 390</span><p>Mesa todo dia útil e café à vontade</p></div>
+					</div>
+					<p class="comodidades">Wi-Fi de 500 mega, tomada em todas as mesas, sala de reunião por hora e ar-condicionado.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="galeria" aria-label="Fotos do café">
+			<img src="./images/barista.jpg" alt="Barista de avental atrás do balcão de madeira" loading="lazy" width="1000" height="1100">
+			<img src="./images/cappuccino.jpg" alt="Cappuccino com desenho de coração ao lado do teclado de um notebook" loading="lazy" width="1000" height="1000">
+		</section>
+
+		<section class="visita" id="visite">
+			<div class="wrap visita-grid">
+				<div>
+					<h2>Passa aqui</h2>
+					<p style="color: #d8ccbe; margin-top: 14px; max-width: 28em;">No centro de Peruíbe, a três quadras da praia. Tem bicicletário na porta e mesa na calçada pra quem trouxe o cachorro.</p>
+				</div>
+				<dl>
+					<div><dt>Segunda a sexta</dt><dd>7h às 19h</dd></div>
+					<div><dt>Sábado</dt><dd>8h às 18h</dd></div>
+					<div><dt>Domingo</dt><dd>8h às 13h</dd></div>
+				</dl>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">Projeto demonstrativo: o Grão de Areia é um café fictício. Fotos do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.</div>
+	</footer>
+</body>
+</html>
