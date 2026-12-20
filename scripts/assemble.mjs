@@ -1,11 +1,12 @@
 // Joins every app's build into one folder for GitHub Pages:
 //   apps/portfolio/dist  → _site/
 //   apps/<name>/dist     → _site/<name>/
-import { cp, readdir, rm, stat } from 'node:fs/promises';
+import { cp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const out = new URL('_site/', root);
 const ROOT_APP = 'portfolio';
+const ORIGIN = 'https://trindadeeesx.github.io';
 
 const entries = await readdir(new URL('apps/', root), { withFileTypes: true });
 const apps = entries.filter((e) => e.isDirectory() && !e.name.startsWith('.')).map((e) => e.name);
@@ -31,4 +32,28 @@ if (apps.includes(ROOT_APP)) {
 	await cp(rootDist, out, { recursive: true });
 }
 
-console.log(`_site/ ready with ${apps.length} app(s): ${apps.join(', ') || 'none'}`);
+// Every page (each folder with an index.html) goes into one sitemap for the whole host,
+// and robots.txt points to it. The client sites live in their own repositories.
+async function pagesIn(dir, path = '') {
+	const found = [];
+	for (const entry of await readdir(new URL(path, dir), { withFileTypes: true })) {
+		if (entry.isDirectory()) found.push(...(await pagesIn(dir, `${path}${entry.name}/`)));
+		else if (entry.name === 'index.html') found.push(path);
+	}
+	return found;
+}
+
+const pages = (await pagesIn(out)).sort();
+const urls = pages.map((path) => `\t<url><loc>${ORIGIN}/${path}</loc></url>`).join('\n');
+await writeFile(
+	new URL('sitemap.xml', out),
+	`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+);
+await writeFile(
+	new URL('robots.txt', out),
+	`User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
+);
+
+console.log(
+	`_site/ ready with ${apps.length} app(s): ${apps.join(', ') || 'none'}, ${pages.length} page(s) in the sitemap`,
+);
