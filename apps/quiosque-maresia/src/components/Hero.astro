@@ -17,6 +17,11 @@ import drinkPhoto from '../assets/images/drink-praia.jpg';
 			<a class="brand" href="#top">
 				quiosque <span>maresia</span>
 			</a>
+			<nav class="nav" aria-label="Seções">
+				<a href="#cardapio">Cardápio</a>
+				<a href="#guardasol">Guarda-sol</a>
+				<a href="#onde">Onde fica</a>
+			</nav>
 			<span class="open-badge">Aberto hoje até o pôr do sol</span>
 		</div>
 	</header>
@@ -58,7 +63,8 @@ import drinkPhoto from '../assets/images/drink-praia.jpg';
 			0deg,
 			rgb(10 53 90 / 88%) 0%,
 			rgb(10 53 90 / 30%) 50%,
-			rgb(10 53 90 / 5%) 100%
+			rgb(10 53 90 / 5%) 78%,
+			rgb(10 53 90 / 45%) 100%
 		);
 	}
 
@@ -79,10 +85,29 @@ import drinkPhoto from '../assets/images/drink-praia.jpg';
 
 	.top-bar .wrap {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: center;
-		height: 80px;
-		padding-bottom: 0;
+		gap: 6px 28px;
+		min-height: 80px;
+		padding-block: 14px;
+	}
+
+	.nav {
+		display: flex;
+		gap: 6px 26px;
+		margin-left: auto;
+	}
+
+	.nav a {
+		color: #fff;
+		font-weight: 800;
+		text-decoration: none;
+		text-shadow: 0 1px 8px rgb(0 0 0 / 35%);
+	}
+
+	.nav a:hover {
+		color: var(--color-sun);
 	}
 
 	.brand {
@@ -119,14 +144,28 @@ import drinkPhoto from '../assets/images/drink-praia.jpg';
 		color: #eaf2f9;
 	}
 
+	/* Phones: the links get their own row under the name and the badge. */
+	@media (width <= 760px) {
+		.nav {
+			order: 3;
+			width: 100%;
+			margin-left: 0;
+			gap: 6px 22px;
+		}
+	}
+
 	@media (width <= 520px) {
+		.top-bar .wrap {
+			column-gap: 10px;
+		}
+
 		.open-badge {
-			font-size: 12.5px;
-			padding: 6px 10px;
+			font-size: 12px;
+			padding: 5px 9px;
 		}
 
 		.brand {
-			font-size: 24px;
+			font-size: 22px;
 		}
 	}
 </style>
