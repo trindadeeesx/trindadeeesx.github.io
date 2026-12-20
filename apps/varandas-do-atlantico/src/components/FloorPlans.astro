@@ -32,9 +32,12 @@ const towerPlans = plans.map(({ id, data }) => ({
 				))}
 			</div>
 		</div>
-		<div class="stage">
+		<div class="stage" data-tower-stage>
 			<figure class="tower" data-tower data-plans={JSON.stringify(towerPlans)} hidden>
 				<canvas aria-hidden="true"></canvas>
+				<p class="hint" data-tower-hint aria-hidden="true">
+					Arraste para girar o prédio
+				</p>
 				<figcaption aria-live="polite"></figcaption>
 			</figure>
 			<div class="panels">
@@ -49,7 +52,7 @@ const towerPlans = plans.map(({ id, data }) => ({
 						<Image src={data.image} alt={data.alt} />
 						<div>
 							<p class="area">
-								{data.area}
+								<span data-area>{data.area}</span>
 								<small> m²</small>
 							</p>
 							<h3>{data.title}</h3>
@@ -70,6 +73,7 @@ const towerPlans = plans.map(({ id, data }) => ({
 <script>
 	import '@trindade/ui/scripts/tabs';
 	import '../scripts/tower';
+	import '../scripts/plan-switch';
 </script>
 
 <style>
@@ -164,24 +168,41 @@ const towerPlans = plans.map(({ id, data }) => ({
 
 	.tower {
 		position: relative;
-		aspect-ratio: 4 / 5;
-		max-height: 78vh;
 		width: 100%;
 	}
 
+	/* Vertical swipes keep scrolling the page; sideways drags turn the building. */
 	.tower canvas {
 		display: block;
 		width: 100%;
-		height: 100%;
+		aspect-ratio: 4 / 5;
+		max-height: 76vh;
+		touch-action: pan-y;
+		cursor: grab;
+	}
+
+	.tower canvas:active {
+		cursor: grabbing;
 	}
 
 	.tower figcaption {
-		position: absolute;
-		left: 16px;
-		right: 16px;
-		bottom: 14px;
-		font-size: 14px;
+		margin-top: 12px;
+		font-size: 15px;
 		color: var(--color-petrol);
+	}
+
+	/* Shown by the build timeline once the building is up. */
+	.hint {
+		position: absolute;
+		top: 14px;
+		right: 14px;
+		padding: 6px 12px;
+		background: rgb(255 255 255 / 78%);
+		color: var(--color-petrol);
+		font-size: 13px;
+		pointer-events: none;
+		visibility: hidden;
+		opacity: 0;
 	}
 
 	.has-tower .stage {
@@ -207,8 +228,8 @@ const towerPlans = plans.map(({ id, data }) => ({
 			grid-template-columns: 1fr;
 		}
 
-		.tower {
-			aspect-ratio: 1;
+		.tower canvas {
+			max-height: 72vh;
 		}
 	}
 </style>
