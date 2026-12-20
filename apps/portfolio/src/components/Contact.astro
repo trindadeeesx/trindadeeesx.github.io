@@ -1,5 +1,6 @@
 ---
 const email = 'trindadesx@proton.me';
+const instagram = 'trindadeeesx';
 ---
 
 <section class="contact" id="contato">
@@ -13,7 +14,10 @@ const email = 'trindadesx@proton.me';
 		</a>
 		<div class="footer">
 			<span>Trindade, desenvolvedor em Peruíbe (SP)</span>
-			<a href="https://github.com/trindadeeesx">github.com/trindadeeesx</a>
+			<span class="links">
+				<a href={`https://www.instagram.com/${instagram}/`}>Instagram: @{instagram}</a>
+				<a href="https://github.com/trindadeeesx">github.com/trindadeeesx</a>
+			</span>
 		</div>
 	</div>
 </section>
@@ -54,5 +58,11 @@ const email = 'trindadesx@proton.me';
 		border-top: 1px solid var(--color-line);
 		color: var(--color-muted);
 		font-size: 14.5px;
+	}
+
+	.links {
+		display: flex;
+		gap: 8px 24px;
+		flex-wrap: wrap;
 	}
 </style>
