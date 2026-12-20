@@ -40,7 +40,7 @@ const sites = (await getOrdered('projects')).filter(({ data }) => data.published
 			lead={t.front.lead}
 			link={{ href: pageUrl(lang, 'frontend/'), label: t.front.all }}
 		/>
-		<SiteList lang={lang} sites={sites} />
+		<SiteList lang={lang} sites={sites} variant="large" />
 	</section>
 </PageLayout>
 
