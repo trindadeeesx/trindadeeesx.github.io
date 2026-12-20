@@ -29,6 +29,13 @@ Os sites de clientes reais (como a `ph-barbearia`) ficam em repositórios própr
 uma cópia de `packages/` em `vendor/`. Depois de mudar uma config aqui, rode `pnpm sync-vendor`
 para cada um.
 
+## Pendências antes de ir pro ar
+
+- [ ] Ligar o GitHub Pages: Settings → Pages → Source: **GitHub Actions** (e rodar de novo o workflow, se falhou).
+- [ ] Conferir cada endereço no PC e no celular depois da primeira publicação.
+- [ ] O card da PH Barbearia aponta pra `/ph-barbearia/`, que só existe depois de publicar o repositório dela.
+- [ ] Seção de back-end no portfólio com os projetos Java.
+
 Commits seguem Conventional Commits (`feat:`, `fix:`, `docs:`...); o hook do commitlint recusa mensagens fora do padrão.
 
 Fotos de bancos de imagem: Unsplash (licença de uso livre), quando indicado no rodapé.
