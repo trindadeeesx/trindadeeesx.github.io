@@ -23,7 +23,7 @@ import {
 } from 'three';
 import { gsap, ScrollTrigger } from '../scroll';
 import { buildTower, FLOORS, PODIUM, STOREY, UNITS, type Side } from './building';
-import { PALETTE } from './materials';
+import { FOG, PALETTE } from './materials';
 import { buildSky, buildSurroundings } from './surroundings';
 
 export interface PlanUnits {
@@ -33,7 +33,8 @@ export interface PlanUnits {
 }
 
 export interface Tower {
-	select(planId: string): void;
+	/** byVisitor: a tab click, which also finishes the build at once (not the first, automatic one). */
+	select(planId: string, byVisitor?: boolean): void;
 }
 
 interface Options {
@@ -78,7 +79,7 @@ export function createTower({ canvas, figure, stage, hint, plans, reduceMotion }
 	renderer.shadowMap.autoUpdate = false;
 
 	const scene = new Scene();
-	scene.fog = new Fog(PALETTE.skyHorizon, 260, 1150);
+	scene.fog = new Fog(PALETTE.skyHorizon, FOG.near, FOG.far);
 	const camera = new PerspectiveCamera(36, 1, 4, 3000);
 
 	// Late afternoon: the sun low over the sea, from the left as you face the building.
@@ -117,14 +118,17 @@ export function createTower({ canvas, figure, stage, hint, plans, reduceMotion }
 	// Camera: an intro blend from START to the chosen pose, plus whatever the visitor dragged.
 	const intro = { t: reduceMotion ? 1 : 0 };
 	const view: Pose = { ...POSES.front };
-	const drag = { yaw: 0 };
+	const drag = { yaw: 0, lift: 0 };
 	function placeCamera() {
 		const t = intro.t;
 		const yaw = gsap.utils.interpolate(START.yaw, view.yaw + drag.yaw, t);
 		const radius = gsap.utils.interpolate(START.radius, view.radius, t);
+		// Seen from the side, the neighbouring towers stand in the way: rise over them.
+		const overNeighbours = 52 * Math.abs(Math.sin(yaw)) ** 8;
+		const height = Math.max(view.height + drag.lift, overNeighbours, 5);
 		camera.position.set(
 			Math.sin(yaw) * radius,
-			gsap.utils.interpolate(START.height, view.height, t),
+			gsap.utils.interpolate(START.height, height, t),
 			Math.cos(yaw) * radius,
 		);
 		camera.lookAt(
@@ -194,29 +198,55 @@ export function createTower({ canvas, figure, stage, hint, plans, reduceMotion }
 	build.fromTo(intro, { t: 0 }, { t: 1, duration: roofAt + 0.9, ease: 'power2.inOut' }, 0);
 	if (hint) build.fromTo(hint, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, '>-0.2');
 
+	// The build plays once. Scrolling drives it forwards only (scrolling back up to a tab never takes
+	// the building apart), and once it stands the pin lets go without moving anything on screen.
+	let built = reduceMotion;
+	let trigger: ScrollTrigger | undefined;
+	function finishBuild(duration: number) {
+		if (built) return;
+		built = true;
+		gsap.to(build, { progress: 1, duration, ease: 'power2.out', overwrite: true });
+		const done = trigger;
+		trigger = undefined;
+		if (!done) return;
+		const { start, end, pin } = done;
+		const scrolled = window.scrollY;
+		done.kill(true);
+		if (!pin) return;
+		// Without the pin the page is (end - start) shorter: keep what's on screen where it is. After the
+		// refresh, which would otherwise put the old scroll position back.
+		ScrollTrigger.refresh();
+		window.scrollTo({
+			top: scrolled - gsap.utils.clamp(0, end - start, scrolled - start),
+			behavior: 'instant',
+		});
+	}
 	if (reduceMotion) {
 		build.progress(1);
 	} else {
 		// If the visitor already scrolled past (a jump to a later section), don't pin behind their back.
 		const alreadyPast = stage.getBoundingClientRect().bottom < 0;
 		const media = gsap.matchMedia();
+		const follow = (self: ScrollTrigger) => {
+			if (built || self.progress <= build.progress()) return;
+			if (self.progress > 0.995) finishBuild(0.6);
+			else gsap.to(build, { progress: self.progress, duration: 0.8, overwrite: true });
+		};
 		media.add('(min-width: 901px)', () => {
-			ScrollTrigger.create({
+			trigger = ScrollTrigger.create({
 				trigger: stage,
 				start: () => (stage.offsetHeight < window.innerHeight * 0.9 ? 'center center' : 'top 90px'),
-				end: '+=120%',
-				pin: !alreadyPast,
-				scrub: 1,
-				animation: build,
+				end: '+=90%',
+				pin: !alreadyPast && !built,
+				onUpdate: follow,
 			});
 		});
 		media.add('(max-width: 900px)', () => {
-			ScrollTrigger.create({
+			trigger = ScrollTrigger.create({
 				trigger: figure,
 				start: 'top 85%',
-				end: 'bottom 55%',
-				scrub: 1,
-				animation: build,
+				end: 'bottom 60%',
+				onUpdate: follow,
 			});
 		});
 		// The pin adds scroll length above sections whose triggers already exist: recompute in page order.
@@ -224,22 +254,38 @@ export function createTower({ canvas, figure, stage, hint, plans, reduceMotion }
 		ScrollTrigger.refresh();
 	}
 
-	// Dragging sideways turns the building; vertical swipes keep scrolling the page (touch-action).
-	let dragTarget = 0;
-	const toYaw = gsap.quickTo(drag, 'yaw', {
-		duration: reduceMotion ? 0.01 : 0.9,
-		ease: 'power3.out',
-		onUpdate: invalidate,
-	});
-	let pointer: { id: number; x: number; from: number } | null = null;
+	// Dragging sideways turns the building all the way round; with a mouse, dragging up and down
+	// raises and lowers the camera. On touch screens vertical swipes keep scrolling the page.
+	const target = { yaw: 0, lift: 0 };
+	const ease = { duration: reduceMotion ? 0.01 : 0.9, ease: 'power3.out', onUpdate: invalidate };
+	const toYaw = gsap.quickTo(drag, 'yaw', ease);
+	const toLift = gsap.quickTo(drag, 'lift', ease);
+	let pointer: {
+		id: number;
+		x: number;
+		y: number;
+		yaw: number;
+		lift: number;
+		touch: boolean;
+	} | null = null;
 	canvas.addEventListener('pointerdown', (event) => {
-		pointer = { id: event.pointerId, x: event.clientX, from: dragTarget };
+		pointer = {
+			id: event.pointerId,
+			x: event.clientX,
+			y: event.clientY,
+			...target,
+			touch: event.pointerType === 'touch',
+		};
 		canvas.setPointerCapture(event.pointerId);
+		finishBuild(1.2);
 	});
 	canvas.addEventListener('pointermove', (event) => {
 		if (pointer?.id !== event.pointerId) return;
-		dragTarget = gsap.utils.clamp(-1.5, 1.5, pointer.from + (event.clientX - pointer.x) * 0.006);
-		toYaw(dragTarget);
+		target.yaw = pointer.yaw + (event.clientX - pointer.x) * 0.008;
+		toYaw(target.yaw);
+		if (pointer.touch) return;
+		target.lift = gsap.utils.clamp(-22, 110, pointer.lift + (event.clientY - pointer.y) * 0.3);
+		toLift(target.lift);
 	});
 	const release = () => (pointer = null);
 	canvas.addEventListener('pointerup', release);
@@ -257,7 +303,7 @@ export function createTower({ canvas, figure, stage, hint, plans, reduceMotion }
 
 	invalidate();
 	return {
-		select(planId) {
+		select(planId, byVisitor = true) {
 			const plan = plans.find(({ id }) => id === planId);
 			if (!plan) return;
 			const lit = (light: (typeof lights)[number]) =>
@@ -286,8 +332,13 @@ export function createTower({ canvas, figure, stage, hint, plans, reduceMotion }
 				overwrite: true,
 				onUpdate: invalidate,
 			});
-			dragTarget = 0;
-			toYaw(0);
+			if (byVisitor) finishBuild(1.2);
+			// Back to the plan's view the short way round, however many turns were dragged.
+			const turned = gsap.utils.wrap(-Math.PI, Math.PI, drag.yaw);
+			target.yaw = 0;
+			target.lift = 0;
+			toYaw(0, turned);
+			toLift(0);
 		},
 	};
 }

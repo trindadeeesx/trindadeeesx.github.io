@@ -10,6 +10,7 @@ import {
 	DoubleSide,
 	MeshStandardMaterial,
 	ShaderMaterial,
+	UniformsLib,
 	type MeshStandardMaterialParameters,
 	type Vector3,
 } from 'three';
@@ -17,6 +18,8 @@ import {
 export const PALETTE = {
 	skyZenith: '#6aa6c2',
 	skyHorizon: '#f6d5b2',
+	// Between the warm haze and the blue: mixing those two straight goes grey.
+	skyPale: '#cfe3e6',
 	skyGround: '#c9b493',
 	sun: '#ffd9ad',
 	concrete: '#efe9df',
@@ -215,38 +218,64 @@ const SKY_VERTEX = /* glsl */ `
 	}
 `;
 
+/**
+ * One haze for everything: the scene fog (lit materials), the sea and the sky all end in this colour,
+ * mixed in after tone mapping like three.js fog, so the horizon has no seam.
+ */
+export const FOG = { near: 170, far: 880 };
+
+/** The fog colour as the screen shows it (three.js mixes fog in after the output colour space). */
+function hazeOnScreen() {
+	return new Color(PALETTE.skyHorizon).convertLinearToSRGB();
+}
+
 /** Sky dome: horizon to zenith gradient, a warm halo and the sun disc. Also lights the glass reflections. */
 export function skyMaterial(sunDirection: Vector3, withGround: boolean) {
 	return new ShaderMaterial({
 		side: BackSide,
 		depthWrite: false,
 		fog: false,
+		// Shown as designed: tone mapping would grey the blue and part it from the haze.
+		toneMapped: false,
 		uniforms: {
 			uZenith: { value: new Color(PALETTE.skyZenith) },
+			uPale: { value: new Color(PALETTE.skyPale) },
 			uHorizon: { value: new Color(PALETTE.skyHorizon) },
 			uGround: { value: new Color(withGround ? PALETTE.skyGround : PALETTE.skyHorizon) },
 			uSun: { value: new Color(PALETTE.sun) },
 			uSunDirection: { value: sunDirection },
+			uHaze: { value: hazeOnScreen() },
+			uHazeAmount: { value: withGround ? 0 : 1 },
 		},
 		vertexShader: SKY_VERTEX,
 		fragmentShader: /* glsl */ `
 			uniform vec3 uZenith;
+			uniform vec3 uPale;
 			uniform vec3 uHorizon;
 			uniform vec3 uGround;
 			uniform vec3 uSun;
 			uniform vec3 uSunDirection;
+			uniform vec3 uHaze;
+			uniform float uHazeAmount;
 			varying vec3 vDirection;
 			void main() {
 				vec3 direction = normalize(vDirection);
 				float height = direction.y;
 				vec3 colour = height > 0.0
-					? mix(uHorizon, uZenith, pow(smoothstep(0.0, 0.65, height), 0.75))
+					? mix(
+						mix(uHorizon, uPale, smoothstep(0.0, 0.2, height)),
+						uZenith,
+						smoothstep(0.12, 0.75, height)
+					)
 					: mix(uHorizon, uGround, smoothstep(0.0, 0.06, -height));
 				float facing = max(dot(direction, uSunDirection), 0.0);
 				colour += uSun * (pow(facing, 900.0) * 6.0 + pow(facing, 12.0) * 0.35);
 				gl_FragColor = vec4(colour, 1.0);
 				#include <tonemapping_fragment>
 				#include <colorspace_fragment>
+				// A band of haze over the horizon, the same colour the fog gives the far ground and sea.
+				float haze = 1.0 - smoothstep(-0.01, 0.16, height);
+				gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, haze * uHazeAmount);
 			}
 		`,
 	});
@@ -259,8 +288,9 @@ export function skyMaterial(sunDirection: Vector3, withGround: boolean) {
  */
 export function seaMaterial(sunDirection: Vector3, time: { value: number }) {
 	return new ShaderMaterial({
-		fog: false,
+		fog: true,
 		uniforms: {
+			...UniformsLib.fog,
 			uTime: time,
 			uShore: { value: SHORE },
 			uSunDirection: { value: sunDirection },
@@ -271,13 +301,17 @@ export function seaMaterial(sunDirection: Vector3, time: { value: number }) {
 			uSand: { value: new Color(PALETTE.sand) },
 			uHorizon: { value: new Color(PALETTE.skyHorizon) },
 			uZenith: { value: new Color(PALETTE.skyZenith) },
+			uPale: { value: new Color(PALETTE.skyPale) },
 		},
 		vertexShader: /* glsl */ `
+			#include <fog_pars_vertex>
 			varying vec3 vWorld;
 			void main() {
 				vec4 world = modelMatrix * vec4(position, 1.0);
 				vWorld = world.xyz;
-				gl_Position = projectionMatrix * viewMatrix * world;
+				vec4 mvPosition = viewMatrix * world;
+				gl_Position = projectionMatrix * mvPosition;
+				#include <fog_vertex>
 			}
 		`,
 		fragmentShader: /* glsl */ `
@@ -291,7 +325,9 @@ export function seaMaterial(sunDirection: Vector3, time: { value: number }) {
 			uniform vec3 uSand;
 			uniform vec3 uHorizon;
 			uniform vec3 uZenith;
+			uniform vec3 uPale;
 			varying vec3 vWorld;
+			#include <fog_pars_fragment>
 
 			float waves(vec2 p) {
 				float t = uTime;
@@ -321,7 +357,11 @@ export function seaMaterial(sunDirection: Vector3, time: { value: number }) {
 
 				float fresnel = pow(1.0 - max(dot(normal, view), 0.0), 3.0);
 				vec3 reflected = reflect(-view, normal);
-				vec3 sky = mix(uHorizon, uZenith, clamp(reflected.y * 1.6, 0.0, 1.0));
+				vec3 sky = mix(
+					mix(uHorizon, uPale, clamp(reflected.y * 5.0, 0.0, 1.0)),
+					uZenith,
+					clamp(reflected.y * 1.6 - 0.2, 0.0, 1.0)
+				);
 				vec3 colour = mix(water, sky, clamp(fresnel * 0.9 + 0.22, 0.0, 1.0));
 
 				float glitter = pow(max(dot(normal, normalize(uSunDirection + view)), 0.0), 260.0);
@@ -333,10 +373,10 @@ export function seaMaterial(sunDirection: Vector3, time: { value: number }) {
 				foam += smoothstep(0.9, 1.0, breaking) * (1.0 - smoothstep(6.0, 34.0, offshore)) * 0.75;
 				colour = mix(colour, uFoam, clamp(foam, 0.0, 1.0) * 0.9);
 
-				colour = mix(colour, uHorizon, smoothstep(320.0, 1100.0, far));
 				gl_FragColor = vec4(colour, 1.0);
 				#include <tonemapping_fragment>
 				#include <colorspace_fragment>
+				#include <fog_fragment>
 			}
 		`,
 	});

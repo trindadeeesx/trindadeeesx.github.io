@@ -111,8 +111,9 @@ export function buildSurroundings(sunDirection: Vector3, seaTime: { value: numbe
 		turn: number;
 		tiled: boolean;
 	}[] = [];
-	for (let z = 12; z > -460; z -= 17) {
-		for (let x = -560; x < 560; x += 17) {
+	// Far enough in every direction that the fog swallows the edge of town.
+	for (let z = 12; z > -760; z -= 17) {
+		for (let x = -820; x < 820; x += 17) {
 			const hx = x + (random() - 0.5) * 6;
 			const hz = z + (random() - 0.5) * 5;
 			if (random() < 0.12) continue;

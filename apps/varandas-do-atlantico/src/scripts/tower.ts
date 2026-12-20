@@ -38,15 +38,18 @@ async function start(root: HTMLElement, frame: HTMLElement, surface: HTMLCanvasE
 		reduceMotion,
 	});
 
-	const show = () => {
+	const show = (byVisitor = true) => {
 		const id = selectedPlan(root);
-		tower.select(id);
+		tower.select(id, byVisitor);
 		if (caption) caption.textContent = plans.find((plan) => plan.id === id)?.caption ?? '';
 	};
-	show();
+	show(false);
 	const tabs = root.querySelector('[role="tablist"]');
 	if (tabs)
-		new MutationObserver(show).observe(tabs, { subtree: true, attributeFilter: ['aria-selected'] });
+		new MutationObserver(() => show()).observe(tabs, {
+			subtree: true,
+			attributeFilter: ['aria-selected'],
+		});
 }
 
 /**
