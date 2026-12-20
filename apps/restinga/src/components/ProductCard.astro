@@ -6,9 +6,13 @@ import { productUrl } from '../lib/urls';
 
 interface Props {
 	product: CollectionEntry<'products'>;
+	/** h2 right under a page's h1 (category grid), h3 inside a titled section. */
+	headingLevel?: 2 | 3;
 }
 
-const { id, data } = Astro.props.product;
+const { product, headingLevel = 3 } = Astro.props;
+const { id, data } = product;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const href = productUrl(id);
 ---
 
@@ -16,9 +20,9 @@ const href = productUrl(id);
 	<a class="cover" href={href}>
 		<Image src={data.image} alt={data.name} />
 	</a>
-	<h3>
+	<Heading class="name">
 		<a href={href}>{data.name}</a>
-	</h3>
+	</Heading>
 	<div class="product-line">
 		<span class="price">{brl(data.price)}</span>
 		<button data-add-to-bag>Adicionar</button>
@@ -43,17 +47,17 @@ const href = productUrl(id);
 		transform: scale(1.03);
 	}
 
-	h3 {
+	.name {
 		font-size: 15.5px;
 		font-weight: 500;
 		margin-top: 12px;
 	}
 
-	h3 a {
+	.name a {
 		text-decoration: none;
 	}
 
-	h3 a:hover {
+	.name a:hover {
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}

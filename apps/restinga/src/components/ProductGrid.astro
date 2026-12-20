@@ -17,7 +17,7 @@ const isCatalog = layout === 'catalog';
 	aria-live={isCatalog ? 'polite' : undefined}
 >
 	{products.map((product) => (
-		<ProductCard product={product} />
+		<ProductCard product={product} headingLevel={isCatalog ? 2 : 3} />
 	))}
 </div>
 
