@@ -13,7 +13,7 @@
 	},
 	{
 		"id": "cantina-mare-alta",
-		"order": 2,
+		"order": 3,
 		"name": "Cantina Maré Alta",
 		"url": "https://trindadeeesx.github.io/cantina-mare-alta/",
 		"client": false,
@@ -25,7 +25,7 @@
 	},
 	{
 		"id": "varandas-do-atlantico",
-		"order": 3,
+		"order": 4,
 		"name": "Varandas do Atlântico",
 		"url": "https://trindadeeesx.github.io/varandas-do-atlantico/",
 		"client": false,
@@ -37,7 +37,7 @@
 	},
 	{
 		"id": "quiosque-maresia",
-		"order": 4,
+		"order": 5,
 		"name": "Quiosque Maresia",
 		"url": "https://trindadeeesx.github.io/quiosque-maresia/",
 		"client": false,
@@ -49,7 +49,7 @@
 	},
 	{
 		"id": "lume-odontologia",
-		"order": 5,
+		"order": 6,
 		"name": "Lume Odontologia",
 		"url": "https://trindadeeesx.github.io/lume-odontologia/",
 		"client": false,
@@ -61,7 +61,7 @@
 	},
 	{
 		"id": "restinga",
-		"order": 6,
+		"order": 7,
 		"name": "Restinga",
 		"url": "https://trindadeeesx.github.io/restinga/",
 		"client": false,
@@ -73,7 +73,7 @@
 	},
 	{
 		"id": "grao-de-areia",
-		"order": 7,
+		"order": 8,
 		"name": "Grão de Areia",
 		"url": "https://trindadeeesx.github.io/grao-de-areia/",
 		"client": false,
@@ -85,7 +85,7 @@
 	},
 	{
 		"id": "atalaia-software",
-		"order": 8,
+		"order": 9,
 		"name": "Atalaia Software",
 		"url": "https://trindadeeesx.github.io/atalaia-software/",
 		"client": false,
@@ -97,7 +97,7 @@
 	},
 	{
 		"id": "codigo-caicara",
-		"order": 9,
+		"order": 10,
 		"name": "Código Caiçara",
 		"url": "https://trindadeeesx.github.io/codigo-caicara/",
 		"client": false,
@@ -106,5 +106,17 @@
 		"description": "Landing page de captação de alunos com formulário no topo e trilha do curso.",
 		"image": "../assets/images/codigo-caicara.jpg",
 		"alt": "Página inicial do site da Código Caiçara"
+	},
+	{
+		"id": "ancora-seguros",
+		"order": 11,
+		"name": "Âncora Seguros",
+		"url": "https://trindadeeesx.github.io/ancora-seguros/",
+		"client": false,
+		"type": "Corretora de seguros",
+		"note": "Demonstração",
+		"description": "Corretora com calculadora de cobertura e páginas de seguro de vida, previdência e residencial.",
+		"image": "../assets/images/ancora-seguros.jpg",
+		"alt": "Página inicial do site da Âncora Seguros"
 	}
 ]
