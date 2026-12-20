@@ -1,0 +1,91 @@
+---
+import { ui, type Lang } from '../../i18n/ui';
+import DemoButton from './DemoButton.astro';
+import DemoFrame from './DemoFrame.astro';
+import DemoLog from './DemoLog.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = ui[Astro.props.lang].booking;
+---
+
+<DemoFrame labelledby="booking-caption">
+	<div class="booking" data-booking-demo data-strings={JSON.stringify(t)}>
+		<p class="title">{t.title}</p>
+		<div class="slots" role="group" aria-label={t.group} data-slots></div>
+		<div class="controls">
+			<DemoButton data-race>{t.race}</DemoButton>
+			<DemoButton variant="ghost" data-reset>
+				{t.reset}
+			</DemoButton>
+		</div>
+		<DemoLog id="booking-log" waiting={t.waiting} />
+	</div>
+	<figcaption id="booking-caption">{t.caption}</figcaption>
+</DemoFrame>
+
+<script>
+	import '../../scripts/booking-demo';
+</script>
+
+<style>
+	.title,
+	figcaption {
+		font: 13px var(--font-mono);
+		color: var(--color-muted);
+	}
+
+	.title {
+		margin-bottom: 12px;
+	}
+
+	figcaption {
+		margin-top: 14px;
+	}
+
+	.slots {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 8px;
+	}
+
+	.slots :global(button) {
+		font: 14px var(--font-mono);
+		background: #fff;
+		color: var(--color-ink);
+		border: 1.5px solid var(--color-ink);
+		border-radius: 3px;
+		padding: 8px 4px;
+		cursor: pointer;
+		transition: background 0.2s;
+	}
+
+	.slots :global(button:hover) {
+		border-color: var(--color-blue);
+	}
+
+	.slots :global(button[aria-pressed='true']) {
+		background: var(--color-ink);
+		color: #fff;
+	}
+
+	.slots :global(button.flash) {
+		background: var(--color-red);
+		color: #fff;
+	}
+
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 18px;
+	}
+
+	@media (width <= 860px) {
+		.slots {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

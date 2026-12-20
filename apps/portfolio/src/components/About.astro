@@ -1,0 +1,70 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = ui[Astro.props.lang].about;
+---
+
+<section class="about wrap" aria-label={t.pathTitle}>
+	<div class="analogy">
+		<h2>{t.analogyTitle}</h2>
+		<p>{t.analogy}</p>
+	</div>
+	<div class="path">
+		<h2>{t.pathTitle}</h2>
+		{t.path.map((paragraph) => (
+			<p>{paragraph}</p>
+		))}
+	</div>
+</section>
+
+<style>
+	.about {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr;
+		gap: clamp(28px, 5vw, 72px);
+		padding-top: 56px;
+		padding-bottom: 72px;
+		border-top: 2px solid var(--color-ink);
+	}
+
+	h2 {
+		font-size: 22px;
+		letter-spacing: -0.02em;
+		margin-bottom: 12px;
+	}
+
+	.analogy {
+		background: var(--color-card);
+		border: 2px solid var(--color-ink);
+		border-radius: 4px;
+		box-shadow: 6px 6px 0 var(--color-ink);
+		padding: 24px;
+		align-self: start;
+	}
+
+	.analogy p {
+		font-size: 19px;
+	}
+
+	.path p + p {
+		margin-top: 14px;
+	}
+
+	.path p:last-child {
+		font-weight: 700;
+	}
+
+	@media (width <= 860px) {
+		.about {
+			grid-template-columns: 1fr;
+		}
+
+		.analogy {
+			box-shadow: 4px 4px 0 var(--color-ink);
+		}
+	}
+</style>

@@ -1,0 +1,102 @@
+[
+	{
+		"id": "order-pipeline",
+		"order": 1,
+		"pinned": true,
+		"name": "Order Pipeline",
+		"repo": "order-pipeline",
+		"demo": "pipeline",
+		"pt": {
+			"title": "Order Pipeline: onde eu apanhei do RabbitMQ",
+			"summary": "Pedido e pagamento em dois serviços que só conversam por mensagem.",
+			"origin": "Fiz pra aprender mensageria. Nunca tinha usado RabbitMQ e demorei pra entender como ele funciona. Foi o projeto que mais me travou.",
+			"what": "Dois serviços, um de pedidos e um de pagamentos, ligados pelo RabbitMQ. Se o gateway de pagamento não responde, a mensagem tenta de novo depois de 1s, 5s e 25s. Se continuar falhando, vai pra uma fila separada, e dá pra reenviar pela API quando o gateway voltar.",
+			"hard": "Idempotência. A mesma mensagem pode chegar duas vezes, e o cliente não pode pagar duas vezes por isso. Também tive que garantir que o pedido e o evento fossem gravados juntos, senão um pedido salvo podia nunca virar mensagem.",
+			"proof": "Os testes sobem RabbitMQ e PostgreSQL de verdade no CI. Um script roda tudo no Docker Compose, testa cada cenário e confere o caminho da requisição no Jaeger."
+		},
+		"en": {
+			"title": "Order Pipeline: where RabbitMQ beat me up",
+			"summary": "Orders and payments in two services that only talk through messages.",
+			"origin": "I built it to learn messaging. I had never used RabbitMQ and it took me a while to understand how it works. This is the project that slowed me down the most.",
+			"what": "Two services, one for orders and one for payments, linked by RabbitMQ. If the payment gateway doesn't answer, the message is retried after 1s, 5s and 25s. If it keeps failing, it goes to a separate queue, and it can be replayed through the API once the gateway is back.",
+			"hard": "Idempotency. The same message can arrive twice, and the customer can't pay twice because of it. I also had to make sure the order and its event were saved together, or a saved order might never become a message.",
+			"proof": "The tests start a real RabbitMQ and PostgreSQL in CI. A script runs everything on Docker Compose, tries each scenario and checks the request's path in Jaeger."
+		},
+		"stack": ["Java 21", "Spring Boot 4", "RabbitMQ", "PostgreSQL", "OpenTelemetry"]
+	},
+	{
+		"id": "booking-api",
+		"order": 2,
+		"pinned": true,
+		"name": "Booking API",
+		"repo": "booking-api",
+		"demo": "booking",
+		"pt": {
+			"title": "Booking API: começou num curso do YouTube",
+			"summary": "Agendamento de horários, sem duas pessoas no mesmo horário.",
+			"origin": "Era o projeto de um curso de Spring no YouTube, bem simples, feito só pra aprender. Fui colocando mais coisa e não parei mais.",
+			"what": "API de agendamento: serviços com duração, horários livres, cliente e funcionário com permissões diferentes.",
+			"hard": "Duas pessoas tentando o mesmo horário no mesmo instante. Conferir se está livre e depois gravar deixa uma brecha em que as duas passam. Resolvi deixando o PostgreSQL decidir, com uma regra no banco que não deixa dois horários se sobreporem. Quem chega depois recebe 409.",
+			"proof": "Tem um teste com 20 clientes disputando o mesmo horário ao mesmo tempo. Sai uma reserva só."
+		},
+		"en": {
+			"title": "Booking API: it started as a YouTube course",
+			"summary": "Appointment booking, with no two people in the same slot.",
+			"origin": "It was the project from a Spring course on YouTube, very simple, done just to learn. I kept adding things and never stopped.",
+			"what": "A booking API: services with a duration, free slots, and customers and staff with different permissions.",
+			"hard": "Two people trying the same slot at the same instant. Checking that it's free and then saving leaves a gap where both get through. I let PostgreSQL decide, with a database rule that won't let two bookings overlap. Whoever comes second gets a 409.",
+			"proof": "One test has 20 customers racing for the same slot at once. Exactly one booking comes out."
+		},
+		"stack": ["Java 21", "Spring Boot 4", "Spring Security", "PostgreSQL"]
+	},
+	{
+		"id": "digital-wallet-api",
+		"order": 3,
+		"pinned": false,
+		"name": "Digital Wallet",
+		"repo": "digital-wallet-api",
+		"demo": "ledger",
+		"pt": {
+			"title": "Digital Wallet: um desafio técnico de fintech",
+			"summary": "Carteira digital com transferências que não saem duas vezes.",
+			"origin": "É o desafio que uma empresa do ramo financeiro passa pros candidatos. Não fiz a entrevista, mas peguei o enunciado e resolvi.",
+			"what": "Carteira com transferência entre contas, guardada num razão de partidas dobradas: todo débito tem um crédito do outro lado.",
+			"hard": "Apertar \"transferir\" duas vezes, ou o app repetir a requisição porque a internet caiu, não pode tirar o dinheiro duas vezes. Cada transferência leva uma chave de idempotência, e repetir a chave devolve a mesma transferência.",
+			"proof": "Testes de concorrência contra PostgreSQL de verdade. A soma do razão sempre fecha em zero."
+		},
+		"en": {
+			"title": "Digital Wallet: a fintech take-home challenge",
+			"summary": "A digital wallet where a transfer never leaves twice.",
+			"origin": "It's the challenge a company in the finance sector gives its candidates. I didn't do the interview, but I got the brief and solved it.",
+			"what": "A wallet with transfers between accounts, kept in a double-entry ledger: every debit has a credit on the other side.",
+			"hard": "Hitting \"transfer\" twice, or the app retrying because the connection dropped, can't take the money twice. Every transfer carries an idempotency key, and repeating the key returns the same transfer.",
+			"proof": "Concurrency tests against a real PostgreSQL. The ledger always sums to zero."
+		},
+		"stack": ["Java 21", "Spring Boot 4", "PostgreSQL", "Testcontainers"]
+	},
+	{
+		"id": "stocksentry",
+		"order": 4,
+		"pinned": false,
+		"name": "StockSentry",
+		"repo": "stocksentry",
+		"demo": "stock",
+		"pt": {
+			"title": "StockSentry: o estoque da loja onde eu trabalhava",
+			"summary": "Controle de estoque com alerta de estoque baixo em tempo real.",
+			"origin": "A loja onde eu trabalhava tinha o estoque bagunçado: entrada, saída, transferência pro galpão e pras outras unidades. Fiz pensando em vender pra eles. Não rolou, então virou portfólio. É o mais antigo e o maior dos quatro.",
+			"what": "Controle de estoque com movimentações de entrada e saída, e alerta de estoque baixo por e-mail, Web Push e na tela, em tempo real.",
+			"hard": "Dois caixas vendendo a última unidade ao mesmo tempo. Os dois leem \"1 em estoque\" e os dois descontam. Travei a linha do produto durante a venda, e o segundo recebe \"Insufficient stock\".",
+			"proof": "Testes com entradas e saídas simultâneas contra PostgreSQL de verdade: nada vendido a mais, nada perdido."
+		},
+		"en": {
+			"title": "StockSentry: inventory for the store I worked at",
+			"summary": "Inventory control with real-time low-stock alerts.",
+			"origin": "The store I worked at had messy inventory: stock coming in, going out, moving to the warehouse and to other branches. I built it hoping to sell it to them. That didn't happen, so it became a portfolio piece. It's the oldest and biggest of the four.",
+			"what": "Inventory control with stock movements in and out, and low-stock alerts by e-mail, Web Push and on screen, in real time.",
+			"hard": "Two cashiers selling the last unit at the same time. Both read \"1 in stock\" and both subtract. I lock the product's row during the sale, and the second one gets \"Insufficient stock\".",
+			"proof": "Tests with simultaneous sales and restocks against a real PostgreSQL: nothing oversold, nothing lost."
+		},
+		"stack": ["Java 21", "Spring Boot 4", "PostgreSQL", "Redis", "SSE"]
+	}
+]

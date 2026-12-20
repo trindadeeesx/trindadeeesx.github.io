@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CaseStudy from '../components/CaseStudy.astro';
+import PageLayout from '../components/PageLayout.astro';
+import { pageUrl, ui, type Lang } from '../i18n/ui';
+import { getOrdered } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+	entry: CollectionEntry<'cases'>;
+}
+
+const { lang, entry } = Astro.props;
+const t = ui[lang];
+const cases = await getOrdered('cases');
+const next = cases[(cases.findIndex(({ id }) => id === entry.id) + 1) % cases.length];
+---
+
+<PageLayout
+	lang={lang}
+	path={`backend/${entry.id}/`}
+	title={`${entry.data.name} · Trindade`}
+	description={entry.data[lang].summary}
+>
+	<p class="back wrap">
+		<a href={pageUrl(lang, 'backend/')}>← {t.backend.back}</a>
+	</p>
+	<CaseStudy lang={lang} entry={entry} level={1} />
+	{next && (
+		<p class="next wrap">
+			{t.backend.next}: <a href={pageUrl(lang, `backend/${next.id}/`)}>{next.data.name}</a>
+		</p>
+	)}
+</PageLayout>
+
+<style>
+	.back {
+		padding-top: 32px;
+		font-size: 15px;
+	}
+
+	.next {
+		padding-bottom: 72px;
+		font-weight: 700;
+	}
+</style>

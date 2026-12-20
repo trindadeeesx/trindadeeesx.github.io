@@ -1,0 +1,103 @@
+---
+/** Website screenshots linking to each site on the same domain. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	sites: CollectionEntry<'projects'>[];
+}
+
+const { lang, sites } = Astro.props;
+const t = ui[lang].front;
+---
+
+<ul class="sites wrap">
+	{sites.map(({ data }) => (
+		<li>
+			<a href={data.url}>
+				{data.image && (
+					<Image
+						src={data.image}
+						alt={lang === 'en' ? data.altEn : data.alt}
+						widths={[360, 560]}
+						sizes="(width <= 600px) 100vw, (width <= 1000px) 50vw, 360px"
+					/>
+				)}
+				<span class="name">{data.name}</span>
+				<span class="type">
+					{data.client ? <span class="client">{t.client}</span> : `${t.demo} · `}
+					{lang === 'en' ? data.typeEn : data.type}
+				</span>
+			</a>
+		</li>
+	))}
+</ul>
+
+<style>
+	.sites {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 28px 24px;
+		margin-top: 36px;
+	}
+
+	a {
+		display: block;
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+
+	img {
+		aspect-ratio: 8 / 5;
+		object-fit: cover;
+		object-position: top;
+		border: 2px solid var(--color-ink);
+		border-radius: 4px;
+		transition:
+			transform 0.2s,
+			box-shadow 0.2s;
+	}
+
+	a:hover img {
+		transform: translate(-3px, -3px);
+		box-shadow: 6px 6px 0 var(--color-ink);
+	}
+
+	.name {
+		display: block;
+		font-weight: 700;
+		font-size: 19px;
+		margin-top: 12px;
+	}
+
+	a:hover .name {
+		color: var(--color-blue);
+	}
+
+	.type {
+		display: block;
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	.client {
+		color: var(--color-blue);
+		font-weight: 600;
+		margin-right: 8px;
+	}
+
+	@media (width <= 1000px) {
+		.sites {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (width <= 600px) {
+		.sites {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

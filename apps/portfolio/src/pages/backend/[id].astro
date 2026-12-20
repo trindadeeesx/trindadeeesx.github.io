@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import CaseView from '../../views/CaseView.astro';
+
+export const getStaticPaths = (async () =>
+	(await getCollection('cases')).map((entry) => ({
+		params: { id: entry.id },
+		props: { entry },
+	}))) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<CaseView lang="pt" entry={entry} />

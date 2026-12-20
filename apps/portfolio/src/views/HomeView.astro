@@ -1,0 +1,52 @@
+---
+/** Home page: who I am, two pinned projects from each side, contact. */
+import About from '../components/About.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import Hero from '../components/Hero.astro';
+import PageLayout from '../components/PageLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import SiteGrid from '../components/SiteGrid.astro';
+import { pageUrl, ui, type Lang } from '../i18n/ui';
+import { getOrdered } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const cases = (await getOrdered('cases')).filter(({ data }) => data.pinned);
+const sites = (await getOrdered('projects')).filter(({ data }) => data.published && data.pinned);
+---
+
+<PageLayout lang={lang} path="" title={t.meta.title} description={t.meta.description}>
+	<Hero lang={lang} />
+	<About lang={lang} />
+	<section class="block" aria-labelledby="backend-title">
+		<SectionHead
+			id="backend-title"
+			title={t.backend.title}
+			lead={t.backend.lead}
+			link={{ href: pageUrl(lang, 'backend/'), label: t.backend.all }}
+		/>
+		{cases.map((entry) => (
+			<CaseStudy lang={lang} entry={entry} linkToPage />
+		))}
+	</section>
+	<section class="block" aria-labelledby="frontend-title">
+		<SectionHead
+			id="frontend-title"
+			title={t.front.title}
+			lead={t.front.lead}
+			link={{ href: pageUrl(lang, 'frontend/'), label: t.front.all }}
+		/>
+		<SiteGrid lang={lang} sites={sites} />
+	</section>
+</PageLayout>
+
+<style>
+	.block {
+		border-top: 2px solid var(--color-ink);
+		padding-bottom: 72px;
+	}
+</style>

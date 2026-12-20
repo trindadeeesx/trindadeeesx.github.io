@@ -1,18 +1,22 @@
-/* Portfólio do Trindade: os trabalhos são o destaque. Uma família tipográfica, branco, tinta e o
-   laranja do pôr do sol na praia. O que marca é a lista de projetos como um índice grande, com a
-   foto de cada um. */
+/* Portfólio do Trindade, voltado a vagas de back-end. Papel quente, tinta preta e um azul
+   elétrico. O que marca são os estudos de caso: cada projeto conta o problema, a decisão e a
+   prova, ao lado de um diagrama que dá pra mexer, com bordas grossas e sombra chapada. */
 
 :root {
-	--color-ink: #16161b;
-	--color-muted: #6b6b75;
-	--color-line: #e4e3e8;
-	--color-sun: #e2582b;
+	--color-paper: #f3efe6;
+	--color-card: #fffdf8;
+	--color-ink: #121212;
+	--color-muted: #5c5a55;
+	--color-line: #d9d3c6;
+	--color-blue: #2448e8;
+	--color-green: #12744a;
+	--color-red: #b3261e;
+	--color-terminal: #121212;
+	--color-terminal-text: #e7e3da;
 
-	/* Same orange, dark enough for small text on white (4.5:1). */
-	--color-sun-text: #c4461b;
-
-	/* Family and fallbacks are set in astro.config.ts (fonts). */
-	--font-main: var(--font-schibsted);
-	--wrap-width: 1240px;
-	--space-gutter: clamp(18px, 4vw, 44px);
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-main: var(--font-grotesk);
+	--font-mono: var(--font-plex-mono);
+	--wrap-width: 1180px;
+	--space-gutter: clamp(18px, 4vw, 40px);
 }

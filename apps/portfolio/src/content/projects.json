@@ -5,11 +5,14 @@
 		"name": "PH Barbearia",
 		"url": "/ph-barbearia/",
 		"client": true,
+		"pinned": false,
 		"type": "Barbearia",
+		"typeEn": "Barbershop",
 		"note": "2026",
 		"description": "Site com planos mensais, serviços e horários, e WhatsApp com a mensagem pronta. Agendamento online em desenvolvimento.",
 		"image": "../assets/images/ph-barbearia.jpg",
 		"alt": "Página inicial do site da PH Barbearia",
+		"altEn": "Home page of the PH Barbearia website",
 		"published": false
 	},
 	{
@@ -18,11 +21,14 @@
 		"name": "Guilherme Emanuel",
 		"url": "/gui-fotografia/",
 		"client": true,
+		"pinned": false,
 		"type": "Fotógrafo",
+		"typeEn": "Photographer",
 		"note": "2026",
 		"description": "Portfólio de fotografia de rua, eventos e casamentos, com galeria e visualização ampliada.",
 		"image": "../assets/images/gui-fotografia.jpg",
 		"alt": "Página inicial do site do fotógrafo Guilherme Emanuel",
+		"altEn": "Home page of photographer Guilherme Emanuel's website",
 		"published": false
 	},
 	{
@@ -31,11 +37,14 @@
 		"name": "Cantina Maré Alta",
 		"url": "/cantina-mare-alta/",
 		"client": false,
+		"pinned": false,
 		"type": "Restaurante",
+		"typeEn": "Restaurant",
 		"note": "Demonstração",
 		"description": "Cantina italiana com cardápio em abas sobre a toalha xadrez, reservas e delivery.",
 		"image": "../assets/images/cantina-mare-alta.jpg",
-		"alt": "Página inicial do site da Cantina Maré Alta"
+		"alt": "Página inicial do site da Cantina Maré Alta",
+		"altEn": "Home page of the Cantina Maré Alta website"
 	},
 	{
 		"id": "varandas-do-atlantico",
@@ -43,11 +52,14 @@
 		"name": "Varandas do Atlântico",
 		"url": "/varandas-do-atlantico/",
 		"client": false,
+		"pinned": true,
 		"type": "Lançamento imobiliário",
+		"typeEn": "Real estate launch",
 		"note": "Demonstração",
 		"description": "Página de lançamento com ficha técnica, seletor de plantas e captação de interessados.",
 		"image": "../assets/images/varandas-do-atlantico.jpg",
-		"alt": "Página inicial do site Varandas do Atlântico"
+		"alt": "Página inicial do site Varandas do Atlântico",
+		"altEn": "Home page of the Varandas do Atlântico website"
 	},
 	{
 		"id": "quiosque-maresia",
@@ -55,11 +67,14 @@
 		"name": "Quiosque Maresia",
 		"url": "/quiosque-maresia/",
 		"client": false,
+		"pinned": false,
 		"type": "Quiosque de praia",
+		"typeEn": "Beach kiosk",
 		"note": "Demonstração",
 		"description": "Cardápio em forma de placa, reserva de guarda-sol e horários da temporada.",
 		"image": "../assets/images/quiosque-maresia.jpg",
-		"alt": "Página inicial do site do Quiosque Maresia"
+		"alt": "Página inicial do site do Quiosque Maresia",
+		"altEn": "Home page of the Quiosque Maresia website"
 	},
 	{
 		"id": "lume-odontologia",
@@ -67,11 +82,14 @@
 		"name": "Lume Odontologia",
 		"url": "/lume-odontologia/",
 		"client": false,
+		"pinned": false,
 		"type": "Clínica",
+		"typeEn": "Dental clinic",
 		"note": "Demonstração",
 		"description": "Tratamentos, roteiro da primeira consulta e agendamento pelo WhatsApp.",
 		"image": "../assets/images/lume-odontologia.jpg",
-		"alt": "Página inicial do site da Lume Odontologia"
+		"alt": "Página inicial do site da Lume Odontologia",
+		"altEn": "Home page of the Lume Odontologia website"
 	},
 	{
 		"id": "restinga",
@@ -79,11 +97,14 @@
 		"name": "Restinga",
 		"url": "/restinga/",
 		"client": false,
+		"pinned": true,
 		"type": "Loja de roupas",
+		"typeEn": "Clothing store",
 		"note": "Demonstração",
 		"description": "Vitrine de moda com categorias, coleção e sacola de compras.",
 		"image": "../assets/images/restinga.jpg",
-		"alt": "Página inicial da loja Restinga"
+		"alt": "Página inicial da loja Restinga",
+		"altEn": "Home page of the Restinga store"
 	},
 	{
 		"id": "grao-de-areia",
@@ -91,11 +112,14 @@
 		"name": "Grão de Areia",
 		"url": "/grao-de-areia/",
 		"client": false,
+		"pinned": false,
 		"type": "Café e cowork",
+		"typeEn": "Café and coworking",
 		"note": "Demonstração",
 		"description": "Cardápio por método de preparo e planos de cowork com café incluso.",
 		"image": "../assets/images/grao-de-areia.jpg",
-		"alt": "Página inicial do site do Grão de Areia"
+		"alt": "Página inicial do site do Grão de Areia",
+		"altEn": "Home page of the Grão de Areia website"
 	},
 	{
 		"id": "atalaia-software",
@@ -103,11 +127,14 @@
 		"name": "Atalaia Software",
 		"url": "/atalaia-software/",
 		"client": false,
+		"pinned": false,
 		"type": "Empresa de tecnologia",
+		"typeEn": "Software company",
 		"note": "Demonstração",
 		"description": "Site institucional com serviços, processo de trabalho e formulário de contato.",
 		"image": "../assets/images/atalaia-software.jpg",
-		"alt": "Página inicial do site da Atalaia Software"
+		"alt": "Página inicial do site da Atalaia Software",
+		"altEn": "Home page of the Atalaia Software website"
 	},
 	{
 		"id": "codigo-caicara",
@@ -115,11 +142,14 @@
 		"name": "Código Caiçara",
 		"url": "/codigo-caicara/",
 		"client": false,
+		"pinned": false,
 		"type": "Escola de programação",
+		"typeEn": "Coding school",
 		"note": "Demonstração",
 		"description": "Landing page de captação de alunos com formulário no topo e trilha do curso.",
 		"image": "../assets/images/codigo-caicara.jpg",
-		"alt": "Página inicial do site da Código Caiçara"
+		"alt": "Página inicial do site da Código Caiçara",
+		"altEn": "Home page of the Código Caiçara website"
 	},
 	{
 		"id": "ancora-seguros",
@@ -127,10 +157,13 @@
 		"name": "Âncora Seguros",
 		"url": "/ancora-seguros/",
 		"client": false,
+		"pinned": false,
 		"type": "Corretora de seguros",
+		"typeEn": "Insurance broker",
 		"note": "Demonstração",
 		"description": "Corretora com calculadora de cobertura e páginas de seguro de vida, previdência e residencial.",
 		"image": "../assets/images/ancora-seguros.jpg",
-		"alt": "Página inicial do site da Âncora Seguros"
+		"alt": "Página inicial do site da Âncora Seguros",
+		"altEn": "Home page of the Âncora Seguros website"
 	}
 ]

@@ -1,0 +1,40 @@
+---
+/** Terminal-like log the diagram scripts write to. Announced to screen readers as it fills. */
+interface Props {
+	id: string;
+	/** Shown while the log is empty. */
+	waiting: string;
+}
+
+const { id, waiting } = Astro.props;
+---
+
+<ol class="log" id={id} aria-live="polite" data-waiting={waiting}></ol>
+
+<style>
+	.log {
+		list-style: none;
+		font: 12.5px/1.7 var(--font-mono);
+		background: var(--color-terminal);
+		color: var(--color-terminal-text);
+		border-radius: 3px;
+		padding: 12px 14px;
+		margin-top: 14px;
+		min-height: 120px;
+		max-height: 200px;
+		overflow-y: auto;
+	}
+
+	.log:empty::before {
+		content: attr(data-waiting);
+		color: #a8a397;
+	}
+
+	.log :global(.ok) {
+		color: #7fe0a8;
+	}
+
+	.log :global(.err) {
+		color: #ff9b8f;
+	}
+</style>

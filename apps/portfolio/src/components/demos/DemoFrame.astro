@@ -1,0 +1,31 @@
+---
+/** The card every diagram sits in: thick border and a flat shadow. */
+interface Props {
+	labelledby?: string;
+}
+
+const { labelledby } = Astro.props;
+---
+
+<figure class="demo" aria-labelledby={labelledby}>
+	<slot />
+</figure>
+
+<style>
+	.demo {
+		background: var(--color-card);
+		border: 2px solid var(--color-ink);
+		border-radius: 4px;
+		padding: 22px;
+		box-shadow: 6px 6px 0 var(--color-ink);
+		align-self: start;
+		min-width: 0;
+	}
+
+	@media (width <= 860px) {
+		.demo {
+			box-shadow: 4px 4px 0 var(--color-ink);
+			padding: 18px;
+		}
+	}
+</style>

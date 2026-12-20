@@ -1,0 +1,123 @@
+---
+import { ui, type Lang } from '../../i18n/ui';
+import DemoButton from './DemoButton.astro';
+import DemoFrame from './DemoFrame.astro';
+import DemoLog from './DemoLog.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = ui[Astro.props.lang].pipeline;
+---
+
+<DemoFrame labelledby="pipeline-caption">
+	<div class="pipeline" data-pipeline-demo data-steps={JSON.stringify(t.steps)}>
+		<div class="nodes">
+			<div class="node" data-step="order">
+				order-service
+			</div>
+			<div class="arrow" aria-hidden="true">
+				→
+			</div>
+			<div class="node" data-step="queue">
+				RabbitMQ
+			</div>
+			<div class="arrow" aria-hidden="true">
+				→
+			</div>
+			<div class="node" data-step="payment">
+				payment-service
+			</div>
+			<div class="node retry" data-step="retry">
+				retry 1s · 5s · 25s
+			</div>
+			<div class="node dlq" data-step="dlq">
+				{t.nodes.dlq}
+			</div>
+		</div>
+		<div class="controls" role="group" aria-label={t.group}>
+			<DemoButton data-scenario="ok">{t.buttons.ok}</DemoButton>
+			<DemoButton data-scenario="flaky">{t.buttons.flaky}</DemoButton>
+			<DemoButton data-scenario="down">{t.buttons.down}</DemoButton>
+		</div>
+		<DemoLog id="pipeline-log" waiting={t.waiting} />
+	</div>
+	<figcaption id="pipeline-caption">{t.caption}</figcaption>
+</DemoFrame>
+
+<script>
+	import '../../scripts/pipeline-demo';
+</script>
+
+<style>
+	.nodes {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr auto 1fr;
+		gap: 10px;
+		align-items: center;
+	}
+
+	.node {
+		font: 13px var(--font-mono);
+		text-align: center;
+		border: 1.5px solid var(--color-ink);
+		padding: 12px 6px;
+		border-radius: 4px;
+		background: #fff;
+		transition:
+			background 0.25s,
+			color 0.25s;
+	}
+
+	.retry,
+	.dlq {
+		grid-column: 3 / 6;
+	}
+
+	.retry {
+		border-style: dashed;
+	}
+
+	.node:global(.on) {
+		background: var(--color-blue);
+		color: #fff;
+	}
+
+	.dlq:global(.on) {
+		background: var(--color-red);
+	}
+
+	.arrow {
+		font-family: var(--font-mono);
+		text-align: center;
+	}
+
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 18px;
+	}
+
+	figcaption {
+		font: 13px var(--font-mono);
+		color: var(--color-muted);
+		margin-top: 14px;
+	}
+
+	@media (width <= 860px) {
+		.nodes {
+			grid-template-columns: 1fr;
+		}
+
+		.arrow {
+			transform: rotate(90deg);
+		}
+
+		.retry,
+		.dlq {
+			grid-column: auto;
+		}
+	}
+</style>

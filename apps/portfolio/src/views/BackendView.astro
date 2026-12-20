@@ -1,0 +1,28 @@
+---
+import CaseList from '../components/CaseList.astro';
+import PageLayout from '../components/PageLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { getOrdered } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const cases = await getOrdered('cases');
+---
+
+<PageLayout lang={lang} path="backend/" title={t.meta.backend} description={t.backend.pageLead}>
+	<section class="page" aria-labelledby="page-title">
+		<SectionHead id="page-title" level={1} title={t.backend.pageTitle} lead={t.backend.pageLead} />
+		<CaseList lang={lang} entries={cases} />
+	</section>
+</PageLayout>
+
+<style>
+	.page {
+		padding-bottom: 80px;
+	}
+</style>

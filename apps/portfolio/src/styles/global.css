@@ -1,4 +1,4 @@
-/* Reset, base elements and the button. Section styles live in each component. */
+/* Reset and base elements. Section styles live in each component. */
 @import url('./tokens.css');
 
 *,
@@ -28,7 +28,7 @@ body {
 	font-size: 17px;
 	line-height: 1.6;
 	color: var(--color-ink);
-	background: #fff;
+	background: var(--color-paper);
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -39,12 +39,17 @@ img {
 }
 
 a {
-	color: inherit;
+	color: var(--color-blue);
+	text-underline-offset: 3px;
+}
+
+button {
+	font: inherit;
 }
 
 :focus-visible {
-	outline: 2px solid var(--color-sun);
-	outline-offset: 3px;
+	outline: 3px solid var(--color-blue);
+	outline-offset: 2px;
 }
 
 .wrap {
@@ -53,21 +58,16 @@ a {
 	padding: 0 var(--space-gutter);
 }
 
-.btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 52px;
-	padding: 0 26px;
-	border-radius: 999px;
-	background: var(--color-ink);
-	color: #fff;
-	font-weight: 700;
-	text-decoration: none;
-	white-space: nowrap;
-	transition: background 0.15s;
+.skip {
+	position: absolute;
+	left: -9999px;
 }
 
-.btn:hover {
-	background: var(--color-sun);
+.skip:focus {
+	left: 12px;
+	top: 12px;
+	z-index: 10;
+	background: var(--color-ink);
+	color: #fff;
+	padding: 6px 12px;
 }

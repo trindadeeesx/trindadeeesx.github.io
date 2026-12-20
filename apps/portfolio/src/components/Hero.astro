@@ -1,0 +1,42 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = ui[Astro.props.lang].hero;
+---
+
+<section class="hero wrap">
+	<h1>
+		{t.title} <span>{t.titleAfter}</span>
+	</h1>
+	<p class="lead">{t.lead}</p>
+</section>
+
+<style>
+	.hero {
+		padding-top: clamp(56px, 9vw, 120px);
+		padding-bottom: clamp(40px, 6vw, 80px);
+	}
+
+	h1 {
+		font-size: clamp(48px, 9.5vw, 132px);
+		line-height: 0.95;
+		letter-spacing: -0.045em;
+		font-weight: 700;
+	}
+
+	h1 span {
+		display: block;
+		color: var(--color-blue);
+	}
+
+	.lead {
+		max-width: 34em;
+		font-size: clamp(18px, 2vw, 22px);
+		color: var(--color-muted);
+		margin-top: 28px;
+	}
+</style>

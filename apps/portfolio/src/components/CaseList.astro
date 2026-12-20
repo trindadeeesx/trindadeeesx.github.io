@@ -1,0 +1,92 @@
+---
+/** Every back-end project as a short entry linking to its page. */
+import type { CollectionEntry } from 'astro:content';
+import { pageUrl, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	entries: CollectionEntry<'cases'>[];
+}
+
+const { lang, entries } = Astro.props;
+// Titles read "Name: hook"; the list shows the name big and the hook under it.
+const hook = (title: string) => title.split(': ')[1] ?? title;
+---
+
+<ul class="list wrap">
+	{entries.map(({ id, data }) => (
+		<li>
+			<a class="item" href={pageUrl(lang, `backend/${id}/`)}>
+				<span class="name">{data.name}</span>
+				<span class="title">{hook(data[lang].title)}</span>
+				<span class="summary">{data[lang].summary}</span>
+				<span class="stack">{data.stack.join(' · ')}</span>
+			</a>
+		</li>
+	))}
+</ul>
+
+<style>
+	.list {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 24px;
+		margin-top: 40px;
+	}
+
+	.item {
+		display: block;
+		height: 100%;
+		color: var(--color-ink);
+		text-decoration: none;
+		background: var(--color-card);
+		border: 2px solid var(--color-ink);
+		border-radius: 4px;
+		padding: 24px;
+		transition:
+			transform 0.2s,
+			box-shadow 0.2s;
+	}
+
+	.item:hover {
+		transform: translate(-3px, -3px);
+		box-shadow: 6px 6px 0 var(--color-ink);
+	}
+
+	.name {
+		display: block;
+		font-size: clamp(24px, 2.6vw, 32px);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+
+	.item:hover .name {
+		color: var(--color-blue);
+	}
+
+	.title {
+		display: block;
+		font-weight: 600;
+		margin-top: 4px;
+	}
+
+	.summary {
+		display: block;
+		color: var(--color-muted);
+		margin-top: 8px;
+	}
+
+	.stack {
+		display: block;
+		font: 13px var(--font-mono);
+		color: var(--color-muted);
+		margin-top: 16px;
+	}
+
+	@media (width <= 760px) {
+		.list {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

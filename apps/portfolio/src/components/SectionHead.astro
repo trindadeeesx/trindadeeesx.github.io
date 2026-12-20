@@ -1,0 +1,57 @@
+---
+/** Title, intro and an optional "see all" link that open a section or a page. */
+interface Props {
+	id: string;
+	title: string;
+	lead: string;
+	/** h1 on a page of its own, h2 inside the home page. */
+	level?: 1 | 2;
+	link?: { href: string; label: string };
+}
+
+const { id, title, lead, level = 2, link } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+---
+
+<div class="head wrap">
+	<Heading id={id} class:list={['title', `level-${level}`]}>
+		{title}
+	</Heading>
+	<p class="lead">{lead}</p>
+	{link && (
+		<a class="all" href={link.href}>
+			{link.label} →
+		</a>
+	)}
+</div>
+
+<style>
+	.head {
+		padding-top: 64px;
+	}
+
+	.title {
+		letter-spacing: -0.035em;
+		line-height: 1;
+	}
+
+	.level-1 {
+		font-size: clamp(44px, 7vw, 96px);
+	}
+
+	.level-2 {
+		font-size: clamp(36px, 5vw, 64px);
+	}
+
+	.lead {
+		max-width: 40em;
+		color: var(--color-muted);
+		margin-top: 14px;
+	}
+
+	.all {
+		display: inline-block;
+		margin-top: 14px;
+		font-weight: 700;
+	}
+</style>

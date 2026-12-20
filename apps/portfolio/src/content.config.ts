@@ -5,7 +5,37 @@ import { z } from 'astro/zod';
 /** Display position. getCollection() sorts by id, so order is explicit. */
 const order = z.number().int();
 
-/** Works listed in "Trabalhos". */
+/** Copy of a case study in one language. */
+const caseCopy = z.object({
+	title: z.string(),
+	/** One line for lists. */
+	summary: z.string(),
+	/** Why it exists, what it does, the hard part and how it is tested. */
+	origin: z.string(),
+	what: z.string(),
+	hard: z.string(),
+	proof: z.string(),
+});
+
+/** Back-end case studies: each is a public repo with API docs on its GitHub Pages. */
+const cases = defineCollection({
+	loader: file('src/content/cases.json'),
+	schema: z.object({
+		order,
+		/** Shown on the home page. */
+		pinned: z.boolean(),
+		name: z.string(),
+		/** Repository under github.com/trindadeeesx; also the path of its API docs. */
+		repo: z.string().regex(/^[a-z0-9-]+$/),
+		/** Which diagram sits next to the case. */
+		demo: z.enum(['pipeline', 'booking', 'ledger', 'stock']),
+		pt: caseCopy,
+		en: caseCopy,
+		stack: z.array(z.string()).min(1),
+	}),
+});
+
+/** Websites listed on the front-end page. */
 const projects = defineCollection({
 	loader: file('src/content/projects.json'),
 	schema: ({ image }) =>
@@ -17,14 +47,18 @@ const projects = defineCollection({
 				url: z.string().regex(/^\/[a-z0-9-]+\/$/),
 				/** Real client (shown as "Cliente") or a demo of a fictional business. */
 				client: z.boolean(),
-				/** Kind of business: "Restaurante", "Clínica"... */
+				/** Shown on the home page. */
+				pinned: z.boolean().default(false),
+				/** Kind of business, in Portuguese and English. */
 				type: z.string(),
+				typeEn: z.string(),
 				/** Year for clients; demos show "Demonstração". */
 				note: z.string(),
 				description: z.string(),
 				/** 960×600 screenshot of the site's home page. */
 				image: image().optional(),
 				alt: z.string(),
+				altEn: z.string(),
 				/** false keeps the project out of the page (e.g. waiting for the client's OK). */
 				published: z.boolean().default(true),
 			})
@@ -34,26 +68,4 @@ const projects = defineCollection({
 			}),
 });
 
-/** Back-end projects in "Back-end": each is a public GitHub repo with API docs on its Pages. */
-const backend = defineCollection({
-	loader: file('src/content/backend.json'),
-	schema: z.object({
-		order,
-		name: z.string(),
-		/** Repository under github.com/trindadeeesx; also the path of its API docs. */
-		repo: z.string().regex(/^[a-z0-9-]+$/),
-		/** Domain in a word or two: "Estoque", "Agendamento"... */
-		kind: z.string(),
-		problem: z.string(),
-		highlights: z.array(z.string()).min(1),
-		stack: z.array(z.string()).min(1),
-	}),
-});
-
-/** "O que eu faço". */
-const services = defineCollection({
-	loader: file('src/content/services.json'),
-	schema: z.object({ order, title: z.string(), description: z.string() }),
-});
-
-export const collections = { backend, projects, services };
+export const collections = { cases, projects };

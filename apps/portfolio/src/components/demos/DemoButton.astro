@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'button'> & {
+	/** "ghost" is the outlined secondary button. */
+	variant?: 'solid' | 'ghost';
+};
+
+const { variant = 'solid', ...attributes } = Astro.props;
+---
+
+<button type="button" class:list={['button', variant]} {...attributes}>
+	<slot />
+</button>
+
+<style>
+	.button {
+		font-weight: 600;
+		font-size: 14px;
+		border: 1.5px solid var(--color-ink);
+		padding: 8px 14px;
+		border-radius: 3px;
+		cursor: pointer;
+	}
+
+	.solid {
+		background: var(--color-ink);
+		color: #fff;
+	}
+
+	.solid:hover {
+		background: var(--color-blue);
+		border-color: var(--color-blue);
+	}
+
+	.ghost {
+		background: none;
+		color: var(--color-ink);
+	}
+
+	.ghost:hover {
+		color: var(--color-blue);
+		border-color: var(--color-blue);
+	}
+
+	.button:disabled {
+		opacity: 0.5;
+		cursor: wait;
+	}
+</style>

@@ -1,0 +1,37 @@
+---
+/** Shell of every page: fonts, alternate-language links, header, and the contact footer. */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import { htmlLang, pageUrl, ui, type Lang, type PagePath } from '../i18n/ui';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+	lang: Lang;
+	/** Same path in both languages; drives the language switch and hreflang links. */
+	path: PagePath;
+	title: string;
+	description: string;
+}
+
+const { lang, path, title, description } = Astro.props;
+const site = Astro.site ?? Astro.url;
+const url = (l: Lang) => new URL(pageUrl(l, path), site);
+---
+
+<BaseLayout lang={htmlLang[lang]} title={title} description={description}>
+	<Font slot="head" cssVariable="--font-grotesk" preload />
+	<Font slot="head" cssVariable="--font-plex-mono" />
+	<link slot="head" rel="alternate" hreflang="pt-BR" href={url('pt')} />
+	<link slot="head" rel="alternate" hreflang="en" href={url('en')} />
+	<link slot="head" rel="alternate" hreflang="x-default" href={url('pt')} />
+	<a class="skip" href="#conteudo">
+		{ui[lang].skip}
+	</a>
+	<SiteHeader lang={lang} path={path} />
+	<main id="conteudo">
+		<slot />
+	</main>
+	<SiteFooter lang={lang} />
+</BaseLayout>
