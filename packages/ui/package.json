@@ -8,6 +8,7 @@
 		"./BaseLayout.astro": "./src/BaseLayout.astro",
 		"./Head.astro": "./src/Head.astro",
 		"./WhatsAppLink.astro": "./src/WhatsAppLink.astro",
+		"./PrivacyPolicy.astro": "./src/PrivacyPolicy.astro",
 		"./whatsapp": "./src/lib/whatsapp.ts",
 		"./scripts/tabs": "./src/scripts/tabs.ts",
 		"./scripts/demo-form": "./src/scripts/demo-form.ts"
