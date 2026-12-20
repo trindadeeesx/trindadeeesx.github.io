@@ -1,0 +1,67 @@
+---
+/** The privacy policy or the terms of use, from i18n/legal.ts. */
+import PageLayout from '../components/PageLayout.astro';
+import { legal, type LegalDoc } from '../i18n/legal';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	doc: LegalDoc;
+}
+
+const { lang, doc } = Astro.props;
+const page = legal[lang][doc];
+---
+
+<PageLayout lang={lang} path={`${doc}/`} title={page.metaTitle} description={page.description}>
+	<article class="legal wrap" aria-labelledby="page-title">
+		<h1 id="page-title">{page.title}</h1>
+		<p class="updated">{page.updated}</p>
+		{page.sections.map((section) => (
+			<section>
+				<h2>{section.title}</h2>
+				{section.paragraphs.map((pieces) => (
+					<p>
+						{pieces.map((piece) =>
+							typeof piece === 'string' ? piece : <a href={piece.href}>{piece.text}</a>,
+						)}
+					</p>
+				))}
+			</section>
+		))}
+	</article>
+</PageLayout>
+
+<style>
+	.legal {
+		padding-top: 64px;
+		padding-bottom: 88px;
+	}
+
+	h1 {
+		font-size: clamp(40px, 6vw, 80px);
+		letter-spacing: -0.035em;
+		line-height: 1;
+	}
+
+	.updated {
+		margin-top: 14px;
+		color: var(--color-muted);
+	}
+
+	section {
+		max-width: 40em;
+		margin-top: 44px;
+	}
+
+	h2 {
+		font-size: clamp(22px, 2.4vw, 28px);
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+		margin-bottom: 10px;
+	}
+
+	p + p {
+		margin-top: 12px;
+	}
+</style>

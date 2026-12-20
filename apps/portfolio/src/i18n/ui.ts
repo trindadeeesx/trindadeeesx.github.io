@@ -5,7 +5,7 @@ export type Lang = 'pt' | 'en';
 export const htmlLang = { pt: 'pt-BR', en: 'en' } as const;
 
 /** Page paths under the site's base, the same in both languages (English adds /en/). */
-export type PagePath = '' | 'backend/' | 'frontend/' | `backend/${string}/`;
+export type PagePath = '' | 'backend/' | 'frontend/' | 'privacy/' | 'terms/' | `backend/${string}/`;
 
 export function pageUrl(lang: Lang, path: PagePath = ''): string {
 	return `${import.meta.env.BASE_URL}${lang === 'en' ? 'en/' : ''}${path}`;
@@ -79,7 +79,13 @@ export const ui = {
 			],
 			whatsapp: 'WhatsApp: (13) 99718-0003',
 			whatsappMessage: 'Oi, Trindade! Vi seu portfólio.',
-			footer: 'Trindade, dev em Peruíbe (SP)',
+			rights: 'Todos os direitos reservados.',
+			privacy: 'Política de privacidade',
+			terms: 'Termos de uso',
+			social: 'Redes',
+			whatsappLabel: 'WhatsApp',
+			instagramLabel: 'Instagram, @trindadeeesx',
+			githubLabel: 'GitHub, trindadeeesx',
 		},
 		pipeline: {
 			group: 'Simular um pedido',
@@ -198,7 +204,13 @@ export const ui = {
 			],
 			whatsapp: 'WhatsApp: +55 13 99718-0003',
 			whatsappMessage: 'Hi Trindade! I saw your portfolio.',
-			footer: 'Trindade, developer in Peruíbe, Brazil',
+			rights: 'All rights reserved.',
+			privacy: 'Privacy policy',
+			terms: 'Terms of use',
+			social: 'Social',
+			whatsappLabel: 'WhatsApp',
+			instagramLabel: 'Instagram, @trindadeeesx',
+			githubLabel: 'GitHub, trindadeeesx',
 		},
 		pipeline: {
 			group: 'Simulate an order',
