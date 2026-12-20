@@ -1,0 +1,172 @@
+---
+import { getOrdered } from '../lib/content';
+import { homeUrl, productUrl } from '../lib/urls';
+import AnchorIcon from './AnchorIcon.astro';
+
+interface Props {
+	/** Product page being shown, marked as the current page in the menu. */
+	current?: string | undefined;
+}
+
+const { current } = Astro.props;
+const products = await getOrdered('products');
+---
+
+<header class="site-header" data-site-header>
+	<div class="wrap bar">
+		<a class="brand" href={homeUrl}>
+			<AnchorIcon />
+			<span class="brand-name">Âncora</span>
+			<span class="brand-tag">corretora de seguros</span>
+		</a>
+		<button
+			class="menu-toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="main-nav"
+			aria-label="Abrir menu"
+			data-menu-toggle
+		>
+			<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M3 7h18M3 12h18M3 17h18"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+				></path>
+			</svg>
+		</button>
+		<nav id="main-nav" class="main-nav" aria-label="Principal" data-mobile-nav>
+			{products.map(({ id, data }) => (
+				<a href={productUrl(id)} aria-current={id === current ? 'page' : undefined}>
+					{data.name}
+				</a>
+			))}
+			<a href={`${homeUrl}#calculadora`}>Calculadora</a>
+			<a class="btn" href={`${homeUrl}#contato`}>
+				Pedir cotação
+			</a>
+		</nav>
+	</div>
+</header>
+
+<script>
+	import '../scripts/menu-toggle';
+</script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		background: #fff;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		height: var(--header-height);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--color-navy);
+		text-decoration: none;
+	}
+
+	.brand-name {
+		font-family: var(--font-heading);
+		font-size: 25px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.brand-tag {
+		font-size: 13px;
+		color: var(--color-muted);
+		margin-top: 4px;
+	}
+
+	.main-nav {
+		display: flex;
+		align-items: center;
+		gap: 26px;
+		font-weight: 500;
+		font-size: 16px;
+	}
+
+	.main-nav a:not(.btn) {
+		text-decoration: none;
+	}
+
+	.main-nav a:not(.btn):hover {
+		color: var(--color-coral-text);
+	}
+
+	.main-nav a[aria-current='page'] {
+		color: var(--color-coral-text);
+		text-decoration: underline;
+		text-underline-offset: 6px;
+	}
+
+	.main-nav .btn {
+		min-height: 44px;
+		padding: 0 20px;
+	}
+
+	.menu-toggle {
+		display: none;
+		width: 44px;
+		height: 44px;
+		place-items: center;
+		border: 0;
+		border-radius: 10px;
+		background: var(--color-sand);
+		color: var(--color-navy);
+		cursor: pointer;
+	}
+
+	@media (width <= 960px) {
+		.menu-toggle {
+			display: grid;
+		}
+
+		.main-nav {
+			display: none;
+			position: absolute;
+			top: var(--header-height);
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			padding: 8px var(--space-gutter) 20px;
+			background: #fff;
+			border-bottom: 1px solid var(--color-line);
+		}
+
+		.main-nav a:not(.btn) {
+			padding: 14px 0;
+			border-bottom: 1px solid var(--color-line);
+		}
+
+		.main-nav .btn {
+			margin-top: 16px;
+		}
+
+		.is-open .main-nav {
+			display: flex;
+		}
+	}
+
+	@media (width <= 420px) {
+		.brand-tag {
+			display: none;
+		}
+	}
+</style>

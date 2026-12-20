@@ -1,0 +1,50 @@
+---
+/** Navy band that sends the visitor to the contact form on the home page. */
+import { homeUrl } from '../lib/urls';
+
+interface Props {
+	title: string;
+	text: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<section class="contact-cta">
+	<div class="wrap">
+		<div>
+			<h2>{title}</h2>
+			<p>{text}</p>
+		</div>
+		<a class="btn" href={`${homeUrl}#contato`}>
+			Pedir cotação
+		</a>
+	</div>
+</section>
+
+<style>
+	.contact-cta {
+		background: var(--color-navy);
+		color: #fff;
+		padding: clamp(56px, 7vw, 88px) 0;
+	}
+
+	.wrap {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 30px;
+		flex-wrap: wrap;
+	}
+
+	h2 {
+		font-size: clamp(28px, 3.4vw, 42px);
+		max-width: 18em;
+	}
+
+	p {
+		color: var(--color-soft-on-navy);
+		margin-top: 10px;
+		max-width: 34em;
+	}
+</style>

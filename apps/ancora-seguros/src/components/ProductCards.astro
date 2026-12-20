@@ -1,0 +1,106 @@
+---
+import { getOrdered } from '../lib/content';
+import { productUrl } from '../lib/urls';
+
+interface Props {
+	/** Leave this product out (used on its own page). */
+	exclude?: string;
+	title: string;
+}
+
+const { exclude, title } = Astro.props;
+const products = (await getOrdered('products')).filter(({ id }) => id !== exclude);
+---
+
+<section class="product-cards" id="seguros">
+	<div class="wrap">
+		<h2>{title}</h2>
+		<ul>
+			{products.map(({ id, data }, index) => (
+				<li>
+					<span class="number" aria-hidden="true">
+						{String(index + 1).padStart(2, '0')}
+					</span>
+					<h3>
+						<a href={productUrl(id)}>{data.name}</a>
+					</h3>
+					<p>{data.summary}</p>
+					<span class="more" aria-hidden="true">
+						Saiba mais →
+					</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.product-cards {
+		padding: var(--space-section) 0;
+	}
+
+	h2 {
+		max-width: 14em;
+		margin-bottom: 36px;
+		color: var(--color-navy);
+	}
+
+	ul {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 18px;
+	}
+
+	li {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 28px 26px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius);
+		transition:
+			border-color 0.15s,
+			transform 0.15s;
+	}
+
+	li:hover {
+		border-color: var(--color-coral);
+		transform: translateY(-2px);
+	}
+
+	.number {
+		font-family: var(--font-heading);
+		font-size: 15px;
+		color: var(--color-coral-text);
+	}
+
+	h3 {
+		font-size: 28px;
+		color: var(--color-navy);
+	}
+
+	/* The whole card is clickable through the heading link. */
+	h3 a {
+		text-decoration: none;
+	}
+
+	h3 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius);
+	}
+
+	p {
+		color: var(--color-muted);
+	}
+
+	.more {
+		margin-top: auto;
+		padding-top: 8px;
+		font-weight: 600;
+		color: var(--color-coral-text);
+	}
+</style>

@@ -1,0 +1,139 @@
+---
+import { getOrdered } from '../lib/content';
+
+const products = await getOrdered('products');
+---
+
+<section class="contact" id="contato">
+	<div class="wrap contact-grid">
+		<div>
+			<h2>Vamos conversar?</h2>
+			<p>
+				Conta um pouco da sua situação que um corretor responde com as perguntas certas e, se fizer
+				sentido, uma cotação comparando seguradoras.
+			</p>
+			<p>Atendimento de segunda a sexta, das 9h às 18h, por WhatsApp, telefone ou videochamada.</p>
+		</div>
+		<form data-demo-form>
+			<label>
+				Nome
+				<input name="nome" required autocomplete="name" />
+			</label>
+			<div class="row">
+				<label>
+					E-mail
+					<input name="email" type="email" required autocomplete="email" />
+				</label>
+				<label>
+					WhatsApp
+					<input name="telefone" type="tel" autocomplete="tel" />
+				</label>
+			</div>
+			<label>
+				Interesse
+				<select name="interesse">
+					{products.map(({ data }) => (
+						<option>{data.name}</option>
+					))}
+					<option>Ainda não sei</option>
+				</select>
+			</label>
+			<label>
+				Mensagem<textarea name="mensagem" rows="4"></textarea>
+			</label>
+			<button class="btn" type="submit">
+				Pedir cotação
+			</button>
+			<p class="sent-message" role="status">
+				Recebido! Este site é demonstrativo, então nada foi enviado de verdade.
+			</p>
+		</form>
+	</div>
+</section>
+
+<script>
+	import '@trindade/ui/scripts/demo-form';
+</script>
+
+<style>
+	.contact {
+		background: var(--color-sand);
+		padding: var(--space-section) 0;
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: start;
+	}
+
+	h2 {
+		color: var(--color-navy);
+	}
+
+	.contact-grid > div p {
+		color: var(--color-muted);
+		margin-top: 16px;
+		max-width: 28em;
+	}
+
+	form {
+		display: grid;
+		gap: 16px;
+		padding: clamp(22px, 4vw, 36px);
+		border-radius: var(--radius);
+		background: #fff;
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+	}
+
+	label {
+		display: grid;
+		gap: 6px;
+		font-weight: 500;
+		font-size: 15px;
+	}
+
+	input,
+	select,
+	textarea {
+		min-height: 48px;
+		padding: 10px 14px;
+		border: 1px solid #cfc8bb;
+		border-radius: 10px;
+		background: #fff;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	.sent-message {
+		display: none;
+		padding: 12px 14px;
+		border-radius: 10px;
+		background: #e3f1ea;
+		color: #1d5b3d;
+	}
+
+	form.is-sent .sent-message {
+		display: block;
+	}
+
+	@media (width <= 900px) {
+		.contact-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (width <= 520px) {
+		.row {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

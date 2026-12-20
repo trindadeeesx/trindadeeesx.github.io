@@ -1,0 +1,81 @@
+---
+import { getOrdered } from '../lib/content';
+import { homeUrl, productUrl } from '../lib/urls';
+import AnchorIcon from './AnchorIcon.astro';
+
+const products = await getOrdered('products');
+---
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="top">
+			<a class="brand" href={homeUrl}>
+				<AnchorIcon size={22} /> Âncora Seguros
+			</a>
+			<nav aria-label="Seguros">
+				{products.map(({ id, data }) => (
+					<a href={productUrl(id)}>{data.name}</a>
+				))}
+				<a href={`${homeUrl}#calculadora`}>Calculadora</a>
+			</nav>
+		</div>
+		<p class="note">
+			Projeto demonstrativo: corretora fictícia, nada aqui é oferta ou cotação de seguro. Fotos do
+			Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.
+		</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--color-navy);
+		color: var(--color-soft-on-navy);
+		padding: 44px 0 36px;
+		font-size: 15px;
+	}
+
+	.top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 20px;
+		flex-wrap: wrap;
+		padding-bottom: 24px;
+		border-bottom: 1px solid rgb(255 255 255 / 14%);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: #fff;
+		font-family: var(--font-heading);
+		font-size: 22px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		gap: 22px;
+		flex-wrap: wrap;
+	}
+
+	nav a {
+		color: #fff;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		text-decoration: underline;
+	}
+
+	.note {
+		margin-top: 20px;
+		font-size: 14px;
+	}
+
+	.note a {
+		color: #fff;
+	}
+</style>

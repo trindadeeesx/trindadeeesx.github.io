@@ -1,0 +1,164 @@
+[
+	{
+		"id": "seguro-de-vida",
+		"order": 1,
+		"name": "Seguro de vida",
+		"summary": "Um valor pra sua família seguir em frente se você faltar ou ficar sem poder trabalhar.",
+		"title": "Seguro de vida que cuida de quem fica",
+		"intro": "Se você faltar ou ficar sem poder trabalhar, o seguro paga um valor pra família manter a casa, quitar dívidas e seguir em frente. A gente monta o plano de acordo com a sua renda e com quem depende de você.",
+		"metaDescription": "Seguro de vida montado de acordo com a sua renda e com quem depende de você: morte, invalidez, doenças graves e assistência funeral.",
+		"image": "../assets/images/pai-filhos.jpg",
+		"alt": "Pai sorrindo com um bebê nos ombros e o filho mais velho abraçado a ele",
+		"detailsTitle": "O que o seguro cobre",
+		"details": [
+			{
+				"title": "Morte",
+				"description": "O valor contratado vai para os beneficiários que você escolher, sem entrar em inventário."
+			},
+			{
+				"title": "Invalidez por acidente",
+				"description": "Se um acidente deixar você sem poder trabalhar, parte ou todo o valor é pago a você."
+			},
+			{
+				"title": "Doenças graves",
+				"description": "No diagnóstico de câncer, infarto, AVC e outras doenças listadas na apólice, você recebe um valor pra cuidar do tratamento."
+			},
+			{
+				"title": "Assistência funeral",
+				"description": "Organização e custeio do funeral, pra família não ter que resolver isso no pior momento."
+			}
+		],
+		"fit": [
+			"Tem filhos, cônjuge ou pais que dependem da sua renda",
+			"Tem financiamento ou dívidas que ficariam pra família",
+			"É autônomo ou dono de negócio e não pode parar de trabalhar",
+			"Quer deixar um valor pra família sem passar por inventário"
+		],
+		"faqs": [
+			{
+				"question": "Quanto custa um seguro de vida?",
+				"answer": "Depende da idade, da saúde, da profissão e do valor de cobertura. Por isso a gente faz a cotação com os seus dados e compara mais de uma seguradora antes de indicar um plano."
+			},
+			{
+				"question": "Quem pode ser beneficiário?",
+				"answer": "Quem você quiser: cônjuge, filhos, pais ou outra pessoa. Dá pra dividir o valor em porcentagens e trocar os beneficiários quando precisar."
+			},
+			{
+				"question": "O seguro entra no inventário?",
+				"answer": "Não. O valor vai direto para os beneficiários, o que costuma ser bem mais rápido que um inventário."
+			},
+			{
+				"question": "Dá pra resgatar o dinheiro em vida?",
+				"answer": "Alguns planos permitem resgatar parte do que foi pago, outros não. A gente explica a diferença de cada modalidade na hora da cotação."
+			}
+		]
+	},
+	{
+		"id": "previdencia",
+		"order": 2,
+		"name": "Previdência",
+		"summary": "Um dinheiro guardado todo mês pra complementar a aposentadoria ou realizar planos de longo prazo.",
+		"title": "Previdência privada pra aposentar no seu tempo",
+		"intro": "A previdência privada junta um valor todo mês, rende ao longo dos anos e complementa a aposentadoria do INSS. Também serve pra planejar a faculdade dos filhos ou deixar uma reserva pra família.",
+		"metaDescription": "Previdência privada PGBL ou VGBL, explicada sem complicação, pra complementar a aposentadoria ou planejar o futuro da família.",
+		"image": "../assets/images/familia-campo.jpg",
+		"alt": "Família caminhando de mãos dadas num gramado ensolarado",
+		"detailsTitle": "O que você precisa saber",
+		"details": [
+			{
+				"title": "PGBL",
+				"description": "Pra quem faz a declaração completa do Imposto de Renda: as contribuições podem ser deduzidas até 12% da renda bruta tributável. No resgate, o imposto é sobre o valor total."
+			},
+			{
+				"title": "VGBL",
+				"description": "Pra quem faz a declaração simplificada ou é isento. Não deduz no IR, mas no resgate o imposto é cobrado só sobre o rendimento."
+			},
+			{
+				"title": "Tabela regressiva ou progressiva",
+				"description": "Na regressiva, o imposto cai com o tempo e chega a 10% para o que ficou aplicado mais de 10 anos. Na progressiva, vale a tabela do IR. A escolha depende do seu prazo."
+			},
+			{
+				"title": "Saldo para a família",
+				"description": "Se você faltar, o saldo vai para os beneficiários indicados, em geral sem passar por inventário."
+			}
+		],
+		"fit": [
+			"Quer complementar a aposentadoria do INSS",
+			"É autônomo e não tem outra reserva pra aposentadoria",
+			"Faz a declaração completa e quer pagar menos IR com o PGBL",
+			"Quer guardar pra faculdade dos filhos com disciplina"
+		],
+		"faqs": [
+			{
+				"question": "Quanto preciso guardar por mês?",
+				"answer": "Depende de quando você quer se aposentar e de quanto quer receber. A gente faz a conta com você e ajusta o valor ao seu orçamento; dá pra começar pequeno e aumentar depois."
+			},
+			{
+				"question": "Posso parar de contribuir ou resgatar antes?",
+				"answer": "Pode. A maioria dos planos permite pausar as contribuições e resgatar, respeitando a carência do plano e o imposto da tabela escolhida."
+			},
+			{
+				"question": "Dá pra trazer uma previdência que eu já tenho?",
+				"answer": "Dá, pela portabilidade: o saldo passa de um plano para outro sem imposto na transferência. A gente compara as taxas pra ver se compensa."
+			}
+		]
+	},
+	{
+		"id": "residencial",
+		"order": 3,
+		"name": "Residencial",
+		"summary": "Proteção contra incêndio, vendaval, roubo e danos elétricos, com assistência 24 horas.",
+		"title": "Seguro residencial pra casa de morar e de veraneio",
+		"intro": "Casa ou apartamento, próprio ou alugado, de morar ou de temporada. O seguro residencial cobre os estragos mais comuns e ainda dá direito a chaveiro, encanador e eletricista quando precisar.",
+		"metaDescription": "Seguro residencial para casa ou apartamento, próprio ou alugado, de morar ou de veraneio, com assistência 24 horas.",
+		"image": "../assets/images/casa-varanda.jpg",
+		"alt": "Casal com um bebê sentado na escada da varanda de uma casa",
+		"detailsTitle": "O que o seguro cobre",
+		"details": [
+			{
+				"title": "Incêndio, raio e explosão",
+				"description": "A cobertura básica, que protege a construção e o que está dentro da casa."
+			},
+			{
+				"title": "Vendaval e granizo",
+				"description": "Telhado danificado, vidro quebrado, estrago de temporal. Importante pra quem mora perto do mar."
+			},
+			{
+				"title": "Danos elétricos",
+				"description": "Oscilação de energia ou raio que queima geladeira, TV ou computador."
+			},
+			{
+				"title": "Roubo e furto qualificado",
+				"description": "Eletrônicos, eletrodomésticos e outros bens levados com arrombamento."
+			},
+			{
+				"title": "Responsabilidade civil",
+				"description": "Se um vazamento da sua casa estragar o apartamento do vizinho, o seguro ajuda a pagar o conserto."
+			},
+			{
+				"title": "Assistência 24 horas",
+				"description": "Chaveiro, encanador, eletricista e vidraceiro, conforme o plano contratado."
+			}
+		],
+		"fit": [
+			"Mora de aluguel e quer proteger móveis e eletrônicos",
+			"Tem casa de veraneio que fica fechada parte do ano",
+			"Comprou imóvel financiado e quer ir além do seguro obrigatório",
+			"Quer ajuda rápida nas emergências da casa"
+		],
+		"faqs": [
+			{
+				"question": "Inquilino pode fazer seguro residencial?",
+				"answer": "Pode. O seguro cobre os seus bens e a responsabilidade civil, mesmo que o imóvel não seja seu."
+			},
+			{
+				"question": "Casa de veraneio tem seguro?",
+				"answer": "Tem. Existem planos para imóveis de uso ocasional; é importante avisar isso na contratação, porque muda as condições."
+			},
+			{
+				"question": "É caro?",
+				"answer": "Costuma ser um dos seguros mais em conta, mas o valor depende do imóvel, da região e das coberturas. A gente cota em mais de uma seguradora."
+			}
+		]
+	}
+]

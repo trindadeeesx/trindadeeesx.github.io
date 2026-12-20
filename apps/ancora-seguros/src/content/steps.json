@@ -1,0 +1,20 @@
+[
+	{
+		"id": "talk",
+		"order": 1,
+		"title": "Conversa sem pressa",
+		"description": "Entendemos a sua renda, quem depende de você, as dívidas e os planos. Nada de empurrar produto no primeiro contato."
+	},
+	{
+		"id": "compare",
+		"order": 2,
+		"title": "Comparação entre seguradoras",
+		"description": "Cotamos em mais de uma seguradora e mostramos a diferença de cobertura e de preço, cláusula por cláusula."
+	},
+	{
+		"id": "follow-up",
+		"order": 3,
+		"title": "Acompanhamento de verdade",
+		"description": "Revisamos a apólice quando a vida muda, como filho novo, casa nova ou aposentadoria, e ajudamos a família se um dia precisar acionar o seguro."
+	}
+]

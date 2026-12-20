@@ -1,0 +1,25 @@
+/* Âncora Seguros: azul-marinho de mar fundo, areia e um coral quente no destaque.
+   Fraunces nos títulos dá o tom de conversa calma; Inter Tight no texto.
+   O que marca é a calculadora em forma de recibo, com a cobertura sugerida em número grande. */
+
+:root {
+	--color-navy: #14263b;
+	--color-navy-2: #1e3652;
+	--color-sand: #f4efe6;
+	--color-sand-dark: #e6dccb;
+	--color-coral: #e0674b;
+	--color-coral-text: #b4442b;
+	--color-ink: #1b2430;
+	--color-muted: #5b6573;
+	--color-line: #e3ddd2;
+	--color-soft-on-navy: #c9d3df;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-heading: var(--font-fraunces);
+	--font-body: var(--font-inter-tight);
+	--header-height: 72px;
+	--wrap-width: 1200px;
+	--space-gutter: clamp(18px, 4vw, 40px);
+	--space-section: clamp(72px, 9vw, 120px);
+	--radius: 14px;
+}

@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import figuresPhoto from '../assets/images/miniaturas-familia.jpg';
+import { getOrdered } from '../lib/content';
+
+const steps = await getOrdered('steps');
+---
+
+<section class="process">
+	<div class="wrap process-grid">
+		<Image
+			src={figuresPhoto}
+			alt="Miniaturas de madeira de uma casa e de uma família sobre a mesa, ao lado de uma chave"
+		/>
+		<div>
+			<h2>Como a gente trabalha</h2>
+			<ol>
+				{steps.map(({ data }) => (
+					<li>
+						<h3>{data.title}</h3>
+						<p>{data.description}</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<style>
+	.process {
+		padding: var(--space-section) 0;
+	}
+
+	.process-grid {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: center;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 30% center;
+		border-radius: var(--radius);
+	}
+
+	h2 {
+		color: var(--color-navy);
+	}
+
+	ol {
+		list-style: none;
+		counter-reset: step;
+		margin-top: 28px;
+	}
+
+	li {
+		counter-increment: step;
+		position: relative;
+		padding: 22px 0 22px 64px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	li::before {
+		content: counter(step, decimal-leading-zero);
+		position: absolute;
+		left: 0;
+		top: 18px;
+		font-family: var(--font-heading);
+		font-size: 30px;
+		color: var(--color-coral-text);
+	}
+
+	h3 {
+		font-size: 23px;
+		color: var(--color-navy);
+	}
+
+	p {
+		color: var(--color-muted);
+		margin-top: 6px;
+	}
+
+	@media (width <= 900px) {
+		.process-grid {
+			grid-template-columns: 1fr;
+		}
+
+		img {
+			aspect-ratio: 16 / 10;
+		}
+	}
+</style>

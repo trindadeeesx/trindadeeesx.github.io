@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import familyPhoto from '../assets/images/familia-sofa.jpg';
+---
+
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div>
+			<p class="eyebrow">Corretora de seguros em Peruíbe</p>
+			<h1>
+				Sua família amparada, <em>aconteça o que acontecer.</em>
+			</h1>
+			<p class="lead">
+				Seguro de vida, previdência e seguro residencial montados com calma, de acordo com a sua
+				renda e com quem depende de você. A gente compara seguradoras e explica cada cláusula antes
+				de você assinar.
+			</p>
+			<div class="actions">
+				<a class="btn" href="#calculadora">
+					Calcular minha cobertura
+				</a>
+				<a class="btn btn-outline" href="#contato">
+					Falar com um corretor
+				</a>
+			</div>
+		</div>
+		<Image
+			src={familyPhoto}
+			alt="Pai, mãe e filho sorrindo abraçados no sofá da sala"
+			loading="eager"
+			fetchpriority="high"
+			widths={[640, 1200]}
+			sizes="(max-width: 900px) 100vw, 560px"
+		/>
+	</div>
+</section>
+
+<style>
+	.hero {
+		background: var(--color-sand);
+		padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 96px);
+	}
+
+	.hero-grid {
+		display: grid;
+		grid-template-columns: 1.05fr 0.95fr;
+		gap: clamp(30px, 5vw, 70px);
+		align-items: center;
+	}
+
+	h1 {
+		font-size: clamp(42px, 5.6vw, 76px);
+		color: var(--color-navy);
+		margin-top: 14px;
+	}
+
+	h1 em {
+		font-style: italic;
+		font-weight: 400;
+		color: var(--color-coral-text);
+	}
+
+	.lead {
+		font-size: clamp(18px, 1.6vw, 20px);
+		color: var(--color-muted);
+		margin-top: 22px;
+		max-width: 32em;
+	}
+
+	.actions {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-top: 30px;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+		border-radius: 200px 200px var(--radius) var(--radius);
+	}
+
+	@media (width <= 900px) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+
+		img {
+			order: -1;
+			aspect-ratio: 16 / 10;
+			border-radius: var(--radius);
+		}
+	}
+</style>

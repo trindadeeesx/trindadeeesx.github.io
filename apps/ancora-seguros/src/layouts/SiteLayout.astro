@@ -1,0 +1,28 @@
+---
+/** Shell shared by every page: header, footer, fonts and global styles. */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import type { ImageMetadata } from 'astro';
+import { Font } from 'astro:assets';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	ogImage: ImageMetadata;
+	/** Product page being shown, marked in the menu. */
+	current?: string;
+}
+
+const { title, description, ogImage, current } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage} themeColor="#14263b">
+	{/* Preloaded: the big Fraunces headline (regular + italic) reflowed the hero when it swapped in. */}
+	<Font slot="head" cssVariable="--font-fraunces" preload />
+	<Font slot="head" cssVariable="--font-inter-tight" />
+	<SiteHeader current={current} />
+	<slot />
+	<SiteFooter />
+</BaseLayout>

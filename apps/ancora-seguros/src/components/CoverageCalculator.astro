@@ -1,0 +1,280 @@
+---
+/**
+ * The signature element: "how much would your family need", laid out like a
+ * receipt. The math lives in scripts/coverage-calculator.ts.
+ */
+const yearOptions = [5, 10, 15, 20, 25];
+---
+
+<section class="calculator" id="calculadora">
+	<div class="wrap calculator-grid">
+		<div>
+			<p class="eyebrow">Calculadora</p>
+			<h2>Quanto a sua família precisaria?</h2>
+			<p class="intro">
+				Uma conta simples pra começar: quanto custa manter a casa pelo tempo que você quer proteger,
+				mais as dívidas que ficariam pra trás.
+			</p>
+			<form class="fields" data-coverage-calculator>
+				<label>
+					Gastos mensais da casa
+					<span class="money">
+						<span aria-hidden="true">R$</span>
+						<input
+							name="monthly"
+							type="number"
+							inputmode="numeric"
+							min="0"
+							step="100"
+							placeholder="5000"
+						/>
+					</span>
+					<small>Aluguel ou prestação, mercado, escola, contas, saúde.</small>
+				</label>
+				<label>
+					Por quantos anos proteger
+					<select name="years">
+						{yearOptions.map((years) => (
+							<option value={years} selected={years === 10}>
+								{years} anos
+							</option>
+						))}
+					</select>
+					<small>Por exemplo, até os filhos terminarem a faculdade.</small>
+				</label>
+				<label>
+					Dívidas em aberto
+					<span class="money">
+						<span aria-hidden="true">R$</span>
+						<input
+							name="debts"
+							type="number"
+							inputmode="numeric"
+							min="0"
+							step="1000"
+							placeholder="0"
+						/>
+					</span>
+					<small>Financiamento, empréstimos, cartão.</small>
+				</label>
+			</form>
+		</div>
+		<div class="receipt" aria-labelledby="receipt-title">
+			<p class="receipt-title" id="receipt-title">
+				Sua estimativa
+			</p>
+			<dl>
+				<div>
+					<dt>
+						Gastos da casa por <span data-result-years>10 anos</span>
+					</dt>
+					<dd data-result-living>R$ 0</dd>
+				</div>
+				<div>
+					<dt>Dívidas em aberto</dt>
+					<dd data-result-debts>R$ 0</dd>
+				</div>
+			</dl>
+			<p class="total-label">Cobertura sugerida</p>
+			<p class="total" data-result-total aria-live="polite">
+				R$ 0
+			</p>
+			<p class="formula">(gastos mensais × 12 × anos) + dívidas</p>
+			<p class="disclaimer">
+				É só uma estimativa pra começar a conversa, não é cotação nem proposta. O valor certo
+				depende da sua renda, do que você já tem guardado e das regras de cada seguradora.
+			</p>
+			<a class="btn" href="#contato">
+				Conversar sobre esse valor
+			</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	import '../scripts/coverage-calculator';
+</script>
+
+<style>
+	.calculator {
+		background: var(--color-navy);
+		color: #fff;
+		padding: var(--space-section) 0;
+	}
+
+	.calculator-grid {
+		display: grid;
+		grid-template-columns: 1fr 0.9fr;
+		gap: clamp(30px, 6vw, 80px);
+		align-items: start;
+	}
+
+	.eyebrow {
+		color: var(--color-coral);
+	}
+
+	h2 {
+		margin-top: 12px;
+	}
+
+	.intro {
+		color: var(--color-soft-on-navy);
+		margin-top: 16px;
+		max-width: 30em;
+	}
+
+	.fields {
+		display: grid;
+		gap: 22px;
+		margin-top: 34px;
+	}
+
+	label {
+		display: grid;
+		gap: 8px;
+		font-weight: 600;
+	}
+
+	small {
+		font-size: 14px;
+		font-weight: 400;
+		color: var(--color-soft-on-navy);
+	}
+
+	.money {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 0 16px;
+		border-radius: 10px;
+		background: var(--color-navy-2);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+	}
+
+	.money:focus-within {
+		box-shadow: inset 0 0 0 2px var(--color-coral);
+	}
+
+	.money > span {
+		color: var(--color-soft-on-navy);
+		font-weight: 500;
+	}
+
+	input,
+	select {
+		width: 100%;
+		min-height: 52px;
+		border: 0;
+		background: transparent;
+		font-size: 19px;
+		font-weight: 500;
+		color: #fff;
+	}
+
+	input:focus-visible {
+		outline: none;
+	}
+
+	input::placeholder {
+		color: rgb(255 255 255 / 45%);
+	}
+
+	select {
+		padding: 0 16px;
+		border-radius: 10px;
+		background: var(--color-navy-2);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+	}
+
+	select option {
+		color: var(--color-ink);
+	}
+
+	/* The receipt: sand paper with a torn (zigzag) bottom edge. */
+	.receipt {
+		position: relative;
+		background: var(--color-sand);
+		color: var(--color-ink);
+		padding: 32px clamp(22px, 3vw, 36px) 40px;
+		border-radius: var(--radius) var(--radius) 0 0;
+		margin-bottom: 14px;
+	}
+
+	.receipt::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -14px;
+		height: 14px;
+		background:
+			linear-gradient(-45deg, transparent 10px, var(--color-sand) 0) 0 0 / 20px 14px repeat-x,
+			linear-gradient(45deg, transparent 10px, var(--color-sand) 0) 0 0 / 20px 14px repeat-x;
+	}
+
+	.receipt-title {
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	dl {
+		margin-top: 16px;
+	}
+
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 1px dashed var(--color-sand-dark);
+	}
+
+	dt {
+		color: var(--color-muted);
+	}
+
+	dd {
+		font-weight: 600;
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.total-label {
+		margin-top: 26px;
+		font-weight: 600;
+		color: var(--color-navy);
+	}
+
+	.total {
+		font-family: var(--font-heading);
+		font-size: clamp(40px, 5vw, 62px);
+		font-weight: 600;
+		line-height: 1.05;
+		color: var(--color-navy);
+		overflow-wrap: anywhere;
+	}
+
+	.formula {
+		margin-top: 6px;
+		font-size: 14px;
+		color: var(--color-muted);
+	}
+
+	.disclaimer {
+		margin: 20px 0 24px;
+		padding: 14px 16px;
+		border-left: 3px solid var(--color-coral);
+		background: #fff;
+		font-size: 15px;
+		color: var(--color-muted);
+	}
+
+	@media (width <= 900px) {
+		.calculator-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
