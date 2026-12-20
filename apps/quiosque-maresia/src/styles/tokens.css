@@ -7,6 +7,9 @@
 	--color-sun: #ffc93c;
 	--color-sun-shadow: #d9a21c;
 	--color-coral: #ff6b4a;
+
+	/* Coral for large text on white (3:1). */
+	--color-coral-text: #e5502f;
 	--color-sand: #fbf4e6;
 	--color-ink: #13283a;
 	--color-muted: #55636e;
