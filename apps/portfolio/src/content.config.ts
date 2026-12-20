@@ -34,10 +34,26 @@ const projects = defineCollection({
 			}),
 });
 
+/** Back-end projects in "Back-end": each is a public GitHub repo with API docs on its Pages. */
+const backend = defineCollection({
+	loader: file('src/content/backend.json'),
+	schema: z.object({
+		order,
+		name: z.string(),
+		/** Repository under github.com/trindadeeesx; also the path of its API docs. */
+		repo: z.string().regex(/^[a-z0-9-]+$/),
+		/** Domain in a word or two: "Estoque", "Agendamento"... */
+		kind: z.string(),
+		problem: z.string(),
+		highlights: z.array(z.string()).min(1),
+		stack: z.array(z.string()).min(1),
+	}),
+});
+
 /** "O que eu faço". */
 const services = defineCollection({
 	loader: file('src/content/services.json'),
 	schema: z.object({ order, title: z.string(), description: z.string() }),
 });
 
-export const collections = { projects, services };
+export const collections = { backend, projects, services };

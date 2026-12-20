@@ -1,0 +1,149 @@
+---
+/** Java APIs, each with its code, live API docs and CI, so a reviewer can check every claim. */
+import { getOrdered } from '../lib/content';
+import SectionTitle from './SectionTitle.astro';
+
+const projects = await getOrdered('backend');
+const github = 'https://github.com/trindadeeesx';
+const pages = 'https://trindadeeesx.github.io';
+---
+
+<section id="backend">
+	<div class="wrap">
+		<SectionTitle
+			title="Back-end"
+			note="APIs em Java, testadas contra banco e mensageria de verdade"
+		/>
+		<ul class="apis">
+			{projects.map(({ data }) => (
+				<li class="api">
+					<div class="intro">
+						<h3>{data.name}</h3>
+						<p class="kind">{data.kind}</p>
+						<p class="problem">{data.problem}</p>
+						<ul class="links">
+							<li>
+								<a href={`${github}/${data.repo}`}>Código</a>
+							</li>
+							<li>
+								<a href={`${pages}/${data.repo}/`}>Documentação da API</a>
+							</li>
+							<li>
+								<a href={`${github}/${data.repo}/actions/workflows/ci.yml`}>Testes no CI</a>
+							</li>
+						</ul>
+					</div>
+					<div class="details">
+						<ul class="highlights">
+							{data.highlights.map((highlight) => (
+								<li>{highlight}</li>
+							))}
+						</ul>
+						<ul class="stack" aria-label="Tecnologias">
+							{data.stack.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	#backend {
+		padding-bottom: clamp(50px, 7vw, 90px);
+	}
+
+	ul {
+		list-style: none;
+	}
+
+	.api {
+		display: grid;
+		grid-template-columns: 1fr 1.1fr;
+		gap: clamp(20px, 4vw, 56px);
+		padding: clamp(24px, 3vw, 36px) 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	h3 {
+		font-size: clamp(28px, 3vw, 42px);
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		line-height: 1;
+	}
+
+	.kind {
+		margin-top: 10px;
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	.problem {
+		margin-top: 12px;
+		color: var(--color-muted);
+		max-width: 30em;
+		font-size: 16px;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 20px;
+		margin-top: 18px;
+		font-size: 15.5px;
+		font-weight: 600;
+	}
+
+	.links a {
+		color: var(--color-sun-text);
+		text-underline-offset: 3px;
+	}
+
+	.links a:hover {
+		color: var(--color-ink);
+	}
+
+	.highlights li {
+		position: relative;
+		padding-left: 22px;
+		font-size: 16px;
+	}
+
+	.highlights li + li {
+		margin-top: 10px;
+	}
+
+	.highlights li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.6em;
+		width: 10px;
+		height: 2px;
+		background: var(--color-sun);
+	}
+
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 20px;
+	}
+
+	.stack li {
+		padding: 4px 10px;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		color: var(--color-muted);
+		font-size: 13.5px;
+	}
+
+	@media (width <= 820px) {
+		.api {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,67 @@
+[
+	{
+		"id": "order-pipeline",
+		"order": 1,
+		"name": "Order Pipeline",
+		"repo": "order-pipeline",
+		"kind": "Mensageria",
+		"problem": "Pedidos e pagamentos em dois serviços que só conversam pelo RabbitMQ, feitos pro que dá errado: broker fora do ar, mensagem repetida, gateway que não responde.",
+		"highlights": [
+			"Outbox transacional com publisher confirms: nenhum pedido fica sem o evento.",
+			"Consumidores idempotentes: mensagem repetida nunca cobra duas vezes.",
+			"Retry com backoff exponencial e fila de mensagens mortas, com replay pela API.",
+			"Um trace acompanha o pedido pelos dois serviços (OpenTelemetry e Jaeger)."
+		],
+		"stack": [
+			"Java 21",
+			"Spring Boot 4",
+			"RabbitMQ",
+			"PostgreSQL",
+			"OpenTelemetry",
+			"Testcontainers"
+		]
+	},
+	{
+		"id": "digital-wallet-api",
+		"order": 2,
+		"name": "Digital Wallet API",
+		"repo": "digital-wallet-api",
+		"kind": "Carteira digital",
+		"problem": "Transferências entre contas em que o dinheiro não pode sumir nem aparecer em dobro.",
+		"highlights": [
+			"Razão contábil de partidas dobradas: o saldo sempre bate com o histórico.",
+			"Transferência idempotente: repetir a requisição com a mesma chave não transfere de novo.",
+			"Contas travadas sempre na mesma ordem, então transferências cruzadas não dão deadlock.",
+			"Eventos publicados por outbox transacional."
+		],
+		"stack": ["Java 21", "Spring Boot 4", "PostgreSQL", "Flyway", "Testcontainers"]
+	},
+	{
+		"id": "booking-api",
+		"order": 3,
+		"name": "Booking API",
+		"repo": "booking-api",
+		"kind": "Agendamento",
+		"problem": "Agendamento para barbearia, clínica ou restaurante em que duas pessoas nunca ficam com o mesmo horário.",
+		"highlights": [
+			"Constraint de exclusão no PostgreSQL: 20 clientes disputando o mesmo horário, só um consegue.",
+			"Horários livres calculados do expediente, da duração do serviço e da antecedência, no fuso certo.",
+			"Ciclo de vida da reserva e papéis com JWT: cliente, equipe e administrador."
+		],
+		"stack": ["Java 21", "Spring Boot 4", "Spring Security", "PostgreSQL", "Testcontainers"]
+	},
+	{
+		"id": "stocksentry",
+		"order": 4,
+		"name": "StockSentry",
+		"repo": "stocksentry",
+		"kind": "Estoque",
+		"problem": "Controle de estoque para várias empresas, que avisa a equipe quando um produto fica abaixo do mínimo.",
+		"highlights": [
+			"Dois caixas vendendo a última unidade ao mesmo tempo não vendem a mais (lock e versão otimista).",
+			"O alerta só sai depois do commit, por e-mail, Web Push e em tempo real (SSE).",
+			"Dados de cada empresa isolados, inclusive no cache."
+		],
+		"stack": ["Java 21", "Spring Boot 4", "PostgreSQL", "Redis", "SSE", "Testcontainers"]
+	}
+]
