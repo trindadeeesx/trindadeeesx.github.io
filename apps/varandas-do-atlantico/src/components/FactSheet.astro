@@ -4,18 +4,24 @@ import { getOrdered } from '../lib/content';
 const facts = await getOrdered('facts');
 ---
 
-<section class="fact-sheet" aria-label="Ficha técnica">
+<section class="fact-sheet" aria-label="Ficha técnica" data-fact-sheet>
 	<div class="wrap">
 		<ul>
 			{facts.map(({ data }) => (
 				<li>
-					<b>{data.value}</b>
+					<b data-count>{data.value}</b>
 					{data.label}
 				</li>
 			))}
 		</ul>
 	</div>
 </section>
+
+<script>
+	import { whenScrolled } from '../scripts/motion';
+
+	whenScrolled(() => import('../scripts/fact-count'));
+</script>
 
 <style>
 	.fact-sheet {
@@ -40,6 +46,7 @@ const facts = await getOrdered('facts');
 	}
 
 	b {
+		font-variant-numeric: tabular-nums;
 		display: block;
 		font-family: var(--font-heading);
 		font-weight: 400;

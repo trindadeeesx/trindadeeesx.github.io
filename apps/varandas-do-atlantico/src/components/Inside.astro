@@ -7,8 +7,15 @@ import balconyPhoto from '../assets/images/varanda.jpg';
 <section class="inside" id="dentro">
 	<div class="wrap inside-grid">
 		<div class="photos">
-			<Image src={balconyPhoto} alt="Varanda com guarda-corpo de vidro e o mar turquesa à frente" />
-			<Image src={suitePhoto} alt="Suíte com cama de casal e janela ampla para a água" />
+			<div class="frame" data-reveal>
+				<Image
+					src={balconyPhoto}
+					alt="Varanda com guarda-corpo de vidro e o mar turquesa à frente"
+				/>
+			</div>
+			<div class="frame" data-reveal data-drift>
+				<Image src={suitePhoto} alt="Suíte com cama de casal e janela ampla para a água" />
+			</div>
 		</div>
 		<div>
 			<h2>Pode acreditar: por dentro é ainda mais bonito.</h2>
@@ -17,7 +24,7 @@ import balconyPhoto from '../assets/images/varanda.jpg';
 				com ponto de churrasqueira e fica integrada à sala, pra almoço de domingo com a família
 				inteira olhando a praia.
 			</p>
-			<ul class="amenities">
+			<ul class="amenities" data-draw>
 				<li>Piscina com raia de 25 metros</li>
 				<li>Academia com vista para o mar</li>
 				<li>Espaço gourmet e salão de festas</li>
@@ -28,6 +35,12 @@ import balconyPhoto from '../assets/images/varanda.jpg';
 		</div>
 	</div>
 </section>
+
+<script>
+	import { whenScrolled } from '../scripts/motion';
+
+	whenScrolled(() => import('../scripts/reveal'));
+</script>
 
 <style>
 	.inside {
@@ -54,15 +67,22 @@ import balconyPhoto from '../assets/images/varanda.jpg';
 		align-items: end;
 	}
 
-	.photos img:first-child {
+	.frame {
+		overflow: hidden;
+	}
+
+	.photos .frame:first-child img {
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
 	}
 
-	.photos img:last-child {
+	.photos .frame:last-child {
+		margin-bottom: 40px;
+	}
+
+	.photos .frame:last-child img {
 		aspect-ratio: 3 / 4;
 		object-fit: cover;
-		margin-bottom: 40px;
 	}
 
 	.amenities {
@@ -74,8 +94,19 @@ import balconyPhoto from '../assets/images/varanda.jpg';
 	}
 
 	.amenities li {
+		position: relative;
 		padding: 12px 0;
-		border-top: 1px solid var(--color-line);
+	}
+
+	/* The line above each item; reveal.ts draws it from the left through --draw. */
+	.amenities li::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 1px;
+		background: var(--color-line);
+		transform: scaleX(var(--draw, 1));
+		transform-origin: left;
 	}
 
 	@media (width <= 900px) {
@@ -89,7 +120,7 @@ import balconyPhoto from '../assets/images/varanda.jpg';
 			grid-template-columns: 1fr;
 		}
 
-		.photos img:last-child {
+		.photos .frame:last-child {
 			margin-bottom: 20px;
 		}
 	}

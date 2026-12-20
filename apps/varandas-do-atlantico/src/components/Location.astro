@@ -8,14 +8,16 @@ const distances = await getOrdered('distances');
 
 <section class="location" id="local">
 	<div class="wrap location-grid">
-		<Image src={towerPhoto} alt="Prédio residencial alto de frente para o mar" />
+		<div class="frame" data-reveal>
+			<Image src={towerPhoto} alt="Prédio residencial alto de frente para o mar" />
+		</div>
 		<div>
 			<h2>Na orla, perto de tudo</h2>
 			<p>
 				Atravessou a rua, tá na areia. E o comércio, as escolas e a saída para a rodovia ficam a
 				poucos minutos.
 			</p>
-			<ul class="distances">
+			<ul class="distances" data-draw>
 				{distances.map(({ data }) => (
 					<li>
 						<span>{data.place}</span>
@@ -27,6 +29,12 @@ const distances = await getOrdered('distances');
 	</div>
 </section>
 
+<script>
+	import { whenScrolled } from '../scripts/motion';
+
+	whenScrolled(() => import('../scripts/reveal'));
+</script>
+
 <style>
 	.location {
 		padding: var(--space-section) 0;
@@ -37,6 +45,10 @@ const distances = await getOrdered('distances');
 		grid-template-columns: 0.9fr 1.1fr;
 		gap: clamp(30px, 6vw, 90px);
 		align-items: center;
+	}
+
+	.frame {
+		overflow: hidden;
 	}
 
 	img {
@@ -57,10 +69,21 @@ const distances = await getOrdered('distances');
 	}
 
 	.distances li {
+		position: relative;
 		display: flex;
 		justify-content: space-between;
 		padding: 13px 0;
-		border-bottom: 1px solid var(--color-line);
+	}
+
+	/* The line under each item; reveal.ts draws it from the left through --draw. */
+	.distances li::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 1px;
+		background: var(--color-line);
+		transform: scaleX(var(--draw, 1));
+		transform-origin: left;
 	}
 
 	.distances li span:last-child {
