@@ -1,5 +1,5 @@
 ---
-/** Website screenshots linking to each site on the same domain. */
+/** Websites as a list, one row each, linking to the site on the same domain. Grows without breaking a grid. */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { ui, type Lang } from '../i18n/ui';
@@ -21,14 +21,19 @@ const t = ui[lang].front;
 					<Image
 						src={data.image}
 						alt={lang === 'en' ? data.altEn : data.alt}
-						widths={[360, 560]}
-						sizes="(width <= 600px) 100vw, (width <= 1000px) 50vw, 360px"
+						widths={[240, 480]}
+						sizes="(width <= 600px) 112px, 240px"
 					/>
 				)}
-				<span class="name">{data.name}</span>
-				<span class="type">
-					{data.client ? <span class="client">{t.client}</span> : `${t.demo} · `}
-					{lang === 'en' ? data.typeEn : data.type}
+				<span class="text">
+					<span class="name">{data.name}</span>
+					<span class="type">
+						{data.client ? <span class="client">{t.client}</span> : `${t.demo} · `}
+						{lang === 'en' ? data.typeEn : data.type}
+					</span>
+				</span>
+				<span class="arrow" aria-hidden="true">
+					→
 				</span>
 			</a>
 		</li>
@@ -38,14 +43,17 @@ const t = ui[lang].front;
 <style>
 	.sites {
 		list-style: none;
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 28px 24px;
 		margin-top: 36px;
+		border-top: 1px solid var(--color-line);
 	}
 
 	a {
-		display: block;
+		display: grid;
+		grid-template-columns: 240px 1fr auto;
+		align-items: center;
+		gap: 28px;
+		padding: 18px 0;
+		border-bottom: 1px solid var(--color-line);
 		color: var(--color-ink);
 		text-decoration: none;
 	}
@@ -69,11 +77,13 @@ const t = ui[lang].front;
 	.name {
 		display: block;
 		font-weight: 700;
-		font-size: 19px;
-		margin-top: 12px;
+		font-size: clamp(22px, 2.6vw, 32px);
+		letter-spacing: -0.02em;
+		line-height: 1.15;
 	}
 
-	a:hover .name {
+	a:hover .name,
+	a:hover .arrow {
 		color: var(--color-blue);
 	}
 
@@ -81,6 +91,7 @@ const t = ui[lang].front;
 		display: block;
 		color: var(--color-muted);
 		font-size: 15px;
+		margin-top: 4px;
 	}
 
 	.client {
@@ -89,15 +100,32 @@ const t = ui[lang].front;
 		margin-right: 8px;
 	}
 
-	@media (width <= 1000px) {
-		.sites {
-			grid-template-columns: repeat(2, 1fr);
-		}
+	.arrow {
+		font-size: 24px;
+		transition: transform 0.2s;
+	}
+
+	a:hover .arrow {
+		transform: translateX(4px);
 	}
 
 	@media (width <= 600px) {
-		.sites {
-			grid-template-columns: 1fr;
+		a {
+			grid-template-columns: 112px 1fr;
+			gap: 16px;
+			padding: 14px 0;
+		}
+
+		.arrow {
+			display: none;
+		}
+
+		.name {
+			font-size: 19px;
+		}
+
+		.type {
+			font-size: 14px;
 		}
 	}
 </style>

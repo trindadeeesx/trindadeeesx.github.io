@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../components/PageLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
-import SiteGrid from '../components/SiteGrid.astro';
+import SiteList from '../components/SiteList.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { getOrdered } from '../lib/content';
 
@@ -17,7 +17,7 @@ const sites = (await getOrdered('projects')).filter(({ data }) => data.published
 <PageLayout lang={lang} path="frontend/" title={t.meta.frontend} description={t.front.lead}>
 	<section class="page" aria-labelledby="page-title">
 		<SectionHead id="page-title" level={1} title={t.front.pageTitle} lead={t.front.lead} />
-		<SiteGrid lang={lang} sites={sites} />
+		<SiteList lang={lang} sites={sites} />
 	</section>
 </PageLayout>
 

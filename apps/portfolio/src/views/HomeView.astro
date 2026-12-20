@@ -5,7 +5,7 @@ import CaseStudy from '../components/CaseStudy.astro';
 import Hero from '../components/Hero.astro';
 import PageLayout from '../components/PageLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
-import SiteGrid from '../components/SiteGrid.astro';
+import SiteList from '../components/SiteList.astro';
 import { pageUrl, ui, type Lang } from '../i18n/ui';
 import { getOrdered } from '../lib/content';
 
@@ -40,7 +40,7 @@ const sites = (await getOrdered('projects')).filter(({ data }) => data.published
 			lead={t.front.lead}
 			link={{ href: pageUrl(lang, 'frontend/'), label: t.front.all }}
 		/>
-		<SiteGrid lang={lang} sites={sites} />
+		<SiteList lang={lang} sites={sites} />
 	</section>
 </PageLayout>
 

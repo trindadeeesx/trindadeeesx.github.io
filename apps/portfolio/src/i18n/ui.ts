@@ -35,8 +35,7 @@ export const ui = {
 			pathTitle: 'Como cheguei aqui',
 			path: [
 				'Comecei aos 12 fazendo jogo em C++. Com 13 fui pro Java, ainda fazendo jogo pra Windows. Lá pelos 15 conheci o PHP e depois o Node, sempre no back-end. Faz um ano que voltei pro Java, agora na web, com Spring Boot.',
-				'Experiência de empresa eu ainda não tenho. O que tenho de uso real são os sistemas que fiz pra Hot Shop, a empresa do meu pai: emissão de nota fiscal e automações no computador pra facilitar o trabalho lá.',
-				'Procuro vaga remota de back-end, júnior ou pleno.',
+				'Também já fiz sistemas pra empresa da família: emissão de nota fiscal e automações no computador pra facilitar o trabalho lá.',
 			],
 		},
 		backend: {
@@ -69,10 +68,7 @@ export const ui = {
 		},
 		contact: {
 			title: 'Bora conversar?',
-			lines: [
-				'Tem vaga remota de back-end? Me chama.',
-				'Tem um negócio e precisa de um site, seja loja ou carrinho de cachorro-quente? Me chama também.',
-			],
+			lines: ['Quer falar de um projeto, de um sistema ou de um site? Me manda um e-mail.'],
 			footer: 'Trindade, dev em Peruíbe (SP)',
 		},
 		pipeline: {
@@ -149,8 +145,7 @@ export const ui = {
 			pathTitle: 'How I got here',
 			path: [
 				'I started at 12 making games in C++. At 13 I moved to Java, still making Windows games. Around 15 I found PHP and then Node, always on the backend. A year ago I came back to Java, this time for the web, with Spring Boot.',
-				'I don’t have company experience yet. What I do have in real use are the systems I built for Hot Shop, my father’s business: issuing invoices and desktop automations to make the work there easier.',
-				'I’m looking for a remote backend job, junior or mid-level.',
+				'I’ve also built systems for my family’s business: issuing invoices and desktop automations to make the work there easier.',
 			],
 		},
 		backend: {
@@ -183,10 +178,7 @@ export const ui = {
 		},
 		contact: {
 			title: 'Want to talk?',
-			lines: [
-				'Hiring for a remote backend role? Get in touch.',
-				'Got a business that needs a website, whether it’s a shop or a hot-dog cart? Get in touch too.',
-			],
+			lines: ['Want to talk about a project, a system or a website? Send me an e-mail.'],
 			footer: 'Trindade, developer in Peruíbe, Brazil',
 		},
 		pipeline: {
