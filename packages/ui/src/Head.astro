@@ -18,6 +18,8 @@ interface Props {
 	icon?: ImageMetadata | string;
 	/** Full Google Fonts stylesheet URL. */
 	fontsUrl?: string;
+	/** Page language. Defaults to Brazilian Portuguese. */
+	lang?: 'pt-BR' | 'en';
 }
 
 const {
@@ -29,6 +31,7 @@ const {
 	ogImage,
 	icon = 'favicon.svg',
 	fontsUrl,
+	lang = 'pt-BR',
 } = Astro.props;
 
 const site = Astro.site ?? Astro.url;
@@ -48,7 +51,7 @@ const ogImageUrl = ogImagePath ? new URL(ogImagePath, site) : undefined;
 <link rel="icon" href={iconPath} type={iconType} />
 {themeColor && <meta name="theme-color" content={themeColor} />}
 <meta property="og:type" content="website" />
-<meta property="og:locale" content="pt_BR" />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'} />
 <meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={ogDescription} />
 <meta property="og:url" content={canonical} />

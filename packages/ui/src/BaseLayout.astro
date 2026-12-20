@@ -1,6 +1,6 @@
 ---
 /**
- * Bare HTML shell: <html lang="pt-BR">, the shared <Head> and the page body.
+ * Bare HTML shell: <html lang>, the shared <Head> and the page body. Language defaults to pt-BR.
  * Extra head tags go in the "head" slot.
  */
 import Head from './Head.astro';
@@ -11,7 +11,7 @@ const props = Astro.props;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={props.lang ?? 'pt-BR'}>
 	<head>
 		<Head {...props}>
 			<slot name="head" />
