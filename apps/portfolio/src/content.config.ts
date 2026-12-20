@@ -13,7 +13,8 @@ const projects = defineCollection({
 			.object({
 				order,
 				name: z.string(),
-				url: z.url(),
+				/** Path on the same domain (`/cantina-mare-alta/`), so links also work on the local server. */
+				url: z.string().regex(/^\/[a-z0-9-]+\/$/),
 				/** Real client (shown as "Cliente") or a demo of a fictional business. */
 				client: z.boolean(),
 				/** Kind of business: "Restaurante", "Clínica"... */
