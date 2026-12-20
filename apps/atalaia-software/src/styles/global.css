@@ -76,7 +76,7 @@ h2 {
 	padding: 0 26px;
 	border-radius: 999px;
 	background: var(--color-orange);
-	color: #fff;
+	color: var(--color-ink);
 	font-weight: 700;
 	text-decoration: none;
 	border: 0;
