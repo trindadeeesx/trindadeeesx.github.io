@@ -14,7 +14,12 @@ const t = ui[lang];
 const sites = (await getOrdered('projects')).filter(({ data }) => data.published);
 ---
 
-<PageLayout lang={lang} path="frontend/" title={t.meta.frontend} description={t.front.lead}>
+<PageLayout
+	lang={lang}
+	path="frontend/"
+	title={t.meta.frontend}
+	description={t.meta.frontendDescription}
+>
 	<section class="page" aria-labelledby="page-title">
 		<SectionHead id="page-title" level={1} title={t.front.pageTitle} lead={t.front.lead} />
 		<SiteList lang={lang} sites={sites} />

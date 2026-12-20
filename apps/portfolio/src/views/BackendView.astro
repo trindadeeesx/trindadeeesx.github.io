@@ -14,7 +14,12 @@ const t = ui[lang];
 const cases = await getOrdered('cases');
 ---
 
-<PageLayout lang={lang} path="backend/" title={t.meta.backend} description={t.backend.pageLead}>
+<PageLayout
+	lang={lang}
+	path="backend/"
+	title={t.meta.backend}
+	description={t.meta.backendDescription}
+>
 	<section class="page" aria-labelledby="page-title">
 		<SectionHead id="page-title" level={1} title={t.backend.pageTitle} lead={t.backend.pageLead} />
 		<CaseList lang={lang} entries={cases} />

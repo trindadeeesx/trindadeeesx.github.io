@@ -19,6 +19,12 @@ export const ui = {
 				'Trindade, dev back-end em Java, de Peruíbe (SP). Faço sistemas e sites: APIs com Spring Boot, mensageria e sites pra negócio pequeno.',
 			backend: 'Projetos de back-end · Trindade',
 			frontend: 'Sites · Trindade',
+			// Search results cut descriptions at about 160 characters; the page leads run longer.
+			backendDescription:
+				'Projetos de back-end do Trindade em Java e Spring Boot: mensageria, agendamento, carteira digital e estoque, com código aberto e testes no CI.',
+			frontendDescription:
+				'Sites que o Trindade fez pra negócios do litoral de SP: restaurante, quiosque, loja, clínica, imobiliária e outros, todos no ar.',
+			notFound: 'Página não encontrada · Trindade',
 		},
 		skip: 'Pular para o conteúdo',
 		nav: { label: 'Páginas', backend: 'Back-end', frontend: 'Front-end', contact: 'Contato' },
@@ -133,6 +139,11 @@ export const ui = {
 				'Trindade, Java backend developer from Peruíbe, Brazil. I build systems and websites: Spring Boot APIs, messaging, and sites for small businesses.',
 			backend: 'Backend projects · Trindade',
 			frontend: 'Websites · Trindade',
+			backendDescription:
+				"Trindade's backend projects in Java and Spring Boot: messaging, booking, a digital wallet and stock alerts, with open code and CI tests.",
+			frontendDescription:
+				'Websites Trindade built for small businesses on the São Paulo coast: a restaurant, a beach kiosk, a shop, a clinic and more, all live.',
+			notFound: 'Page not found · Trindade',
 		},
 		skip: 'Skip to content',
 		nav: { label: 'Pages', backend: 'Backend', frontend: 'Front-end', contact: 'Contact' },

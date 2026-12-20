@@ -1,0 +1,70 @@
+---
+/**
+ * GitHub Pages serves this for any missing address on trindadeeesx.github.io, the demo
+ * sites included, so it points back to every way in. Portuguese first, a line in English.
+ */
+import PageLayout from '../components/PageLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { pageUrl, ui } from '../i18n/ui';
+
+const t = ui.pt;
+---
+
+<PageLayout
+	lang="pt"
+	path=""
+	title={t.meta.notFound}
+	description="Esse endereço não existe mais ou nunca existiu."
+	alternates={false}
+>
+	<section class="page" aria-labelledby="page-title">
+		<SectionHead
+			id="page-title"
+			level={1}
+			title="Essa página não existe."
+			lead="O endereço pode ter mudado, ou ficou faltando uma letra no link."
+		/>
+		<div class="wrap">
+			<p lang="en" class="english">
+				This page doesn't exist. The links below go to the right places.
+			</p>
+			<ul class="ways">
+				<li>
+					<a href={pageUrl('pt')}>Página inicial</a>
+				</li>
+				<li>
+					<a href={pageUrl('pt', 'backend/')}>Projetos de back-end</a>
+				</li>
+				<li>
+					<a href={pageUrl('pt', 'frontend/')}>Sites</a>
+				</li>
+				<li>
+					<a href={pageUrl('en')} lang="en">
+						Home page in English
+					</a>
+				</li>
+			</ul>
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.page {
+		padding-bottom: 80px;
+	}
+
+	.english {
+		margin-top: 10px;
+		color: var(--color-muted);
+	}
+
+	.ways {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 28px;
+		margin-top: 36px;
+		padding: 0;
+		list-style: none;
+		font-weight: 700;
+	}
+</style>

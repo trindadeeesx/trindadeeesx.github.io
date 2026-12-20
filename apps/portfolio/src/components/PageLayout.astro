@@ -13,9 +13,11 @@ interface Props {
 	path: PagePath;
 	title: string;
 	description: string;
+	/** Off for pages with no counterpart in the other language, like the 404. */
+	alternates?: boolean;
 }
 
-const { lang, path, title, description } = Astro.props;
+const { lang, path, title, description, alternates = true } = Astro.props;
 const site = Astro.site ?? Astro.url;
 const url = (l: Lang) => new URL(pageUrl(l, path), site);
 ---
@@ -28,9 +30,13 @@ const url = (l: Lang) => new URL(pageUrl(l, path), site);
 >
 	<Font slot="head" cssVariable="--font-grotesk" preload />
 	<Font slot="head" cssVariable="--font-plex-mono" />
-	<link slot="head" rel="alternate" hreflang="pt-BR" href={url('pt')} />
-	<link slot="head" rel="alternate" hreflang="en" href={url('en')} />
-	<link slot="head" rel="alternate" hreflang="x-default" href={url('pt')} />
+	{alternates && (
+		<Fragment slot="head">
+			<link rel="alternate" hreflang="pt-BR" href={url('pt')} />
+			<link rel="alternate" hreflang="en" href={url('en')} />
+			<link rel="alternate" hreflang="x-default" href={url('pt')} />
+		</Fragment>
+	)}
 	<a class="skip" href="#conteudo">
 		{ui[lang].skip}
 	</a>
