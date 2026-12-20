@@ -22,7 +22,12 @@ pnpm serve                           # serve _site/ em http://localhost:4400
 pnpm lint                            # ESLint + Stylelint + Prettier
 pnpm format                          # corrige formatação
 pnpm check                           # typecheck (astro check / tsc)
+pnpm sync-vendor ../ph-barbearia     # copia packages/ pro vendor/ de um repo de cliente
 ```
+
+Os sites de clientes reais (como a `ph-barbearia`) ficam em repositórios próprios, com
+uma cópia de `packages/` em `vendor/`. Depois de mudar uma config aqui, rode `pnpm sync-vendor`
+para cada um.
 
 Commits seguem Conventional Commits (`feat:`, `fix:`, `docs:`...); o hook do commitlint recusa mensagens fora do padrão.
 

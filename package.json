@@ -12,6 +12,7 @@
 		"lint": "eslint . && stylelint \"**/*.{css,astro}\" && prettier --check .",
 		"format": "prettier --write . && stylelint --fix \"**/*.{css,astro}\"",
 		"serve": "node scripts/serve.mjs",
+		"sync-vendor": "node scripts/sync-vendor.mjs",
 		"prepare": "husky"
 	},
 	"devDependencies": {
