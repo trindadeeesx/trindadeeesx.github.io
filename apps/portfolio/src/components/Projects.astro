@@ -5,13 +5,18 @@ import { getOrdered } from '../lib/content';
 import SectionTitle from './SectionTitle.astro';
 
 const projects = (await getOrdered('projects')).filter(({ data }) => data.published);
+const hasClients = projects.some(({ data }) => data.client);
 ---
 
 <section id="trabalhos">
 	<div class="wrap">
 		<SectionTitle
 			title="Trabalhos"
-			note="Clientes reais e projetos demonstrativos de negócios fictícios"
+			note={
+				hasClients
+					? 'Clientes reais e projetos demonstrativos de negócios fictícios'
+					: 'Projetos demonstrativos de negócios fictícios'
+			}
 		/>
 		<ul class="projects">
 			{projects.map(({ data }) => (

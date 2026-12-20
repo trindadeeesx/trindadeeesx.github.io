@@ -9,7 +9,8 @@
 		"note": "2026",
 		"description": "Site com planos mensais, serviços e horários, e WhatsApp com a mensagem pronta. Agendamento online em desenvolvimento.",
 		"image": "../assets/images/ph-barbearia.jpg",
-		"alt": "Página inicial do site da PH Barbearia"
+		"alt": "Página inicial do site da PH Barbearia",
+		"published": false
 	},
 	{
 		"id": "gui-fotografia",
@@ -21,7 +22,8 @@
 		"note": "2026",
 		"description": "Portfólio de fotografia de rua, eventos e casamentos, com galeria e visualização ampliada.",
 		"image": "../assets/images/gui-fotografia.jpg",
-		"alt": "Página inicial do site do fotógrafo Guilherme Emanuel"
+		"alt": "Página inicial do site do fotógrafo Guilherme Emanuel",
+		"published": false
 	},
 	{
 		"id": "cantina-mare-alta",
