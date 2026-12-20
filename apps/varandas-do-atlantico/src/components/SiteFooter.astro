@@ -1,13 +1,17 @@
+---
+const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;
+---
+
 <footer class="site-footer">
 	<div class="wrap">
 		<span>Varandas do Atlântico, por Costeira Incorporadora. Imagens meramente ilustrativas.</span>
 		<span>
 			Projeto demonstrativo: empreendimento e incorporadora fictícios. Fotos do Unsplash. Site por{' '}
-			<a href="https://github.com/trindadeeesx">Trindade</a>.
+			<a href="https://github.com/trindadeeesx">Trindade</a>.{' '}
+			<a href={privacyUrl}>Política de privacidade</a>.
 		</span>
 	</div>
 </footer>
-
 <style>
 	.site-footer {
 		background: var(--color-petrol);
@@ -27,3 +31,4 @@
 		color: #fff;
 	}
 </style>
+const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;

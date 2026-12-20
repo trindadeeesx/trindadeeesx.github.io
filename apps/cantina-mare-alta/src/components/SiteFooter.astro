@@ -3,6 +3,8 @@ import FacebookIcon from './icons/FacebookIcon.astro';
 import InstagramIcon from './icons/InstagramIcon.astro';
 import MailIcon from './icons/MailIcon.astro';
 import Logo from './Logo.astro';
+
+const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;
 ---
 
 <footer class="site-footer">
@@ -25,7 +27,8 @@ import Logo from './Logo.astro';
 	</div>
 	<p class="demo-notice">
 		Projeto demonstrativo: a Cantina Maré Alta é um negócio fictício. Fotos do Unsplash. Site por{' '}
-		<a href="https://github.com/trindadeeesx">Trindade</a>.
+		<a href="https://github.com/trindadeeesx">Trindade</a>.{' '}
+		<a href={privacyUrl}>Política de privacidade</a>.
 	</p>
 </footer>
 

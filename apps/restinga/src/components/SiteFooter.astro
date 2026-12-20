@@ -1,13 +1,18 @@
+---
+import { exchangeUrl, privacyUrl } from '../lib/urls';
+---
+
 <footer class="site-footer">
 	<div class="wrap">
 		<span class="logo">restinga</span>
 		<span>
 			Projeto demonstrativo: a Restinga é uma marca fictícia e esta loja não vende de verdade. Fotos
-			do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.
+			do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.{' '}
+			<a href={exchangeUrl}>Trocas e devoluções</a> ·{' '}
+			<a href={privacyUrl}>Política de privacidade</a>.
 		</span>
 	</div>
 </footer>
-
 <style>
 	.site-footer {
 		padding: 34px 0 40px;
@@ -31,3 +36,4 @@
 		color: var(--color-ink);
 	}
 </style>
+const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;

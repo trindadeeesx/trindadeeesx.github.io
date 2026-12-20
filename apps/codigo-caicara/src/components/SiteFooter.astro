@@ -1,13 +1,17 @@
+---
+const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;
+---
+
 <footer class="site-footer">
 	<div class="wrap">
 		<span>código caiçara</span>
 		<span>
 			Projeto demonstrativo: escola fictícia. Fotos do Unsplash. Site por{' '}
-			<a href="https://github.com/trindadeeesx">Trindade</a>.
+			<a href="https://github.com/trindadeeesx">Trindade</a>.{' '}
+			<a href={privacyUrl}>Política de privacidade</a>.
 		</span>
 	</div>
 </footer>
-
 <style>
 	.site-footer {
 		background: var(--color-indigo);
@@ -27,3 +31,4 @@
 		color: #fff;
 	}
 </style>
+const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;
