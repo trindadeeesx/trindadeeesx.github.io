@@ -7,7 +7,7 @@ import ProductGrid from '../../components/ProductGrid.astro';
 import StoreLayout from '../../layouts/StoreLayout.astro';
 import { getOrdered } from '../../lib/content';
 import { brl } from '../../lib/format';
-import { categoryUrl, homeUrl } from '../../lib/urls';
+import { categoryUrl, exchangeUrl, homeUrl } from '../../lib/urls';
 
 /** One static page per product: /produtos/<id>/. */
 export const getStaticPaths = (async () => {
@@ -93,7 +93,7 @@ const installments = `ou 6x de ${brl(Math.ceil(data.price / 6))} sem juros, ou $
 					<summary>Entrega e troca</summary>
 					<p>
 						Frete grátis em Peruíbe, com entrega em até 2 dias úteis. Troca sem custo em até 30
-						dias, pelos Correios ou na loja.
+						dias, pelos Correios ou na loja. <a href={exchangeUrl}>Ver a política de trocas</a>.
 					</p>
 				</details>
 			</div>

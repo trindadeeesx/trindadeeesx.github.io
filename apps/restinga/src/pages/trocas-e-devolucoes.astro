@@ -1,0 +1,133 @@
+---
+import sharePhoto from '../assets/images/vestido.jpg';
+import StoreLayout from '../layouts/StoreLayout.astro';
+import { homeUrl } from '../lib/urls';
+
+/** Exchange and refund policy, in the store's voice. The store is fictional (demo site). */
+const sections = [
+	{
+		title: 'Troca de tamanho ou cor',
+		items: [
+			'Você tem 30 dias, contados do recebimento, para trocar por outro tamanho, outra cor ou outra peça.',
+			'A peça precisa estar sem uso, sem lavagem e com a etiqueta presa.',
+			'A troca é sem custo: pelos Correios, com etiqueta de postagem que a gente manda, ou direto na loja.',
+			'Se a peça nova custar mais, você paga só a diferença. Se custar menos, a diferença vira crédito ou volta pra você.',
+		],
+	},
+	{
+		title: 'Desistência da compra (direito de arrependimento)',
+		items: [
+			'Comprou pelo site e mudou de ideia? Pelo artigo 49 do Código de Defesa do Consumidor, você pode desistir em até 7 dias corridos depois de receber o pedido, sem precisar explicar o motivo.',
+			'O frete de devolução é por nossa conta.',
+			'Devolvemos o valor total, incluindo o frete pago na compra.',
+		],
+	},
+	{
+		title: 'Peça com defeito',
+		items: [
+			'Se a peça chegar com defeito de fabricação, avise a gente: o prazo para reclamar é de até 90 dias (artigo 26 do Código de Defesa do Consumidor).',
+			'Você escolhe entre trocar pela mesma peça, trocar por outra ou receber o dinheiro de volta.',
+		],
+	},
+	{
+		title: 'Como e quando o dinheiro volta',
+		items: [
+			'Pix ou boleto: depósito na sua conta em até 5 dias úteis depois que a peça chega na loja.',
+			'Cartão de crédito: estorno pedido em até 5 dias úteis; o crédito aparece em uma ou duas faturas, conforme o banco.',
+		],
+	},
+	{
+		title: 'Como pedir',
+		items: [
+			'Fale com a gente pelo WhatsApp ou pelo e-mail com o número do pedido.',
+			'A gente responde com a etiqueta de postagem ou combina a troca na loja.',
+		],
+	},
+];
+---
+
+<StoreLayout
+	title="Trocas e devoluções · Restinga"
+	description="Troca em 30 dias sem custo, desistência em 7 dias e devolução do dinheiro. Como funciona a política de trocas da Restinga."
+	ogImage={sharePhoto}
+>
+	<main id="conteudo" class="policy">
+		<div class="wrap">
+			<p class="breadcrumb">
+				<a href={homeUrl}>Início</a> / Trocas e devoluções
+			</p>
+			<h1>Trocas e devoluções</h1>
+			<p class="lead">
+				Não serviu ou não era o que você esperava? A gente resolve sem complicação.
+			</p>
+			<p class="demo" role="note">
+				A Restinga é uma marca fictícia e esta loja não vende de verdade. Esta página é um exemplo
+				de política de trocas.
+			</p>
+			{sections.map((section) => (
+				<section>
+					<h2>{section.title}</h2>
+					<ul>
+						{section.items.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+				</section>
+			))}
+		</div>
+	</main>
+</StoreLayout>
+
+<style>
+	.policy {
+		padding: clamp(32px, 5vw, 56px) 0 clamp(64px, 8vw, 110px);
+	}
+
+	.policy .wrap {
+		max-width: 52rem;
+	}
+
+	.breadcrumb {
+		font-size: 14px;
+		color: var(--color-muted);
+	}
+
+	.breadcrumb a {
+		color: var(--color-muted);
+	}
+
+	h1 {
+		margin-top: 18px;
+		font-size: clamp(36px, 5vw, 58px);
+		line-height: 1.05;
+	}
+
+	.lead {
+		margin-top: 14px;
+		font-size: 19px;
+		color: var(--color-muted);
+	}
+
+	.demo {
+		margin-top: 24px;
+		padding: 14px 16px;
+		background: var(--color-linen);
+		border-left: 4px solid var(--color-lilac-dark);
+		font-size: 15px;
+	}
+
+	h2 {
+		margin-top: 40px;
+		font-size: clamp(22px, 2.4vw, 26px);
+		line-height: 1.2;
+	}
+
+	ul {
+		margin-top: 14px;
+		padding-left: 1.3em;
+	}
+
+	li + li {
+		margin-top: 8px;
+	}
+</style>

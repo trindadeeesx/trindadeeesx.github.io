@@ -1,3 +1,7 @@
+---
+import { exchangeUrl } from '../lib/urls';
+---
+
 <section class="store-info" aria-label="Informações de compra">
 	<div>
 		<h3>Frete grátis em Peruíbe</h3>
@@ -5,7 +9,10 @@
 	</div>
 	<div>
 		<h3>Troca em 30 dias</h3>
-		<p>Não serviu? Troca sem custo, pelos Correios ou direto na loja.</p>
+		<p>
+			Não serviu? Troca sem custo, pelos Correios ou direto na loja.{' '}
+			<a href={exchangeUrl}>Como funciona</a>
+		</p>
 	</div>
 	<div>
 		<h3>Até 6x sem juros</h3>
