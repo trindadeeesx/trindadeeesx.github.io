@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 /** Display position. getCollection() sorts by id, so order is explicit. */
 const order = z.number().int();
 
-/** What the company builds ("Desenvolvido por pessoas, para pessoas"). */
+/** What the company builds ("Do estoque ao app do seu cliente"). */
 const services = defineCollection({
 	loader: file('src/content/services.json'),
 	schema: z.object({
