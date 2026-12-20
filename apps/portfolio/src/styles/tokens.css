@@ -8,6 +8,9 @@
 	--color-line: #e4e3e8;
 	--color-sun: #e2582b;
 
+	/* Same orange, dark enough for small text on white (4.5:1). */
+	--color-sun-text: #c4461b;
+
 	/* Family and fallbacks are set in astro.config.ts (fonts). */
 	--font-main: var(--font-schibsted);
 	--wrap-width: 1240px;
