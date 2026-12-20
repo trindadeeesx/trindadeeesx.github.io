@@ -16,11 +16,8 @@ const products = (await getOrdered('products')).filter(({ id }) => id !== exclud
 	<div class="wrap">
 		<h2>{title}</h2>
 		<ul>
-			{products.map(({ id, data }, index) => (
+			{products.map(({ id, data }) => (
 				<li>
-					<span class="number" aria-hidden="true">
-						{String(index + 1).padStart(2, '0')}
-					</span>
 					<h3>
 						<a href={productUrl(id)}>{data.name}</a>
 					</h3>
@@ -68,12 +65,6 @@ const products = (await getOrdered('products')).filter(({ id }) => id !== exclud
 	li:hover {
 		border-color: var(--color-coral);
 		transform: translateY(-2px);
-	}
-
-	.number {
-		font-family: var(--font-heading);
-		font-size: 15px;
-		color: var(--color-coral-text);
 	}
 
 	h3 {

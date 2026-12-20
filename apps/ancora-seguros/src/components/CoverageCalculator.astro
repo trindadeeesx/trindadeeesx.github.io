@@ -3,13 +3,17 @@
  * The signature element: "how much would your family need", laid out like a
  * receipt. The math lives in scripts/coverage-calculator.ts.
  */
+import { brl } from '../lib/format';
+
 const yearOptions = [5, 10, 15, 20, 25];
+// Starts filled in, so the receipt shows a real example instead of R$ 0.
+const example = { monthly: 5000, years: 10 };
+const exampleTotal = brl(example.monthly * 12 * example.years);
 ---
 
 <section class="calculator" id="calculadora">
 	<div class="wrap calculator-grid">
 		<div>
-			<p class="eyebrow">Calculadora</p>
 			<h2>Quanto a sua família precisaria?</h2>
 			<p class="intro">
 				Uma conta simples pra começar: quanto custa manter a casa pelo tempo que você quer proteger,
@@ -26,7 +30,7 @@ const yearOptions = [5, 10, 15, 20, 25];
 							inputmode="numeric"
 							min="0"
 							step="100"
-							placeholder="5000"
+							value={example.monthly}
 						/>
 					</span>
 					<small>Aluguel ou prestação, mercado, escola, contas, saúde.</small>
@@ -35,7 +39,7 @@ const yearOptions = [5, 10, 15, 20, 25];
 					Por quantos anos proteger
 					<select name="years">
 						{yearOptions.map((years) => (
-							<option value={years} selected={years === 10}>
+							<option value={years} selected={years === example.years}>
 								{years} anos
 							</option>
 						))}
@@ -66,9 +70,9 @@ const yearOptions = [5, 10, 15, 20, 25];
 			<dl>
 				<div>
 					<dt>
-						Gastos da casa por <span data-result-years>10 anos</span>
+						Gastos da casa por <span data-result-years>{example.years} anos</span>
 					</dt>
-					<dd data-result-living>R$ 0</dd>
+					<dd data-result-living>{exampleTotal}</dd>
 				</div>
 				<div>
 					<dt>Dívidas em aberto</dt>
@@ -77,7 +81,7 @@ const yearOptions = [5, 10, 15, 20, 25];
 			</dl>
 			<p class="total-label">Cobertura sugerida</p>
 			<p class="total" data-result-total aria-live="polite">
-				R$ 0
+				{exampleTotal}
 			</p>
 			<p class="formula">(gastos mensais × 12 × anos) + dívidas</p>
 			<p class="disclaimer">
@@ -107,14 +111,6 @@ const yearOptions = [5, 10, 15, 20, 25];
 		grid-template-columns: 1fr 0.9fr;
 		gap: clamp(30px, 6vw, 80px);
 		align-items: start;
-	}
-
-	.eyebrow {
-		color: var(--color-coral);
-	}
-
-	h2 {
-		margin-top: 12px;
 	}
 
 	.intro {
