@@ -23,6 +23,11 @@ const plans = defineCollection({
 			label: z.string(),
 			area: z.number(),
 			title: z.string(),
+			/** Where these units sit in the building, as the visitor reads it. */
+			location: z.string(),
+			/** First and last floor, and which side, lit in the 3D tower. */
+			floors: z.tuple([z.number().int(), z.number().int()]),
+			side: z.enum(['front', 'back', 'all']),
 			features: z.array(z.string()),
 			image: image(),
 			alt: z.string(),

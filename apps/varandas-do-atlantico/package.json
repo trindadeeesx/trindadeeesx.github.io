@@ -11,11 +11,14 @@
 	"dependencies": {
 		"@trindade/astro-config": "workspace:*",
 		"@trindade/ui": "workspace:*",
-		"astro": "catalog:"
+		"astro": "catalog:",
+		"gsap": "catalog:",
+		"three": "catalog:"
 	},
 	"devDependencies": {
 		"@astrojs/check": "catalog:",
 		"@trindade/tsconfig": "workspace:*",
+		"@types/three": "catalog:",
 		"typescript": "catalog:"
 	}
 }

@@ -1,12 +1,19 @@
 ---
-/** The signature element: the floor plan picker (tabs). */
+/** The signature element: the floor plan picker (tabs), with the building in 3D lighting the chosen units. */
 import { Image } from 'astro:assets';
 import { getOrdered } from '../lib/content';
 
 const plans = await getOrdered('plans');
+// What the 3D tower needs to light each plan, and the caption under it.
+const towerPlans = plans.map(({ id, data }) => ({
+	id,
+	floors: data.floors,
+	side: data.side,
+	caption: `Em destaque: ${data.label}. ${data.location}.`,
+}));
 ---
 
-<section class="plans" id="plantas">
+<section class="plans" id="plantas" data-tower-section>
 	<div class="wrap">
 		<div class="plans-intro">
 			<h2>Escolha a sua planta</h2>
@@ -17,6 +24,7 @@ const plans = await getOrdered('plans');
 						aria-selected={index === 0 ? 'true' : 'false'}
 						aria-controls={`plan-panel-${id}`}
 						id={`plan-tab-${id}`}
+						data-plan={id}
 						tabindex={index === 0 ? undefined : -1}
 					>
 						{data.label}
@@ -24,34 +32,44 @@ const plans = await getOrdered('plans');
 				))}
 			</div>
 		</div>
-		{plans.map(({ id, data }, index) => (
-			<div
-				class="plan"
-				role="tabpanel"
-				id={`plan-panel-${id}`}
-				aria-labelledby={`plan-tab-${id}`}
-				hidden={index !== 0}
-			>
-				<Image src={data.image} alt={data.alt} />
-				<div>
-					<p class="area">
-						{data.area}
-						<small> m²</small>
-					</p>
-					<h3>{data.title}</h3>
-					<ul>
-						{data.features.map((feature) => (
-							<li>{feature}</li>
-						))}
-					</ul>
-				</div>
+		<div class="stage">
+			<figure class="tower" data-tower data-plans={JSON.stringify(towerPlans)} hidden>
+				<canvas aria-hidden="true"></canvas>
+				<figcaption aria-live="polite"></figcaption>
+			</figure>
+			<div class="panels">
+				{plans.map(({ id, data }, index) => (
+					<div
+						class="plan"
+						role="tabpanel"
+						id={`plan-panel-${id}`}
+						aria-labelledby={`plan-tab-${id}`}
+						hidden={index !== 0}
+					>
+						<Image src={data.image} alt={data.alt} />
+						<div>
+							<p class="area">
+								{data.area}
+								<small> m²</small>
+							</p>
+							<h3>{data.title}</h3>
+							<p class="where">{data.location}</p>
+							<ul>
+								{data.features.map((feature) => (
+									<li>{feature}</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				))}
 			</div>
-		))}
+		</div>
 	</div>
 </section>
 
 <script>
 	import '@trindade/ui/scripts/tabs';
+	import '../scripts/tower';
 </script>
 
 <style>
@@ -133,9 +151,64 @@ const plans = await getOrdered('plans');
 		border-bottom: 1px solid #ddd6ca;
 	}
 
+	.where {
+		color: var(--color-turquoise-dark);
+		font-weight: 700;
+		margin-bottom: 10px;
+	}
+
+	/* With the 3D tower running, it takes the photo's place and the photo moves under the text. */
+	.tower[hidden] {
+		display: none;
+	}
+
+	.tower {
+		position: relative;
+		aspect-ratio: 4 / 5;
+		max-height: 78vh;
+		width: 100%;
+	}
+
+	.tower canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.tower figcaption {
+		position: absolute;
+		left: 16px;
+		right: 16px;
+		bottom: 14px;
+		font-size: 14px;
+		color: var(--color-petrol);
+	}
+
+	.has-tower .stage {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(26px, 5vw, 70px);
+		align-items: center;
+	}
+
+	.has-tower .plan {
+		grid-template-columns: 1fr;
+		gap: 22px;
+	}
+
+	.has-tower .plan img {
+		order: 1;
+		aspect-ratio: 16 / 9;
+	}
+
 	@media (width <= 900px) {
-		.plan {
+		.plan,
+		.has-tower .stage {
 			grid-template-columns: 1fr;
+		}
+
+		.tower {
+			aspect-ratio: 1;
 		}
 	}
 </style>

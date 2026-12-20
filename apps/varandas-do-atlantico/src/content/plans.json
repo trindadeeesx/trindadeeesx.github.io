@@ -5,6 +5,9 @@
 		"label": "2 suítes",
 		"area": 78,
 		"title": "2 suítes com varanda gourmet",
+		"location": "Fundos do prédio, andares 1 a 16",
+		"floors": [1, 16],
+		"side": "back",
 		"features": [
 			"Sala de estar e jantar integradas à varanda",
 			"Cozinha americana com área de serviço",
@@ -20,6 +23,9 @@
 		"label": "3 suítes",
 		"area": 112,
 		"title": "3 suítes, sendo uma master",
+		"location": "Frente para o mar, andares 1 a 16",
+		"floors": [1, 16],
+		"side": "front",
 		"features": [
 			"Suíte master com closet e vista frontal para o mar",
 			"Varanda gourmet de 14 m²",
@@ -35,6 +41,9 @@
 		"label": "Cobertura",
 		"area": 220,
 		"title": "Cobertura duplex com piscina",
+		"location": "Andares 17 e 18, duplex",
+		"floors": [17, 18],
+		"side": "all",
 		"features": [
 			"3 suítes e escritório",
 			"Terraço com piscina privativa e churrasqueira",
