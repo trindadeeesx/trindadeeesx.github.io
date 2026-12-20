@@ -20,7 +20,12 @@ const site = Astro.site ?? Astro.url;
 const url = (l: Lang) => new URL(pageUrl(l, path), site);
 ---
 
-<BaseLayout lang={htmlLang[lang]} title={title} description={description}>
+<BaseLayout
+	lang={htmlLang[lang]}
+	title={title}
+	description={description}
+	ogImage={lang === 'en' ? 'og-en.png' : 'og.png'}
+>
 	<Font slot="head" cssVariable="--font-grotesk" preload />
 	<Font slot="head" cssVariable="--font-plex-mono" />
 	<link slot="head" rel="alternate" hreflang="pt-BR" href={url('pt')} />

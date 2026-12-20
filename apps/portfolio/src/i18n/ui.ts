@@ -68,7 +68,11 @@ export const ui = {
 		},
 		contact: {
 			title: 'Bora conversar?',
-			lines: ['Quer falar de um projeto, de um sistema ou de um site? Me manda um e-mail.'],
+			lines: [
+				'Quer falar de um projeto, de um sistema ou de um site? Me manda um e-mail ou chama no WhatsApp.',
+			],
+			whatsapp: 'WhatsApp: (13) 99718-0003',
+			whatsappMessage: 'Oi, Trindade! Vi seu portfólio.',
 			footer: 'Trindade, dev em Peruíbe (SP)',
 		},
 		pipeline: {
@@ -178,7 +182,11 @@ export const ui = {
 		},
 		contact: {
 			title: 'Want to talk?',
-			lines: ['Want to talk about a project, a system or a website? Send me an e-mail.'],
+			lines: [
+				'Want to talk about a project, a system or a website? Send me an e-mail or a WhatsApp message.',
+			],
+			whatsapp: 'WhatsApp: +55 13 99718-0003',
+			whatsappMessage: 'Hi Trindade! I saw your portfolio.',
 			footer: 'Trindade, developer in Peruíbe, Brazil',
 		},
 		pipeline: {
