@@ -2,6 +2,8 @@
 import { getOrdered } from '../lib/content';
 
 const products = await getOrdered('products');
+
+const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;
 ---
 
 <section class="contact" id="contato">
@@ -41,6 +43,10 @@ const products = await getOrdered('products');
 			<label>
 				Mensagem<textarea name="mensagem" rows="4"></textarea>
 			</label>
+			<p class="form-notice">
+				Formulário demonstrativo: nada do que você digitar é enviado ou guardado.{' '}
+				<a href={privacyUrl}>Política de privacidade</a>
+			</p>
 			<button class="btn" type="submit">
 				Pedir cotação
 			</button>
@@ -111,6 +117,15 @@ const products = await getOrdered('products');
 
 	textarea {
 		resize: vertical;
+	}
+
+	.form-notice {
+		font-size: 14px;
+		line-height: 1.5;
+	}
+
+	.form-notice a {
+		color: inherit;
 	}
 
 	.sent-message {
