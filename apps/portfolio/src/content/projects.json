@@ -12,6 +12,18 @@
 		"alt": "Página inicial do site da PH Barbearia"
 	},
 	{
+		"id": "gui-fotografia",
+		"order": 2,
+		"name": "Guilherme Emanuel",
+		"url": "/gui-fotografia/",
+		"client": true,
+		"type": "Fotógrafo",
+		"note": "2026",
+		"description": "Portfólio de fotografia de rua, eventos e casamentos, com galeria e visualização ampliada.",
+		"image": "../assets/images/gui-fotografia.jpg",
+		"alt": "Página inicial do site do fotógrafo Guilherme Emanuel"
+	},
+	{
 		"id": "cantina-mare-alta",
 		"order": 3,
 		"name": "Cantina Maré Alta",

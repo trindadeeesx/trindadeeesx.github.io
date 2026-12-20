@@ -25,7 +25,7 @@ pnpm check                           # typecheck (astro check / tsc)
 pnpm sync-vendor ../ph-barbearia     # copia packages/ pro vendor/ de um repo de cliente
 ```
 
-Os sites de clientes reais (como a `ph-barbearia`) ficam em repositórios próprios, com
+Os sites de clientes reais (`ph-barbearia`, `gui-fotografia`) ficam em repositórios próprios, com
 uma cópia de `packages/` em `vendor/`. Depois de mudar uma config aqui, rode `pnpm sync-vendor`
 para cada um.
 

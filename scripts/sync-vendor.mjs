@@ -1,5 +1,5 @@
 // Copies packages/ into the vendor/ folder of a client repo that lives outside
-// the monorepo (such as ph-barbearia), and notes which commit it came from.
+// the monorepo (ph-barbearia, gui-fotografia), and notes which commit it came from.
 // Usage: node scripts/sync-vendor.mjs ../ph-barbearia
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, rmSync, writeFileSync } from 'node:fs';
