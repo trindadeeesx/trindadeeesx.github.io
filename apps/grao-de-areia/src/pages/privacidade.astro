@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import lattePhoto from '../assets/images/latte.jpg';
 import PrivacyPolicy from '@trindade/ui/PrivacyPolicy.astro';
 import { Font } from 'astro:assets';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -11,6 +12,7 @@ const homeUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <BaseLayout
 	title="Política de privacidade · Grão de Areia"
 	description="Política de privacidade do site Grão de Areia: que dados chegam, para que são usados e seus direitos pela LGPD."
+	ogImage={lattePhoto}
 >
 	<Font slot="head" cssVariable="--font-young-serif" />
 	<Font slot="head" cssVariable="--font-public-sans" />

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import consultationPhoto from '../assets/images/consulta.jpg';
 import PrivacyPolicy from '@trindade/ui/PrivacyPolicy.astro';
 import { Font } from 'astro:assets';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -11,6 +12,7 @@ const homeUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <BaseLayout
 	title="Política de privacidade · Lume Odontologia"
 	description="Política de privacidade do site Lume Odontologia: que dados chegam, para que são usados e seus direitos pela LGPD."
+	ogImage={consultationPhoto}
 >
 	<Font slot="head" cssVariable="--font-newsreader" />
 	<Font slot="head" cssVariable="--font-figtree" />
