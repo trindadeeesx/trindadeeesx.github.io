@@ -1,18 +1,15 @@
 // "Recepção": GET /bookings?date= drawn as the salon book, one column per professional, and the
-// moves each status allows (confirm, complete, no-show, cancel). Customers get 403.
+// moves each status allows (confirm, complete, no-show, cancel). Only the staff session reads it.
 import { $, el, isShown, say, whenShown } from '@trindade/api-console/dom';
 import { call } from '../lib/api/client';
 import { addDays, localDate, localTime, longDayLabel } from '../lib/api/time';
 import { transitions, type BookingResponse, type Page } from '../lib/api/types';
-import { changed, current, loadCatalog, onChange, signIn } from '../lib/session';
+import { changed, current, loadCatalog, onChange } from '../lib/session';
 import { actionLabel, actionPath, explain, statusLabel } from '../lib/words';
 
 const OPENS = 8;
 const CLOSES = 20;
 const HOUR_PX = 56;
-const gate = $('[data-gate]');
-const gateResult = $('[data-gate-result]');
-const dayView = $('[data-day-view]');
 const dayLabel = $('[data-day-label]');
 const count = $('[data-day-count]');
 const sheet = $('[data-sheet]');
@@ -20,6 +17,8 @@ const detail = $('[data-detail]');
 const result = $('[data-reception-result]');
 let day = localDate(new Date());
 let picked = '';
+// Only the latest request draws, so a slow answer for another day never overwrites it.
+let drawing = 0;
 // The first time the reception opens, an empty day moves on to the next one with bookings.
 let findBusyDay = true;
 
@@ -36,17 +35,22 @@ function minutesFromOpening(instant: Date): number {
 }
 
 async function load(): Promise<void> {
-	const session = current();
-	if (!session) return;
-	const staff = session.who === 'staff';
-	gate.hidden = staff;
-	dayView.hidden = !staff;
-	if (staff) await fetchDay();
+	// The tab signs in as the reception; until then there is nothing to draw.
+	if (current()?.who === 'staff') await fetchDay();
+}
+
+/** Opens a given day, with one of its bookings picked (used after the race). */
+export function openDay(date: string, bookingId: string): void {
+	findBusyDay = false;
+	day = date;
+	picked = bookingId;
+	void fetchDay();
 }
 
 async function fetchDay(): Promise<void> {
 	const session = current();
-	if (!session) return;
+	if (session?.who !== 'staff') return;
+	const mine = ++drawing;
 	showDay();
 	try {
 		const query = new URLSearchParams({ date: day, page: '0', size: '50' });
@@ -56,6 +60,7 @@ async function fetchDay(): Promise<void> {
 			}),
 			loadCatalog(),
 		]);
+		if (mine !== drawing) return;
 		const today = localDate(new Date());
 		if (!page.content.length && findBusyDay && day < addDays(today, 6)) {
 			day = addDays(day, 1);
@@ -88,7 +93,7 @@ async function fetchDay(): Promise<void> {
 					'button',
 					{
 						type: 'button',
-						class: 'slot',
+						class: end.getTime() - start.getTime() < 45 * 60_000 ? 'slot short' : 'slot',
 						'data-status': booking.status,
 						'aria-pressed': String(booking.id === picked),
 					},
@@ -166,7 +171,6 @@ function showDetail(booking: BookingResponse, service: string, resource: string)
 	const rows: [string, string][] = [
 		['Serviço', `${service} com ${resource}`],
 		['Situação', statusLabel[booking.status]],
-		['Cliente', `id ${booking.customerId.slice(0, 8)}`],
 	];
 	if (booking.note) rows.push(['Recado', booking.note]);
 	detail.replaceChildren(
@@ -203,24 +207,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-day-mov
 		void fetchDay();
 	});
 }
-
-// A customer asking for the day anyway: the API answers 403 FORBIDDEN.
-$('[data-gate-try]').addEventListener('click', () => {
-	const session = current();
-	if (!session) return;
-	void (async () => {
-		try {
-			await call('GET', `/api/v1/bookings?date=${day}`, { token: session.token });
-		} catch (error) {
-			say(gateResult, explain(error));
-		}
-	})();
-});
-
-$('[data-gate-staff]').addEventListener('click', () => {
-	gateResult.textContent = '';
-	void signIn('staff');
-});
 
 whenShown('recepcao', () => {
 	result.textContent = '';

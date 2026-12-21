@@ -1,10 +1,17 @@
-// "Horário disputado": 20 customers book the same time at once; one gets 201, the rest 409.
+// The race inside the reception: 20 customers book the same time at once. booking-api lets one
+// through (201) and turns the others away (409); the reception then opens on that day.
 import { $, whenShown } from '@trindade/api-console/dom';
 import { call, callTogether } from '../lib/api/client';
 import { addDays, localDate, localTime, longDayLabel } from '../lib/api/time';
-import type { ApiRequest, AvailabilityResponse, TokenResponse } from '../lib/api/types';
-import { changed, current, loadCatalog } from '../lib/session';
+import type {
+	ApiRequest,
+	AvailabilityResponse,
+	BookingResponse,
+	TokenResponse,
+} from '../lib/api/types';
+import { changed, loadCatalog } from '../lib/session';
 import { explain } from '../lib/words';
+import { openDay } from './reception';
 
 const RACERS = 20;
 const target = $('[data-race-target]');
@@ -15,8 +22,7 @@ let slot: { resourceId: string; serviceId: string; startsAt: string } | null = n
 let tokens: string[] = [];
 
 /** The first free start for the first service, looking up to two weeks ahead. */
-async function findSlot(): Promise<void> {
-	if (!current()) return;
+async function findSlot(label = 'O horário em disputa'): Promise<void> {
 	slot = null;
 	run.disabled = true;
 	target.textContent = 'Procurando um horário livre...';
@@ -40,7 +46,7 @@ async function findSlot(): Promise<void> {
 			return;
 		}
 		const start = new Date(slot.startsAt);
-		target.textContent = `O horário: ${service.name} com ${resource.name}, ${longDayLabel(localDate(start))}, às ${localTime(start)}.`;
+		target.textContent = `${label}: ${service.name} com ${resource.name}, ${longDayLabel(localDate(start))}, às ${localTime(start)}.`;
 		run.disabled = false;
 	} catch (error) {
 		target.textContent = explain(error);
@@ -72,7 +78,7 @@ run.addEventListener('click', () => {
 		summary.textContent = '';
 		for (const seat of seats) {
 			seat.dataset.state = 'sent';
-			$('[data-race-code]', seat).textContent = 'enviado';
+			$('[data-race-code]', seat).textContent = 'pediu';
 		}
 		try {
 			const players = await racers();
@@ -81,25 +87,30 @@ run.addEventListener('click', () => {
 				`${String(players.length)} clientes pedem o mesmo horário ao mesmo tempo`,
 				players.map((token) => ({ method: 'POST', path: '/api/v1/bookings', token, body })),
 			);
-			let won = 0;
-			responses.forEach((response, index) => {
+			const winners: BookingResponse[] = [];
+			for (const [index, response] of responses.entries()) {
+				const won = response?.status === 201;
+				if (won) winners.push(response.body as BookingResponse);
 				const seat = seats[index];
-				if (!seat) return;
-				const status = response?.status ?? 0;
-				seat.dataset.state = status === 201 ? 'won' : 'lost';
-				$('[data-race-code]', seat).textContent =
-					status === 201 ? '201 reservou' : status === 409 ? '409 ocupado' : String(status);
-				if (status === 201) won++;
-			});
-			summary.textContent = `${String(won)} reserva criada e ${String(responses.length - won)} recusadas com 409 SLOT_TAKEN. Nenhuma sobreposição chegou ao banco.`;
+				if (!seat) continue;
+				seat.dataset.state = won ? 'won' : 'lost';
+				$('[data-race-code]', seat).textContent = won ? 'conseguiu' : 'ocupado';
+			}
+			const others = String(responses.length - winners.length);
+			const made = winners[0];
+			summary.textContent = made
+				? `Uma pessoa conseguiu e as outras ${others} viram "horário ocupado". A reserva já está na agenda acima.`
+				: `Ninguém conseguiu: as ${others} viram "horário ocupado".`;
 			summary.dataset.tone = 'ok';
-			changed();
+			// The reception reloads on that day with the booking picked; otherwise, as it is.
+			if (made) openDay(localDate(new Date(made.startsAt)), made.id);
+			else changed();
 		} catch (error) {
 			summary.textContent = explain(error);
 			summary.dataset.tone = 'error';
 		}
-		await findSlot();
+		await findSlot('Próxima rodada');
 	})();
 });
 
-whenShown('disputa', () => void findSlot());
+whenShown('recepcao', () => void findSlot());

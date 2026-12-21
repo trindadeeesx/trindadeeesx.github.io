@@ -1,26 +1,28 @@
 ---
 /**
- * The requests behind the page, out of the way: a button at the corner that shows the latest
- * call, and a side sheet with all of them, newest first. Each one opens to the full exchange.
+ * The requests behind the page, out of the way: a small button at the corner with how many calls
+ * the page made, and a side sheet with all of them, newest first, each one open to the full
+ * exchange. It is the only place where paths, status codes and JSON appear.
  */
 ---
 
 <button class="open" type="button" data-backstage-open aria-haspopup="dialog">
-	<span class="label">Bastidores da API</span>
-	<span class="latest" data-backstage-latest>
-		nenhuma requisição ainda
+	Ver por dentro
+	<span class="count" data-backstage-count>
+		0
 	</span>
+	<span class="sr-only">requisições à API</span>
 </button>
 <dialog class="sheet" data-backstage aria-labelledby="bastidores-titulo">
 	<div class="head">
-		<h2 id="bastidores-titulo">Bastidores da API</h2>
+		<h2 id="bastidores-titulo">Por dentro do agendamento</h2>
 		<button class="btn btn-quiet btn-small" type="button" data-backstage-close>
 			Fechar
 		</button>
 	</div>
 	<p class="intro">
-		Cada clique da página vira uma requisição pra booking-api simulada. Abra uma pra ver o pedido e
-		a resposta inteiros.
+		Cada clique da página vira uma requisição pra booking-api, aqui simulada em TypeScript com as
+		mesmas regras do projeto em Java. Abra uma pra ver o pedido e a resposta inteiros.
 	</p>
 	<ol class="entries" data-backstage-list></ol>
 </dialog>
@@ -31,32 +33,28 @@
 		right: 16px;
 		bottom: 16px;
 		z-index: 10;
-		display: grid;
-		justify-items: start;
-		width: min(340px, calc(100vw - 32px));
-		padding: 10px 16px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 0 8px 0 16px;
 		border: 0;
-		border-radius: 10px;
+		border-radius: 999px;
 		background: var(--color-ink);
 		color: #fff;
-		text-align: left;
-		box-shadow: 0 10px 28px rgb(38 24 46 / 30%);
+		font-size: 14px;
+		font-weight: 600;
+		box-shadow: 0 8px 22px rgb(38 24 46 / 28%);
 		cursor: pointer;
 	}
 
-	.label {
-		font-size: 13.5px;
-		font-weight: 700;
-	}
-
-	.latest {
-		max-width: 100%;
-		overflow: hidden;
-		color: #e5d8ea;
-		font-family: var(--font-code);
-		font-size: 12.5px;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+	.count {
+		min-width: 3.2ch;
+		padding: 2px 7px;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 16%);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
 	}
 
 	.sheet {

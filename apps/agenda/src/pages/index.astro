@@ -4,7 +4,6 @@ import { Font } from 'astro:assets';
 import Backstage from '../components/Backstage.astro';
 import BookView from '../components/BookView.astro';
 import MineView from '../components/MineView.astro';
-import RaceView from '../components/RaceView.astro';
 import ReceptionView from '../components/ReceptionView.astro';
 import SalonHeader from '../components/SalonHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -14,9 +13,8 @@ const tabs = [
 	{ id: 'agendar', label: 'Agendar' },
 	{ id: 'minhas', label: 'Minhas reservas' },
 	{ id: 'recepcao', label: 'Recepção' },
-	{ id: 'disputa', label: 'Horário disputado' },
 ];
-const views = { agendar: BookView, minhas: MineView, recepcao: ReceptionView, disputa: RaceView };
+const views = { agendar: BookView, minhas: MineView, recepcao: ReceptionView };
 ---
 
 <BaseLayout

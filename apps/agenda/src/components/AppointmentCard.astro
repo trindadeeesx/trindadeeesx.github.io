@@ -1,75 +1,44 @@
 ---
 /**
- * The appointment card the salon hands over at the counter. It fills in as the visitor chooses;
- * once booked it gets a stamp, and its back shows the request that booked it and the answer.
+ * The appointment card the salon hands over at the counter. It fills in as the visitor chooses
+ * and gets a stamp once booked.
  */
 ---
 
-<div class="holder">
-	<div class="card" data-card data-side="front">
-		<section class="face front" aria-label="Cartão de horário" data-card-front>
-			<p class="band">
-				<span>Estúdio Jundu</span>
-				<span>Seu horário</span>
-			</p>
-			<dl class="fields">
-				<div class="field day">
-					<dt>Dia</dt>
-					<dd data-card-day>Escolha um dia</dd>
-				</div>
-				<div class="field time">
-					<dt>Hora</dt>
-					<dd data-card-time>—</dd>
-				</div>
-				<div class="field">
-					<dt>Serviço</dt>
-					<dd data-card-service>—</dd>
-				</div>
-				<div class="field">
-					<dt>Com</dt>
-					<dd data-card-with>—</dd>
-				</div>
-			</dl>
-			<p class="stamp" data-card-stamp hidden></p>
-		</section>
-		<section class="face back" aria-label="Verso do cartão" data-card-back inert>
-			<p class="back-title">No verso: o pedido que reservou</p>
-			<pre data-card-request></pre>
-			<p class="back-title" data-card-response-title></p>
-			<pre data-card-response></pre>
-		</section>
-	</div>
-	<button class="flip" type="button" data-card-flip aria-pressed="false" hidden>
-		Ver o verso do cartão
-	</button>
-</div>
+<section class="card" aria-label="Cartão de horário">
+	<p class="band">
+		<span>Estúdio Jundu</span>
+		<span>Seu horário</span>
+	</p>
+	<dl class="fields">
+		<div class="field day">
+			<dt>Dia</dt>
+			<dd data-card-day>Escolha um dia</dd>
+		</div>
+		<div class="field time">
+			<dt>Hora</dt>
+			<dd data-card-time>—</dd>
+		</div>
+		<div class="field">
+			<dt>Serviço</dt>
+			<dd data-card-service>—</dd>
+		</div>
+		<div class="field">
+			<dt>Com</dt>
+			<dd data-card-with>—</dd>
+		</div>
+	</dl>
+	<p class="stamp" data-card-stamp role="status" hidden></p>
+</section>
 
 <style>
-	.holder {
-		display: grid;
-		gap: 12px;
-		perspective: 1400px;
-	}
-
 	.card {
-		display: grid;
-		transform-style: preserve-3d;
-		transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-	}
-
-	.card[data-side='back'] {
-		transform: rotateY(180deg);
-	}
-
-	.face {
-		grid-area: 1 / 1;
 		border: 1px solid var(--color-line);
 		border-radius: 6px;
 		background: var(--color-sheet);
 		box-shadow:
 			0 1px 0 rgb(38 24 46 / 6%),
 			0 18px 36px -20px rgb(38 24 46 / 35%);
-		backface-visibility: hidden;
 	}
 
 	.band {
@@ -151,43 +120,14 @@
 		color: var(--color-fail);
 	}
 
-	.back {
-		display: grid;
-		align-content: start;
-		gap: 8px;
-		padding: 18px 20px;
-		background: var(--color-gold-soft);
-		transform: rotateY(180deg);
+	.stamp:not([hidden]) {
+		animation: press 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 	}
 
-	.back-title {
-		font-size: 13.5px;
-		font-weight: 700;
-	}
-
-	/* Short enough that the back is no taller than the front. */
-	pre {
-		max-height: 96px;
-		overflow: auto;
-		padding: 10px 12px;
-		border-radius: 4px;
-		background: var(--color-sheet);
-		font-family: var(--font-code);
-		font-size: 12.5px;
-		line-height: 1.5;
-		white-space: pre-wrap;
-		overflow-wrap: anywhere;
-	}
-
-	.flip {
-		justify-self: start;
-		padding: 4px 0;
-		border: 0;
-		background: none;
-		color: var(--color-plum);
-		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		cursor: pointer;
+	@keyframes press {
+		from {
+			opacity: 0;
+			transform: scale(1.4) rotate(-6deg);
+		}
 	}
 </style>

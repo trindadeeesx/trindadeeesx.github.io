@@ -1,8 +1,8 @@
 // "Agendar": the service menu, the professionals, the day strip and the free times. Each pick
-// asks booking-api for availability again and fills the appointment card; "Reservar" books it.
-import type { ApiRequest } from '@trindade/api-console/client';
+// asks booking-api for availability again and fills the appointment card; "Reservar" books it,
+// and then the same button starts another booking.
 import { $, el, say } from '@trindade/api-console/dom';
-import { api, ApiFailure, call } from '../lib/api/client';
+import { ApiFailure, call } from '../lib/api/client';
 import { addDays, dayParts, localDate, localTime, longDayLabel } from '../lib/api/time';
 import type {
 	AvailabilityResponse,
@@ -12,7 +12,7 @@ import type {
 } from '../lib/api/types';
 import { changed, current, loadCatalog, onChange } from '../lib/session';
 import { brl, explain } from '../lib/words';
-import { answer, fill } from './card';
+import { fill, stampCard } from './card';
 
 const form = $<HTMLFormElement>('[data-book]');
 const servicesBox = $('[data-services]', form);
@@ -26,7 +26,10 @@ const DAYS_SHOWN = 14;
 const week = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
 const weekShort = ['seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.', 'dom.'];
 
+const BOOK_LABEL = 'Reservar este horário';
 let request = 0;
+// After a booking, the submit button offers another one instead.
+let booked = false;
 let signedAs = '';
 // On the first visit, a closed day moves the picker to the next day with free times.
 let findOpenDay = true;
@@ -142,7 +145,7 @@ function renderTimes(times: string[]): void {
 	);
 }
 
-/** Asks for the free times again; `keepCard` leaves the card's stamp alone after a booking. */
+/** Asks for the free times again; `keepCard` leaves the card and its stamp alone. */
 async function renderSlots(keepCard = false): Promise<void> {
 	const resourceId = value('resource');
 	const serviceId = value('service');
@@ -151,8 +154,7 @@ async function renderSlots(keepCard = false): Promise<void> {
 	const mine = ++request;
 	hint.textContent = 'Procurando horários livres...';
 	slotsBox.replaceChildren();
-	if (keepCard) submit.disabled = true;
-	else updateCard();
+	if (!keepCard) updateCard();
 	try {
 		const query = new URLSearchParams({ serviceId, date });
 		const availability = await call<AvailabilityResponse>(
@@ -187,6 +189,8 @@ function picked(name: string, part: string): string {
 function updateCard(): void {
 	const slot = value('slot');
 	const day = value('day');
+	booked = false;
+	submit.textContent = BOOK_LABEL;
 	submit.disabled = !slot;
 	const parts = day ? dayParts(day) : null;
 	fill({
@@ -205,47 +209,52 @@ form.addEventListener('change', (event) => {
 	else if (name !== 'note') void renderSlots();
 });
 
+/** Back to a blank pick, keeping the service, the professional and the day. */
+function bookAnother(): void {
+	updateCard();
+	result.textContent = '';
+	form.querySelector<HTMLInputElement>('input[name="slot"]')?.focus();
+}
+
 form.addEventListener('submit', (event) => {
 	event.preventDefault();
+	if (booked) {
+		bookAnother();
+		return;
+	}
 	void (async () => {
 		const session = current();
 		if (!session) return;
 		submit.disabled = true;
 		const note = (form.elements.namedItem('note') as HTMLTextAreaElement).value.trim();
-		const booking: ApiRequest = {
-			method: 'POST',
-			path: '/api/v1/bookings',
-			token: session.token,
-			body: {
-				resourceId: value('resource'),
-				serviceId: value('service'),
-				startsAt: value('slot'),
-				...(note ? { note } : {}),
-			},
-		};
 		try {
-			const response = await api.exchange(booking);
-			const made = response.body as BookingResponse;
+			const made = await call<BookingResponse>('POST', '/api/v1/bookings', {
+				token: session.token,
+				body: {
+					resourceId: value('resource'),
+					serviceId: value('service'),
+					startsAt: value('slot'),
+					...(note ? { note } : {}),
+				},
+			});
 			const start = new Date(made.startsAt);
-			answer(booking, response, 'Reservado · aguardando confirmação');
+			stampCard('Reservado', 'ok');
 			say(
 				result,
 				`Reservado para ${longDayLabel(localDate(start))}, às ${localTime(start)}. O salão ainda confirma: acompanhe em "Minhas reservas".`,
 				'ok',
 			);
 			(form.elements.namedItem('note') as HTMLTextAreaElement).value = '';
+			booked = true;
+			submit.textContent = 'Agendar outro horário';
+			submit.disabled = false;
 			changed();
-			await renderSlots(true);
 		} catch (error) {
-			if (error instanceof ApiFailure)
-				answer(
-					booking,
-					{ status: error.status, body: error.body, headers: {} },
-					error.code === 'SLOT_TAKEN' ? 'Horário já ocupado' : 'Não deu pra reservar',
-				);
+			const taken = error instanceof ApiFailure && error.code === 'SLOT_TAKEN';
+			stampCard(taken ? 'Horário ocupado' : 'Não reservado', 'error');
 			say(result, explain(error));
-			await renderSlots(true);
 		}
+		await renderSlots(true);
 	})();
 });
 

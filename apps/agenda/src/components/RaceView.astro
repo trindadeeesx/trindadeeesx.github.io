@@ -1,30 +1,27 @@
 ---
-/** "Horário disputado": twenty customers ask for the same time at the same instant. */
+/**
+ * Inside the reception: twenty customers ask for the same time at the same instant, and only one
+ * gets it. The rule behind it is told on the project's page, not here.
+ */
 const seats = Array.from({ length: 20 }, (_, index) => index + 1);
 ---
 
-<div class="race">
+<section class="race" aria-labelledby="disputa-titulo">
 	<div class="text">
-		<h2>Vinte pessoas, um horário</h2>
+		<h2 id="disputa-titulo">Quando todo mundo quer o mesmo horário</h2>
 		<p>
-			Quando abre um horário bom, todo mundo tenta pegar. Aqui vinte clientes pedem a mesma reserva
-			no mesmo instante. As vinte passam pelas verificações da aplicação ao mesmo tempo, então quem
-			decide é o banco: uma regra de exclusão no PostgreSQL recusa qualquer reserva que se
-			sobreponha a outra ativa.
+			Vinte clientes pedem o mesmo horário no mesmo instante. Só um consegue. Os outros ficam
+			sabendo na hora que o horário foi ocupado, e nenhuma reserva fica em cima da outra.
 		</p>
-		<pre><code>EXCLUDE USING gist (
-  resource_id WITH =,
-  tstzrange(starts_at, ends_at, '[)') WITH &&
-) WHERE (status IN ('PENDING', 'CONFIRMED'))</code></pre>
-	</div>
-	<div class="arena">
 		<p class="target" data-race-target>
 			Procurando um horário livre...
 		</p>
 		<button class="btn" type="button" data-race-run disabled>
-			Mandar os 20 pedidos juntos
+			Simular 20 pessoas no mesmo horário
 		</button>
-		<ol class="seats" aria-label="Resultado de cada cliente">
+	</div>
+	<div class="arena">
+		<ol class="seats" aria-label="O que cada cliente conseguiu">
 			{seats.map((seat) => (
 				<li data-race-seat>
 					<span class="num">{seat}</span>
@@ -36,10 +33,12 @@ const seats = Array.from({ length: 20 }, (_, index) => index + 1);
 		</ol>
 		<p class="answer" data-race-summary role="status"></p>
 	</div>
-</div>
+</section>
 
 <style>
 	.race {
+		padding-top: 40px;
+		border-top: 1px solid var(--color-line);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 28px 56px;
@@ -48,30 +47,19 @@ const seats = Array.from({ length: 20 }, (_, index) => index + 1);
 
 	.text {
 		display: grid;
+		justify-items: start;
 		gap: 16px;
 	}
 
 	h2 {
 		font-family: var(--font-display);
-		font-size: clamp(30px, 4vw, 42px);
+		font-size: clamp(26px, 3.4vw, 34px);
 		font-weight: 600;
 		line-height: 1.1;
 	}
 
-	pre {
-		overflow-x: auto;
-		padding: 14px 16px;
-		border-radius: 6px;
-		background: var(--color-ink);
-		color: #f1e9f4;
-		font-family: var(--font-code);
-		font-size: 13px;
-		line-height: 1.6;
-	}
-
 	.arena {
 		display: grid;
-		justify-items: start;
 		gap: 16px;
 		padding: 22px;
 		border: 1px solid var(--color-line);
@@ -113,8 +101,7 @@ const seats = Array.from({ length: 20 }, (_, index) => index + 1);
 
 	.code {
 		color: var(--color-muted);
-		font-family: var(--font-code);
-		font-size: 11.5px;
+		font-size: 12.5px;
 		text-align: center;
 	}
 
@@ -139,10 +126,6 @@ const seats = Array.from({ length: 20 }, (_, index) => index + 1);
 
 	.seats li[data-state='lost'] .code {
 		color: var(--color-fail);
-	}
-
-	.arena .answer {
-		justify-self: stretch;
 	}
 
 	@media (width <= 900px) {

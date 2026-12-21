@@ -14,12 +14,8 @@ const who = $('[data-mine-who]');
 async function load(): Promise<void> {
 	const session = current();
 	if (!session) return;
-	if (session.who !== 'customer') {
-		who.textContent = 'Você está como recepção. Entre como Lia, cliente, pra ver as reservas dela.';
-		list.replaceChildren();
-		empty.hidden = true;
-		return;
-	}
+	// The tab signs Lia back in when coming from the reception; the change reloads this.
+	if (session.who !== 'customer') return;
 	who.textContent = `Reservas de ${session.name}, da mais recente pra mais antiga.`;
 	try {
 		const [page, catalog] = await Promise.all([

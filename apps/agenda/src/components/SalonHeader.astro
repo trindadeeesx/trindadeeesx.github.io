@@ -1,7 +1,7 @@
 ---
 /**
- * The salon's header: the demo notice, the brand, who is using the page and the four views.
- * The views are WAI-ARIA tabs (@trindade/ui/scripts/tabs); their panels live in the page.
+ * The salon's header: a one-line demo notice, the brand and the views. The views are WAI-ARIA
+ * tabs (@trindade/ui/scripts/tabs); their panels live in the page.
  */
 interface Props {
 	tabs: { id: string; label: string }[];
@@ -17,14 +17,9 @@ const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
 <header class="header">
 	<div class="notice">
 		<p class="wrap">
-			<span>
-				Demonstração: o Estúdio Jundu não existe e tudo aqui é simulado. A booking-api roda em
-				TypeScript neste navegador, com as mesmas regras do projeto em Java, e nada é gravado nem
-				enviado.
-			</span>
+			<span>Demonstração: o Estúdio Jundu é fictício e tudo aqui é simulado no navegador.</span>
 			<span class="links">
 				<a href={`${base}backend/booking-api/`}>Sobre o projeto</a>
-				<a href={`${base}booking-api/`}>Referência da API</a>
 				<a href="https://github.com/trindadeeesx/booking-api">Código</a>
 			</span>
 		</p>
@@ -43,15 +38,6 @@ const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
 				<small>Cabelo e barba em Peruíbe</small>
 			</span>
 		</h1>
-		<div class="who" role="group" aria-label="Usar a página como">
-			<span class="who-label">Entrar como</span>
-			<button type="button" data-sign-in="customer" aria-pressed="true">
-				Lia, cliente
-			</button>
-			<button type="button" data-sign-in="staff" aria-pressed="false">
-				Recepção
-			</button>
-		</div>
 	</div>
 	<nav class="wrap views" aria-label="Partes da agenda">
 		<div role="tablist" aria-label="Partes da agenda">
@@ -104,7 +90,7 @@ const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 4px 24px;
-		padding-block: 9px;
+		padding-block: 7px;
 	}
 
 	.links {
@@ -149,36 +135,6 @@ const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
 		font-size: 13.5px;
 		font-weight: 400;
 		color: var(--color-muted);
-	}
-
-	.who {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 6px;
-	}
-
-	.who-label {
-		margin-right: 4px;
-		color: var(--color-muted);
-		font-size: 14px;
-	}
-
-	.who button {
-		min-height: 36px;
-		padding: 0 14px;
-		border: 1px solid var(--color-line);
-		border-radius: 999px;
-		background: var(--color-sheet);
-		font-size: 14.5px;
-		cursor: pointer;
-	}
-
-	.who button[aria-pressed='true'] {
-		border-color: var(--color-plum);
-		background: var(--color-plum-soft);
-		color: var(--color-plum-dark);
-		font-weight: 600;
 	}
 
 	.views [role='tablist'] {

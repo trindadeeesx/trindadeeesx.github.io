@@ -1,5 +1,5 @@
-// "Bastidores da API": every exchange the page makes, newest first, in a side sheet. The corner
-// button shows the latest one, so a request is never more than a glance away.
+// "Ver por dentro": every exchange the page makes, newest first, in a side sheet. The corner
+// button counts them, so the requests are there for whoever wants them and out of the way.
 import type { Exchange } from '@trindade/api-console/client';
 import { $, el } from '@trindade/api-console/dom';
 import { bodies, short, statusText } from '@trindade/api-console/format';
@@ -8,14 +8,8 @@ import { api } from '../lib/api/client';
 const MAX_ENTRIES = 80;
 const sheet = $<HTMLDialogElement>('[data-backstage]');
 const list = $('[data-backstage-list]');
-const latest = $('[data-backstage-latest]');
-
-function line(exchange: Exchange): string {
-	const what = exchange.group
-		? `${String(exchange.group.count)} × ${exchange.request.method} ${short(exchange.request.path)}`
-		: `${exchange.request.method} ${short(exchange.request.path)}`;
-	return `${what} · ${statusText(exchange)}`;
-}
+const count = $('[data-backstage-count]');
+let made = 0;
 
 function entry(exchange: Exchange): HTMLElement {
 	const status = statusText(exchange);
@@ -42,7 +36,8 @@ function entry(exchange: Exchange): HTMLElement {
 }
 
 api.onExchange((exchange) => {
-	latest.textContent = line(exchange);
+	made += exchange.group?.count ?? 1;
+	count.textContent = String(made);
 	list.prepend(entry(exchange));
 	while (list.children.length > MAX_ENTRIES) list.lastElementChild?.remove();
 });

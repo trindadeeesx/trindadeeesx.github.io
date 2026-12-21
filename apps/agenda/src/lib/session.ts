@@ -13,6 +13,8 @@ export interface Session {
 }
 
 let session: Session | null = null;
+// Each side signs in once; coming back to it reuses the same session.
+const signedIn = new Map<Who, Session>();
 interface Catalog {
 	resources: ResourceResponse[];
 	services: ServiceResponse[];
@@ -34,17 +36,19 @@ export function current(): Session | null {
 }
 
 export async function signIn(who: Who): Promise<void> {
+	if (session?.who === who) return;
+	const known = signedIn.get(who);
+	if (known) {
+		session = known;
+		changed();
+		return;
+	}
 	const user = who === 'customer' ? DEMO_USERS.customer : DEMO_USERS.staff;
 	const response = await call<TokenResponse>('POST', '/api/v1/auth/login', {
 		body: { email: user.email, password: user.password },
 	});
 	session = { who, name: user.name, token: response.token };
-	changed();
-}
-
-export function signOut(): void {
-	session = null;
-	catalog = null;
+	signedIn.set(who, session);
 	changed();
 }
 

@@ -1,29 +1,14 @@
 ---
 /**
  * "Recepção": the day as the salon book shows it, one column per professional and each booking
- * placed at its time, as tall as its service. Only staff can read it: a customer gets 403.
+ * placed at its time, as tall as its service. Below it, twenty customers race for one time.
  */
+import RaceView from './RaceView.astro';
 ---
 
 <div class="reception">
-	<div class="gate" data-gate>
-		<h2>Agenda da recepção</h2>
-		<p>
-			Você está como Lia, cliente. A agenda do dia é só da equipe: a API confere o papel que vem no
-			token e recusa o pedido de quem é cliente.
-		</p>
-		<div class="actions">
-			<button class="btn btn-quiet" type="button" data-gate-try>
-				Pedir a agenda como cliente
-			</button>
-			<button class="btn" type="button" data-gate-staff>
-				Entrar como recepção
-			</button>
-		</div>
-		<p class="answer" data-gate-result role="status"></p>
-	</div>
-
-	<div class="day" data-day-view hidden>
+	<div class="day">
+		<p class="as">Você está na visão da recepção: a agenda do dia do salão.</p>
 		<div class="day-bar">
 			<button class="step" type="button" data-day-move="-1">
 				<span aria-hidden="true">‹</span>
@@ -52,12 +37,13 @@
 			</aside>
 		</div>
 	</div>
+	<RaceView />
 </div>
 
 <style>
 	.reception {
 		display: grid;
-		gap: 20px;
+		gap: 56px;
 	}
 
 	h2 {
@@ -67,21 +53,10 @@
 		line-height: 1.1;
 	}
 
-	.gate {
-		display: grid;
-		justify-items: start;
-		gap: 16px;
-		max-width: 640px;
-	}
-
-	.gate .answer {
-		justify-self: stretch;
-	}
-
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
+	.as {
+		margin-bottom: 6px;
+		color: var(--color-muted);
+		font-size: 15px;
 	}
 
 	.day-bar {
@@ -206,7 +181,21 @@
 	}
 
 	.sheet :global(.slot strong) {
+		overflow: hidden;
 		font-size: 13.5px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* Too short for two lines, or too narrow: the colour tells the status, and it stays readable
+	   for screen readers. */
+	.sheet :global(.slot.short span) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	.sheet :global(.slot[data-status='PENDING']) {
@@ -314,6 +303,15 @@
 	}
 
 	@media (width <= 600px) {
+		.sheet :global(.slot span) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
 		.day-bar {
 			grid-template-columns: auto minmax(0, 1fr) auto;
 		}
