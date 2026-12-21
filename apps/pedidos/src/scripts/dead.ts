@@ -1,6 +1,6 @@
 // "Mensagens com erro": GET /dead-letters on both services, and the replay button of each queue.
 import { $, el, say, whenShown } from '@trindade/api-console/dom';
-import { api, call } from '../lib/api/client';
+import { call } from '../lib/api/client';
 import { isOutage, setOutage } from '../lib/api/mock';
 import { ORDERS, PAYMENTS, type QueueDeadLetters, type ReplayResult } from '../lib/api/types';
 import { clock, explain } from '../lib/words';
@@ -10,7 +10,6 @@ const queues = $('[data-queues]');
 const template = $<HTMLTemplateElement>('[data-queue-template]');
 const answer = $('[data-dead-answer]');
 const outage = $<HTMLInputElement>('[data-outage]');
-const outageBox = $('[data-outage-box]');
 
 function render(service: string, queue: QueueDeadLetters): HTMLElement {
 	const block = template.content.firstElementChild?.cloneNode(true) as HTMLElement;
@@ -53,7 +52,6 @@ function render(service: string, queue: QueueDeadLetters): HTMLElement {
 }
 
 async function load(): Promise<void> {
-	outageBox.hidden = !api.isSimulated();
 	outage.checked = isOutage();
 	try {
 		const [payments, orders] = await Promise.all([

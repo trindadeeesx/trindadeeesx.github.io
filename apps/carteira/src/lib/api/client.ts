@@ -1,14 +1,10 @@
-// The wallet's API client: digital-wallet-api answers from the simulation in mock.ts, or from the
-// real one on the visitor's machine. Every call is reported to the HTTP log.
+// The API client: a simulation of digital-wallet-api (mock.ts), in TypeScript, with the Java project's routes and
+// rules. Nothing leaves the browser. Every call is reported to the page.
 import { createClient } from '@trindade/api-console/client';
 import { simulate } from './mock';
 
 export { ApiFailure } from '@trindade/api-console/client';
 
-export const api = createClient({
-	storageKey: 'carteira.server',
-	services: { api: 'http://localhost:8080' },
-	simulate,
-});
+export const api = createClient({ simulate: simulate });
 
 export const { call, callTogether } = api;

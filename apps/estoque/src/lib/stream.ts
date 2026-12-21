@@ -1,9 +1,7 @@
 // The company's event stream: POST /events/ticket, then GET /events?ticket=... (text/event-stream).
-// The simulation hands events over directly; a local stocksentry is read with EventSource.
+// The simulation hands the events over directly, as the open stream would.
 import { api } from './api/client';
 import { openStream } from './api/mock';
-
-let source: EventSource | null = null;
 
 function opened(ticket: string): void {
 	api.report({
@@ -31,16 +29,6 @@ function received(name: string, onEvent: (name: string) => void): void {
 }
 
 export async function connect(token: string, onEvent: (name: string) => void): Promise<void> {
-	source?.close();
-	source = null;
 	const { ticket } = await api.call<{ ticket: string }>('POST', '/api/v1/events/ticket', { token });
-	const base = api.baseUrl();
-	if (!base) {
-		if (openStream(ticket, (name) => received(name, onEvent))) opened(ticket);
-		return;
-	}
-	source = new EventSource(`${base}/api/v1/events?ticket=${encodeURIComponent(ticket)}`);
-	source.addEventListener('open', () => opened(ticket));
-	for (const name of ['alert', 'config'])
-		source.addEventListener(name, () => received(name, onEvent));
+	if (openStream(ticket, (name) => received(name, onEvent))) opened(ticket);
 }

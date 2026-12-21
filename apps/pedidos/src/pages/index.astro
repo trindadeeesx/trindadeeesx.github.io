@@ -1,7 +1,6 @@
 ---
 import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
 import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
-import ServerDialog from '@trindade/api-console/ServerDialog.astro';
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
 import { Font } from 'astro:assets';
 import DeadLetters from '../components/DeadLetters.astro';
@@ -47,17 +46,6 @@ const tabs = [
 		<DeadLetters slot="erros" />
 	</ConsoleShell>
 	<SiteFooter />
-	<ServerDialog
-		project="order-pipeline"
-		services={[
-			{ name: 'order-service', label: 'Endereço do order-service', url: 'http://localhost:8080' },
-			{
-				name: 'payment-service',
-				label: 'Endereço do payment-service',
-				url: 'http://localhost:8081',
-			},
-		]}
-	/>
 </BaseLayout>
 
 <script>

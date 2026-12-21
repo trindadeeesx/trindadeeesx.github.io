@@ -1,17 +1,10 @@
-// The two services of order-pipeline behind one client: order-service (orders, its dead letters)
-// and payment-service (payments, its dead letters). Simulated in mock.ts or running locally.
+// The API client: a simulation of order-pipeline (mock.ts), in TypeScript, with the Java project's routes and
+// rules. Nothing leaves the browser. Every call is reported to the page.
 import { createClient } from '@trindade/api-console/client';
 import { simulate } from './mock';
 
 export { ApiFailure } from '@trindade/api-console/client';
 
-export const api = createClient({
-	storageKey: 'pedidos.server',
-	services: {
-		'order-service': 'http://localhost:8080',
-		'payment-service': 'http://localhost:8081',
-	},
-	simulate,
-});
+export const api = createClient({ simulate: simulate });
 
 export const { call } = api;

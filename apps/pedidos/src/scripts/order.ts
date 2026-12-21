@@ -1,7 +1,7 @@
 // "Fazer pedido": POST /orders (202), then the page polls GET /orders/{id} until the payment
 // result arrives. In the simulation, the trace of each step lights the conveyor.
 import { $, el, say } from '@trindade/api-console/dom';
-import { api, call } from '../lib/api/client';
+import { call } from '../lib/api/client';
 import { onTrace, type Trace } from '../lib/api/mock';
 import { ORDERS, PAYMENTS, type OrderResponse, type PaymentResponse } from '../lib/api/types';
 import { brl, explain, parseAmount, statusLabel } from '../lib/words';
@@ -9,7 +9,6 @@ import { brl, explain, parseAmount, statusLabel } from '../lib/words';
 const form = $<HTMLFormElement>('[data-order-form]');
 const status = $('[data-order-status]');
 const traceList = $('[data-trace]');
-const localNote = $('[data-local-note]');
 const countdown = $('[data-countdown]');
 const trip = $('[data-trip]');
 const stations = new Map(
@@ -115,9 +114,6 @@ export async function follow(): Promise<void> {
 			const order = await call<OrderResponse>('GET', `/api/v1/orders/${id}`, { service: ORDERS });
 			if (current !== id) return;
 			if (order.status !== 'PENDING_PAYMENT') {
-				if (!api.isSimulated()) {
-					mark('done', order.status === 'PAID' ? 'ok' : 'fail');
-				}
 				await showPayment(order);
 				return;
 			}
@@ -146,7 +142,6 @@ form.addEventListener('submit', (event) => {
 	const token = (form.elements.namedItem('paymentToken') as RadioNodeList).value;
 	void (async () => {
 		reset();
-		localNote.hidden = api.isSimulated();
 		say(status, 'Enviando...', 'ok');
 		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		trip.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
@@ -160,7 +155,6 @@ form.addEventListener('submit', (event) => {
 				},
 			});
 			current = order.id;
-			if (!api.isSimulated()) mark('order', 'ok');
 			say(
 				status,
 				`202 Accepted: pedido de ${brl(order.amount)} salvo como ${statusLabel[order.status].toLowerCase()}. A página pergunta o status a cada segundo.`,

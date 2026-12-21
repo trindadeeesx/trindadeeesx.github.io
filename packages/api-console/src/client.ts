@@ -1,5 +1,6 @@
-// One way to call an API, whichever server answers: a simulation running in the page, or the
-// real Java project on the visitor's machine. Every call is reported to the HTTP log.
+// One way to call the API: a simulation of the Java project running in the page, written in
+// TypeScript with the same routes and rules. Nothing leaves the browser. Every call is reported to
+// whoever shows the requests.
 
 export type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -23,13 +24,11 @@ export interface ApiResponse {
 
 export type Simulation = (request: ApiRequest) => Promise<ApiResponse>;
 
-export type Server = { kind: 'simulated' } | { kind: 'local'; urls: Record<string, string> };
-
 export interface Exchange {
 	id: number;
 	request: ApiRequest;
 	response: ApiResponse | null;
-	/** Network failure (server off, CORS), when there is no response at all. */
+	/** The simulation itself broke, so there is no response at all. */
 	failure: string | null;
 	ms: number;
 	/** Several requests sent together, shown as one entry. */
@@ -58,25 +57,20 @@ export class ApiFailure extends Error {
 				: typeof fields.error === 'string'
 					? fields.error
 					: null;
-		super(detail ?? (status === 0 ? 'Sem resposta do servidor' : `HTTP ${String(status)}`));
+		super(detail ?? (status === 0 ? 'A simulação falhou' : `HTTP ${String(status)}`));
 		this.code = code;
 		this.detail = detail;
 	}
 }
 
 export interface ClientOptions {
-	/** localStorage key that remembers the chosen server. */
-	storageKey: string;
-	/** Default address of each service when it runs locally; the first one is the main one. */
-	services: Record<string, string>;
 	simulate: Simulation;
 }
 
 export type Client = ReturnType<typeof createClient>;
 
-export function createClient({ storageKey, services, simulate }: ClientOptions) {
+export function createClient({ simulate }: ClientOptions) {
 	const listeners = new Set<(exchange: Exchange) => void>();
-	const mainService = Object.keys(services)[0] ?? 'api';
 	let counter = 0;
 
 	function report(exchange: Omit<Exchange, 'id'>): void {
@@ -84,61 +78,12 @@ export function createClient({ storageKey, services, simulate }: ClientOptions) 
 		for (const listener of listeners) listener(entry);
 	}
 
-	function currentServer(): Server {
-		try {
-			const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null') as unknown;
-			if (saved && typeof saved === 'object')
-				return { kind: 'local', urls: { ...services, ...(saved as Record<string, string>) } };
-		} catch {
-			// An old or broken value: fall back to the simulation.
-		}
-		return { kind: 'simulated' };
-	}
-
-	function useServer(server: Server): void {
-		if (server.kind === 'simulated') {
-			localStorage.removeItem(storageKey);
-			return;
-		}
-		const urls = Object.fromEntries(
-			Object.entries(server.urls).map(([name, url]) => [name, url.replace(/\/$/, '')]),
-		);
-		localStorage.setItem(storageKey, JSON.stringify(urls));
-	}
-
-	function urlOf(server: Server, request: ApiRequest): string {
-		if (server.kind === 'simulated') return request.path;
-		return (server.urls[request.service ?? mainService] ?? '') + request.path;
-	}
-
-	async function httpFetch(url: string, request: ApiRequest): Promise<ApiResponse> {
-		const headers: Record<string, string> = { Accept: 'application/json', ...request.headers };
-		if (request.token) headers.Authorization = `Bearer ${request.token}`;
-		if (request.body !== undefined) headers['Content-Type'] = 'application/json';
-		const response = await fetch(url, {
-			method: request.method,
-			headers,
-			body: request.body === undefined ? null : JSON.stringify(request.body),
-		});
-		const raw = await response.text();
-		const answered: Record<string, string> = {};
-		response.headers.forEach((value, name) => {
-			if (!/^(content-|date|vary|cache-|pragma|expires|x-content|x-frame|x-xss)/i.test(name))
-				answered[name.replace(/(^|-)([a-z])/g, (m) => m.toUpperCase())] = value;
-		});
-		return { status: response.status, body: parse(raw), headers: answered };
-	}
-
 	async function send(
 		request: ApiRequest,
 	): Promise<{ response: ApiResponse | null; failure: string | null; ms: number }> {
-		const server = currentServer();
 		const started = performance.now();
 		try {
-			const response =
-				server.kind === 'local'
-					? await httpFetch(urlOf(server, request), request)
-					: await simulate(request);
+			const response = await simulate(request);
 			return { response, failure: null, ms: Math.round(performance.now() - started) };
 		} catch (error) {
 			const failure = error instanceof Error ? error.message : String(error);
@@ -157,17 +102,7 @@ export function createClient({ storageKey, services, simulate }: ClientOptions) 
 
 	return {
 		report,
-		currentServer,
-		useServer,
 		exchange,
-		/** Where a service answers right now, for links such as an event stream. */
-		baseUrl(service?: string): string | null {
-			const server = currentServer();
-			return server.kind === 'local' ? (server.urls[service ?? mainService] ?? null) : null;
-		},
-		isSimulated(): boolean {
-			return currentServer().kind === 'simulated';
-		},
 		onExchange(listener: (exchange: Exchange) => void): void {
 			listeners.add(listener);
 		},
@@ -200,16 +135,6 @@ export function createClient({ storageKey, services, simulate }: ClientOptions) 
 			return results.map((r) => r.response);
 		},
 	};
-}
-
-/** JSON when the body is JSON, the raw text otherwise, null when empty. */
-function parse(raw: string): unknown {
-	if (!raw) return null;
-	try {
-		return JSON.parse(raw) as unknown;
-	} catch {
-		return raw;
-	}
 }
 
 /** A random id in the format the Java side uses (UUID v4). */

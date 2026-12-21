@@ -5,7 +5,6 @@ import './book';
 import './mine';
 import './staff';
 import './race';
-import './server';
 import { current, onChange, signIn, type Who } from '../lib/session';
 import { explain } from '../lib/words';
 import { $ } from '@trindade/api-console/dom';

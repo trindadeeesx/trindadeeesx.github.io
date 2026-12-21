@@ -1,7 +1,6 @@
 ---
 import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
 import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
-import ServerDialog from '@trindade/api-console/ServerDialog.astro';
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
 import { Font } from 'astro:assets';
 import AccountsPanel from '../components/AccountsPanel.astro';
@@ -54,10 +53,6 @@ const tabs = [
 		<RaceTest slot="concorrencia" />
 	</ConsoleShell>
 	<SiteFooter />
-	<ServerDialog
-		project="digital-wallet-api"
-		services={[{ name: 'api', label: 'Endereço da API', url: 'http://localhost:8080' }]}
-	/>
 </BaseLayout>
 
 <script>

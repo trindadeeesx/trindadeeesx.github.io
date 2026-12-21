@@ -29,7 +29,7 @@ export function onCompany(listener: (company: Company) => void): void {
 	listeners.add(listener);
 }
 
-/** A random tail for slugs and e-mails: a local database keeps them between visits. */
+/** A random tail, so a company signed up twice (the tenant test) never repeats a slug or e-mail. */
 export function tail(): string {
 	return crypto.randomUUID().slice(0, 4);
 }
@@ -53,12 +53,11 @@ export async function registerCompany(
 }
 
 export async function setup(): Promise<Company> {
-	const suffix = api.isSimulated() ? '' : `-${tail()}`;
 	const created = await registerCompany(
 		'Armazém Itinga',
-		`armazem-itinga${suffix}`,
+		'armazem-itinga',
 		'Marta Siqueira',
-		`gerente${suffix}@exemplo.com`,
+		'gerente@exemplo.com',
 	);
 	for (const item of products) {
 		const product = await api.call<ProductResponse>('POST', '/api/v1/products', {

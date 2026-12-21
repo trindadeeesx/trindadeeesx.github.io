@@ -1,5 +1,5 @@
 ---
-/** Name of the app, where the API lives, and which server answers the requests. */
+/** Name of the app, where the API lives, and the notice that everything on the page is simulated. */
 interface Props {
 	name: string;
 	/** Repository name: its case page, API reference and code are linked. */
@@ -28,13 +28,13 @@ const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
 			<a href={`${base}${project}/`}>Referência da API</a>
 			<a href={`https://github.com/trindadeeesx/${project}`}>Código</a>
 		</nav>
-		<button class="server" type="button" data-server-open aria-haspopup="dialog">
-			<span class="dot" aria-hidden="true"></span>
-			<span>
-				Servidor: <strong data-server-name>simulado</strong>
-			</span>
-		</button>
 	</div>
+	<p class="notice">
+		<span class="wrap">
+			Tudo aqui é simulado: a API roda em TypeScript neste navegador, com as mesmas rotas e regras
+			do projeto em Java. Nada é gravado nem enviado.
+		</span>
+	</p>
 </header>
 
 <style>
@@ -103,27 +103,14 @@ const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
 		color: var(--color-ink);
 	}
 
-	.server {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 40px;
-		padding: 0 14px;
-		border: 1px solid var(--color-line);
-		border-radius: 999px;
-		background: var(--color-paper);
-		font-size: 14.5px;
-		cursor: pointer;
+	.notice {
+		padding-block: 8px;
+		border-top: 1px solid var(--color-line);
+		background: var(--color-accent-soft);
+		font-size: 14px;
 	}
 
-	.server:hover {
-		border-color: var(--color-accent);
-	}
-
-	.dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--color-ok);
+	.notice .wrap {
+		display: block;
 	}
 </style>

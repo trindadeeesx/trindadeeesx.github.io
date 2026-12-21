@@ -1,7 +1,6 @@
 ---
 import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
 import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
-import ServerDialog from '@trindade/api-console/ServerDialog.astro';
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
 import { Font } from 'astro:assets';
 import BookingCard from '../components/BookingCard.astro';
@@ -51,20 +50,6 @@ const tabs = [
 		<RaceTest slot="concorrencia" />
 	</ConsoleShell>
 	<SiteFooter />
-	<ServerDialog
-		project="booking-api"
-		services={[{ name: 'api', label: 'Endereço da API', url: 'http://localhost:8080' }]}
-	>
-		<Fragment slot="hint"> E precisa ter profissionais e serviços cadastrados pelo admin.</Fragment>
-		<label>
-			E-mail de alguém da equipe
-			<input name="staffEmail" type="email" autocomplete="off" />
-		</label>
-		<label>
-			Senha
-			<input name="staffPassword" type="password" autocomplete="off" />
-		</label>
-	</ServerDialog>
 	<BookingCard />
 </BaseLayout>
 

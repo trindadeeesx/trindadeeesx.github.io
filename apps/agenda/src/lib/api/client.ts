@@ -1,14 +1,10 @@
-// The agenda's API client: booking-api answers from the simulation in mock.ts, or from a
-// booking-api on the visitor's machine. Every call is reported to the HTTP log.
+// The API client: a simulation of booking-api (mock.ts), in TypeScript, with the Java project's routes and
+// rules. Nothing leaves the browser. Every call is reported to the page.
 import { createClient } from '@trindade/api-console/client';
 import { mockFetch } from './mock';
 
 export { ApiFailure } from '@trindade/api-console/client';
 
-export const api = createClient({
-	storageKey: 'agenda.server',
-	services: { api: 'http://localhost:8080' },
-	simulate: mockFetch,
-});
+export const api = createClient({ simulate: mockFetch });
 
-export const { call, callTogether, currentServer } = api;
+export const { call, callTogether } = api;

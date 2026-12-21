@@ -1,6 +1,6 @@
 // The accounts this page knows about. digital-wallet-api has no "list accounts" route, so the
 // page opens its own demo accounts on load and remembers every id it creates.
-import { api, call } from './api/client';
+import { call } from './api/client';
 import type { AccountResponse, AccountType, TransferResponse } from './api/types';
 
 const people: { holderName: string; email: string; type: AccountType; deposit: number }[] = [
@@ -35,7 +35,7 @@ export function remember(account: AccountResponse): void {
 	changed();
 }
 
-/** Digits only, 11 for a CPF or 14 for a CNPJ. Random, so a local database never sees a repeat. */
+/** Digits only, 11 for a CPF or 14 for a CNPJ. Random, so no two accounts share one. */
 export function randomDocument(type: AccountType): string {
 	const length = type === 'MERCHANT' ? 14 : 11;
 	return Array.from({ length }, () => Math.floor(Math.random() * 10)).join('');
@@ -72,13 +72,11 @@ export async function deposit(accountId: string, amount: number): Promise<Transf
 /** Opens the demo accounts and puts money in the personal ones. */
 export async function setup(): Promise<void> {
 	accounts.clear();
-	// A local database keeps accounts between visits; a suffix keeps the e-mails unique there.
-	const suffix = api.isSimulated() ? '' : `.${crypto.randomUUID().slice(0, 4)}`;
 	for (const person of people) {
 		const account = await open(
 			person.holderName,
 			randomDocument(person.type),
-			`${person.email}${suffix}@exemplo.com`,
+			`${person.email}@exemplo.com`,
 			person.type,
 		);
 		if (person.deposit) await deposit(account.id, person.deposit);

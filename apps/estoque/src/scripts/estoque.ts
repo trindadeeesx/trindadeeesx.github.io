@@ -2,7 +2,6 @@
 import '@trindade/ui/scripts/tabs';
 import { $ } from '@trindade/api-console/dom';
 import { startLog } from '@trindade/api-console/log';
-import { startServerDialog } from '@trindade/api-console/server';
 import { api } from '../lib/api/client';
 import { setup } from '../lib/company';
 import { connect } from '../lib/stream';
@@ -36,5 +35,4 @@ async function start(): Promise<void> {
 	}
 }
 
-startServerDialog(api, () => void start());
 void start();

@@ -1,7 +1,6 @@
 ---
 import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
 import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
-import ServerDialog from '@trindade/api-console/ServerDialog.astro';
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
 import { Font } from 'astro:assets';
 import AlertsPanel from '../components/AlertsPanel.astro';
@@ -52,10 +51,6 @@ const tabs = [
 		<TenantTest slot="outra" />
 	</ConsoleShell>
 	<SiteFooter />
-	<ServerDialog
-		project="stocksentry"
-		services={[{ name: 'api', label: 'Endereço da API', url: 'http://localhost:8080' }]}
-	/>
 </BaseLayout>
 
 <script>

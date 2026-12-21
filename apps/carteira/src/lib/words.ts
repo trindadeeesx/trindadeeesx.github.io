@@ -18,8 +18,7 @@ const explanations: Record<string, string> = {
 
 export function explain(error: unknown): string {
 	if (!(error instanceof ApiFailure)) return 'Algo deu errado no navegador. Recarregue a página.';
-	if (error.status === 0)
-		return 'O servidor não respondeu. Se é a API local, confira se ela está no ar e aceita pedidos desta origem (CORS).';
+	if (error.status === 0) return 'A simulação falhou. Recarregue a página.';
 	const text =
 		(error.code && explanations[error.code]) ??
 		(error.status === 400

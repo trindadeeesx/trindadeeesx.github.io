@@ -42,8 +42,7 @@ const explanations: Record<string, string> = {
 /** One sentence about a failed call, with the API's code in parentheses. */
 export function explain(error: unknown): string {
 	if (!(error instanceof ApiFailure)) return 'Algo deu errado no navegador. Recarregue a página.';
-	if (error.status === 0)
-		return 'O servidor não respondeu. Se estiver usando a API local, veja se ela está rodando.';
+	if (error.status === 0) return 'A simulação falhou. Recarregue a página.';
 	if (error.status === 401) return 'A sessão não vale mais. Entre de novo.';
 	const code = error.code;
 	const text = (code && explanations[code]) ?? error.detail ?? 'O servidor recusou o pedido.';
