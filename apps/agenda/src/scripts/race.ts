@@ -4,7 +4,7 @@ import { addDays, localDate, localTime, longDayLabel } from '../lib/api/time';
 import type { ApiRequest, AvailabilityResponse, TokenResponse } from '../lib/api/types';
 import { changed, current, loadCatalog } from '../lib/session';
 import { explain } from '../lib/words';
-import { $, whenShown } from './dom';
+import { $, whenShown } from '@trindade/api-console/dom';
 
 const RACERS = 20;
 const target = $('[data-race-target]');

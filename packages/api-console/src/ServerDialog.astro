@@ -1,5 +1,15 @@
 ---
-/** Choose who answers: the simulation in this page, or a booking-api running locally. */
+/**
+ * Choose who answers: the simulation in this page, or the Java project running locally.
+ * One address field per service; the app adds its own fields (a login, say) in the default slot.
+ */
+interface Props {
+	/** Repository name, e.g. booking-api. */
+	project: string;
+	services: { name: string; label: string; url: string }[];
+}
+
+const { project, services } = Astro.props;
 ---
 
 <dialog class="dialog" data-server-dialog aria-labelledby="server-title">
@@ -8,31 +18,27 @@
 		<label class="option">
 			<input type="radio" name="kind" value="simulated" checked />
 			<span>
-				<strong>Simulado no navegador</strong>A booking-api reescrita em TypeScript, com as mesmas
+				<strong>Simulado no navegador</strong>A {project} reescrita em TypeScript, com as mesmas
 				rotas, códigos de erro e regras. Os dados ficam só nesta aba e somem ao recarregar.
 			</span>
 		</label>
 		<label class="option">
 			<input type="radio" name="kind" value="local" />
 			<span>
-				<strong>booking-api rodando na sua máquina</strong>
+				<strong>{project} rodando na sua máquina</strong>
 				Suba com <code>docker compose up</code> no repositório. A API precisa aceitar pedidos desta
-				origem (CORS) e ter profissionais e serviços cadastrados pelo admin.
+				origem (CORS).
+				<slot name="hint" />
 			</span>
 		</label>
 		<fieldset class="local" data-server-local>
-			<label>
-				Endereço da API
-				<input name="baseUrl" type="url" value="http://localhost:8080" />
-			</label>
-			<label>
-				E-mail de alguém da equipe
-				<input name="staffEmail" type="email" autocomplete="off" />
-			</label>
-			<label>
-				Senha
-				<input name="staffPassword" type="password" autocomplete="off" />
-			</label>
+			{services.map((service) => (
+				<label>
+					{service.label}
+					<input type="url" value={service.url} data-service={service.name} />
+				</label>
+			))}
+			<slot />
 		</fieldset>
 		<div class="buttons">
 			<button class="btn btn-quiet" value="cancel" formnovalidate>
@@ -85,15 +91,15 @@
 	}
 
 	.option:has(input:checked) {
-		border-color: var(--color-pine);
-		background: var(--color-pine-soft);
+		border-color: var(--color-accent);
+		background: var(--color-accent-soft);
 	}
 
 	.option input {
 		width: 18px;
 		height: 18px;
 		margin-top: 3px;
-		accent-color: var(--color-pine);
+		accent-color: var(--color-accent);
 	}
 
 	.option strong {
@@ -112,14 +118,14 @@
 		border: 0;
 	}
 
-	.local label {
+	.local :global(label) {
 		display: grid;
 		gap: 4px;
 		font-size: 15px;
 		font-weight: 600;
 	}
 
-	.local input {
+	.local :global(input) {
 		min-height: 42px;
 		padding: 0 12px;
 		border: 1px solid var(--color-line);

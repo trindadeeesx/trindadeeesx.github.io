@@ -1,6 +1,6 @@
 // Entry point of the page: one script, so every panel shares the same session and API client.
 import '@trindade/ui/scripts/tabs';
-import './log';
+import { startLog } from '@trindade/api-console/log';
 import './book';
 import './mine';
 import './staff';
@@ -8,7 +8,10 @@ import './race';
 import './server';
 import { current, onChange, signIn, type Who } from '../lib/session';
 import { explain } from '../lib/words';
-import { $ } from './dom';
+import { $ } from '@trindade/api-console/dom';
+import { api } from '../lib/api/client';
+
+startLog(api);
 
 const who = $('[data-session-who]');
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-sign-in]')];

@@ -18,9 +18,15 @@
 	--color-conflict-soft: #fbe6e3;
 	--color-waiting: #8a5a00;
 	--color-waiting-soft: #fbf0d6;
+	--color-accent: var(--color-pine);
+	--color-accent-soft: var(--color-pine-soft);
+	--color-ok: var(--color-free);
 	--color-log: #0f1a18;
 	--color-log-text: #dfe8e4;
 	--color-log-muted: #93a39e;
+	--color-log-line: #34433f;
+	--color-log-hover: #1a2825;
+	--color-log-code: #071110;
 	--color-focus: #1d5fd1;
 	--font-main: var(--font-instrument), system-ui, sans-serif;
 	--font-code: var(--font-jetbrains), ui-monospace, monospace;

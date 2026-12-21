@@ -59,21 +59,7 @@ export interface Problem {
 	instance?: string;
 }
 
-export type Method = 'GET' | 'POST' | 'PUT';
-
-export interface ApiRequest {
-	method: Method;
-	/** Path with the query string, e.g. `/api/v1/bookings?date=2026-12-21`. */
-	path: string;
-	token?: string | undefined;
-	body?: unknown;
-}
-
-export interface ApiResponse {
-	status: number;
-	body: unknown;
-	headers: Record<string, string>;
-}
+export type { ApiRequest, ApiResponse, Method } from '@trindade/api-console/client';
 
 /** Which moves the API allows from each status (BookingStatus.canMoveTo in the Java code). */
 export const transitions: Record<BookingStatus, BookingStatus[]> = {

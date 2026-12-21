@@ -9,6 +9,7 @@
 		"check": "astro check"
 	},
 	"dependencies": {
+		"@trindade/api-console": "workspace:*",
 		"@trindade/astro-config": "workspace:*",
 		"@trindade/ui": "workspace:*",
 		"astro": "catalog:"

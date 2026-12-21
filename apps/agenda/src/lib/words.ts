@@ -45,9 +45,8 @@ export function explain(error: unknown): string {
 	if (error.status === 0)
 		return 'O servidor não respondeu. Se estiver usando a API local, veja se ela está rodando.';
 	if (error.status === 401) return 'A sessão não vale mais. Entre de novo.';
-	const code = error.problem?.code;
-	const text =
-		(code && explanations[code]) ?? error.problem?.detail ?? 'O servidor recusou o pedido.';
+	const code = error.code;
+	const text = (code && explanations[code]) ?? error.detail ?? 'O servidor recusou o pedido.';
 	return code ? `${text} (${String(error.status)} ${code})` : text;
 }
 

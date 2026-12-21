@@ -4,7 +4,7 @@ import type { BookingResponse, Page } from '../lib/api/types';
 import { current, changed, loadCatalog, onChange } from '../lib/session';
 import { explain } from '../lib/words';
 import { bookingCard } from './cards';
-import { $, el, isShown, say, whenShown } from './dom';
+import { $, el, isShown, say, whenShown } from '@trindade/api-console/dom';
 
 const list = $('[data-mine-list]');
 const empty = $('[data-mine-empty]');

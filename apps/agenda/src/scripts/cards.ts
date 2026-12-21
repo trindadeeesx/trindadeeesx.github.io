@@ -2,7 +2,7 @@
 import { localDate, localTime, longDayLabel } from '../lib/api/time';
 import type { BookingResponse, ResourceResponse, ServiceResponse } from '../lib/api/types';
 import { statusLabel } from '../lib/words';
-import { $ } from './dom';
+import { $ } from '@trindade/api-console/dom';
 
 const template = $<HTMLTemplateElement>('[data-booking-card]');
 

@@ -1,4 +1,4 @@
-// Small DOM helpers shared by the panels.
+// Small DOM helpers shared by the panels of every console.
 
 export function $<T extends Element = HTMLElement>(
 	selector: string,

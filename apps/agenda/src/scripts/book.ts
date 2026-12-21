@@ -5,7 +5,7 @@ import { addDays, dayLabel, localDate, localTime, longDayLabel } from '../lib/ap
 import type { AvailabilityResponse, BookingResponse } from '../lib/api/types';
 import { current, changed, loadCatalog, onChange } from '../lib/session';
 import { brl, explain } from '../lib/words';
-import { $, chip, say } from './dom';
+import { $, chip, say } from '@trindade/api-console/dom';
 
 const form = $<HTMLFormElement>('[data-book]');
 const servicesBox = $('[data-services]', form);

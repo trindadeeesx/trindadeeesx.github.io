@@ -20,7 +20,8 @@ const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root
 rmSync(vendor, { recursive: true, force: true });
 cpSync(join(root, 'packages'), vendor, {
 	recursive: true,
-	filter: (path) => basename(path) !== 'node_modules',
+	// api-console only serves the back-end front-ends in this repo; client sites never use it.
+	filter: (path) => !['node_modules', 'api-console'].includes(basename(path)),
 });
 writeFileSync(
 	join(vendor, 'README.md'),
