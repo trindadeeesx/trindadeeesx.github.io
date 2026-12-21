@@ -20,7 +20,7 @@ startLog(api);
 
 async function start(): Promise<void> {
 	showLive(false);
-	who.textContent = 'Cadastrando a empresa da demonstração...';
+	who.textContent = 'Cadastrando o Armazém Itinga pela API e entrando como gerente...';
 	try {
 		const company = await setup();
 		who.textContent = `Você entrou como ${company.person}, gerente do ${company.name}.`;

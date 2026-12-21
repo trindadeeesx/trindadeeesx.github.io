@@ -36,6 +36,7 @@ export async function loadProducts(): Promise<void> {
 		);
 		products = page.content;
 		list.replaceChildren(...products.map(row));
+		list.removeAttribute('aria-busy');
 		const chosen = select.value;
 		select.replaceChildren(...products.map((p) => el('option', { value: p.id }, p.name)));
 		const oil = products.find((p) => p.sku === 'OLE-900');

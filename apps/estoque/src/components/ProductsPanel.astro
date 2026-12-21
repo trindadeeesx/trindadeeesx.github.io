@@ -6,8 +6,20 @@
 ---
 
 <div class="products">
-	<ul class="list" data-products aria-label="Produtos do estoque">
-		<li class="loading">Carregando...</li>
+	<ul class="list" data-products aria-label="Produtos do estoque" aria-busy="true">
+		{[1, 2, 3, 4].map(() => (
+			<li class="row placeholder" aria-hidden="true">
+				<div class="names">
+					<p class="name">&nbsp;</p>
+					<p class="sku">&nbsp;</p>
+				</div>
+				<div class="gauge" />
+				<p class="figures">
+					<strong>&nbsp;</strong>
+					<span>&nbsp;</span>
+				</p>
+			</li>
+		))}
 	</ul>
 	<template data-product-row>
 		<li class="row">
@@ -73,8 +85,9 @@
 		list-style: none;
 	}
 
-	.loading {
-		color: var(--color-muted);
+	/* Four empty rows hold the list's height until the API answers, so the form below stays put. */
+	.placeholder .gauge {
+		opacity: 0.5;
 	}
 
 	.list :global(.row) {
