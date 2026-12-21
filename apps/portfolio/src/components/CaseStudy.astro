@@ -42,6 +42,14 @@ const parts = [
 		<Heading id={titleId} class:list={['title', `level-${level}`]}>
 			{copy.title}
 		</Heading>
+		{data.app && (
+			<p class="try-row">
+				<a class="try" href={data.app}>
+					{t.cases.app}
+				</a>
+				<span>{t.cases.appNote}</span>
+			</p>
+		)}
 		<dl>
 			{parts.map(([label, text]) => (
 				<div>
@@ -57,7 +65,6 @@ const parts = [
 		</ul>
 		<p class="links">
 			{linkToPage && <a href={pageUrl(lang, `backend/${id}/`)}>{t.backend.more}</a>}
-			{data.app && <a href={data.app}>{t.cases.app}</a>}
 			<a href={`https://github.com/trindadeeesx/${data.repo}`}>{t.cases.code}</a>
 			<a href={`https://trindadeeesx.github.io/${data.repo}/`}>{t.cases.docs}</a>
 		</p>
@@ -121,6 +128,16 @@ const parts = [
 		gap: 8px 20px;
 		margin-top: 20px;
 		font-weight: 700;
+	}
+
+	.try-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 16px;
+		margin-block: 20px 28px;
+		color: var(--color-muted);
+		font-size: 15px;
 	}
 
 	@media (width <= 860px) {
