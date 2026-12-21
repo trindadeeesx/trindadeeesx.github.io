@@ -5,6 +5,7 @@
 		"pinned": true,
 		"name": "Order Pipeline",
 		"repo": "order-pipeline",
+		"app": "/pedidos/",
 		"demo": "pipeline",
 		"pt": {
 			"title": "Order Pipeline: onde eu apanhei do RabbitMQ",
@@ -56,6 +57,7 @@
 		"pinned": false,
 		"name": "Digital Wallet",
 		"repo": "digital-wallet-api",
+		"app": "/carteira/",
 		"demo": "ledger",
 		"pt": {
 			"title": "Digital Wallet: um desafio técnico de fintech",
@@ -81,6 +83,7 @@
 		"pinned": false,
 		"name": "StockSentry",
 		"repo": "stocksentry",
+		"app": "/estoque/",
 		"demo": "stock",
 		"pt": {
 			"title": "StockSentry: o estoque da loja onde eu trabalhava",
