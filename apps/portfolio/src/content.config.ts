@@ -29,6 +29,11 @@ const cases = defineCollection({
 		repo: z.string().regex(/^[a-z0-9-]+$/),
 		/** Which diagram sits next to the case. */
 		demo: z.enum(['pipeline', 'booking', 'ledger', 'stock']),
+		/** Path of the project's front-end on this domain (`/agenda/`), once it has one. */
+		app: z
+			.string()
+			.regex(/^\/[a-z0-9-]+\/$/)
+			.optional(),
 		pt: caseCopy,
 		en: caseCopy,
 		stack: z.array(z.string()).min(1),

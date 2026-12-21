@@ -30,6 +30,7 @@
 		"pinned": true,
 		"name": "Booking API",
 		"repo": "booking-api",
+		"app": "/agenda/",
 		"demo": "booking",
 		"pt": {
 			"title": "Booking API: começou num curso do YouTube",

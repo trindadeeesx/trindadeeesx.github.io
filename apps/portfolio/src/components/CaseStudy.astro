@@ -57,6 +57,7 @@ const parts = [
 		</ul>
 		<p class="links">
 			{linkToPage && <a href={pageUrl(lang, `backend/${id}/`)}>{t.backend.more}</a>}
+			{data.app && <a href={data.app}>{t.cases.app}</a>}
 			<a href={`https://github.com/trindadeeesx/${data.repo}`}>{t.cases.code}</a>
 			<a href={`https://trindadeeesx.github.io/${data.repo}/`}>{t.cases.docs}</a>
 		</p>
