@@ -1,0 +1,124 @@
+---
+/** The store front: the four pieces, each with its drawing, glaze, price and a buy button. */
+import { catalog } from '../lib/catalog';
+import { brl } from '../lib/words';
+import Piece from './Piece.astro';
+---
+
+<div class="catalog" data-step="catalog">
+	<div class="intro">
+		<h2>Peças de cerâmica feitas à mão em Peruíbe</h2>
+		<p>
+			Cada peça sai do forno um pouco diferente da outra. Escolha uma, pague com um cartão de teste
+			e acompanhe o pedido até o pagamento ser confirmado.
+		</p>
+	</div>
+	<ul class="grid">
+		{catalog.map((item) => (
+			<li class="card" data-glaze={item.glaze}>
+				<div class="stage">
+					<Piece
+						shape={item.shape}
+						glaze={item.glaze}
+						label={`Desenho da ${item.name}, ${item.glazeName}`}
+					/>
+				</div>
+				<div class="body">
+					<h3>{item.name}</h3>
+					<p class="glaze">{item.glazeName}</p>
+					<p class="price">{brl(item.price)}</p>
+					<button class="btn" type="button" data-buy={item.id}>
+						Comprar<span class="sr-only"> {item.name}</span>
+					</button>
+				</div>
+			</li>
+		))}
+	</ul>
+</div>
+
+<style>
+	.catalog {
+		display: grid;
+		gap: 32px;
+	}
+
+	.intro {
+		display: grid;
+		gap: 10px;
+		max-width: 46rem;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: clamp(32px, 5vw, 52px);
+		font-weight: 400;
+		line-height: 1.05;
+		text-wrap: balance;
+	}
+
+	.intro p {
+		color: var(--color-muted);
+		font-size: 17px;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+		gap: 20px;
+		list-style: none;
+	}
+
+	.card {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		overflow: hidden;
+		border-radius: 22px;
+		background: var(--color-sheet);
+	}
+
+	.stage {
+		padding: 22px 26px 8px;
+		background: var(--color-celadon-soft);
+	}
+
+	.card[data-glaze='cobalt'] .stage {
+		background: var(--color-cobalt-soft);
+	}
+
+	.card[data-glaze='oat'] .stage {
+		background: #efe9dd;
+	}
+
+	.card[data-glaze='iron'] .stage {
+		background: #f1e3d9;
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 18px 20px 20px;
+	}
+
+	h3 {
+		font-family: var(--font-display);
+		font-size: 22px;
+		font-weight: 400;
+		line-height: 1.2;
+	}
+
+	.glaze {
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+
+	.price {
+		margin-block: 8px 14px;
+		font-size: 19px;
+		font-weight: 600;
+	}
+
+	.btn {
+		margin-top: auto;
+	}
+</style>

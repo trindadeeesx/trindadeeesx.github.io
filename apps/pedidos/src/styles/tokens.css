@@ -1,32 +1,31 @@
 /*
- * Pedidos: the front-end of order-pipeline. The subject is a message moving through queues, so
- * the page reads like a conveyor: a pale grey-green floor, near-black ink and a signal orange for
- * a message in flight. Green is paid, red is failed, amber is a retry waiting its turn. The
- * conveyor diagram is this app's own element; the HTTP log beside it is shared with the others.
+ * Una: a small shop of handmade ceramics in Peruíbe, and the front-end of order-pipeline.
+ * The page is porcelain: a cool white floor, cobalt ink like the blue of hand-painted faience,
+ * and the glazes of the pieces (celadon, cobalt, oat and iron) as the only other colours. The
+ * pieces are drawn, not photographed: their glazed shapes are this shop's own element. Green is
+ * paid, red is refused, amber is a payment waiting to try again.
  */
 :root {
-	--color-paper: #edf1ef;
+	--color-paper: #f2f3ef;
 	--color-sheet: #fff;
-	--color-ink: #1b2220;
-	--color-muted: #515c58;
-	--color-line: #d0d8d4;
-	--color-accent: #c2410c;
-	--color-accent-dark: #9a3412;
-	--color-accent-soft: #fdeadf;
-	--color-ok: #15803d;
-	--color-ok-soft: #dcf3e3;
-	--color-fail: #b91c1c;
-	--color-fail-soft: #fbe4e2;
-	--color-retry: #8a5a00;
-	--color-retry-soft: #fbf0d6;
-	--color-log: #141a19;
-	--color-log-text: #e2e8e5;
-	--color-log-muted: #98a5a0;
-	--color-log-line: #34403c;
-	--color-log-hover: #1f2826;
-	--color-log-code: #0a0f0e;
-	--color-focus: #1d5fd1;
-	--font-main: var(--font-schibsted), system-ui, sans-serif;
-	--font-code: var(--font-fira), ui-monospace, monospace;
-	--radius: 10px;
+	--color-ink: #1c2246;
+	--color-muted: #545a72;
+	--color-line: #d9dbe2;
+	--color-cobalt: #2b3fa0;
+	--color-cobalt-dark: #1f2f7c;
+	--color-cobalt-soft: #e4e8f7;
+	--color-celadon: #9fbfab;
+	--color-celadon-soft: #e1ece4;
+	--color-oat: #e6dccb;
+	--color-iron: #8a4b2c;
+	--color-ok: #17683c;
+	--color-ok-soft: #dff0e5;
+	--color-fail: #b3261e;
+	--color-fail-soft: #fbe5e2;
+	--color-wait: #865400;
+	--color-wait-soft: #fbefd5;
+	--color-focus: #d0480f;
+	--font-main: var(--font-onest), system-ui, sans-serif;
+	--font-display: var(--font-young), georgia, serif;
+	--font-code: ui-monospace, 'Cascadia Mono', consolas, monospace;
 }

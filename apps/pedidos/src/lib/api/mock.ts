@@ -24,7 +24,13 @@ export interface Trace {
 	at: number;
 	/** For a retry: how long the message waits in its delay queue. */
 	waitMs?: number;
+	/** For a payment attempt: which try this is, from 1. */
+	attempt?: number;
+	/** A repeated message or result, recognised and ignored. */
+	repeat?: boolean;
 }
+
+type Extra = Pick<Trace, 'waitMs' | 'attempt' | 'repeat'>;
 
 interface Order {
 	id: string;
@@ -87,7 +93,7 @@ function trace(
 	step: Step,
 	state: Trace['state'],
 	text: string,
-	waitMs?: number,
+	extra: Extra = {},
 ): void {
 	const entry: Trace = {
 		orderId: order.id,
@@ -95,8 +101,8 @@ function trace(
 		state,
 		text,
 		at: performance.now() - order.placedAt,
+		...extra,
 	};
-	if (waitMs !== undefined) entry.waitMs = waitMs;
 	for (const listener of listeners) listener(entry);
 }
 
@@ -139,6 +145,7 @@ function applyResult(order: Order, payment: Payment): void {
 				'done',
 				'ok',
 				'Resultado repetido ou atrasado: registrado como processado e ignorado.',
+				{ repeat: true },
 			);
 			return;
 		}
@@ -169,6 +176,7 @@ function consume(message: Message, attempt: number): void {
 		'payment',
 		'active',
 		`payment-service recebeu order.placed (tentativa ${String(attempt)}) e chamou o gateway.`,
+		{ attempt },
 	);
 	later(300, () => {
 		if (processed.has(message.messageId)) {
@@ -177,6 +185,7 @@ function consume(message: Message, attempt: number): void {
 				'payment',
 				'ok',
 				'Mensagem repetida: o marcador de deduplicação já existe, nada é cobrado de novo.',
+				{ repeat: true },
 			);
 			return;
 		}
@@ -207,7 +216,7 @@ function consume(message: Message, attempt: number): void {
 					'retry',
 					'wait',
 					`${reason}. A mensagem espera ${String(wait / 1000)} s na fila ${PAYMENT_QUEUE}.retry.${String(wait)}ms e volta.`,
-					wait,
+					{ waitMs: wait, attempt },
 				);
 				later(wait, () => {
 					consume(message, attempt + 1);
@@ -233,6 +242,7 @@ function consume(message: Message, attempt: number): void {
 				'dlq',
 				'fail',
 				`${reason} na ${String(attempt)}ª tentativa. A mensagem foi pra ${PAYMENT_QUEUE}.dlq.`,
+				{ attempt },
 			);
 		}
 	});

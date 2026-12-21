@@ -1,53 +1,55 @@
 ---
-import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
-import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
 import { Font } from 'astro:assets';
-import DeadLetters from '../components/DeadLetters.astro';
-import OrderPanel from '../components/OrderPanel.astro';
-import OrdersList from '../components/OrdersList.astro';
+import Backstage from '../components/Backstage.astro';
+import PanelView from '../components/PanelView.astro';
+import ShopHeader from '../components/ShopHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import StoreView from '../components/StoreView.astro';
 import '../styles/global.css';
 
 const tabs = [
-	{ id: 'pedir', label: 'Fazer pedido' },
-	{ id: 'lista', label: 'Pedidos' },
-	{ id: 'erros', label: 'Mensagens com erro' },
+	{ id: 'loja', label: 'Loja' },
+	{ id: 'painel', label: 'Painel da loja' },
 ];
+const views = { loja: StoreView, painel: PanelView };
 ---
 
 <BaseLayout
-	title="Pedidos · front-end da order-pipeline, do Trindade"
-	description="Faça um pedido e acompanhe a mensagem pelas filas da order-pipeline: outbox, RabbitMQ, retentativas de 1, 5 e 25 segundos e a fila de mensagens com erro."
-	ogImage="og.png"
-	themeColor="#1b2220"
+	title="Una · front-end da order-pipeline, do Trindade"
+	description="Compre numa loja de cerâmica fictícia e acompanhe o pedido por dentro da order-pipeline, dois serviços em Java que conversam por fila: o pedido entra na hora e o pagamento tenta de novo sozinho. Tudo simulado no navegador."
+	themeColor="#1c2246"
 	icon="favicon.svg"
+	ogImage="og.png"
 >
-	<Font slot="head" cssVariable="--font-schibsted" />
-	<Font slot="head" cssVariable="--font-fira" />
-	<ConsoleHeader name="Pedidos" project="order-pipeline" skipLabel="Pular para os pedidos">
-		<svg slot="mark" viewBox="0 0 22 22" aria-hidden="true">
-			<rect width="22" height="22" rx="6" fill="#1b2220"></rect>
-			<circle cx="6.5" cy="11" r="2.2" fill="#f08a4b"></circle>
-			<circle cx="11" cy="11" r="2.2" fill="#f08a4b"></circle>
-			<circle cx="15.5" cy="11" r="2.2" fill="#6fd39a"></circle>
-		</svg>
-	</ConsoleHeader>
-	<ConsoleShell tabs={tabs} tabsLabel="Partes da loja">
-		<Fragment slot="intro">
-			<h1>Pedidos da Loja Una</h1>
-			<p>
-				Front-end da order-pipeline, dois serviços em Java que conversam por fila. O pedido responde
-				na hora, e o pagamento chega depois. Cada requisição aparece no painel ao lado.
-			</p>
-		</Fragment>
-		<OrderPanel slot="pedir" />
-		<OrdersList slot="lista" />
-		<DeadLetters slot="erros" />
-	</ConsoleShell>
+	<Font slot="head" cssVariable="--font-young" />
+	<Font slot="head" cssVariable="--font-onest" />
+	<ShopHeader tabs={tabs} />
+	<main id="conteudo" class="wrap main">
+		{tabs.map((tab, index) => {
+			const View = views[tab.id as keyof typeof views];
+			return (
+				<section
+					role="tabpanel"
+					id={`painel-${tab.id}`}
+					aria-labelledby={`tab-${tab.id}`}
+					hidden={index !== 0}
+				>
+					<View />
+				</section>
+			);
+		})}
+	</main>
 	<SiteFooter />
+	<Backstage />
 </BaseLayout>
 
 <script>
 	import '../scripts/pedidos';
 </script>
+
+<style>
+	.main {
+		padding-block: 40px 72px;
+	}
+</style>

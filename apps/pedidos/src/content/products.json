@@ -1,0 +1,42 @@
+[
+	{
+		"order": 1,
+		"id": "caneca-prainha",
+		"name": "Caneca Prainha",
+		"shape": "mug",
+		"glaze": "celadon",
+		"glazeName": "esmalte verde-celadon",
+		"price": 89,
+		"description": "Cabe 300 ml de café. A alça foi pensada pra mão inteira, não só pra dois dedos."
+	},
+	{
+		"order": 2,
+		"id": "tigela-guarau",
+		"name": "Tigela Guaraú",
+		"shape": "bowl",
+		"glaze": "cobalt",
+		"glazeName": "esmalte azul-cobalto",
+		"price": 72,
+		"description": "Funda o bastante pra caldo e larga o bastante pra salada. Vai ao micro-ondas."
+	},
+	{
+		"order": 3,
+		"id": "prato-barra-do-una",
+		"name": "Prato Barra do Una",
+		"shape": "plate",
+		"glaze": "oat",
+		"glazeName": "esmalte aveia pintado",
+		"price": 64,
+		"description": "Prato raso de 26 cm, com as pintinhas do barro aparecendo por baixo do esmalte."
+	},
+	{
+		"order": 4,
+		"id": "vaso-jureia",
+		"name": "Vaso Juréia",
+		"shape": "vase",
+		"glaze": "iron",
+		"glazeName": "esmalte ferro",
+		"price": 140,
+		"description": "Vinte centímetros de altura, boca estreita. Feito pra um galho só, ou pra ficar vazio."
+	}
+]

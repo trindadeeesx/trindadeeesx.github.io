@@ -1,0 +1,222 @@
+---
+/**
+ * The team's panel: whether the card operator is up, the payments that gave up after every try
+ * (they wait here instead of being lost) and every order with its state.
+ */
+---
+
+<div class="panel">
+	<p class="role">
+		Você está no painel da loja. É aqui que a equipe vê os pedidos e os pagamentos que pararam no
+		caminho.
+	</p>
+	<div class="top">
+		<section class="sheet gateway" aria-labelledby="operadora-titulo" data-gateway>
+			<h2 id="operadora-titulo">Operadora de cartão</h2>
+			<p class="state" data-gateway-state>
+				Fora do ar
+			</p>
+			<p class="muted" data-gateway-text></p>
+			<button class="btn btn-quiet" type="button" data-gateway-toggle>
+				Simular a volta da operadora
+			</button>
+		</section>
+		<section class="sheet" aria-labelledby="parados-titulo">
+			<h2 id="parados-titulo">Pagamentos parados</h2>
+			<p class="muted">
+				Pagamentos que tentaram quatro vezes e não passaram. Eles não se perdem: esperam aqui até
+				alguém mandar cobrar de novo.
+			</p>
+			<ul class="stuck" data-stuck-list></ul>
+			<p class="empty" data-stuck-empty>
+				Nenhum pagamento parado.
+			</p>
+			<button class="btn" type="button" data-stuck-retry disabled>
+				Cobrar de novo
+			</button>
+			<p class="answer" role="status" data-stuck-answer></p>
+		</section>
+	</div>
+	<section class="sheet" aria-labelledby="pedidos-titulo">
+		<div class="head">
+			<h2 id="pedidos-titulo">Pedidos</h2>
+			<button class="btn btn-quiet" type="button" data-orders-reload>
+				Atualizar
+			</button>
+		</div>
+		<ol class="orders" data-orders-list></ol>
+		<p class="empty" data-orders-empty>
+			Nenhum pedido ainda. Faça um na loja.
+		</p>
+	</section>
+</div>
+
+<style>
+	.panel {
+		display: grid;
+		gap: 24px;
+	}
+
+	.role {
+		justify-self: start;
+		padding: 10px 16px;
+		border-radius: 14px;
+		background: var(--color-cobalt-soft);
+		color: var(--color-cobalt-dark);
+		font-weight: 500;
+	}
+
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.sheet {
+		display: grid;
+		justify-items: start;
+		gap: 12px;
+		padding: 26px;
+		border-radius: 24px;
+		background: var(--color-sheet);
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: 26px;
+		font-weight: 400;
+		line-height: 1.15;
+	}
+
+	.muted,
+	.empty {
+		color: var(--color-muted);
+	}
+
+	.state {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 20px;
+		font-weight: 600;
+		color: var(--color-fail);
+	}
+
+	.state::before {
+		content: '';
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.gateway[data-up] .state {
+		color: var(--color-ok);
+	}
+
+	.stuck,
+	.orders {
+		display: grid;
+		justify-self: stretch;
+		gap: 8px;
+		list-style: none;
+	}
+
+	.stuck :global(li) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 2px 12px;
+		padding: 12px 14px;
+		border-radius: 14px;
+		background: var(--color-fail-soft);
+	}
+
+	.stuck :global(small) {
+		grid-column: 1 / -1;
+		color: #7c1a14;
+	}
+
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		justify-self: stretch;
+	}
+
+	.orders :global(li) {
+		display: grid;
+		grid-template-columns: 5.5em minmax(0, 1.2fr) minmax(0, 1fr) 7em 12em;
+		align-items: center;
+		gap: 4px 16px;
+		padding: 12px 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.orders :global(.when) {
+		color: var(--color-muted);
+	}
+
+	.orders :global(.who) {
+		color: var(--color-muted);
+		font-size: 14.5px;
+		overflow-wrap: anywhere;
+	}
+
+	.orders :global(.total) {
+		font-weight: 600;
+		text-align: right;
+	}
+
+	.orders :global(.chip) {
+		justify-self: start;
+		padding: 3px 12px;
+		border-radius: 999px;
+		background: var(--color-wait-soft);
+		color: var(--color-wait);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.orders :global(.chip[data-status='PAID']) {
+		background: var(--color-ok-soft);
+		color: var(--color-ok);
+	}
+
+	.orders :global(.chip[data-status='PAYMENT_FAILED']),
+	.orders :global(.chip[data-status='STUCK']) {
+		background: var(--color-fail-soft);
+		color: var(--color-fail);
+	}
+
+	@media (width <= 900px) {
+		.top {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.orders :global(li) {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.orders :global(.when) {
+			grid-row: 1;
+		}
+
+		.orders :global(.who) {
+			grid-column: 1 / -1;
+		}
+
+		.orders :global(.total) {
+			grid-row: 1;
+			grid-column: 2;
+		}
+	}
+
+	@media (width <= 480px) {
+		.sheet {
+			padding: 20px;
+		}
+	}
+</style>

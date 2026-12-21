@@ -1,0 +1,254 @@
+---
+/**
+ * Checkout: the piece on the left, the form on the right. The test card decides how the fake
+ * card operator behaves, so the visitor can see a refusal, a slow operator and an outage.
+ */
+import { catalog } from '../lib/catalog';
+import { cards } from '../lib/words';
+import Piece from './Piece.astro';
+---
+
+<div class="checkout" data-step="checkout" hidden>
+	<button class="back" type="button" data-back-shop>
+		Voltar pra loja
+	</button>
+	<div class="columns">
+		<div class="item">
+			<div class="stage">
+				{catalog.map((item) => (
+					<div data-piece={item.id} hidden>
+						<Piece
+							shape={item.shape}
+							glaze={item.glaze}
+							label={`Desenho da ${item.name}, ${item.glazeName}`}
+						/>
+					</div>
+				))}
+			</div>
+			<h2 tabindex="-1" data-checkout-name>
+				Peça
+			</h2>
+			<p class="glaze" data-checkout-glaze></p>
+			<p data-checkout-description></p>
+		</div>
+		<form class="form" data-checkout-form novalidate>
+			<h3>Finalizar compra</h3>
+			<div class="row">
+				<label for="quantidade">Quantidade</label>
+				<select id="quantidade" name="quantity">
+					<option value="1">1 peça</option>
+					<option value="2">2 peças</option>
+					<option value="3">3 peças</option>
+				</select>
+			</div>
+			<div class="row">
+				<label for="email">Seu e-mail</label>
+				<input
+					id="email"
+					name="customerEmail"
+					type="email"
+					autocomplete="email"
+					value="ana@exemplo.com"
+					required
+				/>
+				<small>Na demonstração nenhum e-mail é enviado.</small>
+			</div>
+			<fieldset>
+				<legend>Cartão de teste</legend>
+				<p class="hint">Na demonstração, o cartão escolhe como o pagamento vai se comportar.</p>
+				<div class="cards">
+					{cards.map((card, index) => (
+						<label class="card">
+							<input type="radio" name="paymentToken" value={card.token} checked={index === 0} />
+							<strong>{card.name}</strong>
+							<small>{card.detail}</small>
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<p class="total">
+				<span>Total</span>
+				<strong data-total>R$ 0,00</strong>
+			</p>
+			<button class="btn" type="submit" data-pay>
+				Pagar
+			</button>
+			<p class="answer" role="status" data-checkout-answer></p>
+		</form>
+	</div>
+</div>
+
+<style>
+	.checkout {
+		display: grid;
+		gap: 20px;
+	}
+
+	.back {
+		justify-self: start;
+		min-height: 40px;
+		padding: 0 14px;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background: var(--color-sheet);
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.item {
+		display: grid;
+		gap: 8px;
+	}
+
+	.stage {
+		padding: 24px 40px 8px;
+		border-radius: 24px;
+		background: var(--color-sheet);
+	}
+
+	.stage :global(.piece) {
+		max-width: 340px;
+		margin-inline: auto;
+	}
+
+	h2 {
+		margin-top: 10px;
+		font-family: var(--font-display);
+		font-size: clamp(30px, 4vw, 42px);
+		font-weight: 400;
+		line-height: 1.1;
+	}
+
+	.glaze {
+		color: var(--color-muted);
+	}
+
+	.form {
+		display: grid;
+		gap: 18px;
+		padding: 26px;
+		border-radius: 24px;
+		background: var(--color-sheet);
+	}
+
+	h3 {
+		font-family: var(--font-display);
+		font-size: 24px;
+		font-weight: 400;
+	}
+
+	.row {
+		display: grid;
+		gap: 6px;
+	}
+
+	label,
+	legend {
+		font-weight: 600;
+	}
+
+	select,
+	input[type='email'] {
+		min-height: 48px;
+		padding: 0 14px;
+		border: 1px solid #b9bdcb;
+		border-radius: 12px;
+		background: var(--color-sheet);
+	}
+
+	small,
+	.hint {
+		color: var(--color-muted);
+		font-size: 14px;
+		font-weight: 400;
+	}
+
+	fieldset {
+		display: grid;
+		gap: 8px;
+		border: 0;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.card {
+		position: relative;
+		display: grid;
+		grid-template-columns: 18px minmax(0, 1fr);
+		gap: 2px 10px;
+		padding: 12px;
+		border: 1px solid var(--color-line);
+		border-radius: 14px;
+		cursor: pointer;
+	}
+
+	.card strong {
+		font-weight: 600;
+	}
+
+	.card small {
+		grid-column: 2;
+	}
+
+	.card input {
+		grid-row: 1 / 3;
+		width: 18px;
+		height: 18px;
+		margin-top: 3px;
+		accent-color: var(--color-cobalt);
+	}
+
+	.card:has(input:checked) {
+		border-color: var(--color-cobalt);
+		background: var(--color-cobalt-soft);
+	}
+
+	.card:has(input:focus-visible) {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+
+	.total {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		padding-top: 14px;
+		border-top: 1px solid var(--color-line);
+		font-size: 18px;
+	}
+
+	.total strong {
+		font-size: 24px;
+	}
+
+	@media (width <= 820px) {
+		.columns {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.stage {
+			padding: 18px 60px 6px;
+		}
+	}
+
+	@media (width <= 480px) {
+		.cards {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.form {
+			padding: 20px;
+		}
+	}
+</style>

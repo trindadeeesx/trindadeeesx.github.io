@@ -1,46 +1,19 @@
-// What the visitor reads about each answer, in Portuguese, with the API's own code beside it.
+// What the shopper and the team read: plain Portuguese for every answer of the API.
 import { ApiFailure } from './api/client';
 import type { OrderStatus, PaymentToken } from './api/types';
-
-const explanations: Record<string, string> = {
-	ORDER_NOT_FOUND: 'Pedido não encontrado.',
-	PAYMENT_NOT_FOUND: 'Ainda não existe pagamento pra esse pedido.',
-	QUEUE_NOT_FOUND: 'Esse serviço não consome essa fila.',
-};
 
 export function explain(error: unknown): string {
 	if (!(error instanceof ApiFailure)) return 'Algo deu errado no navegador. Recarregue a página.';
 	if (error.status === 0) return 'A simulação falhou. Recarregue a página.';
-	const text =
-		(error.code && explanations[error.code]) ??
-		(error.status === 400
-			? 'Algum campo está fora do formato: e-mail válido e valor a partir de R$ 0,01, com até 2 casas.'
-			: (error.detail ?? 'O servidor recusou o pedido.'));
-	return `${text} (${String(error.status)}${error.code ? ` ${error.code}` : ''})`;
+	if (error.status === 400) return 'Confira o e-mail: ele precisa ter um @ e não pode ter espaços.';
+	if (error.code === 'ORDER_NOT_FOUND') return 'Esse pedido não existe mais. Recarregue a página.';
+	return 'A loja não conseguiu responder agora. Tente de novo.';
 }
 
-const formatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
 export function brl(value: number): string {
-	return formatter.format(value);
-}
-
-export const statusLabel: Record<OrderStatus, string> = {
-	PENDING_PAYMENT: 'Aguardando pagamento',
-	PAID: 'Pago',
-	PAYMENT_FAILED: 'Pagamento recusado',
-};
-
-export const tokens: { token: PaymentToken; name: string; detail: string }[] = [
-	{ token: 'tok_visa', name: 'Cartão bom', detail: 'O gateway aprova de primeira.' },
-	{ token: 'tok_declined', name: 'Cartão recusado', detail: 'O banco recusa. Sem retentativa.' },
-	{ token: 'tok_flaky', name: 'Gateway instável', detail: 'Duas quedas, depois aprova.' },
-	{ token: 'tok_down', name: 'Gateway fora do ar', detail: 'Esgota as tentativas e vai pra dlq.' },
-];
-
-export function parseAmount(value: string): number {
-	const clean = value.replace(/[^\d,.-]/g, '');
-	return Number(clean.includes(',') ? clean.replace(/\./g, '').replace(',', '.') : clean);
+	return money.format(value);
 }
 
 const time = new Intl.DateTimeFormat('pt-BR', {
@@ -50,6 +23,37 @@ const time = new Intl.DateTimeFormat('pt-BR', {
 	second: '2-digit',
 });
 
-export function clock(iso: string): string {
-	return time.format(new Date(iso));
+export function clock(iso: string | Date): string {
+	return time.format(typeof iso === 'string' ? new Date(iso) : iso);
+}
+
+/** The order number the shop shows: the first part of the id, upper case. */
+export function orderNumber(id: string): string {
+	return id.slice(0, 8).toUpperCase();
+}
+
+export const statusLabel: Record<OrderStatus | 'STUCK', string> = {
+	PENDING_PAYMENT: 'Aguardando pagamento',
+	PAID: 'Pago',
+	PAYMENT_FAILED: 'Pagamento recusado',
+	STUCK: 'Pagamento parado',
+};
+
+export const cards: { token: PaymentToken; name: string; detail: string }[] = [
+	{ token: 'tok_visa', name: 'Cartão que passa', detail: 'Aprovado de primeira.' },
+	{ token: 'tok_declined', name: 'Cartão sem limite', detail: 'O banco recusa a compra.' },
+	{
+		token: 'tok_flaky',
+		name: 'Operadora lenta',
+		detail: 'Não responde duas vezes, depois aprova.',
+	},
+	{
+		token: 'tok_down',
+		name: 'Operadora fora do ar',
+		detail: 'Não volta sozinha. O pedido espera a loja.',
+	},
+];
+
+export function cardName(token: string): string {
+	return cards.find((card) => card.token === token)?.name ?? token;
 }

@@ -1,0 +1,302 @@
+---
+/**
+ * "Acompanhe seu pedido": the order answers at once and the payment follows on its own, so the
+ * page shows three steps filling in as they happen, with the waits between the operator's tries
+ * counting down. A history keeps every step with the time since the order was placed.
+ */
+import { catalog } from '../lib/catalog';
+import Piece from './Piece.astro';
+
+const steps = [
+	{ id: 'received', title: 'Pedido recebido' },
+	{ id: 'payment', title: 'Pagamento' },
+	{ id: 'confirmed', title: 'Pedido confirmado' },
+];
+---
+
+<div class="tracking" data-step="tracking" hidden>
+	<div class="status">
+		<p class="number" data-track-number></p>
+		<div aria-live="polite">
+			<h2 tabindex="-1" data-track-title>
+				Pedido recebido
+			</h2>
+			<p class="lead" data-track-lead></p>
+		</div>
+		<ol class="steps">
+			{steps.map((step) => (
+				<li data-track-step={step.id} data-state="idle">
+					<span class="dot" aria-hidden="true" />
+					<div>
+						<strong>{step.title}</strong>
+						<p data-track-text />
+					</div>
+				</li>
+			))}
+		</ol>
+		<div class="stuck" data-track-stuck hidden>
+			<p>
+				Na vida real a equipe da loja recebe esse aviso. Aqui, você mesmo pode fazer a parte dela.
+			</p>
+			<button class="btn" type="button" data-to-panel>
+				Abrir o painel da loja
+			</button>
+		</div>
+		<div class="history">
+			<h3>Tudo o que aconteceu</h3>
+			<ol data-track-history></ol>
+		</div>
+	</div>
+	<aside class="summary" aria-labelledby="resumo-titulo">
+		<h3 id="resumo-titulo">Resumo</h3>
+		<div class="stage">
+			{catalog.map((item) => (
+				<div data-piece={item.id} hidden>
+					<Piece
+						shape={item.shape}
+						glaze={item.glaze}
+						label={`Desenho da ${item.name}, ${item.glazeName}`}
+					/>
+				</div>
+			))}
+		</div>
+		<dl>
+			<div>
+				<dt>Peça</dt>
+				<dd data-summary-item></dd>
+			</div>
+			<div>
+				<dt>Total</dt>
+				<dd data-summary-total></dd>
+			</div>
+			<div>
+				<dt>Cartão</dt>
+				<dd data-summary-card></dd>
+			</div>
+			<div>
+				<dt>E-mail</dt>
+				<dd data-summary-email></dd>
+			</div>
+		</dl>
+		<button class="btn btn-quiet" type="button" data-again>
+			Continuar comprando
+		</button>
+	</aside>
+</div>
+
+<style>
+	.tracking {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.status,
+	.summary {
+		display: grid;
+		gap: 18px;
+		padding: 28px;
+		border-radius: 24px;
+		background: var(--color-sheet);
+	}
+
+	.number {
+		color: var(--color-muted);
+		font-weight: 500;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: clamp(30px, 4vw, 44px);
+		font-weight: 400;
+		line-height: 1.1;
+	}
+
+	.lead {
+		margin-top: 8px;
+		max-width: 38rem;
+		color: var(--color-muted);
+		font-size: 17px;
+	}
+
+	.steps {
+		display: grid;
+		list-style: none;
+	}
+
+	.steps li {
+		position: relative;
+		display: grid;
+		grid-template-columns: 28px minmax(0, 1fr);
+		gap: 14px;
+		padding-bottom: 22px;
+	}
+
+	.steps li:last-child {
+		padding-bottom: 0;
+	}
+
+	/* The line from one step to the next. */
+	.steps li:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		top: 30px;
+		bottom: 2px;
+		left: 13px;
+		width: 2px;
+		background: var(--color-line);
+	}
+
+	.steps li[data-state='ok']:not(:last-child)::before {
+		background: var(--color-ok);
+	}
+
+	.dot {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border: 2px solid var(--color-line);
+		border-radius: 50%;
+		background: var(--color-sheet);
+	}
+
+	.steps strong {
+		font-size: 18px;
+		font-weight: 600;
+	}
+
+	.steps p {
+		color: var(--color-muted);
+	}
+
+	[data-state='idle'] strong {
+		color: var(--color-muted);
+	}
+
+	[data-state='active'] .dot {
+		border-color: var(--color-cobalt);
+		background: radial-gradient(circle, var(--color-cobalt) 0 5px, transparent 6px);
+		animation: beat 1.2s ease-in-out infinite;
+	}
+
+	[data-state='wait'] .dot {
+		border-color: var(--color-wait);
+		background: var(--color-wait-soft);
+	}
+
+	[data-state='wait'] p {
+		color: var(--color-wait);
+	}
+
+	[data-state='ok'] .dot {
+		border-color: var(--color-ok);
+		background: var(--color-ok)
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+			center / 16px no-repeat;
+	}
+
+	[data-state='fail'] .dot,
+	[data-state='stuck'] .dot {
+		border-color: var(--color-fail);
+		background: var(--color-fail-soft);
+	}
+
+	[data-state='fail'] p,
+	[data-state='stuck'] p {
+		color: #8e1f18;
+	}
+
+	@keyframes beat {
+		50% {
+			box-shadow: 0 0 0 6px var(--color-cobalt-soft);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-state='active'] .dot {
+			animation: none;
+		}
+	}
+
+	.stuck {
+		display: grid;
+		justify-items: start;
+		gap: 12px;
+		padding: 16px 18px;
+		border-radius: 16px;
+		background: var(--color-fail-soft);
+	}
+
+	.history {
+		display: grid;
+		gap: 8px;
+		padding-top: 16px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	h3 {
+		font-family: var(--font-display);
+		font-size: 20px;
+		font-weight: 400;
+	}
+
+	.history ol {
+		display: grid;
+		gap: 4px;
+		list-style: none;
+		font-size: 14.5px;
+	}
+
+	.history :global(li) {
+		display: grid;
+		grid-template-columns: 4.2em minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	.history :global(.at) {
+		color: var(--color-muted);
+		text-align: right;
+	}
+
+	.stage {
+		padding: 10px 50px 0;
+		border-radius: 18px;
+		background: var(--color-paper);
+	}
+
+	dl {
+		display: grid;
+		gap: 10px;
+	}
+
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	dt {
+		color: var(--color-muted);
+	}
+
+	dd {
+		font-weight: 500;
+		text-align: right;
+		overflow-wrap: anywhere;
+	}
+
+	@media (width <= 900px) {
+		.tracking {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (width <= 480px) {
+		.status,
+		.summary {
+			padding: 20px;
+		}
+	}
+</style>

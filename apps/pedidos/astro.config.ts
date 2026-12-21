@@ -5,16 +5,16 @@ export default defineSite({
 	slug: 'pedidos',
 	fonts: [
 		googleFont({
-			name: 'Schibsted Grotesk',
-			cssVariable: '--font-schibsted',
-			weights: [400, 500, 600, 700],
-			fallbacks: ['system-ui', 'sans-serif'],
+			name: 'Young Serif',
+			cssVariable: '--font-young',
+			weights: [400],
+			fallbacks: ['Georgia', 'serif'],
 		}),
 		googleFont({
-			name: 'Fira Code',
-			cssVariable: '--font-fira',
-			weights: [400, 600],
-			fallbacks: ['ui-monospace', 'monospace'],
+			name: 'Onest',
+			cssVariable: '--font-onest',
+			weights: [400, 500, 600, 700],
+			fallbacks: ['system-ui', 'sans-serif'],
 		}),
 	],
 });
