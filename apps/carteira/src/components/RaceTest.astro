@@ -1,0 +1,194 @@
+---
+/**
+ * The problem digital-wallet-api was built around: many requests spending the same balance.
+ * Twenty transfers of R$ 50 leave an account with R$ 500 at once; exactly ten can pass.
+ */
+const cells = Array.from({ length: 20 }, (_, index) => index + 1);
+---
+
+<div class="race">
+	<p>
+		Uma conta nova recebe R$ 500,00. Depois saem dela, ao mesmo tempo, 20 transferências de R$ 50,00
+		pra Padaria. Todas leem o saldo no mesmo instante. Sem trava, várias veriam R$ 500 e o saldo
+		ficaria negativo. A API trava as duas contas antes de ler o saldo, sempre na ordem do id, e o
+		banco ainda tem um <code>CHECK</code> de reserva.
+	</p>
+	<pre class="sql"><code>SELECT * FROM accounts WHERE id IN (:payer, :payee)
+ORDER BY id FOR UPDATE;
+-- e na tabela: CHECK (type = 'SYSTEM' OR balance_cents &gt;= 0)</code></pre>
+	<fieldset class="mode">
+		<legend>Cada transferência vai com</legend>
+		<label>
+			<input type="radio" name="race-mode" value="distinct" checked />
+			uma chave diferente: 20 pagamentos de verdade
+		</label>
+		<label>
+			<input type="radio" name="race-mode" value="same" />a mesma chave: o app repetiu o mesmo
+			pagamento 20 vezes
+		</label>
+	</fieldset>
+	<button class="btn" type="button" data-race-run disabled>
+		Mandar 20 transferências juntas
+	</button>
+	<ol class="grid" data-race-grid aria-label="Resultado de cada transferência">
+		{cells.map((n) => (
+			<li class="cell" data-race-cell>
+				<span class="who">Pedido {n}</span>
+				<span class="code" data-race-code>
+					aguardando
+				</span>
+				<span class="what" data-race-what />
+			</li>
+		))}
+	</ol>
+	<p class="summary" data-race-summary role="status"></p>
+</div>
+
+<style>
+	.race {
+		display: grid;
+		justify-items: start;
+		gap: 18px;
+	}
+
+	.race > * {
+		justify-self: stretch;
+	}
+
+	.race > .btn {
+		justify-self: start;
+	}
+
+	.race > p:first-child {
+		max-width: 62ch;
+	}
+
+	code {
+		font-family: var(--font-code);
+		font-size: 0.92em;
+	}
+
+	.sql {
+		overflow-x: auto;
+		padding: 14px 16px;
+		border-radius: 8px;
+		background: var(--color-log);
+		color: var(--color-log-text);
+		font-family: var(--font-code);
+		font-size: 13.5px;
+		line-height: 1.6;
+	}
+
+	.mode {
+		display: grid;
+		gap: 8px;
+		border: 0;
+	}
+
+	legend {
+		margin-bottom: 6px;
+		font-weight: 600;
+	}
+
+	.mode label {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		cursor: pointer;
+	}
+
+	.mode input {
+		width: 18px;
+		height: 18px;
+		accent-color: var(--color-accent);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+		gap: 8px;
+		list-style: none;
+	}
+
+	.cell {
+		display: grid;
+		gap: 2px;
+		padding: 10px 12px;
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: var(--color-sheet);
+	}
+
+	.who {
+		color: var(--color-muted);
+		font-size: 13px;
+	}
+
+	.code {
+		color: var(--color-muted);
+		font-family: var(--font-code);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.what {
+		font-size: 13px;
+	}
+
+	.what:empty {
+		display: none;
+	}
+
+	.cell[data-state='sent'] .code {
+		color: var(--color-ink);
+	}
+
+	.cell[data-state='won'] {
+		border-color: var(--color-credit);
+		background: var(--color-credit-soft);
+	}
+
+	.cell[data-state='won'] .code {
+		color: var(--color-credit);
+	}
+
+	.cell[data-state='replayed'] {
+		border-color: #b9c4dc;
+		background: var(--color-accent-soft);
+	}
+
+	.cell[data-state='replayed'] .code {
+		color: var(--color-accent);
+	}
+
+	.cell[data-state='lost'] {
+		border-color: #ecb8b2;
+		background: var(--color-debit-soft);
+	}
+
+	.cell[data-state='lost'] .code {
+		color: var(--color-debit);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.cell[data-state='sent'] {
+			animation: wait 0.9s ease-in-out infinite alternate;
+		}
+
+		@keyframes wait {
+			to {
+				background: var(--color-accent-soft);
+			}
+		}
+	}
+
+	.summary:empty {
+		display: none;
+	}
+
+	.summary {
+		padding: 12px 14px;
+		border-left: 4px solid var(--color-credit);
+		background: var(--color-paper);
+	}
+</style>

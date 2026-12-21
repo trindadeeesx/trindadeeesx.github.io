@@ -1,0 +1,33 @@
+/*
+ * Carteira: the front-end of digital-wallet-api. A ledger, not a banking app: cool grey paper,
+ * navy ink, and the two colours a ledger needs, green for a credit and red for a debit. Figures
+ * are set in IBM Plex Mono with tabular digits so columns of money line up. The HTTP log beside
+ * the app is the signature element shared with the other back-end fronts.
+ */
+:root {
+	--color-paper: #eff2f6;
+	--color-sheet: #fff;
+	--color-ink: #141b2d;
+	--color-muted: #525b6e;
+	--color-line: #d3d9e3;
+	--color-accent: #1b2a4e;
+	--color-accent-dark: #0f1a35;
+	--color-accent-soft: #e3e8f2;
+	--color-ok: #0b7a4b;
+	--color-credit: #0b7a4b;
+	--color-credit-soft: #ddf1e6;
+	--color-debit: #b42318;
+	--color-debit-soft: #fbe5e2;
+	--color-warn: #8a5a00;
+	--color-warn-soft: #fbf0d6;
+	--color-log: #0e1320;
+	--color-log-text: #e1e6f0;
+	--color-log-muted: #97a1b5;
+	--color-log-line: #2e3650;
+	--color-log-hover: #182033;
+	--color-log-code: #080b14;
+	--color-focus: #2563eb;
+	--font-main: var(--font-plex), system-ui, sans-serif;
+	--font-code: var(--font-plex-mono), ui-monospace, monospace;
+	--radius: 10px;
+}

@@ -90,7 +90,7 @@
 
 	summary {
 		display: grid;
-		grid-template-columns: 3.4em 1fr auto;
+		grid-template-columns: 3.4em minmax(0, 1fr) auto;
 		gap: 2px 10px;
 		padding: 8px 10px;
 		border-radius: 6px;
@@ -117,7 +117,10 @@
 	}
 
 	.status {
+		max-width: 16ch;
 		font-weight: 600;
+		text-align: right;
+		overflow-wrap: anywhere;
 	}
 
 	.status[data-class='2'] {

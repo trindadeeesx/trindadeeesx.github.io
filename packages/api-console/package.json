@@ -11,7 +11,8 @@
 		"./client": "./src/client.ts",
 		"./dom": "./src/dom.ts",
 		"./log": "./src/log.ts",
-		"./server": "./src/server.ts"
+		"./server": "./src/server.ts",
+		"./sim": "./src/sim.ts"
 	},
 	"scripts": {
 		"check": "astro check"

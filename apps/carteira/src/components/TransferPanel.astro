@@ -1,0 +1,113 @@
+---
+/**
+ * A transfer with its Idempotency-Key in view. The two retry buttons show what the key is for:
+ * the same request again is answered from the stored result, a different one is refused.
+ */
+---
+
+<form class="transfer" data-transfer-form>
+	<div class="fields">
+		<label class="field">
+			Quem paga
+			<select name="payerId" data-account-select required></select>
+		</label>
+		<label class="field">
+			Quem recebe
+			<select name="payeeId" data-account-select required></select>
+		</label>
+		<label class="field">
+			Valor
+			<input name="amount" inputmode="decimal" value="50,00" required />
+		</label>
+	</div>
+	<div class="key">
+		<p>
+			<span class="label">Idempotency-Key</span>
+			<code class="money" data-key></code>
+		</p>
+		<button class="btn btn-quiet btn-small" type="button" data-new-key>
+			Gerar outra chave
+		</button>
+	</div>
+	<p class="hint">
+		O app manda uma chave nova a cada transferência. Se a conexão cair e ele tentar de novo com a
+		mesma chave, a API devolve o resultado guardado em vez de mover o dinheiro outra vez.
+	</p>
+	<button class="btn" type="submit">
+		Transferir
+	</button>
+	<p class="answer" data-transfer-answer role="status"></p>
+	<div class="retry" data-retry hidden>
+		<p>Agora teste a chave que acabou de ser usada:</p>
+		<div class="buttons">
+			<button class="btn btn-quiet" type="button" data-retry-same>
+				Mandar de novo, igualzinho
+			</button>
+			<button class="btn btn-quiet" type="button" data-retry-other>
+				Mesma chave, R$ 1,00 a mais
+			</button>
+		</div>
+	</div>
+</form>
+
+<style>
+	.transfer {
+		display: grid;
+		justify-items: start;
+		gap: 16px;
+	}
+
+	.transfer > .fields,
+	.transfer > .answer,
+	.key {
+		justify-self: stretch;
+	}
+
+	.key {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px 16px;
+		padding: 12px 14px;
+		border: 1px dashed var(--color-line);
+		border-radius: 8px;
+		background: var(--color-paper);
+	}
+
+	.key p {
+		display: grid;
+		min-width: 0;
+	}
+
+	.label {
+		color: var(--color-muted);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.key code {
+		overflow-wrap: anywhere;
+		font-size: 14px;
+	}
+
+	.hint {
+		max-width: 62ch;
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	.retry {
+		display: grid;
+		gap: 10px;
+		justify-self: stretch;
+		padding-top: 16px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+</style>
