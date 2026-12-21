@@ -9,6 +9,7 @@
 		"./ConsoleShell.astro": "./src/ConsoleShell.astro",
 		"./client": "./src/client.ts",
 		"./dom": "./src/dom.ts",
+		"./format": "./src/format.ts",
 		"./log": "./src/log.ts",
 		"./sim": "./src/sim.ts"
 	},
