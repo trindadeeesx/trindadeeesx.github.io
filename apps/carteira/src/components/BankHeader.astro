@@ -1,0 +1,186 @@
+---
+/**
+ * The bank's header: a one-line demo notice, the brand and the account in use. The three demo
+ * accounts are fixed, so their buttons are drawn here and the script only ties them to the ids
+ * the API gives.
+ */
+const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
+const people = [
+	{ name: 'Ana', initial: 'A' },
+	{ name: 'Bruno', initial: 'B' },
+	{ name: 'Padaria', initial: 'P' },
+];
+---
+
+<a class="skip" href="#conteudo">
+	Pular para a conta
+</a>
+<header class="header">
+	<div class="notice">
+		<p class="wrap">
+			<span>
+				Demonstração: a Tarrafa é fictícia, o dinheiro é de mentira e tudo é simulado no navegador.
+			</span>
+			<span class="links">
+				<a href={`${base}backend/digital-wallet-api/`}>Sobre o projeto</a>
+				<a href="https://github.com/trindadeeesx/digital-wallet-api">Código</a>
+			</span>
+		</p>
+	</div>
+	<div class="wrap top">
+		<h1 class="brand">
+			<svg viewBox="0 0 40 40" aria-hidden="true">
+				<rect width="40" height="40" rx="12" fill="var(--color-ink)"></rect>
+				<path
+					d="M20 8 9 30h22z"
+					fill="none"
+					stroke="var(--color-buoy)"
+					stroke-width="2.4"
+					stroke-linejoin="round"
+				></path>
+				<path
+					d="M14.5 19h11M12 24.5h16M20 8v22"
+					stroke="var(--color-buoy)"
+					stroke-width="1.6"
+				></path>
+			</svg>
+			<span>
+				Tarrafa
+				<small>Conta digital</small>
+			</span>
+		</h1>
+		<div class="who" role="group" aria-label="Conta em uso">
+			{people.map((person, index) => (
+				<button type="button" data-person={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+					<span class="face" aria-hidden="true">
+						{person.initial}
+					</span>
+					{person.name}
+				</button>
+			))}
+		</div>
+	</div>
+</header>
+
+<style>
+	.skip {
+		position: absolute;
+		left: 12px;
+		top: -60px;
+		z-index: 20;
+		padding: 10px 14px;
+		border-radius: 10px;
+		background: var(--color-sea);
+		color: #fff;
+	}
+
+	.skip:focus {
+		top: 12px;
+	}
+
+	.header {
+		background: var(--color-sheet);
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.notice {
+		background: var(--color-ink);
+		color: #e4eef0;
+		font-size: 14px;
+	}
+
+	.notice p {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 24px;
+		padding-block: 7px;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+	}
+
+	.links a {
+		color: #fff;
+		text-underline-offset: 3px;
+	}
+
+	.top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px 24px;
+		padding-block: 16px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-family: var(--font-display);
+		font-size: 26px;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.05;
+	}
+
+	.brand svg {
+		flex: none;
+		width: 40px;
+		height: 40px;
+	}
+
+	.brand small {
+		display: block;
+		color: var(--color-muted);
+		font-size: 13.5px;
+		font-weight: 500;
+		letter-spacing: 0;
+	}
+
+	.who {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.who button {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 0 14px 0 5px;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background: var(--color-sheet);
+		font-size: 15px;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.face {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: var(--color-sea-soft);
+		color: var(--color-sea-dark);
+		font-weight: 700;
+	}
+
+	.who button[aria-pressed='true'] {
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: #fff;
+	}
+
+	.who button[aria-pressed='true'] .face {
+		background: var(--color-buoy);
+		color: var(--color-ink);
+	}
+</style>

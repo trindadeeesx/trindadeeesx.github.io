@@ -1,48 +1,68 @@
-// "Extrato": GET /accounts/{id}/statement for the chosen account, when the tab opens or it changes.
-import { $, el, whenShown } from '@trindade/api-console/dom';
+// "Extrato": GET /accounts/{id}/statement for the account in use, each line named from the
+// transfers this page made.
+import { $, el } from '@trindade/api-console/dom';
 import { call } from '../lib/api/client';
 import type { Page, StatementEntryResponse } from '../lib/api/types';
-import { labels } from '../lib/wallet';
-import { brl, explain } from '../lib/words';
+import { account, current, nameOf, onChange, transfers } from '../lib/wallet';
+import { brl, explain, time } from '../lib/words';
 
-const select = $<HTMLSelectElement>('[data-statement-account]');
-const rows = $('[data-statement-rows]');
+const list = $('[data-statement-list]');
 const empty = $('[data-statement-empty]');
+const who = $('[data-statement-who]');
+const more = $('[data-statement-more]');
+const SHOWN = 8;
+let shown = '';
+let request = 0;
 
-const time = new Intl.DateTimeFormat('pt-BR', {
-	timeZone: 'America/Sao_Paulo',
-	hour: '2-digit',
-	minute: '2-digit',
-	second: '2-digit',
-});
+function title(entry: StatementEntryResponse): string {
+	const transfer = transfers.get(entry.transferId);
+	if (!transfer) return 'Movimentação';
+	if (transfer.kind === 'DEPOSIT') return 'Depósito';
+	// Money going to a shop reads as a payment, on both sides.
+	const what = account(transfer.payeeId)?.type === 'MERCHANT' ? 'Pagamento' : 'Transferência';
+	return entry.amount < 0
+		? `${what} para ${nameOf(transfer.payeeId)}`
+		: `${what} de ${nameOf(transfer.payerId)}`;
+}
 
-async function load(): Promise<void> {
-	if (!select.value) return;
+async function load(id: string): Promise<void> {
+	const mine = ++request;
 	try {
 		const page = await call<Page<StatementEntryResponse>>(
 			'GET',
-			`/api/v1/accounts/${select.value}/statement?page=0&size=50`,
+			`/api/v1/accounts/${id}/statement?page=0&size=${String(SHOWN)}`,
 		);
+		if (mine !== request) return;
 		empty.hidden = page.content.length > 0;
-		rows.replaceChildren(
-			...page.content.map((entry) =>
-				el(
-					'tr',
-					{},
-					el('td', {}, time.format(new Date(entry.createdAt))),
+		more.textContent =
+			page.totalElements > SHOWN
+				? `As ${String(SHOWN)} mais recentes de ${String(page.totalElements)} movimentações.`
+				: '';
+		list.replaceChildren(
+			...page.content.map((entry) => {
+				const way = entry.amount < 0 ? 'out' : 'in';
+				return el(
+					'li',
+					{ 'data-way': way },
+					el('span', { class: 'icon', 'aria-hidden': 'true' }, way === 'in' ? '↓' : '↑'),
 					el(
-						'td',
-						{},
-						labels.get(entry.transferId) ?? `Transferência ${entry.transferId.slice(0, 8)}`,
+						'span',
+						{ class: 'what' },
+						el('strong', {}, title(entry)),
+						el('span', {}, `Hoje, ${time(entry.createdAt)}`),
 					),
 					el(
-						'td',
-						{ class: entry.amount < 0 ? 'debit' : 'credit' },
-						`${entry.amount < 0 ? '−' : '+'} ${brl(Math.abs(entry.amount))}`,
+						'span',
+						{ class: 'money' },
+						el(
+							'span',
+							{ class: 'value' },
+							`${way === 'in' ? '+' : '−'} ${brl(Math.abs(entry.amount))}`,
+						),
+						el('span', { class: 'after' }, `saldo ${brl(entry.balanceAfter)}`),
 					),
-					el('td', {}, brl(entry.balanceAfter)),
-				),
-			),
+				);
+			}),
 		);
 	} catch (error) {
 		empty.hidden = false;
@@ -50,5 +70,13 @@ async function load(): Promise<void> {
 	}
 }
 
-select.addEventListener('change', () => void load());
-whenShown('extrato', () => void load());
+onChange(() => {
+	const account = current();
+	if (!account) return;
+	// Many changes a second while the page works; the statement only moves with this balance.
+	const key = `${account.id}:${String(account.balance)}`;
+	if (key === shown) return;
+	shown = key;
+	who.textContent = `Conta de ${account.holderName}`;
+	void load(account.id);
+});

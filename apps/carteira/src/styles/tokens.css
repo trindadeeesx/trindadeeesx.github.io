@@ -1,33 +1,28 @@
 /*
- * Carteira: the front-end of digital-wallet-api. A ledger, not a banking app: cool grey paper,
- * navy ink, and the two colours a ledger needs, green for a credit and red for a debit. Figures
- * are set in IBM Plex Mono with tabular digits so columns of money line up. The HTTP log beside
- * the app is the signature element shared with the other back-end fronts.
+ * Tarrafa: the front-end of digital-wallet-api, drawn as the web app of a small digital bank from
+ * the coast. A tarrafa is the round cast net of the local fishermen: its mesh is the texture of
+ * the balance card. Deep sea ink, a petrol-blue accent and the yellow of a fishing buoy, used
+ * only for small marks on the dark card. The signature is the receipt: a thermal-paper slip with
+ * a torn edge, set in Spline Sans Mono, as the proof that the money moved.
  */
 :root {
-	--color-paper: #eff2f6;
+	--color-paper: #edf1f2;
 	--color-sheet: #fff;
-	--color-ink: #141b2d;
-	--color-muted: #525b6e;
-	--color-line: #d3d9e3;
-	--color-accent: #1b2a4e;
-	--color-accent-dark: #0f1a35;
-	--color-accent-soft: #e3e8f2;
-	--color-ok: #0b7a4b;
-	--color-credit: #0b7a4b;
-	--color-credit-soft: #ddf1e6;
-	--color-debit: #b42318;
-	--color-debit-soft: #fbe5e2;
-	--color-warn: #8a5a00;
-	--color-warn-soft: #fbf0d6;
-	--color-log: #0e1320;
-	--color-log-text: #e1e6f0;
-	--color-log-muted: #97a1b5;
-	--color-log-line: #2e3650;
-	--color-log-hover: #182033;
-	--color-log-code: #080b14;
-	--color-focus: #2563eb;
-	--font-main: var(--font-plex), system-ui, sans-serif;
-	--font-code: var(--font-plex-mono), ui-monospace, monospace;
-	--radius: 10px;
+	--color-ink: #0d2228;
+	--color-muted: #4f6168;
+	--color-line: #d5dfe1;
+	--color-sea: #0f6762;
+	--color-sea-dark: #0a4a46;
+	--color-sea-soft: #ddeeec;
+	--color-buoy: #f6bb3d;
+	--color-slip: #fbfaf5;
+	--color-credit: #11683f;
+	--color-ok: #11683f;
+	--color-ok-soft: #dff0e6;
+	--color-fail: #b3261e;
+	--color-fail-soft: #fbe5e2;
+	--color-focus: #1d5fd1;
+	--font-main: var(--font-bricolage), system-ui, sans-serif;
+	--font-display: var(--font-bricolage), system-ui, sans-serif;
+	--font-code: var(--font-spline-mono), ui-monospace, monospace;
 }

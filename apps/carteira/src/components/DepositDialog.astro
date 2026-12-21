@@ -1,0 +1,130 @@
+---
+/** "Depositar": money coming into the account in use, from outside the bank. */
+const quick = [50, 100, 200];
+---
+
+<dialog class="dialog" data-deposit aria-labelledby="depositar-titulo">
+	<form class="body" data-deposit-form novalidate>
+		<h2 id="depositar-titulo">Depositar</h2>
+		<p>
+			Na conta de <span data-deposit-who></span>. É de mentira: o dinheiro entra pela conta de
+			entrada do banco.
+		</p>
+		<label for="deposito">Quanto</label>
+		<div class="field">
+			<span aria-hidden="true">R$</span>
+			<input
+				id="deposito"
+				name="amount"
+				inputmode="decimal"
+				autocomplete="off"
+				placeholder="0,00"
+			/>
+		</div>
+		<div class="quick" role="group" aria-label="Valores rápidos">
+			{quick.map((value) => (
+				<button type="button" data-deposit-quick={value}>
+					R$ {value}
+				</button>
+			))}
+		</div>
+		<p class="answer" data-deposit-answer role="status"></p>
+		<div class="row">
+			<button class="btn" type="submit">
+				Depositar
+			</button>
+			<button class="btn btn-quiet" type="button" data-deposit-close>
+				Cancelar
+			</button>
+		</div>
+	</form>
+</dialog>
+
+<style>
+	.dialog {
+		width: min(440px, calc(100vw - 32px));
+		margin: auto;
+		border: 0;
+		border-radius: 22px;
+		background: var(--color-sheet);
+		color: var(--color-ink);
+		box-shadow: 0 24px 60px rgb(13 34 40 / 30%);
+	}
+
+	.dialog::backdrop {
+		background: rgb(13 34 40 / 45%);
+	}
+
+	.body {
+		display: grid;
+		gap: 12px;
+		padding: 26px;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: 26px;
+		font-weight: 600;
+	}
+
+	p:not(.answer) {
+		color: var(--color-muted);
+	}
+
+	label {
+		font-weight: 600;
+	}
+
+	.field {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		padding: 6px 16px;
+		border: 1px solid var(--color-line);
+		border-radius: 14px;
+		font-family: var(--font-display);
+		font-size: 30px;
+		font-weight: 600;
+	}
+
+	.field:focus-within {
+		border-color: var(--color-sea);
+		box-shadow: 0 0 0 3px var(--color-sea-soft);
+	}
+
+	.field span {
+		color: var(--color-muted);
+		font-size: 20px;
+	}
+
+	.field input {
+		width: 100%;
+		min-width: 0;
+		border: 0;
+		background: none;
+	}
+
+	.field input:focus {
+		outline: none;
+	}
+
+	.quick,
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.quick button {
+		min-height: 38px;
+		padding: 0 14px;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background: var(--color-sheet);
+		cursor: pointer;
+	}
+
+	.row {
+		margin-top: 6px;
+	}
+</style>

@@ -1,0 +1,292 @@
+---
+/**
+ * "Transferir", in the three steps of a bank app: who and how much, the review, and the receipt.
+ * Under the receipt, the dropped-connection resend shows the API's idempotency as a bank customer
+ * would meet it.
+ */
+import Receipt from './Receipt.astro';
+
+const quick = [20, 50, 100];
+---
+
+<section class="sheet" id="transferir" aria-labelledby="transferir-titulo" tabindex="-1">
+	<h2 id="transferir-titulo">Transferir</h2>
+
+	<div class="merchant" data-merchant hidden>
+		<p>
+			A Padaria Maré Cheia é conta de lojista: ela recebe pagamentos, mas não transfere. Troque pra
+			Ana ou Bruno no topo da página pra mandar dinheiro.
+		</p>
+	</div>
+
+	<form class="step" data-transfer-form novalidate>
+		<fieldset>
+			<legend>Pra quem</legend>
+			<div class="contacts" data-contacts></div>
+		</fieldset>
+		<label class="amount" for="valor">
+			Quanto
+		</label>
+		<div class="field">
+			<span aria-hidden="true">R$</span>
+			<input
+				id="valor"
+				name="amount"
+				inputmode="decimal"
+				autocomplete="off"
+				placeholder="0,00"
+				aria-describedby="disponivel"
+			/>
+		</div>
+		<div class="quick" role="group" aria-label="Valores rápidos">
+			{quick.map((value) => (
+				<button type="button" data-quick={value}>
+					R$ {value}
+				</button>
+			))}
+		</div>
+		<p class="hint" id="disponivel" data-available></p>
+		<button class="btn" type="submit">
+			Revisar transferência
+		</button>
+		<p class="answer" data-transfer-answer role="status"></p>
+	</form>
+
+	<div class="step review" data-review hidden>
+		<p>Você vai transferir</p>
+		<p class="big" data-review-amount></p>
+		<p>
+			pra <strong data-review-to></strong>, saindo da conta de <span data-review-from></span>.
+		</p>
+		<div class="row">
+			<button class="btn" type="button" data-confirm>
+				Confirmar transferência
+			</button>
+			<button class="btn btn-quiet" type="button" data-back>
+				Voltar
+			</button>
+		</div>
+		<p class="answer" data-review-answer role="status"></p>
+	</div>
+
+	<div class="step done" data-done hidden>
+		<Receipt />
+		<button class="btn" type="button" data-again>
+			Nova transferência
+		</button>
+		<div class="resend">
+			<h3>E se a internet cair bem na hora?</h3>
+			<p>
+				O app manda o mesmo pedido de novo, com a mesma identificação. O banco reconhece que é
+				repetido e não transfere duas vezes.
+			</p>
+			<button class="btn btn-quiet" type="button" data-resend>
+				Reenviar este pedido
+			</button>
+			<p class="answer" data-resend-answer role="status"></p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.sheet {
+		display: grid;
+		gap: 18px;
+		padding: clamp(20px, 3vw, 28px);
+		border: 1px solid var(--color-line);
+		border-radius: 22px;
+		background: var(--color-sheet);
+	}
+
+	.sheet:focus {
+		outline: none;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: 26px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.step {
+		display: grid;
+		gap: 12px;
+	}
+
+	fieldset {
+		border: 0;
+	}
+
+	legend,
+	.amount {
+		margin-bottom: 8px;
+		font-weight: 600;
+	}
+
+	.contacts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		min-height: 60px;
+	}
+
+	.contacts :global(label) {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 8px 16px 8px 8px;
+		border: 1px solid var(--color-line);
+		border-radius: 14px;
+		cursor: pointer;
+	}
+
+	.contacts :global(input) {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.contacts :global(label:has(input:checked)) {
+		border-color: var(--color-sea);
+		background: var(--color-sea-soft);
+		box-shadow: inset 0 0 0 1px var(--color-sea);
+	}
+
+	.contacts :global(label:has(input:focus-visible)) {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+
+	.contacts :global(.face) {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: var(--color-ink);
+		color: #fff;
+		font-weight: 700;
+	}
+
+	.contacts :global(strong) {
+		display: block;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+
+	.contacts :global(small) {
+		color: var(--color-muted);
+		font-size: 13.5px;
+	}
+
+	.field {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		padding: 6px 16px;
+		border: 1px solid var(--color-line);
+		border-radius: 14px;
+		font-family: var(--font-display);
+		font-size: 34px;
+		font-weight: 600;
+	}
+
+	.field:focus-within {
+		border-color: var(--color-sea);
+		box-shadow: 0 0 0 3px var(--color-sea-soft);
+	}
+
+	.field span {
+		color: var(--color-muted);
+		font-size: 22px;
+	}
+
+	.field input {
+		width: 100%;
+		min-width: 0;
+		border: 0;
+		background: none;
+		letter-spacing: -0.02em;
+	}
+
+	.field input:focus {
+		outline: none;
+	}
+
+	.quick {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.quick button {
+		min-height: 38px;
+		padding: 0 14px;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background: var(--color-sheet);
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.quick button:hover {
+		border-color: var(--color-sea);
+	}
+
+	.hint {
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	.step .btn {
+		justify-self: start;
+	}
+
+	.review .big {
+		font-family: var(--font-display);
+		font-size: clamp(38px, 5vw, 48px);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 6px;
+	}
+
+	.done {
+		gap: 18px;
+	}
+
+	.resend {
+		display: grid;
+		justify-items: start;
+		gap: 8px;
+		padding-top: 18px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.resend h3 {
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.resend p:not(.answer) {
+		color: var(--color-muted);
+	}
+
+	.resend .answer {
+		justify-self: stretch;
+	}
+
+	.merchant {
+		padding: 14px 16px;
+		border-radius: 14px;
+		background: var(--color-sea-soft);
+	}
+</style>

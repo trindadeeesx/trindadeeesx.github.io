@@ -1,22 +1,15 @@
-// Entry point of the page: one script, so every panel shares the same accounts and API client.
-import '@trindade/ui/scripts/tabs';
-import { startLog } from '@trindade/api-console/log';
-import { api } from '../lib/api/client';
+// Entry point of the page: one script, so every part shares the same accounts and API client.
+import { $ } from '@trindade/api-console/dom';
 import { setup } from '../lib/wallet';
 import { explain } from '../lib/words';
-import { showSetupError } from './accounts';
+import './backstage';
+import './header';
+import './balance';
+import './deposit';
 import './transfer';
 import './statement';
-import './race';
+import './rush';
 
-startLog(api);
-
-async function start(): Promise<void> {
-	try {
-		await setup();
-	} catch (error) {
-		showSetupError(explain(error));
-	}
-}
-
-void start();
+setup().catch((error: unknown) => {
+	$('[data-hello]').textContent = explain(error);
+});

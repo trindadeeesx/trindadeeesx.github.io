@@ -1,0 +1,129 @@
+---
+/**
+ * Twenty payments of R$ 50 leaving an account with R$ 500 at the same instant. Only ten fit in
+ * the balance; the API refuses the rest and the balance never goes below zero. The locking that
+ * makes it so is told on the project's page, not here.
+ */
+const cells = Array.from({ length: 20 }, (_, index) => index + 1);
+---
+
+<section class="rush" aria-labelledby="corrida-titulo">
+	<div class="text">
+		<h2 id="corrida-titulo">Vinte pagamentos no mesmo instante</h2>
+		<p>
+			Uma conta nova, com R$&nbsp;500, manda vinte pagamentos de R$&nbsp;50 pra Padaria Maré Cheia
+			ao mesmo tempo. Só dez cabem no saldo. Os outros são recusados, e o saldo nunca fica negativo.
+		</p>
+		<button class="btn" type="button" data-rush-run>
+			Mandar os 20 pagamentos
+		</button>
+	</div>
+	<div class="board">
+		<ol class="cells" aria-label="O que aconteceu com cada pagamento">
+			{cells.map((cell) => (
+				<li data-rush-cell>
+					<span class="num">{cell}</span>
+					<span class="state" data-rush-state>
+						R$ 50
+					</span>
+				</li>
+			))}
+		</ol>
+		<p class="answer" data-rush-summary role="status"></p>
+	</div>
+</section>
+
+<style>
+	.rush {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		gap: 28px 56px;
+		align-items: start;
+		padding-top: 44px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.text {
+		display: grid;
+		justify-items: start;
+		gap: 16px;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: clamp(26px, 3.4vw, 34px);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+	}
+
+	.board {
+		display: grid;
+		gap: 14px;
+	}
+
+	.cells {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 8px;
+		list-style: none;
+	}
+
+	.cells li {
+		display: grid;
+		justify-items: center;
+		gap: 2px;
+		padding: 10px 4px;
+		border: 1px solid var(--color-line);
+		border-radius: 12px;
+		background: var(--color-sheet);
+		transition:
+			background 0.3s,
+			border-color 0.3s;
+	}
+
+	.num {
+		color: var(--color-muted);
+		font-size: 13px;
+	}
+
+	.state {
+		font-size: 14px;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.cells li[data-state='sent'] {
+		border-style: dashed;
+	}
+
+	.cells li[data-state='paid'] {
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: #fff;
+	}
+
+	.cells li[data-state='paid'] .num {
+		color: var(--color-buoy);
+	}
+
+	.cells li[data-state='refused'] {
+		background: var(--color-paper);
+	}
+
+	.cells li[data-state='refused'] .state {
+		color: var(--color-fail);
+	}
+
+	@media (width <= 900px) {
+		.rush {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (width <= 420px) {
+		.cells {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+</style>

@@ -1,60 +1,68 @@
 ---
-import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
-import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
 import { Font } from 'astro:assets';
-import AccountsPanel from '../components/AccountsPanel.astro';
-import RaceTest from '../components/RaceTest.astro';
+import Backstage from '../components/Backstage.astro';
+import BalanceCard from '../components/BalanceCard.astro';
+import BankHeader from '../components/BankHeader.astro';
+import DepositDialog from '../components/DepositDialog.astro';
+import RushView from '../components/RushView.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import StatementPanel from '../components/StatementPanel.astro';
-import TransferPanel from '../components/TransferPanel.astro';
+import Statement from '../components/Statement.astro';
+import TransferView from '../components/TransferView.astro';
 import '../styles/global.css';
-
-const tabs = [
-	{ id: 'contas', label: 'Contas' },
-	{ id: 'transferir', label: 'Transferir' },
-	{ id: 'extrato', label: 'Extrato' },
-	{ id: 'concorrencia', label: 'Teste de concorrência' },
-];
 ---
 
 <BaseLayout
-	title="Carteira · front-end da digital-wallet-api, do Trindade"
-	description="Transfira dinheiro de mentira e veja cada requisição HTTP para a digital-wallet-api: idempotência, razão em partidas dobradas e saldo que nunca fica negativo."
-	ogImage="og.png"
-	themeColor="#1b2a4e"
+	title="Tarrafa · front-end da digital-wallet-api, do Trindade"
+	description="Transfira dinheiro de mentira num banco fictício e veja por dentro a digital-wallet-api, a carteira digital em Java e Spring Boot que não cobra duas vezes nem deixa o saldo negativo. Tudo simulado no navegador."
+	themeColor="#0d2228"
 	icon="favicon.svg"
+	ogImage="og.png"
 >
-	<Font slot="head" cssVariable="--font-plex" />
-	<Font slot="head" cssVariable="--font-plex-mono" />
-	<ConsoleHeader name="Carteira" project="digital-wallet-api" skipLabel="Pular para a carteira">
-		<svg slot="mark" viewBox="0 0 22 22" aria-hidden="true">
-			<rect width="22" height="22" rx="6" fill="#1b2a4e"></rect>
-			<path
-				d="M6 8.5h10M6 13.5h10"
-				stroke="#7fd1a8"
-				stroke-width="2.2"
-				stroke-linecap="round"
-			></path>
-		</svg>
-	</ConsoleHeader>
-	<ConsoleShell tabs={tabs} tabsLabel="Partes da carteira">
-		<Fragment slot="intro">
-			<h1>Carteira Guaraú</h1>
-			<p>
-				Front-end da digital-wallet-api, a API de carteira digital em Java que escrevi. As contas e
-				o dinheiro são de mentira. Cada clique vira uma requisição HTTP, e ela aparece no painel ao
-				lado.
-			</p>
-		</Fragment>
-		<AccountsPanel slot="contas" />
-		<TransferPanel slot="transferir" />
-		<StatementPanel slot="extrato" />
-		<RaceTest slot="concorrencia" />
-	</ConsoleShell>
+	<Font slot="head" cssVariable="--font-bricolage" />
+	<Font slot="head" cssVariable="--font-spline-mono" />
+	<BankHeader />
+	<main id="conteudo" class="wrap main">
+		<div class="account">
+			<div class="left">
+				<BalanceCard />
+				<TransferView />
+			</div>
+			<Statement />
+		</div>
+		<RushView />
+	</main>
 	<SiteFooter />
+	<DepositDialog />
+	<Backstage />
 </BaseLayout>
 
 <script>
 	import '../scripts/carteira';
 </script>
+
+<style>
+	.main {
+		display: grid;
+		gap: 56px;
+		padding-block: 32px 72px;
+	}
+
+	.account {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.left {
+		display: grid;
+		gap: 24px;
+	}
+
+	@media (width <= 900px) {
+		.account {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

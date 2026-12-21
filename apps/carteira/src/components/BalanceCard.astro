@@ -1,0 +1,155 @@
+---
+/**
+ * The balance card on top of the account: who is in, the balance in big figures (with the eye
+ * that hides it, as every bank app has) and the two actions. Its background is the mesh of a
+ * tarrafa, the cast net the bank is named after.
+ */
+---
+
+<section class="card" aria-labelledby="saldo-titulo" data-balance-card>
+	<p class="hello" data-hello>
+		Abrindo sua conta...
+	</p>
+	<div class="line">
+		<h2 id="saldo-titulo">Saldo disponível</h2>
+		<button class="eye" type="button" aria-pressed="false" data-eye>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+				></path>
+				<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+			</svg>
+			<span class="sr-only">Esconder o saldo</span>
+		</button>
+	</div>
+	<p class="amount">
+		<span data-balance>R$ 0,00</span>
+		<span class="dots" aria-hidden="true">
+			R$ ••••••
+		</span>
+	</p>
+	<p class="kind" data-kind>
+		Conta pessoal
+	</p>
+	<div class="actions">
+		<button class="act act-main" type="button" data-go-transfer>
+			Transferir
+		</button>
+		<button class="act" type="button" data-deposit-open aria-haspopup="dialog">
+			Depositar
+		</button>
+	</div>
+</section>
+
+<style>
+	.card {
+		display: grid;
+		gap: 4px;
+		padding: clamp(22px, 3vw, 32px);
+		border-radius: 22px;
+		background-color: var(--color-ink);
+
+		/* The tarrafa's mesh: two sets of thin diagonal threads. */
+		background-image:
+			repeating-linear-gradient(55deg, rgb(255 255 255 / 5%) 0 1px, transparent 1px 22px),
+			repeating-linear-gradient(-55deg, rgb(255 255 255 / 5%) 0 1px, transparent 1px 22px);
+		color: #fff;
+	}
+
+	.hello {
+		color: var(--color-buoy);
+		font-weight: 600;
+	}
+
+	.line {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 14px;
+	}
+
+	h2 {
+		color: #c9d8db;
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	.eye {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border: 0;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 8%);
+		color: #fff;
+		cursor: pointer;
+	}
+
+	.eye svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.eye[aria-pressed='true'] {
+		background: var(--color-buoy);
+		color: var(--color-ink);
+	}
+
+	.amount {
+		font-family: var(--font-display);
+		font-size: clamp(40px, 6vw, 60px);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+	}
+
+	.dots,
+	.card[data-hidden] [data-balance] {
+		display: none;
+	}
+
+	.card[data-hidden] .dots {
+		display: inline;
+	}
+
+	.kind {
+		color: #c9d8db;
+		font-size: 14.5px;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 20px;
+	}
+
+	.act {
+		min-height: 48px;
+		padding: 0 22px;
+		border: 1px solid rgb(255 255 255 / 35%);
+		border-radius: 12px;
+		background: transparent;
+		color: #fff;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.act:hover {
+		background: rgb(255 255 255 / 8%);
+	}
+
+	.act-main {
+		border-color: var(--color-buoy);
+		background: var(--color-buoy);
+		color: var(--color-ink);
+	}
+
+	.act-main:hover {
+		background: #ffcd5e;
+	}
+</style>
