@@ -1,0 +1,62 @@
+---
+import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
+import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
+import ServerDialog from '@trindade/api-console/ServerDialog.astro';
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import AlertsPanel from '../components/AlertsPanel.astro';
+import CompanyBar from '../components/CompanyBar.astro';
+import MovePanel from '../components/MovePanel.astro';
+import ProductsPanel from '../components/ProductsPanel.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import TenantTest from '../components/TenantTest.astro';
+import '../styles/global.css';
+
+const tabs = [
+	{ id: 'produtos', label: 'Produtos' },
+	{ id: 'movimentar', label: 'Movimentar' },
+	{ id: 'alertas', label: 'Alertas' },
+	{ id: 'outra', label: 'Outra empresa' },
+];
+---
+
+<BaseLayout
+	title="Estoque · front-end da stocksentry, do Trindade"
+	description="Dê entrada e saída num estoque de mentira e veja cada requisição para a stocksentry: alerta de estoque mínimo com eventos ao vivo e empresas que não enxergam os dados umas das outras."
+	themeColor="#23262b"
+	icon="favicon.svg"
+>
+	<Font slot="head" cssVariable="--font-archivo" />
+	<Font slot="head" cssVariable="--font-martian" />
+	<ConsoleHeader name="Estoque" project="stocksentry" skipLabel="Pular para o estoque">
+		<svg slot="mark" viewBox="0 0 22 22" aria-hidden="true">
+			<rect width="22" height="22" rx="6" fill="#23262b"></rect>
+			<rect x="5" y="12" width="3" height="5" fill="#f2c230"></rect>
+			<rect x="9.5" y="8" width="3" height="9" fill="#f2c230"></rect>
+			<rect x="14" y="5" width="3" height="12" fill="#e5484d"></rect>
+		</svg>
+	</ConsoleHeader>
+	<ConsoleShell tabs={tabs} tabsLabel="Partes do estoque">
+		<Fragment slot="intro">
+			<h1>Estoque do Armazém Itinga</h1>
+			<p>
+				Front-end da stocksentry, a API de controle de estoque em Java que escrevi. O armazém é
+				fictício. Cada clique vira uma requisição HTTP, e ela aparece no painel ao lado.
+			</p>
+		</Fragment>
+		<CompanyBar slot="bar" />
+		<ProductsPanel slot="produtos" />
+		<MovePanel slot="movimentar" />
+		<AlertsPanel slot="alertas" />
+		<TenantTest slot="outra" />
+	</ConsoleShell>
+	<SiteFooter />
+	<ServerDialog
+		project="stocksentry"
+		services={[{ name: 'api', label: 'Endereço da API', url: 'http://localhost:8080' }]}
+	/>
+</BaseLayout>
+
+<script>
+	import '../scripts/estoque';
+</script>

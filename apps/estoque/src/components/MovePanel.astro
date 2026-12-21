@@ -1,0 +1,136 @@
+---
+/** POST /products/{id}/movements, and the latest movements of the whole company. */
+---
+
+<div class="move">
+	<form class="form" data-move-form>
+		<div class="fields">
+			<label class="field">
+				Produto
+				<select name="productId" data-product-select required></select>
+			</label>
+			<label class="field">
+				Quantidade
+				<input name="quantity" inputmode="decimal" value="5" required />
+			</label>
+			<label class="field">
+				Motivo
+				<input name="reason" value="Venda no balcão" />
+			</label>
+		</div>
+		<fieldset class="types">
+			<legend>Tipo</legend>
+			<label>
+				<input type="radio" name="type" value="EXIT" checked /> Saída
+			</label>
+			<label>
+				<input type="radio" name="type" value="ENTRY" /> Entrada
+			</label>
+			<label>
+				<input type="radio" name="type" value="ADJUSTMENT" /> Ajuste (vira o valor contado)
+			</label>
+		</fieldset>
+		<button class="btn" type="submit">
+			Registrar movimentação
+		</button>
+		<p class="answer" data-move-answer role="status"></p>
+	</form>
+	<section class="recent" aria-labelledby="recent-title">
+		<h2 id="recent-title">Últimas movimentações</h2>
+		<ol class="moves" data-moves></ol>
+	</section>
+</div>
+
+<style>
+	.move {
+		display: grid;
+		gap: 26px;
+	}
+
+	.form {
+		display: grid;
+		justify-items: start;
+		gap: 16px;
+	}
+
+	.form > .fields,
+	.form > .answer {
+		justify-self: stretch;
+	}
+
+	.types {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 20px;
+		border: 0;
+	}
+
+	legend {
+		width: 100%;
+		margin-bottom: 6px;
+		font-size: 14.5px;
+		font-weight: 600;
+	}
+
+	.types label {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+	}
+
+	.types input {
+		width: 18px;
+		height: 18px;
+		accent-color: var(--color-accent);
+	}
+
+	.recent {
+		display: grid;
+		gap: 10px;
+		padding-top: 22px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	h2 {
+		font-size: 19px;
+		letter-spacing: -0.01em;
+	}
+
+	.moves {
+		display: grid;
+		list-style: none;
+	}
+
+	.moves :global(li) {
+		display: grid;
+		grid-template-columns: 5.5em minmax(0, 1fr) auto;
+		gap: 4px 14px;
+		padding: 9px 0;
+		border-bottom: 1px solid var(--color-line);
+		font-size: 15px;
+	}
+
+	.moves :global(.at),
+	.moves :global(.change) {
+		color: var(--color-muted);
+		font-family: var(--font-code);
+		font-size: 12.5px;
+		white-space: nowrap;
+	}
+
+	.moves :global(small) {
+		display: block;
+		color: var(--color-muted);
+	}
+
+	@media (width <= 560px) {
+		.moves :global(li) {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.moves :global(.at) {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

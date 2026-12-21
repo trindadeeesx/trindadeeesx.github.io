@@ -1,0 +1,59 @@
+---
+/**
+ * stocksentry is multi-tenant: every query filters by the company in the token. A second company
+ * signs up and asks for the first one's data; the API answers as if it did not exist.
+ */
+---
+
+<div class="tenant">
+	<p>
+		Várias empresas usam a mesma API e o mesmo banco. Cada consulta filtra pela empresa que está no
+		token, então uma não enxerga nada da outra, nem sabendo o id. O teste cadastra a Mercearia
+		Sambaqui e, com o token dela, tenta ler e mexer no estoque do Armazém Itinga.
+	</p>
+	<button class="btn" type="button" data-tenant-run disabled>
+		Rodar o teste
+	</button>
+	<ol class="checks" data-tenant-checks></ol>
+</div>
+
+<style>
+	.tenant {
+		display: grid;
+		justify-items: start;
+		gap: 18px;
+	}
+
+	.tenant > p {
+		max-width: 62ch;
+	}
+
+	.checks {
+		display: grid;
+		gap: 8px;
+		justify-self: stretch;
+		list-style: none;
+	}
+
+	.checks :global(li) {
+		display: grid;
+		gap: 2px;
+		padding: 10px 14px;
+		border-left: 4px solid var(--color-line);
+		background: var(--color-paper);
+	}
+
+	.checks :global(li[data-tone='ok']) {
+		border-left-color: var(--color-ok);
+	}
+
+	.checks :global(li[data-tone='error']) {
+		border-left-color: var(--color-fail);
+	}
+
+	.checks :global(code) {
+		font-family: var(--font-code);
+		font-size: 12.5px;
+		overflow-wrap: anywhere;
+	}
+</style>

@@ -1,0 +1,49 @@
+---
+/** Who is signed in, for which company, and whether the event stream is open. */
+---
+
+<div class="bar">
+	<p data-company-who>Cadastrando a empresa da demonstração...</p>
+	<p class="live" data-live data-state="off">
+		<span class="dot" aria-hidden="true"></span>
+		<span data-live-text>Eventos ao vivo: desligado</span>
+	</p>
+</div>
+
+<style>
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 18px;
+		padding: 14px 18px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius);
+		background: var(--color-sheet);
+	}
+
+	.live {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+
+	.dot {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: var(--color-line);
+	}
+
+	.live[data-state='on'] .dot {
+		background: var(--color-ok);
+	}
+
+	.live[data-state='event'] .dot {
+		background: var(--color-stock);
+		box-shadow: 0 0 0 4px var(--color-stock-soft);
+	}
+</style>
