@@ -1,28 +1,23 @@
-// Entry point of the page: one script, so every panel shares the same company and API client.
+// Entry point of the page: one script, so every view shares the same company and API client.
+// stocksentry starts empty, so the page first registers the Armazém Itinga through the API.
 import '@trindade/ui/scripts/tabs';
 import { $ } from '@trindade/api-console/dom';
-import { startLog } from '@trindade/api-console/log';
-import { api } from '../lib/api/client';
 import { setup } from '../lib/company';
 import { connect } from '../lib/stream';
 import { explain } from '../lib/words';
 import { onStreamEvent } from './alerts';
-import { loadProducts } from './catalog';
+import './backstage';
 import { flash, showLive } from './live';
 import { loadMoves } from './move';
-import './products';
-import './tenant';
+import './other';
+import { loadProducts } from './stock';
 
-const who = $('[data-company-who]');
-
-startLog(api);
+const who = $('[data-who]');
 
 async function start(): Promise<void> {
-	showLive(false);
-	who.textContent = 'Cadastrando o Armazém Itinga pela API e entrando como gerente...';
 	try {
 		const company = await setup();
-		who.textContent = `Você entrou como ${company.person}, gerente do ${company.name}.`;
+		who.textContent = `${company.person}, gerente`;
 		await loadProducts();
 		void loadMoves();
 		await connect(company.token, (name) => {

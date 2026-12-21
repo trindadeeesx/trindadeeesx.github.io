@@ -5,16 +5,16 @@ export default defineSite({
 	slug: 'estoque',
 	fonts: [
 		googleFont({
-			name: 'Archivo',
-			cssVariable: '--font-archivo',
-			weights: [400, 500, 600, 700],
-			fallbacks: ['system-ui', 'sans-serif'],
+			name: 'Barlow Condensed',
+			cssVariable: '--font-barlow-condensed',
+			weights: [600, 700],
+			fallbacks: ['Arial Narrow', 'sans-serif'],
 		}),
 		googleFont({
-			name: 'Martian Mono',
-			cssVariable: '--font-martian',
-			weights: [400, 600],
-			fallbacks: ['ui-monospace', 'monospace'],
+			name: 'Barlow',
+			cssVariable: '--font-barlow',
+			weights: [400, 500, 600],
+			fallbacks: ['system-ui', 'sans-serif'],
 		}),
 	],
 });

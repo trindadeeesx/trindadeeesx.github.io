@@ -1,15 +1,28 @@
-// "Movimentar": POST /products/{id}/movements, and the company's latest movements.
-import { $, el, say, whenShown } from '@trindade/api-console/dom';
-import { api } from '../lib/api/client';
-import type { MovementResponse, PagedModel } from '../lib/api/types';
+// "Registrar movimentação": POST /products/{id}/movements, and the latest movements. A movement
+// that leaves a product under its minimum makes the API fire an alert after the write; the page
+// waits a moment for it to arrive on the event stream and says whether it came.
+import { $, el, say } from '@trindade/api-console/dom';
+import { api, ApiFailure } from '../lib/api/client';
+import type { MovementResponse, MovementType, PagedModel } from '../lib/api/types';
 import { company } from '../lib/company';
-import { clock, explain, movementLabel, parseNumber, quantity } from '../lib/words';
-import { loadProducts, products } from './catalog';
-import { alertsSince } from './live';
+import { amount, clock, explain, movementLabel, parseNumber, quantity } from '../lib/words';
+import { alertsSoFar } from './live';
+import { loadProducts, productById } from './stock';
 
 const form = $<HTMLFormElement>('[data-move-form]');
 const answer = $('[data-move-answer]');
 const moves = $('[data-moves]');
+const hint = $('[data-type-hint]');
+const hints: Record<MovementType, string> = {
+	EXIT: 'Tira do estoque o que saiu do armazém.',
+	ENTRY: 'Soma ao estoque o que chegou.',
+	ADJUSTMENT: 'Troca o estoque pelo número contado na prateleira.',
+};
+const done: Record<MovementType, string> = {
+	EXIT: 'Saída registrada',
+	ENTRY: 'Entrada registrada',
+	ADJUSTMENT: 'Contagem registrada',
+};
 
 export async function loadMoves(): Promise<void> {
 	const signed = company();
@@ -17,25 +30,23 @@ export async function loadMoves(): Promise<void> {
 	try {
 		const page = await api.call<PagedModel<MovementResponse>>(
 			'GET',
-			'/api/v1/movements?page=0&size=8',
-			{
-				token: signed.token,
-			},
+			'/api/v1/movements?page=0&size=6',
+			{ token: signed.token },
 		);
 		moves.replaceChildren(
 			...page.content.map((m) => {
-				const unit = products.find((p) => p.id === m.productId)?.unit;
+				const unit = productById(m.productId)?.unit;
 				return el(
 					'li',
 					{},
-					el('span', { class: 'at' }, clock(m.createdAt)),
+					el('span', { class: 'type', 'data-type': m.type }, movementLabel[m.type]),
+					el('span', {}, `${quantity(m.quantity, unit)} de ${m.productName}`),
+					el('span', { class: 'change' }, `${amount(m.stockBefore)} → ${amount(m.stockAfter)}`),
 					el(
-						'span',
+						'small',
 						{},
-						`${movementLabel[m.type]} de ${quantity(m.quantity, unit)}: ${m.productName}`,
-						el('small', {}, [m.reason, m.performedBy].filter(Boolean).join(' · ')),
+						`${clock(m.createdAt)}, por ${m.performedBy}${m.reason ? `: ${m.reason}` : ''}`,
 					),
-					el('span', { class: 'change' }, `${quantity(m.stockBefore)} → ${quantity(m.stockAfter)}`),
 				);
 			}),
 		);
@@ -48,49 +59,59 @@ function pause(ms: number): Promise<void> {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+form.addEventListener('change', (event) => {
+	const target = event.target as HTMLInputElement;
+	if (target.name === 'type') hint.textContent = hints[target.value as MovementType];
+});
+
 form.addEventListener('submit', (event) => {
 	event.preventDefault();
 	const signed = company();
 	if (!signed) return;
 	const field = (name: string): string => (form.elements.namedItem(name) as HTMLInputElement).value;
-	const type = (form.elements.namedItem('type') as RadioNodeList).value;
+	const type = (form.elements.namedItem('type') as RadioNodeList).value as MovementType;
+	const product = productById(field('productId'));
+	if (!product) return;
 	void (async () => {
-		const before = alertsSince();
+		const before = alertsSoFar();
 		try {
 			const m = await api.call<MovementResponse>(
 				'POST',
-				`/api/v1/products/${field('productId')}/movements`,
+				`/api/v1/products/${product.id}/movements`,
 				{
 					token: signed.token,
 					body: { type, quantity: parseNumber(field('quantity')), reason: field('reason') },
 				},
 			);
-			const product = products.find((p) => p.id === m.productId);
-			const text = `${movementLabel[m.type]} gravada (201): ${m.productName} foi de ${quantity(m.stockBefore)} pra ${quantity(m.stockAfter, product?.unit)}.`;
+			const text = `${done[type]}: ${m.productName} foi de ${amount(m.stockBefore)} pra ${quantity(m.stockAfter, product.unit)}.`;
 			say(answer, text, 'ok');
+			(form.elements.namedItem('quantity') as HTMLInputElement).value = '';
 			await loadProducts();
 			void loadMoves();
-			if (product && m.stockAfter < product.minStock) {
+			if (m.stockAfter < product.minStock) {
+				say(answer, `${text} Ficou abaixo do mínimo...`, 'ok');
+				await pause(1200);
 				say(
 					answer,
-					`${text} Ficou abaixo do mínimo (${quantity(product.minStock)}). Esperando o alerta...`,
+					alertsSoFar() > before
+						? `${text} Ficou abaixo do mínimo, e o comprador foi avisado na hora.`
+						: `${text} Continua abaixo do mínimo, mas o comprador já foi avisado há menos de 30 minutos, então não sai outro e-mail.`,
 					'ok',
 				);
-				await pause(1500);
+			} else if (m.stockBefore < product.minStock) {
 				say(
 					answer,
-					alertsSince() > before
-						? `${text} Ficou abaixo do mínimo e o alerta disparou: chegou um evento "alert" pelo stream. Veja na aba Alertas.`
-						: `${text} Continua abaixo do mínimo, mas o último alerta desse produto foi há menos de 30 minutos, então não disparou de novo.`,
+					`${text} Voltou pra cima do mínimo: se cair de novo, sai um alerta novo.`,
 					'ok',
 				);
-			} else if (product?.critical === false && m.stockBefore < product.minStock) {
-				say(answer, `${text} Voltou pro mínimo: a próxima queda dispara um alerta novo.`, 'ok');
 			}
 		} catch (error) {
-			say(answer, explain(error));
+			say(
+				answer,
+				error instanceof ApiFailure && error.detail === 'Insufficient stock'
+					? `Não tem tudo isso no estoque: são só ${quantity(product.currentStock, product.unit)}. Nada foi registrado.`
+					: explain(error),
+			);
 		}
 	})();
 });
-
-whenShown('movimentar', () => void loadMoves());
