@@ -21,6 +21,13 @@ export interface ServiceResponse {
 	price: number;
 }
 
+/** One opening window of a professional, as GET /resources/{id}/working-hours lists them. */
+export interface WorkingHoursResponse {
+	day: string;
+	opensAt: string;
+	closesAt: string;
+}
+
 export interface AvailabilityResponse {
 	resourceId: string;
 	serviceId: string;

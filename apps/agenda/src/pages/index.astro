@@ -1,58 +1,60 @@
 ---
-import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
-import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
 import { Font } from 'astro:assets';
-import BookingCard from '../components/BookingCard.astro';
-import BookPanel from '../components/BookPanel.astro';
-import MyBookings from '../components/MyBookings.astro';
-import RaceTest from '../components/RaceTest.astro';
-import SessionBar from '../components/SessionBar.astro';
+import Backstage from '../components/Backstage.astro';
+import BookView from '../components/BookView.astro';
+import MineView from '../components/MineView.astro';
+import RaceView from '../components/RaceView.astro';
+import ReceptionView from '../components/ReceptionView.astro';
+import SalonHeader from '../components/SalonHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import StaffAgenda from '../components/StaffAgenda.astro';
 import '../styles/global.css';
 
 const tabs = [
 	{ id: 'agendar', label: 'Agendar' },
 	{ id: 'minhas', label: 'Minhas reservas' },
-	{ id: 'equipe', label: 'Agenda do dia' },
-	{ id: 'concorrencia', label: 'Teste de concorrência' },
+	{ id: 'recepcao', label: 'Recepção' },
+	{ id: 'disputa', label: 'Horário disputado' },
 ];
+const views = { agendar: BookView, minhas: MineView, recepcao: ReceptionView, disputa: RaceView };
 ---
 
 <BaseLayout
-	title="Agenda · front-end da booking-api, do Trindade"
-	description="Agende num salão fictício e veja cada requisição HTTP para a booking-api, a API de agendamento em Java e Spring Boot que não deixa duas pessoas no mesmo horário."
-	themeColor="#123c35"
+	title="Estúdio Jundu · front-end da booking-api, do Trindade"
+	description="Agende num salão fictício e veja por dentro a booking-api, a API de agendamento em Java e Spring Boot que não deixa duas pessoas no mesmo horário. Tudo simulado no navegador."
+	themeColor="#6b2c84"
 	icon="favicon.svg"
 	ogImage="og.png"
 >
-	<Font slot="head" cssVariable="--font-instrument" />
-	<Font slot="head" cssVariable="--font-jetbrains" />
-	<ConsoleHeader name="Agenda" project="booking-api" skipLabel="Pular para a agenda">
-		<svg slot="mark" viewBox="0 0 22 22" aria-hidden="true">
-			<rect width="22" height="22" rx="6" fill="#123c35"></rect>
-			<rect x="12" y="12" width="6" height="6" fill="#0d7a55"></rect>
-		</svg>
-	</ConsoleHeader>
-	<ConsoleShell tabs={tabs} tabsLabel="Partes da agenda">
-		<Fragment slot="intro">
-			<h1>Agenda do Estúdio Jundu</h1>
-			<p>
-				Front-end da booking-api, a API de agendamento em Java que escrevi. O salão é fictício. Cada
-				clique vira uma requisição HTTP, e ela aparece no painel ao lado.
-			</p>
-		</Fragment>
-		<SessionBar slot="bar" />
-		<BookPanel slot="agendar" />
-		<MyBookings slot="minhas" />
-		<StaffAgenda slot="equipe" />
-		<RaceTest slot="concorrencia" />
-	</ConsoleShell>
+	<Font slot="head" cssVariable="--font-bodoni" />
+	<Font slot="head" cssVariable="--font-hanken" />
+	<Font slot="head" cssVariable="--font-redhat" />
+	<SalonHeader tabs={tabs} />
+	<main id="conteudo" class="wrap main">
+		{tabs.map((tab, index) => {
+			const View = views[tab.id as keyof typeof views];
+			return (
+				<section
+					role="tabpanel"
+					id={`painel-${tab.id}`}
+					aria-labelledby={`tab-${tab.id}`}
+					hidden={index !== 0}
+				>
+					<View />
+				</section>
+			);
+		})}
+	</main>
 	<SiteFooter />
-	<BookingCard />
+	<Backstage />
 </BaseLayout>
 
 <script>
 	import '../scripts/agenda';
 </script>
+
+<style>
+	.main {
+		padding-block: 40px 72px;
+	}
+</style>

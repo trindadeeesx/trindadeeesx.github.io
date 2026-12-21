@@ -59,3 +59,15 @@ export function dayLabel(date: string): { weekday: string; day: string } {
 export function longDayLabel(date: string): string {
 	return longDay.format(new Date(`${date}T12:00:00Z`));
 }
+
+const monthShort = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
+
+/** "ter.", 22 and "dez." for a local date, for the day picker. */
+export function dayParts(date: string): { weekday: string; day: string; month: string } {
+	const noon = new Date(`${date}T12:00:00Z`);
+	return {
+		weekday: weekday.format(noon),
+		day: String(noon.getUTCDate()),
+		month: monthShort.format(noon).replace('.', ''),
+	};
+}

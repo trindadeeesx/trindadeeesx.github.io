@@ -1,0 +1,132 @@
+---
+/** "Minhas reservas": GET /bookings/mine, each one as a small appointment card, with cancel. */
+---
+
+<div class="mine">
+	<h2>Minhas reservas</h2>
+	<p class="lead" data-mine-who></p>
+	<ol class="list" data-mine-list></ol>
+	<p class="empty" data-mine-empty hidden>
+		Nenhuma reserva ainda. Agende um horário na primeira aba.
+	</p>
+	<p class="answer" data-mine-result role="status"></p>
+</div>
+
+<style>
+	.mine {
+		display: grid;
+		gap: 18px;
+		max-width: 760px;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: clamp(30px, 4vw, 42px);
+		font-weight: 600;
+		line-height: 1.1;
+	}
+
+	.lead,
+	.empty {
+		color: var(--color-muted);
+	}
+
+	.list {
+		display: grid;
+		gap: 12px;
+		list-style: none;
+	}
+
+	.list :global(li) {
+		display: grid;
+		grid-template-columns: 78px minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 6px 18px;
+		padding: 14px 18px 14px 14px;
+		border: 1px solid var(--color-line);
+		border-left: 5px solid var(--color-plum);
+		border-radius: 6px;
+		background: var(--color-sheet);
+	}
+
+	.list :global(li[data-status='PENDING']) {
+		border-left-color: var(--color-gold);
+	}
+
+	.list :global(li[data-status='CANCELLED']),
+	.list :global(li[data-status='NO_SHOW']) {
+		border-left-color: var(--color-line);
+		color: var(--color-muted);
+	}
+
+	.list :global(.date) {
+		display: grid;
+		justify-items: center;
+		line-height: 1.1;
+	}
+
+	.list :global(.date strong) {
+		font-family: var(--font-display);
+		font-size: 32px;
+	}
+
+	.list :global(.date span) {
+		font-size: 13px;
+		color: var(--color-muted);
+	}
+
+	.list :global(.what strong) {
+		display: block;
+		font-size: 17px;
+	}
+
+	.list :global(.what span) {
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+
+	.list :global(.side) {
+		display: grid;
+		justify-items: end;
+		gap: 8px;
+	}
+
+	.list :global(.pill) {
+		padding: 3px 10px;
+		border-radius: 999px;
+		background: var(--color-plum-soft);
+		color: var(--color-plum-dark);
+		font-size: 13px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.list :global(li[data-status='PENDING'] .pill) {
+		background: var(--color-wait-soft);
+		color: var(--color-wait);
+	}
+
+	.list :global(li[data-status='COMPLETED'] .pill) {
+		background: var(--color-ok-soft);
+		color: var(--color-ok);
+	}
+
+	.list :global(li[data-status='CANCELLED'] .pill),
+	.list :global(li[data-status='NO_SHOW'] .pill) {
+		background: var(--color-paper);
+		color: var(--color-muted);
+	}
+
+	@media (width <= 560px) {
+		.list :global(li) {
+			grid-template-columns: 62px minmax(0, 1fr);
+		}
+
+		.list :global(.side) {
+			grid-column: 1 / -1;
+			grid-auto-flow: column;
+			justify-content: space-between;
+			align-items: center;
+		}
+	}
+</style>

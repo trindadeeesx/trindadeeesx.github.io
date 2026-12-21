@@ -1,34 +1,30 @@
 /*
- * Agenda: the front-end of booking-api. It looks like a working tool, not a brochure: a cool
- * off-white sheet, dark pine ink, and colour only where it carries meaning. Green is a free
- * slot or a success, red a conflict, amber a booking still waiting for confirmation. The HTTP
- * log beside the app is the signature element, set in a monospace face because it is code.
+ * Agenda: the booking page of Estúdio Jundu, a hair salon. It reads like the salon's own app, not
+ * a developer console: a lilac-white like a freshly cleaned mirror, aubergine ink, and the plum of
+ * a colour tube for what the visitor picks. Times and dates are set in Bodoni, as in a beauty
+ * magazine. The signature is the appointment card the salon hands over at the counter: it fills
+ * in as the visitor chooses, and its back shows the request that booked it. The reception sees
+ * the day as the salon book does, one column per professional.
  */
 :root {
-	--color-paper: #f2f5f1;
+	--color-paper: #f6f3f7;
 	--color-sheet: #fff;
-	--color-ink: #13201d;
-	--color-muted: #53605c;
-	--color-line: #d3dbd6;
-	--color-pine: #123c35;
-	--color-pine-soft: #e3ece8;
-	--color-free: #0d7a55;
-	--color-free-soft: #ddf2e8;
-	--color-conflict: #b4322a;
-	--color-conflict-soft: #fbe6e3;
-	--color-waiting: #8a5a00;
-	--color-waiting-soft: #fbf0d6;
-	--color-accent: var(--color-pine);
-	--color-accent-soft: var(--color-pine-soft);
-	--color-ok: var(--color-free);
-	--color-log: #0f1a18;
-	--color-log-text: #dfe8e4;
-	--color-log-muted: #93a39e;
-	--color-log-line: #34433f;
-	--color-log-hover: #1a2825;
-	--color-log-code: #071110;
+	--color-ink: #26182e;
+	--color-muted: #66586e;
+	--color-line: #e0d6e4;
+	--color-plum: #6b2c84;
+	--color-plum-dark: #4f1d63;
+	--color-plum-soft: #efe4f3;
+	--color-gold: #b9852c;
+	--color-gold-soft: #f7ecd8;
+	--color-ok: #2e7550;
+	--color-ok-soft: #e1f1e7;
+	--color-fail: #b3261e;
+	--color-fail-soft: #fbe5e2;
+	--color-wait: #8f5d00;
+	--color-wait-soft: #fbefd5;
 	--color-focus: #1d5fd1;
-	--font-main: var(--font-instrument), system-ui, sans-serif;
-	--font-code: var(--font-jetbrains), ui-monospace, monospace;
-	--radius: 10px;
+	--font-main: var(--font-hanken), system-ui, sans-serif;
+	--font-display: var(--font-bodoni), Georgia, serif;
+	--font-code: var(--font-redhat), ui-monospace, monospace;
 }

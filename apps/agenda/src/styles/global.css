@@ -1,4 +1,4 @@
-/* Reset, base elements and the shared button. Everything else is scoped in the components. */
+/* Reset, base elements and the salon's buttons. Everything else is scoped in the components. */
 @import url('./tokens.css');
 
 *,
@@ -23,7 +23,8 @@ a {
 
 button,
 input,
-select {
+select,
+textarea {
 	font: inherit;
 	color: inherit;
 }
@@ -38,7 +39,7 @@ select {
 }
 
 .wrap {
-	width: min(1240px, 100%);
+	width: min(1180px, 100%);
 	margin-inline: auto;
 	padding-inline: clamp(16px, 3vw, 32px);
 }
@@ -48,38 +49,54 @@ select {
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	min-height: 44px;
-	padding: 0 18px;
-	border: 1px solid var(--color-pine);
+	min-height: 46px;
+	padding: 0 22px;
+	border: 1px solid var(--color-plum);
 	border-radius: 999px;
-	background: var(--color-pine);
+	background: var(--color-plum);
 	color: #fff;
 	font-weight: 600;
 	cursor: pointer;
 }
 
 .btn:hover {
-	background: #0b2924;
+	background: var(--color-plum-dark);
 }
 
 .btn:disabled {
-	opacity: 0.55;
+	opacity: 0.5;
 	cursor: not-allowed;
 }
 
 .btn-quiet {
 	background: transparent;
-	color: var(--color-pine);
+	color: var(--color-plum);
 }
 
 .btn-quiet:hover {
-	background: var(--color-pine-soft);
+	background: var(--color-plum-soft);
 }
 
 .btn-small {
 	min-height: 36px;
 	padding: 0 14px;
 	font-size: 14.5px;
+}
+
+/* A result line under an action. */
+.answer:empty {
+	display: none;
+}
+
+.answer {
+	padding: 10px 14px;
+	border-left: 3px solid var(--color-ok);
+	background: var(--color-ok-soft);
+}
+
+.answer[data-tone='error'] {
+	border-left-color: var(--color-fail);
+	background: var(--color-fail-soft);
 }
 
 .sr-only {
@@ -89,4 +106,13 @@ select {
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
 }

@@ -1,0 +1,341 @@
+---
+/**
+ * "Recepção": the day as the salon book shows it, one column per professional and each booking
+ * placed at its time, as tall as its service. Only staff can read it: a customer gets 403.
+ */
+---
+
+<div class="reception">
+	<div class="gate" data-gate>
+		<h2>Agenda da recepção</h2>
+		<p>
+			Você está como Lia, cliente. A agenda do dia é só da equipe: a API confere o papel que vem no
+			token e recusa o pedido de quem é cliente.
+		</p>
+		<div class="actions">
+			<button class="btn btn-quiet" type="button" data-gate-try>
+				Pedir a agenda como cliente
+			</button>
+			<button class="btn" type="button" data-gate-staff>
+				Entrar como recepção
+			</button>
+		</div>
+		<p class="answer" data-gate-result role="status"></p>
+	</div>
+
+	<div class="day" data-day-view hidden>
+		<div class="day-bar">
+			<button class="step" type="button" data-day-move="-1">
+				<span aria-hidden="true">‹</span>
+				<span class="sr-only">Dia anterior</span>
+			</button>
+			<h2 data-day-label>Hoje</h2>
+			<button class="step" type="button" data-day-move="1">
+				<span aria-hidden="true">›</span>
+				<span class="sr-only">Próximo dia</span>
+			</button>
+			<p class="count" data-day-count role="status"></p>
+		</div>
+		<div class="board">
+			<div class="sheet" data-sheet aria-label="Reservas do dia por profissional"></div>
+			<aside class="detail" aria-label="Reserva escolhida">
+				<div data-detail>
+					<p class="hint">Escolha uma reserva na agenda pra confirmar, concluir ou cancelar.</p>
+				</div>
+				<p class="answer" data-reception-result role="status"></p>
+				<ul class="legend" aria-label="Cores da agenda">
+					<li data-status="PENDING">Aguardando confirmação</li>
+					<li data-status="CONFIRMED">Confirmada</li>
+					<li data-status="COMPLETED">Concluída</li>
+					<li data-status="NO_SHOW">Não veio</li>
+				</ul>
+			</aside>
+		</div>
+	</div>
+</div>
+
+<style>
+	.reception {
+		display: grid;
+		gap: 20px;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: clamp(28px, 4vw, 40px);
+		font-weight: 600;
+		line-height: 1.1;
+	}
+
+	.gate {
+		display: grid;
+		justify-items: start;
+		gap: 16px;
+		max-width: 640px;
+	}
+
+	.gate .answer {
+		justify-self: stretch;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.day-bar {
+		display: grid;
+		grid-template-columns: auto auto auto minmax(0, 1fr);
+		align-items: center;
+		gap: 8px 14px;
+		margin-bottom: 16px;
+	}
+
+	.step {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border: 1px solid var(--color-line);
+		border-radius: 50%;
+		background: var(--color-sheet);
+		font-size: 22px;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.step:hover {
+		border-color: var(--color-plum);
+	}
+
+	.count {
+		justify-self: end;
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	.board {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		gap: 24px;
+		align-items: start;
+	}
+
+	/* The salon book: a time gutter and one column per professional. */
+	.sheet {
+		display: grid;
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: var(--color-sheet);
+		overflow: hidden;
+	}
+
+	.sheet :global(.heads),
+	.sheet :global(.body) {
+		display: grid;
+		grid-template-columns: 52px repeat(var(--columns, 2), minmax(0, 1fr));
+	}
+
+	.sheet :global(.heads) {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.sheet :global(.head) {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px 12px;
+		border-left: 1px solid var(--color-line);
+		font-weight: 600;
+	}
+
+	.sheet :global(.head .face) {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: var(--color-plum);
+		color: #fff;
+		font-family: var(--font-display);
+	}
+
+	.sheet :global(.gutter),
+	.sheet :global(.column) {
+		position: relative;
+		height: calc(var(--hours) * 56px);
+	}
+
+	.sheet :global(.column) {
+		border-left: 1px solid var(--color-line);
+		background: repeating-linear-gradient(
+			to bottom,
+			transparent 0 55px,
+			var(--color-line) 55px 56px
+		);
+	}
+
+	.sheet :global(.hour) {
+		position: absolute;
+		right: 8px;
+		transform: translateY(-50%);
+		color: var(--color-muted);
+		font-family: var(--font-display);
+		font-size: 14px;
+	}
+
+	.sheet :global(.slot) {
+		position: absolute;
+		left: 4px;
+		right: 4px;
+		display: grid;
+		align-content: start;
+		gap: 0;
+		overflow: hidden;
+		padding: 4px 8px;
+		border: 1px solid var(--color-plum);
+		border-left-width: 4px;
+		border-radius: 4px;
+		background: var(--color-plum-soft);
+		font: inherit;
+		font-size: 13px;
+		line-height: 1.3;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.sheet :global(.slot strong) {
+		font-size: 13.5px;
+	}
+
+	.sheet :global(.slot[data-status='PENDING']) {
+		border-color: var(--color-gold);
+		border-style: dashed;
+		border-left-style: solid;
+		background: var(--color-gold-soft);
+	}
+
+	.sheet :global(.slot[data-status='COMPLETED']) {
+		border-color: var(--color-ok);
+		background: var(--color-ok-soft);
+	}
+
+	.sheet :global(.slot[data-status='NO_SHOW']) {
+		border-color: var(--color-fail);
+		background: var(--color-fail-soft);
+	}
+
+	.sheet :global(.slot[aria-pressed='true']) {
+		box-shadow: 0 0 0 2px var(--color-ink);
+	}
+
+	.detail {
+		display: grid;
+		gap: 14px;
+		position: sticky;
+		top: 20px;
+	}
+
+	.detail :global(.hint) {
+		color: var(--color-muted);
+	}
+
+	.detail :global(.picked) {
+		display: grid;
+		gap: 10px;
+		padding: 16px;
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: var(--color-sheet);
+	}
+
+	.detail :global(.picked .time) {
+		font-family: var(--font-display);
+		font-size: 28px;
+		font-weight: 600;
+		line-height: 1.1;
+	}
+
+	.detail :global(.picked dl) {
+		display: grid;
+		gap: 4px;
+		font-size: 15px;
+	}
+
+	.detail :global(.picked dt) {
+		color: var(--color-muted);
+		font-size: 13px;
+	}
+
+	.detail :global(.moves) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.legend {
+		display: grid;
+		gap: 6px;
+		list-style: none;
+		font-size: 14px;
+		color: var(--color-muted);
+	}
+
+	.legend li {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.legend li::before {
+		content: '';
+		width: 14px;
+		height: 14px;
+		border: 1px solid var(--color-plum);
+		border-left-width: 4px;
+		border-radius: 3px;
+		background: var(--color-plum-soft);
+	}
+
+	.legend li[data-status='PENDING']::before {
+		border-color: var(--color-gold);
+		background: var(--color-gold-soft);
+	}
+
+	.legend li[data-status='COMPLETED']::before {
+		border-color: var(--color-ok);
+		background: var(--color-ok-soft);
+	}
+
+	.legend li[data-status='NO_SHOW']::before {
+		border-color: var(--color-fail);
+		background: var(--color-fail-soft);
+	}
+
+	@media (width <= 600px) {
+		.day-bar {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+		}
+
+		.day-bar h2 {
+			font-size: 24px;
+			text-align: center;
+		}
+
+		.count {
+			grid-column: 1 / -1;
+			justify-self: center;
+		}
+	}
+
+	@media (width <= 900px) {
+		.board {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.detail {
+			position: static;
+		}
+	}
+</style>
