@@ -5,7 +5,8 @@ export type Lang = 'pt' | 'en';
 export const htmlLang = { pt: 'pt-BR', en: 'en' } as const;
 
 /** Page paths under the site's base, the same in both languages (English adds /en/). */
-export type PagePath = '' | 'backend/' | 'frontend/' | 'privacy/' | 'terms/' | `backend/${string}/`;
+export type PagePath =
+	'' | 'backend/' | 'frontend/' | 'privacy/' | 'terms/' | 'cv/' | `backend/${string}/`;
 
 export function pageUrl(lang: Lang, path: PagePath = ''): string {
 	return `${import.meta.env.BASE_URL}${lang === 'en' ? 'en/' : ''}${path}`;
@@ -33,6 +34,7 @@ export const ui = {
 			title: 'Faço sistemas.',
 			titleAfter: 'Sites também.',
 			lead: 'Sou o Trindade, dev back-end em Java, de Peruíbe (SP). Tenho 19 anos e programo desde os 12. Autodidata e especialista em tentativas.',
+			cv: 'Ver meu currículo',
 		},
 		about: {
 			analogyTitle: 'Pra quem não é da área',
@@ -80,6 +82,7 @@ export const ui = {
 				'Quer falar de um projeto, de um sistema ou de um site? Me manda um e-mail ou chama no WhatsApp.',
 			],
 			whatsapp: 'WhatsApp: (13) 99718-0003',
+			cv: 'Currículo',
 			whatsappMessage: 'Oi, Trindade! Vi seu portfólio.',
 			rights: 'Todos os direitos reservados.',
 			privacy: 'Política de privacidade',
@@ -160,6 +163,7 @@ export const ui = {
 			title: 'I build systems.',
 			titleAfter: 'Websites too.',
 			lead: 'I’m Trindade, a Java backend developer from Peruíbe, Brazil. I’m 19 and I’ve been coding since I was 12. Self-taught, and an expert in trying again.',
+			cv: 'See my résumé',
 		},
 		about: {
 			analogyTitle: 'If you’re not a developer',
@@ -207,6 +211,7 @@ export const ui = {
 				'Want to talk about a project, a system or a website? Send me an e-mail or a WhatsApp message.',
 			],
 			whatsapp: 'WhatsApp: +55 13 99718-0003',
+			cv: 'Résumé',
 			whatsappMessage: 'Hi Trindade! I saw your portfolio.',
 			rights: 'All rights reserved.',
 			privacy: 'Privacy policy',

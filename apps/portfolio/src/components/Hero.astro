@@ -1,11 +1,12 @@
 ---
-import { ui, type Lang } from '../i18n/ui';
+import { pageUrl, ui, type Lang } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
 }
 
-const t = ui[Astro.props.lang].hero;
+const { lang } = Astro.props;
+const t = ui[lang].hero;
 ---
 
 <section class="hero wrap">
@@ -13,6 +14,9 @@ const t = ui[Astro.props.lang].hero;
 		{t.title} <span>{t.titleAfter}</span>
 	</h1>
 	<p class="lead">{t.lead}</p>
+	<a class="cv" href={pageUrl(lang, 'cv/')}>
+		{t.cv}
+	</a>
 </section>
 
 <style>
@@ -31,6 +35,29 @@ const t = ui[Astro.props.lang].hero;
 	h1 span {
 		display: block;
 		color: var(--color-blue);
+	}
+
+	.cv {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-top: 28px;
+		padding: 0 18px;
+		border: 2px solid var(--color-ink);
+		border-radius: 4px;
+		background: var(--color-card);
+		color: var(--color-ink);
+		font-weight: 700;
+		text-decoration: none;
+		box-shadow: 4px 4px 0 var(--color-ink);
+		transition:
+			transform 0.15s,
+			box-shadow 0.15s;
+	}
+
+	.cv:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 6px 6px 0 var(--color-ink);
 	}
 
 	.lead {

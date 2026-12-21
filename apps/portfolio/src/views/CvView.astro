@@ -1,0 +1,335 @@
+---
+/**
+ * The résumé: one sheet that reads well on screen and prints on a single A4 page. On screen it
+ * wears the portfolio's thick border and flat shadow; printed, only the sheet is left, in black.
+ */
+import PageLayout from '../components/PageLayout.astro';
+import { cv, cvEmail, cvGithub, cvName, cvSite } from '../i18n/cv';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = cv[lang];
+---
+
+<PageLayout lang={lang} path="cv/" title={t.metaTitle} description={t.description}>
+	<div class="page wrap">
+		<div class="actions">
+			<button class="try" type="button" data-print>
+				{t.download}
+			</button>
+			<p>{t.note}</p>
+		</div>
+		<article class="sheet" aria-labelledby="cv-name">
+			<header class="top">
+				<h1 id="cv-name">{cvName}</h1>
+				<p class="role">{t.role}</p>
+				<ul class="contacts">
+					<li>{t.place}</li>
+					<li>
+						<a href={`mailto:${cvEmail}`}>{cvEmail}</a>
+					</li>
+					<li>{t.phone}</li>
+					<li>
+						<a href={`https://${cvGithub}`}>{cvGithub}</a>
+					</li>
+					<li>
+						<a href={`https://${cvSite}`}>{cvSite}</a>
+					</li>
+				</ul>
+			</header>
+			<div class="body">
+				<div class="main">
+					<section>
+						<h2>{t.summaryTitle}</h2>
+						<p>{t.summary}</p>
+					</section>
+					<section>
+						<h2>{t.projectsTitle}</h2>
+						<ul class="items">
+							{t.projects.map((item) => (
+								<li>
+									<h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+									<p>{item.detail}</p>
+									{item.stack && <p class="stack">{item.stack}</p>}
+								</li>
+							))}
+						</ul>
+					</section>
+					<section>
+						<h2>{t.workTitle}</h2>
+						<ul class="items">
+							{t.work.map((item) => (
+								<li>
+									<h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+									<p>{item.detail}</p>
+								</li>
+							))}
+						</ul>
+					</section>
+				</div>
+				<aside class="side">
+					<section>
+						<h2>{t.skillsTitle}</h2>
+						<dl class="skills">
+							{t.skills.map((skill) => (
+								<div>
+									<dt>{skill.group}</dt>
+									<dd>{skill.items}</dd>
+								</div>
+							))}
+						</dl>
+					</section>
+					{t.education.length > 0 && (
+						<section>
+							<h2>{t.educationTitle}</h2>
+							<ul class="items">
+								{t.education.map((item) => (
+									<li>
+										<h3>{item.title}</h3>
+										<p>{item.detail}</p>
+									</li>
+								))}
+							</ul>
+						</section>
+					)}
+					{t.languages.length > 0 && (
+						<section>
+							<h2>{t.languagesTitle}</h2>
+							<dl class="skills">
+								{t.languages.map((language) => (
+									<div>
+										<dt>{language.name}</dt>
+										<dd>{language.level}</dd>
+									</div>
+								))}
+							</dl>
+						</section>
+					)}
+				</aside>
+			</div>
+		</article>
+	</div>
+</PageLayout>
+
+<script>
+	import '../scripts/print';
+</script>
+
+<style>
+	.page {
+		display: grid;
+		gap: 24px;
+		padding-top: 48px;
+		padding-bottom: 88px;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+	}
+
+	.actions p {
+		color: var(--color-muted);
+	}
+
+	.sheet {
+		display: grid;
+		gap: 28px;
+		max-width: 920px;
+		padding: clamp(22px, 5vw, 52px);
+		border: 2px solid var(--color-ink);
+		border-radius: 4px;
+		background: var(--color-card);
+		box-shadow: 8px 8px 0 var(--color-ink);
+	}
+
+	.top {
+		display: grid;
+		gap: 6px;
+		padding-bottom: 22px;
+		border-bottom: 2px solid var(--color-ink);
+	}
+
+	h1 {
+		font-size: clamp(36px, 6vw, 56px);
+		letter-spacing: -0.035em;
+		line-height: 1;
+	}
+
+	.role {
+		color: var(--color-blue);
+		font-size: clamp(18px, 2.2vw, 22px);
+		font-weight: 700;
+	}
+
+	.contacts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 20px;
+		margin-top: 8px;
+		list-style: none;
+		color: var(--color-muted);
+		font-size: 15.5px;
+	}
+
+	.contacts a {
+		color: inherit;
+		overflow-wrap: anywhere;
+	}
+
+	.body {
+		display: grid;
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+		gap: 36px;
+	}
+
+	.main,
+	.side {
+		display: grid;
+		align-content: start;
+		gap: 26px;
+	}
+
+	h2 {
+		margin-bottom: 10px;
+		font-family: var(--font-mono);
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--color-blue);
+	}
+
+	.items {
+		display: grid;
+		gap: 14px;
+		list-style: none;
+	}
+
+	h3 {
+		font-size: 17px;
+		line-height: 1.3;
+	}
+
+	h3 a {
+		color: inherit;
+	}
+
+	.stack {
+		margin-top: 2px;
+		color: var(--color-muted);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+
+	.skills {
+		display: grid;
+		gap: 10px;
+	}
+
+	dt {
+		font-weight: 700;
+	}
+
+	dd {
+		color: var(--color-muted);
+	}
+
+	@media (width <= 760px) {
+		.body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* Printed: the sheet alone, in black, on one A4 page. */
+	@media print {
+		@page {
+			size: a4;
+			margin: 13mm 14mm;
+		}
+
+		:global(html),
+		:global(body) {
+			background: #fff;
+		}
+
+		:global(.site-header),
+		:global(#contato),
+		:global(.skip),
+		.actions {
+			display: none;
+		}
+
+		.page {
+			padding: 0;
+		}
+
+		.sheet {
+			gap: 14px;
+			max-width: none;
+			font-size: 9.6pt;
+			line-height: 1.4;
+			padding: 0;
+			border: 0;
+			box-shadow: none;
+			background: #fff;
+		}
+
+		.top {
+			gap: 2px;
+			padding-bottom: 10px;
+		}
+
+		h1 {
+			font-size: 26pt;
+		}
+
+		.role {
+			font-size: 13pt;
+		}
+
+		.contacts {
+			margin-top: 4px;
+			font-size: 9.5pt;
+		}
+
+		.body {
+			grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+			gap: 22px;
+		}
+
+		.main,
+		.side {
+			gap: 12px;
+		}
+
+		h2 {
+			margin-bottom: 4px;
+			font-size: 9pt;
+		}
+
+		.items {
+			gap: 7px;
+		}
+
+		h3 {
+			font-size: 10.5pt;
+		}
+
+		.stack {
+			font-size: 8.5pt;
+		}
+
+		.skills {
+			gap: 5px;
+		}
+
+		a {
+			text-decoration: none;
+		}
+	}
+</style>
