@@ -7,6 +7,7 @@
 	"exports": {
 		"./ConsoleHeader.astro": "./src/ConsoleHeader.astro",
 		"./ConsoleShell.astro": "./src/ConsoleShell.astro",
+		"./backstage": "./src/backstage.ts",
 		"./client": "./src/client.ts",
 		"./dom": "./src/dom.ts",
 		"./format": "./src/format.ts",
