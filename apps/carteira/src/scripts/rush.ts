@@ -13,7 +13,6 @@ const cells = [...document.querySelectorAll<HTMLElement>('[data-rush-cell]')];
 const summary = $('[data-rush-summary]');
 let round = 0;
 
-
 run.addEventListener('click', () => {
 	void (async () => {
 		// The demo accounts open on load; a click before that has nothing to pay yet.
