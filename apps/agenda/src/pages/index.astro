@@ -1,0 +1,192 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import BookingCard from '../components/BookingCard.astro';
+import BookPanel from '../components/BookPanel.astro';
+import HttpLog from '../components/HttpLog.astro';
+import MyBookings from '../components/MyBookings.astro';
+import RaceTest from '../components/RaceTest.astro';
+import ServerDialog from '../components/ServerDialog.astro';
+import SessionBar from '../components/SessionBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import StaffAgenda from '../components/StaffAgenda.astro';
+import '../styles/global.css';
+
+const tabs = [
+	{ id: 'agendar', label: 'Agendar' },
+	{ id: 'minhas', label: 'Minhas reservas' },
+	{ id: 'equipe', label: 'Agenda do dia' },
+	{ id: 'concorrencia', label: 'Teste de concorrência' },
+];
+---
+
+<BaseLayout
+	title="Agenda · front-end da booking-api, do Trindade"
+	description="Agende num salão fictício e veja cada requisição HTTP para a booking-api, a API de agendamento em Java e Spring Boot que não deixa duas pessoas no mesmo horário."
+	themeColor="#123c35"
+	icon="favicon.svg"
+	ogImage="og.png"
+>
+	<Font slot="head" cssVariable="--font-instrument" />
+	<Font slot="head" cssVariable="--font-jetbrains" />
+	<a class="skip" href="#conteudo">
+		Pular para a agenda
+	</a>
+	<SiteHeader />
+	<main id="conteudo" class="wrap layout">
+		<div class="app">
+			<div class="intro">
+				<h1>Agenda do Estúdio Jundu</h1>
+				<p>
+					Front-end da booking-api, a API de agendamento em Java que escrevi. O salão é fictício.
+					Cada clique vira uma requisição HTTP, e ela aparece no painel ao lado.
+				</p>
+			</div>
+			<SessionBar />
+			<div class="tabs" role="tablist" aria-label="Partes da agenda">
+				{tabs.map((tab, index) => (
+					<button
+						type="button"
+						role="tab"
+						id={`tab-${tab.id}`}
+						aria-controls={`painel-${tab.id}`}
+						aria-selected={index === 0 ? 'true' : 'false'}
+						tabindex={index === 0 ? 0 : -1}
+						data-tab={tab.id}
+					>
+						{tab.label}
+					</button>
+				))}
+			</div>
+			<section class="panel" role="tabpanel" id="painel-agendar" aria-labelledby="tab-agendar">
+				<BookPanel />
+			</section>
+			<section class="panel" role="tabpanel" id="painel-minhas" aria-labelledby="tab-minhas" hidden>
+				<MyBookings />
+			</section>
+			<section class="panel" role="tabpanel" id="painel-equipe" aria-labelledby="tab-equipe" hidden>
+				<StaffAgenda />
+			</section>
+			<section
+				class="panel"
+				role="tabpanel"
+				id="painel-concorrencia"
+				aria-labelledby="tab-concorrencia"
+				hidden
+			>
+				<RaceTest />
+			</section>
+		</div>
+		<HttpLog />
+	</main>
+	<SiteFooter />
+	<ServerDialog />
+	<BookingCard />
+</BaseLayout>
+
+<script>
+	import '../scripts/agenda';
+</script>
+
+<style>
+	.skip {
+		position: absolute;
+		left: 12px;
+		top: -60px;
+		z-index: 10;
+		padding: 10px 14px;
+		border-radius: 8px;
+		background: var(--color-pine);
+		color: #fff;
+	}
+
+	.skip:focus {
+		top: 12px;
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+		align-items: start;
+		gap: 28px;
+		padding-top: 32px;
+	}
+
+	.app {
+		display: grid;
+		gap: 20px;
+		min-width: 0;
+	}
+
+	h1 {
+		font-size: clamp(30px, 4vw, 44px);
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+	}
+
+	.intro p {
+		max-width: 62ch;
+		margin-top: 10px;
+		color: var(--color-muted);
+	}
+
+	.tabs {
+		display: flex;
+		gap: 4px;
+		overflow-x: auto;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	[role='tab'] {
+		flex: none;
+		min-height: 46px;
+		padding: 0 14px;
+		border: 0;
+		border-bottom: 3px solid transparent;
+		background: transparent;
+		color: var(--color-muted);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	[role='tab']:hover {
+		color: var(--color-ink);
+	}
+
+	[role='tab'][aria-selected='true'] {
+		border-bottom-color: var(--color-pine);
+		color: var(--color-ink);
+	}
+
+	.panel {
+		padding: 22px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius);
+		background: var(--color-sheet);
+	}
+
+	/* The log stays beside the app while the visitor works. */
+	.layout > :global(.log) {
+		position: sticky;
+		top: 16px;
+		max-height: calc(100vh - 32px);
+	}
+
+	@media (width <= 980px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.layout > :global(.log) {
+			position: static;
+			max-height: 70vh;
+		}
+	}
+
+	@media (width <= 560px) {
+		.panel {
+			padding: 16px;
+		}
+	}
+</style>

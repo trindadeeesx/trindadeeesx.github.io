@@ -1,0 +1,98 @@
+---
+/** Name of the app, where the API lives, and which server answers the requests. */
+const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
+---
+
+<header class="site-header">
+	<div class="wrap bar">
+		<p class="name">
+			<span class="mark" aria-hidden="true"></span>
+			Agenda
+		</p>
+		<nav aria-label="Sobre o projeto">
+			<a href={`${base}backend/booking-api/`}>O projeto</a>
+			<a href={`${base}booking-api/`}>Referência da API</a>
+			<a href="https://github.com/trindadeeesx/booking-api">Código</a>
+		</nav>
+		<button class="server" type="button" data-server-open aria-haspopup="dialog">
+			<span class="dot" aria-hidden="true"></span>
+			<span>
+				Servidor: <strong data-server-name>simulado</strong>
+			</span>
+		</button>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		border-bottom: 1px solid var(--color-line);
+		background: var(--color-sheet);
+	}
+
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 28px;
+		min-height: 64px;
+		padding-block: 10px;
+	}
+
+	.name {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 20px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+
+	.mark {
+		width: 22px;
+		height: 22px;
+		border-radius: 6px;
+		background:
+			linear-gradient(var(--color-free) 0 0) 12px 12px / 6px 6px no-repeat,
+			var(--color-pine);
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+		margin-right: auto;
+		font-size: 15px;
+	}
+
+	nav a {
+		color: var(--color-muted);
+	}
+
+	nav a:hover {
+		color: var(--color-ink);
+	}
+
+	.server {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 0 14px;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background: var(--color-paper);
+		font-size: 14.5px;
+		cursor: pointer;
+	}
+
+	.server:hover {
+		border-color: var(--color-pine);
+	}
+
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--color-free);
+	}
+</style>

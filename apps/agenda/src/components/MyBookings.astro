@@ -1,0 +1,49 @@
+---
+/** GET /bookings/mine, newest first, with the customer's own cancel button. */
+---
+
+<div class="mine">
+	<p class="hint">
+		Pelo site, o cliente cancela até 2 horas antes do horário. Depois disso, a API responde 422
+		TOO_LATE_TO_CANCEL e só a equipe pode cancelar.
+	</p>
+	<p class="result" data-mine-result role="status"></p>
+	<ul class="list" data-mine-list></ul>
+	<p class="empty" data-mine-empty hidden>
+		Você ainda não tem reservas. Faça uma em Agendar.
+	</p>
+</div>
+
+<style>
+	.mine {
+		display: grid;
+		gap: 16px;
+	}
+
+	.hint,
+	.empty {
+		color: var(--color-muted);
+	}
+
+	.list {
+		display: grid;
+		gap: 10px;
+		list-style: none;
+	}
+
+	.result:empty {
+		display: none;
+	}
+
+	.result {
+		padding: 12px 14px;
+		border-radius: 8px;
+		background: var(--color-conflict-soft);
+		color: var(--color-conflict);
+	}
+
+	.result[data-tone='ok'] {
+		background: var(--color-free-soft);
+		color: var(--color-free);
+	}
+</style>

@@ -1,0 +1,28 @@
+/*
+ * Agenda: the front-end of booking-api. It looks like a working tool, not a brochure: a cool
+ * off-white sheet, dark pine ink, and colour only where it carries meaning. Green is a free
+ * slot or a success, red a conflict, amber a booking still waiting for confirmation. The HTTP
+ * log beside the app is the signature element, set in a monospace face because it is code.
+ */
+:root {
+	--color-paper: #f2f5f1;
+	--color-sheet: #fff;
+	--color-ink: #13201d;
+	--color-muted: #53605c;
+	--color-line: #d3dbd6;
+	--color-pine: #123c35;
+	--color-pine-soft: #e3ece8;
+	--color-free: #0d7a55;
+	--color-free-soft: #ddf2e8;
+	--color-conflict: #b4322a;
+	--color-conflict-soft: #fbe6e3;
+	--color-waiting: #8a5a00;
+	--color-waiting-soft: #fbf0d6;
+	--color-log: #0f1a18;
+	--color-log-text: #dfe8e4;
+	--color-log-muted: #93a39e;
+	--color-focus: #1d5fd1;
+	--font-main: var(--font-instrument), system-ui, sans-serif;
+	--font-code: var(--font-jetbrains), ui-monospace, monospace;
+	--radius: 10px;
+}

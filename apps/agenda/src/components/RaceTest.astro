@@ -1,0 +1,144 @@
+---
+/**
+ * The problem booking-api was built around: many people asking for the same time at once.
+ * Twenty customers send POST /bookings for one slot together; the database lets one through.
+ */
+const cells = Array.from({ length: 20 }, (_, index) => index + 1);
+---
+
+<div class="race">
+	<p>
+		Vinte clientes tentam reservar o mesmo horário no mesmo instante. Todos passam pelas
+		verificações da aplicação ao mesmo tempo, então quem decide é o banco: uma constraint de
+		exclusão do PostgreSQL recusa qualquer reserva que se sobreponha a outra ativa.
+	</p>
+	<pre class="sql"><code>EXCLUDE USING gist (
+  resource_id WITH =,
+  tstzrange(starts_at, ends_at, '[)') WITH &&
+) WHERE (status IN ('PENDING', 'CONFIRMED'))</code></pre>
+	<div class="run">
+		<p class="target" data-race-target>
+			Procurando um horário livre...
+		</p>
+		<button class="btn" type="button" data-race-run disabled>
+			Mandar 20 reservas juntas
+		</button>
+	</div>
+	<ol class="grid" data-race-grid aria-label="Resultado de cada cliente">
+		{cells.map((n) => (
+			<li class="cell" data-race-cell>
+				<span class="who">Cliente {n}</span>
+				<span class="code" data-race-code>
+					aguardando
+				</span>
+			</li>
+		))}
+	</ol>
+	<p class="summary" data-race-summary role="status"></p>
+</div>
+
+<style>
+	.race {
+		display: grid;
+		gap: 18px;
+	}
+
+	.race > p:first-child {
+		max-width: 60ch;
+	}
+
+	.sql {
+		overflow-x: auto;
+		padding: 14px 16px;
+		border-radius: 8px;
+		background: var(--color-log);
+		color: var(--color-log-text);
+		font-family: var(--font-code);
+		font-size: 13.5px;
+		line-height: 1.6;
+	}
+
+	.run {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 20px;
+	}
+
+	.target {
+		color: var(--color-muted);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+		gap: 8px;
+		list-style: none;
+	}
+
+	.cell {
+		display: grid;
+		gap: 2px;
+		padding: 10px 12px;
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: var(--color-sheet);
+	}
+
+	.who {
+		font-size: 13px;
+		color: var(--color-muted);
+	}
+
+	.code {
+		font-family: var(--font-code);
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--color-muted);
+	}
+
+	.cell[data-state='sent'] .code {
+		color: var(--color-ink);
+	}
+
+	.cell[data-state='won'] {
+		border-color: var(--color-free);
+		background: var(--color-free-soft);
+	}
+
+	.cell[data-state='won'] .code {
+		color: var(--color-free);
+	}
+
+	.cell[data-state='lost'] {
+		border-color: #ecb8b2;
+		background: var(--color-conflict-soft);
+	}
+
+	.cell[data-state='lost'] .code {
+		color: var(--color-conflict);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.cell[data-state='sent'] {
+			animation: wait 0.9s ease-in-out infinite alternate;
+		}
+
+		@keyframes wait {
+			to {
+				background: var(--color-pine-soft);
+			}
+		}
+	}
+
+	.summary:empty {
+		display: none;
+	}
+
+	.summary {
+		padding: 12px 14px;
+		border-left: 4px solid var(--color-free);
+		background: var(--color-sheet);
+	}
+</style>

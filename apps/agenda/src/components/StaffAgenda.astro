@@ -1,0 +1,125 @@
+---
+/** The staff's day: GET /bookings?date=, and the lifecycle moves the API allows from each status. */
+---
+
+<div class="staff">
+	<div class="locked" data-staff-locked hidden>
+		<p>
+			A agenda do dia é só pra equipe. Entre como Equipe lá em cima, ou peça mesmo assim como
+			cliente pra ver o que a API responde.
+		</p>
+		<button class="btn btn-quiet btn-small" type="button" data-staff-try>
+			Pedir a agenda como cliente
+		</button>
+	</div>
+	<div class="tools">
+		<div class="day-nav">
+			<button
+				class="btn btn-quiet btn-small"
+				type="button"
+				data-staff-day="-1"
+				aria-label="Dia anterior"
+			>
+				Anterior
+			</button>
+			<p class="day" data-staff-day-label aria-live="polite"></p>
+			<button
+				class="btn btn-quiet btn-small"
+				type="button"
+				data-staff-day="1"
+				aria-label="Próximo dia"
+			>
+				Próximo
+			</button>
+		</div>
+		<label class="filter">
+			Profissional
+			<select data-staff-resource>
+				<option value="">Todos</option>
+			</select>
+		</label>
+	</div>
+	<p class="result" data-staff-result role="status"></p>
+	<ul class="list" data-staff-list></ul>
+	<p class="empty" data-staff-empty hidden>
+		Nenhuma reserva nesse dia.
+	</p>
+</div>
+
+<style>
+	.staff {
+		display: grid;
+		gap: 16px;
+	}
+
+	.locked {
+		display: grid;
+		gap: 12px;
+		justify-items: start;
+		padding: 16px;
+		border: 1px dashed var(--color-line);
+		border-radius: var(--radius);
+		color: var(--color-muted);
+	}
+
+	.tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.day-nav {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.day {
+		min-width: 12ch;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.filter {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 15px;
+	}
+
+	select {
+		min-height: 40px;
+		padding: 0 10px;
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: var(--color-sheet);
+	}
+
+	.list {
+		display: grid;
+		gap: 10px;
+		list-style: none;
+	}
+
+	.empty {
+		color: var(--color-muted);
+	}
+
+	.result:empty {
+		display: none;
+	}
+
+	.result {
+		padding: 12px 14px;
+		border-radius: 8px;
+		background: var(--color-conflict-soft);
+		color: var(--color-conflict);
+	}
+
+	.result[data-tone='ok'] {
+		background: var(--color-free-soft);
+		color: var(--color-free);
+	}
+</style>

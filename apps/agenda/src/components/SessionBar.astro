@@ -1,0 +1,57 @@
+---
+/** Who is signed in. Switching profile signs in again, so the log shows the login call. */
+---
+
+<div class="session">
+	<p class="who" data-session-who aria-live="polite">
+		Entrando...
+	</p>
+	<div class="switch" role="group" aria-label="Usar a agenda como">
+		<button type="button" data-sign-in="customer" aria-pressed="false">
+			Cliente
+		</button>
+		<button type="button" data-sign-in="staff" aria-pressed="false">
+			Equipe
+		</button>
+	</div>
+</div>
+
+<style>
+	.session {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px 20px;
+		padding: 12px 14px 12px 18px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius);
+		background: var(--color-sheet);
+	}
+
+	.who {
+		color: var(--color-muted);
+	}
+
+	.switch {
+		display: inline-flex;
+		padding: 3px;
+		border-radius: 999px;
+		background: var(--color-pine-soft);
+	}
+
+	.switch button {
+		min-height: 38px;
+		padding: 0 16px;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.switch [aria-pressed='true'] {
+		background: var(--color-pine);
+		color: #fff;
+	}
+</style>

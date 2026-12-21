@@ -1,0 +1,136 @@
+---
+/** Choose who answers: the simulation in this page, or a booking-api running locally. */
+---
+
+<dialog class="dialog" data-server-dialog aria-labelledby="server-title">
+	<form method="dialog" class="form" data-server-form>
+		<h2 id="server-title">Qual servidor responde</h2>
+		<label class="option">
+			<input type="radio" name="kind" value="simulated" checked />
+			<span>
+				<strong>Simulado no navegador</strong>A booking-api reescrita em TypeScript, com as mesmas
+				rotas, códigos de erro e regras. Os dados ficam só nesta aba e somem ao recarregar.
+			</span>
+		</label>
+		<label class="option">
+			<input type="radio" name="kind" value="local" />
+			<span>
+				<strong>booking-api rodando na sua máquina</strong>
+				Suba com <code>docker compose up</code> no repositório. A API precisa aceitar pedidos desta
+				origem (CORS) e ter profissionais e serviços cadastrados pelo admin.
+			</span>
+		</label>
+		<fieldset class="local" data-server-local>
+			<label>
+				Endereço da API
+				<input name="baseUrl" type="url" value="http://localhost:8080" />
+			</label>
+			<label>
+				E-mail de alguém da equipe
+				<input name="staffEmail" type="email" autocomplete="off" />
+			</label>
+			<label>
+				Senha
+				<input name="staffPassword" type="password" autocomplete="off" />
+			</label>
+		</fieldset>
+		<div class="buttons">
+			<button class="btn btn-quiet" value="cancel" formnovalidate>
+				Fechar
+			</button>
+			<button class="btn" value="apply">
+				Usar este servidor
+			</button>
+		</div>
+	</form>
+</dialog>
+
+<style>
+	.dialog {
+		width: min(560px, calc(100% - 32px));
+		margin: auto;
+		padding: 0;
+		border: 0;
+		border-radius: 14px;
+		background: var(--color-sheet);
+		color: var(--color-ink);
+		box-shadow: 0 20px 60px rgb(10 30 25 / 30%);
+	}
+
+	.dialog::backdrop {
+		background: rgb(10 30 25 / 45%);
+	}
+
+	.form {
+		display: grid;
+		gap: 16px;
+		padding: 24px;
+	}
+
+	h2 {
+		font-size: 22px;
+		letter-spacing: -0.01em;
+	}
+
+	.option {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 12px;
+		padding: 14px;
+		border: 1px solid var(--color-line);
+		border-radius: 10px;
+		color: var(--color-muted);
+		font-size: 15px;
+		cursor: pointer;
+	}
+
+	.option:has(input:checked) {
+		border-color: var(--color-pine);
+		background: var(--color-pine-soft);
+	}
+
+	.option input {
+		width: 18px;
+		height: 18px;
+		margin-top: 3px;
+		accent-color: var(--color-pine);
+	}
+
+	.option strong {
+		display: block;
+		color: var(--color-ink);
+	}
+
+	code {
+		font-family: var(--font-code);
+		font-size: 0.92em;
+	}
+
+	.local {
+		display: grid;
+		gap: 12px;
+		border: 0;
+	}
+
+	.local label {
+		display: grid;
+		gap: 4px;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.local input {
+		min-height: 42px;
+		padding: 0 12px;
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		font-weight: 400;
+	}
+
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 10px;
+	}
+</style>
