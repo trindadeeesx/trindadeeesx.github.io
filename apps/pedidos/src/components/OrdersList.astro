@@ -1,0 +1,102 @@
+---
+/** GET /orders: the newest orders and where each one stands. */
+---
+
+<div class="orders">
+	<div class="top">
+		<p class="hint">Do mais novo pro mais velho, como a API devolve.</p>
+		<button class="btn btn-quiet btn-small" type="button" data-orders-reload>
+			Atualizar
+		</button>
+	</div>
+	<div class="scroll">
+		<table>
+			<caption class="sr-only">Pedidos</caption>
+			<thead>
+				<tr>
+					<th scope="col">Quando</th>
+					<th scope="col">Cliente</th>
+					<th scope="col" class="num">
+						Valor
+					</th>
+					<th scope="col">Situação</th>
+				</tr>
+			</thead>
+			<tbody data-orders-rows></tbody>
+		</table>
+	</div>
+	<p class="empty" data-orders-empty hidden>
+		Nenhum pedido ainda. Faça um na primeira aba.
+	</p>
+</div>
+
+<style>
+	.orders {
+		display: grid;
+		gap: 16px;
+	}
+
+	.top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	.hint,
+	.empty {
+		color: var(--color-muted);
+	}
+
+	.scroll {
+		overflow-x: auto;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 15px;
+	}
+
+	th {
+		padding: 8px 10px;
+		border-bottom: 2px solid var(--color-ink);
+		font-size: 13.5px;
+		text-align: left;
+	}
+
+	tbody :global(td) {
+		padding: 10px;
+		border-bottom: 1px solid var(--color-line);
+		vertical-align: top;
+	}
+
+	.num,
+	tbody :global(td:nth-child(3)) {
+		font-family: var(--font-code);
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	tbody :global(small) {
+		display: block;
+		color: var(--color-muted);
+	}
+
+	tbody :global([data-status='PAID']) {
+		color: var(--color-ok);
+		font-weight: 600;
+	}
+
+	tbody :global([data-status='PAYMENT_FAILED']) {
+		color: var(--color-fail);
+		font-weight: 600;
+	}
+
+	tbody :global([data-status='PENDING_PAYMENT']) {
+		color: var(--color-retry);
+		font-weight: 600;
+	}
+</style>

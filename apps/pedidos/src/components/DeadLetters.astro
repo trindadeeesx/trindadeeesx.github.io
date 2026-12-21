@@ -1,0 +1,138 @@
+---
+/**
+ * GET /dead-letters on each service: messages that failed every attempt, with the error. Replay
+ * sends them back with a fresh attempt count. The outage switch exists only in the simulation.
+ */
+---
+
+<div class="dead">
+	<p class="intro">
+		Quando o gateway fica fora do ar, a mensagem tenta 4 vezes e vai pra uma fila à parte, a dlq,
+		com o erro, o número de tentativas e a hora. Ela não trava as outras. Depois que o problema
+		passa, dá pra reprocessar pela API.
+	</p>
+	<div class="outage" data-outage-box>
+		<label class="switch">
+			<input type="checkbox" data-outage checked />
+			<span>
+				Gateway fora do ar pro cartão <code>tok_down</code>
+			</span>
+		</label>
+		<p class="hint">
+			Só existe na simulação. No Java, quem liga e desliga essa queda são os testes (
+			<code>FakePaymentGateway.endOutage</code>).
+		</p>
+	</div>
+	<div class="queues" data-queues></div>
+	<template data-queue-template>
+		<section class="queue">
+			<div class="queue-head">
+				<h2 data-queue-name>Fila</h2>
+				<button class="btn btn-small" type="button" data-replay>
+					Reprocessar
+				</button>
+			</div>
+			<p class="count" data-queue-count></p>
+			<ul class="letters" data-letters></ul>
+		</section>
+	</template>
+	<p class="answer" data-dead-answer role="status"></p>
+</div>
+
+<style>
+	.dead {
+		display: grid;
+		gap: 18px;
+	}
+
+	.intro,
+	.hint {
+		max-width: 62ch;
+	}
+
+	.hint {
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+
+	code {
+		font-family: var(--font-code);
+		font-size: 0.9em;
+	}
+
+	.outage {
+		display: grid;
+		gap: 6px;
+		padding: 14px;
+		border: 1px dashed var(--color-line);
+		border-radius: 8px;
+		background: var(--color-paper);
+	}
+
+	.switch {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.switch input {
+		width: 18px;
+		height: 18px;
+		accent-color: var(--color-accent);
+	}
+
+	.queues {
+		display: grid;
+		gap: 14px;
+	}
+
+	.queues :global(.queue) {
+		display: grid;
+		gap: 8px;
+		padding: 14px 16px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius);
+	}
+
+	.queues :global(.queue-head) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.queues :global(h2) {
+		font-family: var(--font-code);
+		font-size: 15px;
+		overflow-wrap: anywhere;
+	}
+
+	.queues :global(.count) {
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+
+	.queues :global(.letters) {
+		display: grid;
+		gap: 6px;
+		list-style: none;
+	}
+
+	.queues :global(.letters li) {
+		padding: 8px 10px;
+		border-left: 3px solid var(--color-fail);
+		background: var(--color-fail-soft);
+		font-size: 14.5px;
+	}
+
+	.queues :global(.letters small) {
+		display: block;
+		color: var(--color-muted);
+		font-family: var(--font-code);
+		font-size: 12.5px;
+		overflow-wrap: anywhere;
+	}
+</style>

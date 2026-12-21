@@ -59,7 +59,10 @@ function bodies(exchange: Exchange): Node[] {
 		);
 		return nodes;
 	}
-	nodes.push(el('p', {}, 'Pedido'), el('pre', {}, `${request.method} ${request.path}`));
+	nodes.push(
+		el('p', {}, request.service ? `Pedido ao ${request.service}` : 'Pedido'),
+		el('pre', {}, `${request.method} ${request.path}`),
+	);
 	if (exchange.group)
 		nodes.push(el('p', {}, `${exchange.group.label}. Abaixo, um dos pedidos e uma das respostas.`));
 	const sent = headerLines({
@@ -82,6 +85,10 @@ function bodies(exchange: Exchange): Node[] {
 	return nodes;
 }
 
+function keyOf(exchange: Exchange): string {
+	return `${exchange.request.service ?? ''} ${exchange.request.path} ${statusText(exchange)}`;
+}
+
 /** Same read again (a page polling an order): counted on the entry instead of a new line. */
 function sameRead(entry: Element | null, exchange: Exchange): entry is HTMLElement {
 	return (
@@ -89,7 +96,7 @@ function sameRead(entry: Element | null, exchange: Exchange): entry is HTMLEleme
 		exchange.request.method === 'GET' &&
 		!exchange.group &&
 		!exchange.event &&
-		entry.dataset.key === `${exchange.request.path} ${statusText(exchange)}`
+		entry.dataset.key === keyOf(exchange)
 	);
 }
 
@@ -100,7 +107,9 @@ export function startLog(client: Client): void {
 	const latest = $('[data-log-latest]');
 
 	client.onExchange((exchange) => {
-		const path = exchange.event ? '/api/v1/events' : exchange.request.path;
+		// With more than one service, the service name goes before the path.
+		const where = exchange.request.service ? `${exchange.request.service} ` : '';
+		const path = where + (exchange.event ? '/api/v1/events' : exchange.request.path);
 		const line = `${exchange.event ? 'SSE' : exchange.request.method} ${short(path.split('?')[0] ?? '')}: ${statusText(exchange)}`;
 		announce.textContent = line;
 		latest.textContent = line;
@@ -118,7 +127,7 @@ export function startLog(client: Client): void {
 
 		const entry = template.content.firstElementChild?.cloneNode(true);
 		if (!(entry instanceof HTMLElement)) return;
-		entry.dataset.key = `${exchange.request.path} ${statusText(exchange)}`;
+		entry.dataset.key = keyOf(exchange);
 		$('[data-method]', entry).textContent = exchange.event ? 'SSE' : exchange.request.method;
 		$('[data-path]', entry).textContent = exchange.group
 			? `${String(exchange.group.count)} × ${short(path)}`

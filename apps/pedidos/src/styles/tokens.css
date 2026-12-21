@@ -1,0 +1,32 @@
+/*
+ * Pedidos: the front-end of order-pipeline. The subject is a message moving through queues, so
+ * the page reads like a conveyor: a pale grey-green floor, near-black ink and a signal orange for
+ * a message in flight. Green is paid, red is failed, amber is a retry waiting its turn. The
+ * conveyor diagram is this app's own element; the HTTP log beside it is shared with the others.
+ */
+:root {
+	--color-paper: #edf1ef;
+	--color-sheet: #fff;
+	--color-ink: #1b2220;
+	--color-muted: #515c58;
+	--color-line: #d0d8d4;
+	--color-accent: #c2410c;
+	--color-accent-dark: #9a3412;
+	--color-accent-soft: #fdeadf;
+	--color-ok: #15803d;
+	--color-ok-soft: #dcf3e3;
+	--color-fail: #b91c1c;
+	--color-fail-soft: #fbe4e2;
+	--color-retry: #8a5a00;
+	--color-retry-soft: #fbf0d6;
+	--color-log: #141a19;
+	--color-log-text: #e2e8e5;
+	--color-log-muted: #98a5a0;
+	--color-log-line: #34403c;
+	--color-log-hover: #1f2826;
+	--color-log-code: #0a0f0e;
+	--color-focus: #1d5fd1;
+	--font-main: var(--font-schibsted), system-ui, sans-serif;
+	--font-code: var(--font-fira), ui-monospace, monospace;
+	--radius: 10px;
+}

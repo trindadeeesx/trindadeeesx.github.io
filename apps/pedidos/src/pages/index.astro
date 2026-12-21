@@ -1,0 +1,64 @@
+---
+import ConsoleHeader from '@trindade/api-console/ConsoleHeader.astro';
+import ConsoleShell from '@trindade/api-console/ConsoleShell.astro';
+import ServerDialog from '@trindade/api-console/ServerDialog.astro';
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import DeadLetters from '../components/DeadLetters.astro';
+import OrderPanel from '../components/OrderPanel.astro';
+import OrdersList from '../components/OrdersList.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+const tabs = [
+	{ id: 'pedir', label: 'Fazer pedido' },
+	{ id: 'lista', label: 'Pedidos' },
+	{ id: 'erros', label: 'Mensagens com erro' },
+];
+---
+
+<BaseLayout
+	title="Pedidos · front-end da order-pipeline, do Trindade"
+	description="Faça um pedido e acompanhe a mensagem pelas filas da order-pipeline: outbox, RabbitMQ, retentativas de 1, 5 e 25 segundos e a fila de mensagens com erro."
+	themeColor="#1b2220"
+	icon="favicon.svg"
+>
+	<Font slot="head" cssVariable="--font-schibsted" />
+	<Font slot="head" cssVariable="--font-fira" />
+	<ConsoleHeader name="Pedidos" project="order-pipeline" skipLabel="Pular para os pedidos">
+		<svg slot="mark" viewBox="0 0 22 22" aria-hidden="true">
+			<rect width="22" height="22" rx="6" fill="#1b2220"></rect>
+			<circle cx="6.5" cy="11" r="2.2" fill="#f08a4b"></circle>
+			<circle cx="11" cy="11" r="2.2" fill="#f08a4b"></circle>
+			<circle cx="15.5" cy="11" r="2.2" fill="#6fd39a"></circle>
+		</svg>
+	</ConsoleHeader>
+	<ConsoleShell tabs={tabs} tabsLabel="Partes da loja">
+		<Fragment slot="intro">
+			<h1>Pedidos da Loja Una</h1>
+			<p>
+				Front-end da order-pipeline, dois serviços em Java que conversam por fila. O pedido responde
+				na hora, e o pagamento chega depois. Cada requisição aparece no painel ao lado.
+			</p>
+		</Fragment>
+		<OrderPanel slot="pedir" />
+		<OrdersList slot="lista" />
+		<DeadLetters slot="erros" />
+	</ConsoleShell>
+	<SiteFooter />
+	<ServerDialog
+		project="order-pipeline"
+		services={[
+			{ name: 'order-service', label: 'Endereço do order-service', url: 'http://localhost:8080' },
+			{
+				name: 'payment-service',
+				label: 'Endereço do payment-service',
+				url: 'http://localhost:8081',
+			},
+		]}
+	/>
+</BaseLayout>
+
+<script>
+	import '../scripts/pedidos';
+</script>
