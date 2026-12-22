@@ -1,6 +1,7 @@
 ---
 import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
 import { getOrdered } from '../lib/content';
+import { umbrellaUrl } from '../lib/urls';
 
 const combos = await getOrdered('combos');
 ---
@@ -10,8 +11,8 @@ const combos = await getOrdered('combos');
 		<div>
 			<h2>Chegou, sentou.</h2>
 			<p>
-				No feriado e no fim de semana a orla lota. Reserva pelo WhatsApp e seu guarda-sol fica
-				montado te esperando, de frente pro mar.
+				No feriado e no fim de semana a orla lota. Reserva pelo site ou pelo WhatsApp e seu
+				guarda-sol fica montado te esperando, de frente pro mar.
 			</p>
 		</div>
 		{combos.map(({ data }) => (
@@ -24,7 +25,10 @@ const combos = await getOrdered('combos');
 						<li>{item}</li>
 					))}
 				</ul>
-				<WhatsAppLink class="btn">Reservar pelo WhatsApp</WhatsAppLink>
+				<a class="btn" href={umbrellaUrl}>
+					Reservar guarda-sol
+				</a>
+				<WhatsAppLink class="whatsapp">ou reserva pelo WhatsApp</WhatsAppLink>
 			</div>
 		))}
 	</div>
@@ -92,6 +96,14 @@ const combos = await getOrdered('combos');
 		color: #fff;
 		box-shadow: 0 4px 0 var(--color-boat-dark);
 		width: 100%;
+	}
+
+	.whatsapp {
+		display: block;
+		margin-top: 14px;
+		text-align: center;
+		color: var(--color-boat);
+		font-weight: 800;
 	}
 
 	@media (width <= 900px) {

@@ -1,0 +1,462 @@
+---
+/**
+ * Umbrella booking: the day, how many people (each combo has two chairs), where on the sand and
+ * when you arrive. Days and the total are worked out in the browser (scripts/umbrella-booking.ts);
+ * the form only shows a toast. The kiosk is fictional.
+ */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
+import { Font } from 'astro:assets';
+import drinkPhoto from '../assets/images/drink-praia.jpg';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getOrdered } from '../lib/content';
+import { homeUrl, privacyUrl } from '../lib/urls';
+import '../styles/global.css';
+
+const [combo] = await getOrdered('combos');
+const hours = await getOrdered('hours');
+const spots = ['Perto do quiosque', 'Mais perto da água', 'Tanto faz'];
+const arrivals = ['8h', '9h', '10h', '11h', '12h', '13h', '14h'];
+---
+
+<BaseLayout
+	title="Reservar guarda-sol · Quiosque Maresia"
+	description="Reserve seu guarda-sol na orla de Peruíbe: escolha o dia, quantas pessoas e a hora que você chega."
+	ogImage={drinkPhoto}
+>
+	<Font slot="head" cssVariable="--font-lilita" />
+	<Font slot="head" cssVariable="--font-nunito" />
+	<header class="page-header">
+		<div class="wrap">
+			<a class="brand" href={homeUrl}>
+				quiosque <span>maresia</span>
+			</a>
+			<nav aria-label="Seções">
+				<a href={`${homeUrl}#cardapio`}>Cardápio</a>
+				<a href={`${homeUrl}#onde`}>Onde fica</a>
+			</nav>
+		</div>
+	</header>
+	<main id="conteudo" class="booking-page">
+		<div class="wrap">
+			<h1>Reservar guarda-sol</h1>
+			<p class="intro">
+				Escolhe o dia e diz quantos vêm. Quando você chegar, o guarda-sol já está montado de frente
+				pro mar.
+			</p>
+			<div class="layout">
+				<form class="booking" data-umbrella-booking novalidate data-price={combo?.data.price ?? 0}>
+					<fieldset>
+						<legend>Que dia?</legend>
+						<div class="chips days" data-days></div>
+						<noscript>
+							<p>Pra ver os dias, ative o JavaScript ou chama a gente no WhatsApp.</p>
+						</noscript>
+					</fieldset>
+					<fieldset>
+						<legend>Quantas pessoas?</legend>
+						<div class="people">
+							<button type="button" data-people-step="-1" aria-label="Uma pessoa a menos">
+								−
+							</button>
+							<output name="pessoas" data-people aria-live="polite">
+								2
+							</output>
+							<button type="button" data-people-step="1" aria-label="Uma pessoa a mais">
+								+
+							</button>
+						</div>
+						<p class="hint" data-combos-hint>
+							1 combo: guarda-sol e 2 cadeiras.
+						</p>
+					</fieldset>
+					<fieldset>
+						<legend>Onde na areia?</legend>
+						<div class="chips">
+							{spots.map((spot, index) => (
+								<label>
+									<input type="radio" name="lugar" value={spot} checked={index === 0} />
+									<span>{spot}</span>
+								</label>
+							))}
+						</div>
+					</fieldset>
+					<fieldset>
+						<legend>Que horas você chega?</legend>
+						<div class="chips">
+							{arrivals.map((time, index) => (
+								<label>
+									<input type="radio" name="chegada" value={time} checked={index === 1} />
+									<span>{time}</span>
+								</label>
+							))}
+						</div>
+					</fieldset>
+					<fieldset>
+						<legend>Seus dados</legend>
+						<div class="fields">
+							<label>
+								Nome
+								<input name="nome" required autocomplete="name" />
+							</label>
+							<label>
+								WhatsApp
+								<input name="telefone" type="tel" required autocomplete="tel" />
+							</label>
+						</div>
+					</fieldset>
+					<p class="error" role="alert" data-booking-error></p>
+					<button class="btn" type="submit">
+						Reservar guarda-sol
+					</button>
+					<p class="notice">
+						Formulário demonstrativo: nada do que você digitar é enviado ou guardado.{' '}
+						<a href={privacyUrl}>Política de privacidade</a>.
+					</p>
+				</form>
+				<aside class="ticket" aria-labelledby="ticket-title">
+					<h2 id="ticket-title">Sua reserva</h2>
+					<p class="summary" data-summary aria-live="polite">
+						Falta escolher o dia.
+					</p>
+					<p class="total">
+						R$ <span data-total>{combo?.data.price}</span>
+					</p>
+					<p class="total-note">{combo?.data.note}</p>
+					<p class="each">Cada combo tem:</p>
+					{combo && (
+						<ul>
+							{combo.data.includes.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					)}
+					<dl>
+						{hours.map(({ data }) => (
+							<div>
+								<dt>{data.label}</dt>
+								<dd>{data.value}</dd>
+							</div>
+						))}
+					</dl>
+					<WhatsAppLink class="whatsapp">Prefere falar com a gente? Chama no WhatsApp</WhatsAppLink>
+				</aside>
+			</div>
+		</div>
+	</main>
+	<SiteFooter />
+</BaseLayout>
+
+<script>
+	import '../scripts/umbrella-booking';
+</script>
+
+<style>
+	.page-header {
+		background: var(--color-boat);
+		color: #fff;
+	}
+
+	.page-header .wrap {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 6px 24px;
+		min-height: 76px;
+		padding-block: 12px;
+	}
+
+	.brand {
+		font-family: var(--font-heading);
+		font-size: 28px;
+		text-decoration: none;
+	}
+
+	.brand span {
+		color: var(--color-sun);
+	}
+
+	nav {
+		display: flex;
+		gap: 22px;
+	}
+
+	nav a {
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--color-sun);
+	}
+
+	.booking-page {
+		padding: clamp(36px, 6vw, 64px) 0 var(--space-section);
+		background: var(--color-sand);
+	}
+
+	h1 {
+		font-size: clamp(44px, 7vw, 84px);
+		color: var(--color-boat-dark);
+	}
+
+	.intro {
+		max-width: 32em;
+		margin-top: 12px;
+		font-size: 19px;
+		color: var(--color-muted);
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 360px;
+		gap: clamp(28px, 5vw, 64px);
+		align-items: start;
+		margin-top: clamp(30px, 5vw, 48px);
+	}
+
+	.booking {
+		display: grid;
+		gap: 30px;
+	}
+
+	fieldset {
+		min-width: 0;
+		border: 0;
+	}
+
+	legend {
+		margin-bottom: 12px;
+		font-family: var(--font-heading);
+		font-size: 28px;
+		color: var(--color-boat);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.chips :global(label) {
+		position: relative;
+		display: inline-flex;
+	}
+
+	.chips :global(input) {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.chips :global(span) {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		min-height: 48px;
+		padding: 6px 18px;
+		border: 2px solid #e8dcc2;
+		border-radius: 14px;
+		background: #fff;
+		font-weight: 800;
+		line-height: 1.2;
+		cursor: pointer;
+	}
+
+	.days :global(span) {
+		min-width: 78px;
+	}
+
+	.days :global(small) {
+		color: var(--color-muted);
+		font-weight: 600;
+		font-size: 13.5px;
+	}
+
+	.chips :global(input:checked + span) {
+		border-color: var(--color-boat);
+		background: var(--color-boat);
+		color: #fff;
+	}
+
+	.days :global(input:checked + span small) {
+		color: #d7e6f3;
+	}
+
+	.chips :global(input:focus-visible + span) {
+		outline: 3px solid var(--color-boat);
+		outline-offset: 3px;
+	}
+
+	.people {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 4px;
+		border: 2px solid #e8dcc2;
+		border-radius: 14px;
+		background: #fff;
+	}
+
+	.people button {
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 10px;
+		background: var(--color-sand);
+		color: var(--color-boat-dark);
+		font: inherit;
+		font-size: 22px;
+		font-weight: 800;
+		cursor: pointer;
+	}
+
+	.people button:disabled {
+		color: #a9b1b8;
+		cursor: default;
+	}
+
+	.people output {
+		min-width: 40px;
+		font-family: var(--font-heading);
+		font-size: 26px;
+		text-align: center;
+		color: var(--color-boat-dark);
+	}
+
+	.hint {
+		margin-top: 10px;
+		color: var(--color-muted);
+	}
+
+	.fields {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 14px;
+	}
+
+	.fields label {
+		display: grid;
+		gap: 6px;
+		font-weight: 800;
+	}
+
+	.fields input {
+		min-height: 50px;
+		padding: 0 14px;
+		border: 2px solid #e8dcc2;
+		border-radius: 12px;
+		background: #fff;
+		font: inherit;
+	}
+
+	.error:empty {
+		display: none;
+	}
+
+	.error {
+		color: #b3261e;
+		font-weight: 800;
+	}
+
+	.booking .btn {
+		justify-self: start;
+		border: 0;
+		font-family: inherit;
+		cursor: pointer;
+	}
+
+	.notice {
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+
+	.ticket {
+		position: sticky;
+		top: 24px;
+		padding: 28px;
+		border-radius: 20px;
+		background: #fff;
+		box-shadow: 0 6px 0 var(--color-sun);
+	}
+
+	.ticket h2 {
+		font-size: 30px;
+		color: var(--color-boat);
+	}
+
+	.summary {
+		margin-top: 8px;
+		font-weight: 800;
+	}
+
+	.total {
+		margin-top: 12px;
+		font-family: var(--font-heading);
+		font-size: 56px;
+		line-height: 1.1;
+		color: var(--color-coral-text);
+	}
+
+	.total-note {
+		color: var(--color-muted);
+	}
+
+	.each {
+		margin-top: 14px;
+		font-weight: 800;
+	}
+
+	.ticket ul {
+		margin: 4px 0 14px;
+		list-style: none;
+	}
+
+	.ticket li,
+	.ticket dl div {
+		padding: 6px 0;
+		border-bottom: 1px solid #f1e6cc;
+	}
+
+	.ticket dl {
+		margin-top: 8px;
+		font-size: 15px;
+	}
+
+	.ticket dt {
+		color: var(--color-muted);
+	}
+
+	.ticket dd {
+		font-weight: 800;
+	}
+
+	.whatsapp {
+		display: inline-block;
+		margin-top: 16px;
+		color: var(--color-boat);
+		font-weight: 800;
+	}
+
+	@media (width <= 900px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.ticket {
+			position: static;
+		}
+	}
+
+	@media (width <= 560px) {
+		.fields {
+			grid-template-columns: 1fr;
+		}
+
+		.brand {
+			font-size: 22px;
+		}
+	}
+</style>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import drinkPhoto from '../assets/images/drink-praia.jpg';
+import { umbrellaUrl } from '../lib/urls';
 ---
 
 <section class="hero">
@@ -31,7 +32,7 @@ import drinkPhoto from '../assets/images/drink-praia.jpg';
 			Porção de peixe frito na hora, caipirinha de fruta da estação e guarda-sol esperando por você
 			na orla de Peruíbe.
 		</p>
-		<a class="btn" href="#guardasol">
+		<a class="btn" href={umbrellaUrl}>
 			Reservar guarda-sol
 		</a>
 	</div>
