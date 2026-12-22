@@ -1,11 +1,13 @@
 /**
- * The résumé, in both languages, built only from what Trindade has told about himself. A section
- * with no entries (education, languages) is left out of the page until he fills it in.
+ * The résumé, in both languages, built only from what Trindade has told about himself. The PDFs in
+ * public/ are printed from the two /cv/ pages: print them again after changing anything here.
  */
 import type { Lang } from './ui';
 
 interface Item {
 	title: string;
+	/** How long, shown beside the title. */
+	when?: string;
 	detail: string;
 	stack?: string;
 	href?: string;
@@ -18,7 +20,7 @@ interface Cv {
 	place: string;
 	phone: string;
 	download: string;
-	print: string;
+	file: string;
 	note: string;
 	summaryTitle: string;
 	summary: string;
@@ -50,11 +52,11 @@ export const cv: Record<Lang, Cv> = {
 		place: 'Peruíbe, SP',
 		phone: '(13) 99718-0003',
 		download: 'Baixar em PDF',
-		print: 'Imprimir',
-		note: 'Uma página, pronta pra imprimir ou salvar em PDF.',
+		file: 'vinicius-trindade-curriculo.pdf',
+		note: 'Uma página A4.',
 		summaryTitle: 'Resumo',
 		summary:
-			'Desenvolvedor back-end em Java e Spring Boot. Programo desde os 12 anos, por conta própria: comecei com jogos em C++ e Java, passei por PHP e Node, e há um ano trabalho com Java na web. Gosto dos problemas que aparecem quando duas coisas acontecem ao mesmo tempo: pagamento repetido, horário disputado, a última unidade do estoque.',
+			'Desenvolvedor back-end em Java e Spring Boot. Faço APIs com PostgreSQL e RabbitMQ, testadas contra banco e mensageria de verdade.',
 		projectsTitle: 'Projetos',
 		projects: [
 			{
@@ -89,6 +91,12 @@ export const cv: Record<Lang, Cv> = {
 		workTitle: 'Experiência',
 		work: [
 			{
+				title: 'Auxiliar de comércio',
+				when: '9 meses',
+				detail:
+					'Conferência de mercadoria, estoque, suporte de TI e e-commerce numa loja com galpão e outras unidades. O estoque de lá deu origem ao StockSentry.',
+			},
+			{
 				title: 'Sites para pequenos negócios, por conta própria',
 				detail:
 					'Sites em Astro e TypeScript para negócios do litoral de São Paulo, com clientes reais e demonstrações no ar, todos acima de 90 em desempenho e acessibilidade no Lighthouse.',
@@ -112,9 +120,12 @@ export const cv: Record<Lang, Cv> = {
 			{ group: 'Já usei', items: 'C++, PHP, Node.js' },
 		],
 		educationTitle: 'Formação',
-		education: [],
+		education: [{ title: 'Ensino médio completo', detail: 'Escola Técnica de Dimensão, 2024' }],
 		languagesTitle: 'Idiomas',
-		languages: [],
+		languages: [
+			{ name: 'Português', level: 'Nativo' },
+			{ name: 'Inglês', level: 'Leitura C1, escrita e escuta B2, conversação A2' },
+		],
 	},
 	en: {
 		metaTitle: 'Résumé · Vinícius Trindade',
@@ -124,11 +135,11 @@ export const cv: Record<Lang, Cv> = {
 		place: 'Peruíbe, Brazil',
 		phone: '+55 13 99718-0003',
 		download: 'Download PDF',
-		print: 'Print',
-		note: 'One page, ready to print or save as PDF.',
+		file: 'vinicius-trindade-resume.pdf',
+		note: 'One A4 page.',
 		summaryTitle: 'Summary',
 		summary:
-			"Backend developer in Java and Spring Boot. I've been programming since I was 12, self-taught: I started with games in C++ and Java, went through PHP and Node, and for the last year I've worked with Java on the web. I like the problems that show up when two things happen at once: a repeated payment, a contested time slot, the last unit in stock.",
+			'Backend developer in Java and Spring Boot. I build APIs with PostgreSQL and RabbitMQ, tested against a real database and message broker.',
 		projectsTitle: 'Projects',
 		projects: [
 			{
@@ -163,6 +174,12 @@ export const cv: Record<Lang, Cv> = {
 		workTitle: 'Experience',
 		work: [
 			{
+				title: 'Retail assistant',
+				when: '9 months',
+				detail:
+					'Receiving and checking goods, stock control, IT support and e-commerce at a store with a warehouse and other branches. Its inventory is where StockSentry came from.',
+			},
+			{
 				title: 'Websites for small businesses, freelance',
 				detail:
 					'Sites in Astro and TypeScript for businesses on the São Paulo coast, with real clients and live demos, all scoring above 90 for performance and accessibility in Lighthouse.',
@@ -185,8 +202,11 @@ export const cv: Record<Lang, Cv> = {
 			{ group: 'Also used', items: 'C++, PHP, Node.js' },
 		],
 		educationTitle: 'Education',
-		education: [],
+		education: [{ title: 'High school diploma', detail: 'Escola Técnica de Dimensão, 2024' }],
 		languagesTitle: 'Languages',
-		languages: [],
+		languages: [
+			{ name: 'Portuguese', level: 'Native' },
+			{ name: 'English', level: 'Reading C1, writing and listening B2, speaking A2' },
+		],
 	},
 };
