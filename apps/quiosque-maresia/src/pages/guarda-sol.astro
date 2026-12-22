@@ -48,7 +48,15 @@ const arrivals = ['8h', '9h', '10h', '11h', '12h', '13h', '14h'];
 				<form class="booking" data-umbrella-booking novalidate data-price={combo?.data.price ?? 0}>
 					<fieldset>
 						<legend>Que dia?</legend>
-						<div class="chips days" data-days></div>
+						<div class="chips days" data-days>
+							{/* Same size as the chips the script puts here, so the page doesn't shift when they arrive. */}
+							{Array.from({ length: 8 }, () => (
+								<span class="placeholder" aria-hidden="true">
+									qua
+									<small>00/00</small>
+								</span>
+							))}
+						</div>
 						<noscript>
 							<p>Pra ver os dias, ative o JavaScript ou chama a gente no WhatsApp.</p>
 						</noscript>
@@ -288,6 +296,10 @@ const arrivals = ['8h', '9h', '10h', '11h', '12h', '13h', '14h'];
 	.chips :global(input:focus-visible + span) {
 		outline: 3px solid var(--color-boat);
 		outline-offset: 3px;
+	}
+
+	.placeholder {
+		visibility: hidden;
 	}
 
 	.people {
