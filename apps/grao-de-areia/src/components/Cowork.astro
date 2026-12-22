@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import workingPhoto from '../assets/images/trabalhando.jpg';
 import { getOrdered } from '../lib/content';
+import { coworkUrl } from '../lib/urls';
 
 const passes = await getOrdered('passes');
 ---
@@ -27,6 +28,9 @@ const passes = await getOrdered('passes');
 			<p class="amenities">
 				Wi-Fi de 500 mega, tomada em todas as mesas, sala de reunião por hora e ar-condicionado.
 			</p>
+			<a class="btn" href={coworkUrl}>
+				Reservar mesa
+			</a>
 		</div>
 	</div>
 </section>
@@ -95,6 +99,16 @@ const passes = await getOrdered('passes');
 		margin-top: 22px;
 		color: #5c4a3e;
 		font-size: 15px;
+	}
+
+	.cowork .btn {
+		margin-top: 24px;
+		background: var(--color-roast);
+		color: var(--color-milk);
+	}
+
+	.cowork .btn:hover {
+		background: var(--color-roast-2);
 	}
 
 	@media (width <= 900px) {

@@ -1,13 +1,23 @@
+---
+import { coworkUrl, homeUrl } from '../lib/urls';
+
+interface Props {
+	current?: 'cowork' | undefined;
+}
+
+const { current } = Astro.props;
+---
+
 <header class="site-header">
 	<div class="wrap">
-		<a class="brand" href="#top">
+		<a class="brand" href={homeUrl}>
 			Grão de Areia
 		</a>
 		<nav aria-label="Seções">
-			<a href="#cafes">Cafés</a>
-			<a href="#cowork">Cowork</a>
-			<a href="#visite">Visite</a>
-			<a class="btn" href="#cowork">
+			<a href={`${homeUrl}#cafes`}>Cafés</a>
+			<a href={`${homeUrl}#cowork`}>Cowork</a>
+			<a href={`${homeUrl}#visite`}>Visite</a>
+			<a class="btn" href={coworkUrl} aria-current={current === 'cowork' ? 'page' : undefined}>
 				Reservar mesa
 			</a>
 		</nav>

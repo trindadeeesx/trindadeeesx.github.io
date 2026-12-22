@@ -1,0 +1,485 @@
+---
+/**
+ * Booking a desk: the pass, the day (or the first day), a desk on the mezzanine map and your
+ * details. Days and which desks are taken are worked out in the browser (scripts/desk-booking.ts);
+ * the form only shows a toast. The café is fictional.
+ */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import workingPhoto from '../assets/images/trabalhando.jpg';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { getOrdered } from '../lib/content';
+import { privacyUrl } from '../lib/urls';
+import '../styles/global.css';
+
+const passes = await getOrdered('passes');
+const hours = await getOrdered('hours');
+/** The mezzanine: the window row and the wall row, five desks each. */
+const rows = [
+	{ label: 'Lado da janela', desks: [1, 2, 3, 4, 5] },
+	{ label: 'Lado da parede', desks: [6, 7, 8, 9, 10] },
+];
+---
+
+<BaseLayout
+	title="Reservar mesa no cowork · Grão de Areia"
+	description="Escolha o plano, o dia e a sua mesa no mezanino do Grão de Areia, com Wi-Fi rápido e café incluso."
+	ogImage={workingPhoto}
+>
+	<Font slot="head" cssVariable="--font-young-serif" />
+	<Font slot="head" cssVariable="--font-public-sans" />
+	<SiteHeader current="cowork" />
+	<main id="conteudo" class="cowork-page">
+		<div class="wrap">
+			<h1>Reservar mesa</h1>
+			<p class="intro">
+				Dez mesas no mezanino, longe do barulho do balcão, com tomada em todas. Escolha o plano, o
+				dia e onde quer sentar.
+			</p>
+			<div class="layout">
+				<form class="booking" data-desk-booking novalidate>
+					<fieldset>
+						<legend>Plano</legend>
+						<div class="passes">
+							{passes.map(({ id, data }, index) => (
+								<label class="pass">
+									<input
+										type="radio"
+										name="plano"
+										value={data.name}
+										data-price={data.price}
+										data-pass={id}
+										checked={index === 0}
+									/>
+									<span>
+										{data.name}
+										<small>{data.description}</small>
+										<strong>R$ {data.price}</strong>
+									</span>
+								</label>
+							))}
+						</div>
+					</fieldset>
+					<fieldset>
+						<legend data-day-legend>Dia</legend>
+						<div class="chips" data-days></div>
+						<noscript>
+							<p>Pra ver os dias e as mesas, ative o JavaScript.</p>
+						</noscript>
+					</fieldset>
+					<fieldset>
+						<legend>Mesa</legend>
+						<p class="hint" data-desks-hint>
+							Escolha um dia pra ver as mesas livres.
+						</p>
+						<div class="mezzanine" data-desks>
+							{rows.map(({ label, desks }) => (
+								<div class="row">
+									<p class="row-label">{label}</p>
+									<div class="desks">
+										{desks.map((desk) => (
+											<label class="desk">
+												<input type="radio" name="mesa" value={desk} disabled />
+												<span>{desk}</span>
+											</label>
+										))}
+									</div>
+								</div>
+							))}
+						</div>
+						<p class="legend-key">
+							<span class="key free"></span> livre <span class="key taken"></span> ocupada
+						</p>
+					</fieldset>
+					<fieldset>
+						<legend>Seus dados</legend>
+						<div class="fields">
+							<label>
+								Nome
+								<input name="nome" required autocomplete="name" />
+							</label>
+							<label>
+								E-mail
+								<input name="email" type="email" required autocomplete="email" />
+							</label>
+						</div>
+						<label class="check">
+							<input type="checkbox" name="sala" />
+							Também quero usar a sala de reunião (a gente confirma horário e valor)
+						</label>
+					</fieldset>
+					<p class="error" role="alert" data-booking-error></p>
+					<button class="btn" type="submit">
+						Reservar mesa
+					</button>
+					<p class="notice">
+						Formulário demonstrativo: nada do que você digitar é enviado ou guardado.{' '}
+						<a href={privacyUrl}>Política de privacidade</a>.
+					</p>
+				</form>
+				<aside class="receipt" aria-labelledby="receipt-title">
+					<h2 id="receipt-title">Sua reserva</h2>
+					<p class="summary" data-summary aria-live="polite">
+						Diária. Falta escolher o dia.
+					</p>
+					<p class="total">
+						R$ <span data-total>{passes[0]?.data.price}</span>
+					</p>
+					<p class="small">Pago no balcão, no Pix ou no cartão, quando você chegar.</p>
+					<dl>
+						{hours.map(({ data }) => (
+							<div>
+								<dt>{data.label}</dt>
+								<dd>{data.value}</dd>
+							</div>
+						))}
+					</dl>
+				</aside>
+			</div>
+		</div>
+	</main>
+	<SiteFooter />
+</BaseLayout>
+
+<script>
+	import '../scripts/desk-booking';
+</script>
+
+<style>
+	.cowork-page {
+		padding: clamp(40px, 6vw, 72px) 0 var(--space-section);
+	}
+
+	h1 {
+		font-size: clamp(44px, 6vw, 76px);
+	}
+
+	.intro {
+		max-width: 34em;
+		margin-top: 14px;
+		color: var(--color-text-soft);
+		font-size: 18px;
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 340px;
+		gap: clamp(28px, 5vw, 64px);
+		align-items: start;
+		margin-top: clamp(32px, 5vw, 52px);
+	}
+
+	.booking {
+		display: grid;
+		gap: 34px;
+	}
+
+	fieldset {
+		min-width: 0;
+		border: 0;
+	}
+
+	legend {
+		margin-bottom: 14px;
+		font-family: var(--font-heading);
+		font-size: 28px;
+	}
+
+	.passes {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+		gap: 12px;
+	}
+
+	.pass,
+	.desk,
+	.chips :global(label) {
+		position: relative;
+		display: flex;
+	}
+
+	.pass input,
+	.desk input,
+	.chips :global(input) {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.pass span {
+		display: grid;
+		flex: 1;
+		align-content: start;
+		gap: 4px;
+		padding: 16px 18px;
+		border: 1px solid rgb(244 236 226 / 22%);
+		border-radius: 6px;
+		font-family: var(--font-heading);
+		font-size: 21px;
+		cursor: pointer;
+	}
+
+	.pass small {
+		font-family: var(--font-body);
+		font-size: 14.5px;
+		color: var(--color-text-soft);
+	}
+
+	.pass strong {
+		margin-top: 6px;
+		font-weight: 400;
+		color: var(--color-crema);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.chips :global(span) {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		min-width: 74px;
+		min-height: 52px;
+		padding: 6px 14px;
+		border: 1px solid rgb(244 236 226 / 22%);
+		border-radius: 6px;
+		font-weight: 600;
+		line-height: 1.2;
+		cursor: pointer;
+	}
+
+	.chips :global(small) {
+		color: var(--color-text-soft);
+		font-weight: 400;
+		font-size: 13.5px;
+	}
+
+	.pass input:checked + span,
+	.chips :global(input:checked + span) {
+		border-color: var(--color-crema);
+		background: var(--color-crema);
+		color: var(--color-roast);
+	}
+
+	.pass input:checked + span small,
+	.pass input:checked + span strong,
+	.chips :global(input:checked + span small) {
+		color: var(--color-roast);
+	}
+
+	.pass input:focus-visible + span,
+	.desk input:focus-visible + span,
+	.chips :global(input:focus-visible + span) {
+		outline: 2px solid var(--color-crema);
+		outline-offset: 3px;
+	}
+
+	.hint {
+		margin-bottom: 14px;
+		color: var(--color-text-soft);
+	}
+
+	.mezzanine {
+		display: grid;
+		gap: 18px;
+		padding: clamp(16px, 3vw, 26px);
+		border-radius: 6px;
+		background: var(--color-roast-2);
+	}
+
+	.row-label {
+		margin-bottom: 8px;
+		color: var(--color-text-soft);
+		font-size: 14px;
+	}
+
+	.desks {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 10px;
+	}
+
+	.desk span {
+		display: grid;
+		flex: 1;
+		place-items: center;
+		min-height: 56px;
+		border: 1px solid var(--color-crema);
+		border-radius: 4px;
+		font-family: var(--font-heading);
+		font-size: 22px;
+		cursor: pointer;
+	}
+
+	.desk input:disabled + span {
+		border-color: transparent;
+		background: rgb(244 236 226 / 8%);
+		color: rgb(244 236 226 / 35%);
+		cursor: not-allowed;
+	}
+
+	.desk input:checked + span {
+		background: var(--color-crema);
+		color: var(--color-roast);
+	}
+
+	.legend-key {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 10px;
+		color: var(--color-text-soft);
+		font-size: 14px;
+	}
+
+	.key {
+		display: inline-block;
+		width: 16px;
+		height: 16px;
+		border-radius: 3px;
+	}
+
+	.key.free {
+		border: 1px solid var(--color-crema);
+	}
+
+	.key.taken {
+		margin-left: 10px;
+		background: rgb(244 236 226 / 20%);
+	}
+
+	.fields {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 14px;
+	}
+
+	.fields label {
+		display: grid;
+		gap: 6px;
+		font-weight: 600;
+	}
+
+	.fields input {
+		min-height: 48px;
+		padding: 0 14px;
+		border: 1px solid rgb(244 236 226 / 30%);
+		border-radius: 6px;
+		background: var(--color-roast-2);
+		color: var(--color-milk);
+		font: inherit;
+	}
+
+	.check {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		margin-top: 16px;
+		color: var(--color-text-soft);
+	}
+
+	.check input {
+		width: 20px;
+		height: 20px;
+		margin-top: 4px;
+		accent-color: var(--color-crema);
+	}
+
+	.error:empty {
+		display: none;
+	}
+
+	.error {
+		color: var(--color-crema-light);
+		font-weight: 600;
+	}
+
+	.booking .btn {
+		justify-self: start;
+		border: 0;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.notice {
+		color: var(--color-text-soft);
+		font-size: 14.5px;
+	}
+
+	.receipt {
+		position: sticky;
+		top: calc(var(--header-height) + 24px);
+		padding: 28px;
+		border-radius: 4px;
+		background: var(--color-milk);
+		color: var(--color-roast);
+	}
+
+	.receipt h2 {
+		font-size: 30px;
+	}
+
+	.summary {
+		margin-top: 10px;
+		font-weight: 600;
+	}
+
+	.total {
+		margin-top: 12px;
+		font-family: var(--font-heading);
+		font-size: 48px;
+		line-height: 1.1;
+	}
+
+	.small {
+		color: #6b594c;
+		font-size: 15px;
+	}
+
+	.receipt dl {
+		margin-top: 16px;
+		font-size: 15px;
+	}
+
+	.receipt dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 7px 0;
+		border-bottom: 1px solid #d9cbbb;
+	}
+
+	.receipt dt {
+		color: #6b594c;
+	}
+
+	.receipt dd {
+		font-weight: 600;
+	}
+
+	@media (width <= 900px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.receipt {
+			position: static;
+		}
+	}
+
+	@media (width <= 560px) {
+		.fields {
+			grid-template-columns: 1fr;
+		}
+
+		.desks {
+			gap: 6px;
+		}
+	}
+</style>
