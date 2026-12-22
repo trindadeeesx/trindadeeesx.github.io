@@ -91,8 +91,8 @@ export const cv: Record<Lang, Cv> = {
 		workTitle: 'Experiência',
 		work: [
 			{
-				title: 'Auxiliar de comércio',
-				when: '9 meses',
+				title: 'Auxiliar de comércio, Meiliy Cosméticos',
+				when: 'mar.–dez. 2026',
 				detail: 'Suporte de TI e e-commerce. O estoque da loja deu origem ao StockSentry.',
 			},
 			{
@@ -173,8 +173,8 @@ export const cv: Record<Lang, Cv> = {
 		workTitle: 'Experience',
 		work: [
 			{
-				title: 'Retail assistant',
-				when: '9 months',
+				title: 'Retail assistant, Meiliy Cosméticos',
+				when: 'Mar–Dec 2026',
 				detail: "IT support and e-commerce. The store's inventory is where StockSentry came from.",
 			},
 			{

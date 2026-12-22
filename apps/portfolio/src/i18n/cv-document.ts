@@ -96,8 +96,9 @@ export const cvDocument: Record<Lang, CvDocument> = {
 		workTitle: 'Experiência',
 		work: [
 			{
-				title: 'Auxiliar de comércio',
-				when: '9 meses',
+				title: 'Auxiliar de Comércio',
+				meta: 'Meiliy Cosméticos, Peruíbe, SP',
+				when: 'mar. 2026 – dez. 2026',
 				bullets: [
 					'Suporte de TI e e-commerce da loja. O controle de estoque de lá deu origem ao StockSentry.',
 				],
@@ -194,8 +195,9 @@ export const cvDocument: Record<Lang, CvDocument> = {
 		workTitle: 'Experience',
 		work: [
 			{
-				title: 'Retail assistant',
-				when: '9 months',
+				title: 'Retail Assistant',
+				meta: 'Meiliy Cosméticos, Peruíbe, Brazil',
+				when: 'Mar 2026 – Dec 2026',
 				bullets: [
 					'IT support and e-commerce for the store. Its inventory control is where StockSentry came from.',
 				],
