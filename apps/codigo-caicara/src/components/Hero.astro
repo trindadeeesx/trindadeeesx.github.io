@@ -2,7 +2,7 @@
 /** Top bar, headline and the sign-up form, over a faint class photo. */
 import { heroImage } from '../lib/hero-image';
 
-const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;
+import { privacyUrl } from '../lib/urls';
 ---
 
 <section class="hero" style={`--hero-image: url("${heroImage.src}")`}>
