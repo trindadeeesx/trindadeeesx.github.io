@@ -4,7 +4,8 @@ Portfólio e sites demonstrativos de Trindade, desenvolvedor web em Peruíbe (SP
 
 **No ar:** [trindadeeesx.github.io](https://trindadeeesx.github.io/)
 
-Monorepo com um portfólio e dez sites de negócios fictícios. Cada site tem identidade visual
+Monorepo com um portfólio e quinze sites de negócios fictícios: onze demonstrativos e quatro
+front-ends dos projetos em Java. Cada site tem identidade visual
 própria e todos usam a mesma base de configuração e componentes. Um único pipeline valida,
 builda e publica tudo no GitHub Pages.
 
@@ -19,19 +20,31 @@ builda e publica tudo no GitHub Pages.
 
 ## Sites
 
-| Site                                                                           | Nicho                   |
-| ------------------------------------------------------------------------------ | ----------------------- |
-| [Âncora Seguros](https://trindadeeesx.github.io/ancora-seguros/)               | Corretora de seguros    |
-| [Atalaia Software](https://trindadeeesx.github.io/atalaia-software/)           | Software sob medida     |
-| [Cantina Maré Alta](https://trindadeeesx.github.io/cantina-mare-alta/)         | Restaurante italiano    |
-| [Código Caiçara](https://trindadeeesx.github.io/codigo-caicara/)               | Escola de programação   |
-| [Derrete](https://trindadeeesx.github.io/derrete/)                             | Marca de picolé         |
-| [Gávea Monitoramento](https://trindadeeesx.github.io/gavea-monitoramento/)     | Segurança eletrônica    |
-| [Grão de Areia](https://trindadeeesx.github.io/grao-de-areia/)                 | Café e cowork           |
-| [Lume Odontologia](https://trindadeeesx.github.io/lume-odontologia/)           | Clínica odontológica    |
-| [Quiosque Maresia](https://trindadeeesx.github.io/quiosque-maresia/)           | Quiosque de praia       |
-| [Restinga](https://trindadeeesx.github.io/restinga/)                           | Loja de roupas de linho |
-| [Varandas do Atlântico](https://trindadeeesx.github.io/varandas-do-atlantico/) | Lançamento imobiliário  |
+| Site                                                                           | Nicho                   | Repositório                                                                      |
+| ------------------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------------------- |
+| [Âncora Seguros](https://trindadeeesx.github.io/ancora-seguros/)               | Corretora de seguros    | [`ancora-seguros`](https://github.com/trindadeeesx/ancora-seguros)               |
+| [Atalaia Software](https://trindadeeesx.github.io/atalaia-software/)           | Software sob medida     | [`atalaia-software`](https://github.com/trindadeeesx/atalaia-software)           |
+| [Cantina Maré Alta](https://trindadeeesx.github.io/cantina-mare-alta/)         | Restaurante italiano    | [`cantina-mare-alta`](https://github.com/trindadeeesx/cantina-mare-alta)         |
+| [Código Caiçara](https://trindadeeesx.github.io/codigo-caicara/)               | Escola de programação   | [`codigo-caicara`](https://github.com/trindadeeesx/codigo-caicara)               |
+| [Derrete](https://trindadeeesx.github.io/derrete/)                             | Marca de picolé         | [`derrete`](https://github.com/trindadeeesx/derrete)                             |
+| [Gávea Monitoramento](https://trindadeeesx.github.io/gavea-monitoramento/)     | Segurança eletrônica    | [`gavea-monitoramento`](https://github.com/trindadeeesx/gavea-monitoramento)     |
+| [Grão de Areia](https://trindadeeesx.github.io/grao-de-areia/)                 | Café e cowork           | [`grao-de-areia`](https://github.com/trindadeeesx/grao-de-areia)                 |
+| [Lume Odontologia](https://trindadeeesx.github.io/lume-odontologia/)           | Clínica odontológica    | [`lume-odontologia`](https://github.com/trindadeeesx/lume-odontologia)           |
+| [Quiosque Maresia](https://trindadeeesx.github.io/quiosque-maresia/)           | Quiosque de praia       | [`quiosque-maresia`](https://github.com/trindadeeesx/quiosque-maresia)           |
+| [Restinga](https://trindadeeesx.github.io/restinga/)                           | Loja de roupas de linho | [`restinga`](https://github.com/trindadeeesx/restinga)                           |
+| [Varandas do Atlântico](https://trindadeeesx.github.io/varandas-do-atlantico/) | Lançamento imobiliário  | [`varandas-do-atlantico`](https://github.com/trindadeeesx/varandas-do-atlantico) |
+
+Front-ends dos projetos em Java:
+
+| Site                                                      | API                                                                        | Repositório                                                                |
+| --------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [Estúdio Jundu](https://trindadeeesx.github.io/agenda/)   | [`booking-api`](https://github.com/trindadeeesx/booking-api)               | [`booking-web`](https://github.com/trindadeeesx/booking-web)               |
+| [Tarrafa](https://trindadeeesx.github.io/carteira/)       | [`digital-wallet-api`](https://github.com/trindadeeesx/digital-wallet-api) | [`digital-wallet-web`](https://github.com/trindadeeesx/digital-wallet-web) |
+| [Una](https://trindadeeesx.github.io/pedidos/)            | [`order-pipeline`](https://github.com/trindadeeesx/order-pipeline)         | [`order-pipeline-web`](https://github.com/trindadeeesx/order-pipeline-web) |
+| [Armazém Itinga](https://trindadeeesx.github.io/estoque/) | [`stocksentry`](https://github.com/trindadeeesx/stocksentry)               | [`stocksentry-web`](https://github.com/trindadeeesx/stocksentry-web)       |
+
+O código é editado aqui. O repositório de cada site é uma cópia que instala e builda sozinha,
+gerada pelo `scripts/export-site.mjs` e atualizada pela Action depois de cada publicação.
 
 ## Estrutura
 
@@ -59,6 +72,7 @@ pnpm lint                            # ESLint + Stylelint + Prettier
 pnpm format                          # corrige a formatação
 pnpm check                           # typecheck (astro check)
 pnpm sync-vendor <caminho>           # copia packages/ para o vendor/ de outro repositório
+pnpm sync-mirrors                    # atualiza o repositório de cada site
 ```
 
 ## Qualidade
