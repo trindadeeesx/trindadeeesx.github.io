@@ -1,0 +1,82 @@
+---
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
+import { getOrdered } from '../lib/content';
+
+const stops = await getOrdered('stops');
+---
+
+<section id="onde-tem">
+	<div class="wrap">
+		<h2>Onde tem</h2>
+		<dl>
+			{stops.map(({ data }) => (
+				<div>
+					<dt>{data.day}</dt>
+					<dd>
+						<strong>{data.place}</strong>
+						<span>{data.detail}</span>
+					</dd>
+				</div>
+			))}
+		</dl>
+		<WhatsAppLink class="btn">Chamar pra festa</WhatsAppLink>
+	</div>
+</section>
+
+<style>
+	section {
+		--word: #2a0d37;
+		--deep: #fff;
+
+		padding: var(--space-section) 0;
+		background: #ffb000;
+		color: #2a0d37;
+	}
+
+	dl {
+		margin: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 52px);
+	}
+
+	dl div {
+		display: grid;
+		grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+		gap: 4px 32px;
+		align-items: baseline;
+		padding: clamp(16px, 2vw, 26px) 0;
+		border-top: 3px solid #2a0d37;
+	}
+
+	dl div:last-child {
+		border-bottom: 3px solid #2a0d37;
+	}
+
+	dt {
+		font-size: 22px;
+		font-weight: 600;
+	}
+
+	dd {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 4px 32px;
+		align-items: baseline;
+	}
+
+	strong {
+		font-size: clamp(28px, 3.2vw, 44px);
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+	}
+
+	section :global(.btn:hover) {
+		color: #2a0d37;
+	}
+
+	@media (width <= 900px) {
+		dl div,
+		dd {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

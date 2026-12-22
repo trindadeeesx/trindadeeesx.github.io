@@ -1,0 +1,88 @@
+---
+/**
+ * A photo of an ice pop over its shadow. All photos share one frame and one outline, so the same
+ * shadow fits them all and one photo can take the place of another. Only one shows at a time.
+ * Bitten ones bring their own shadows, in the same order.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import shadow from '../assets/images/pops/sombra.webp';
+
+interface Props {
+	images: readonly ImageMetadata[];
+	shadows?: readonly ImageMetadata[];
+	alt: string;
+	/** Rendered width, for the browser to pick a file. */
+	sizes: string;
+	priority?: boolean;
+}
+
+const { images, shadows = [shadow], alt, sizes, priority = false } = Astro.props;
+const single = shadows.length === 1;
+---
+
+<span class="frame">
+	{shadows.map((file, index) => (
+		<img
+			class="shadow"
+			src={file.src}
+			width={file.width}
+			height={file.height}
+			alt=""
+			loading="lazy"
+			data-photo={single ? undefined : index}
+			data-on={single || index === 0}
+		/>
+	))}
+	{images.map((image, index) => (
+		<Image
+			class="photo"
+			src={image}
+			alt={index === 0 ? alt : ''}
+			widths={[240, 400, 600, 790]}
+			sizes={sizes}
+			loading={priority ? 'eager' : 'lazy'}
+			fetchpriority={priority && index === 0 ? 'high' : 'auto'}
+			quality={78}
+			data-photo={index}
+			data-on={index === 0}
+		/>
+	))}
+</span>
+
+<style>
+	.frame {
+		position: relative;
+		display: block;
+		aspect-ratio: var(--pop-ratio);
+	}
+
+	.photo {
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+
+	/* Scripts move data-on from one photo to another (scripts/photos.ts). */
+	.photo:not([data-on='true']),
+	.shadow:not([data-on='true']) {
+		visibility: hidden;
+	}
+
+	.photo + .photo {
+		position: absolute;
+		inset: 0;
+	}
+
+	/* The light comes from the upper left. The file has a margin around the outline. */
+	.shadow {
+		position: absolute;
+		top: 1.5%;
+		left: -2%;
+		width: 130%;
+		max-width: none;
+		height: 110.8%;
+		opacity: 0.5;
+		transition: opacity 0.3s ease;
+	}
+</style>

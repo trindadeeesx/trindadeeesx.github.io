@@ -1,0 +1,51 @@
+---
+import { boxUrl, flavorsUrl, homeUrl, stopsUrl } from '../lib/urls';
+---
+
+<header>
+	<a class="brand" href={homeUrl}>
+		derrete
+	</a>
+	<nav aria-label="Principal">
+		<a href={flavorsUrl}>Sabores</a>
+		<a href={boxUrl}>Caixa</a>
+		<a href={stopsUrl}>Onde tem</a>
+	</nav>
+</header>
+
+<style>
+	header {
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: clamp(14px, 2vw, 26px) var(--space-gutter);
+	}
+
+	.brand {
+		font-family: var(--font-word);
+		font-size: clamp(22px, 1.9vw, 28px);
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		gap: clamp(16px, 2.6vw, 38px);
+		font-size: clamp(16px, 1.4vw, 20px);
+		font-weight: 600;
+	}
+
+	nav a {
+		padding: 8px 0;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+		text-underline-offset: 6px;
+	}
+</style>

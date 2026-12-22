@@ -1,0 +1,23 @@
+[
+	{
+		"id": "fruit",
+		"order": 1,
+		"title": "Fruta",
+		"text": "Entra inteira no liquidificador, no ponto de comer. A semente fica, porque dá graça.",
+		"image": "../assets/images/pops/melancia.webp"
+	},
+	{
+		"id": "water",
+		"order": 2,
+		"title": "Água",
+		"text": "Só o que falta pra congelar direito. Picolé aguado é o que a gente evitava quando era criança.",
+		"image": "../assets/images/pops/melancia-mordida-1.webp"
+	},
+	{
+		"id": "sugar",
+		"order": 3,
+		"title": "Um pouco de açúcar",
+		"text": "Pouco mesmo. Se a lista continuasse depois daqui, já não era picolé.",
+		"image": "../assets/images/pops/melancia-mordida-2.webp"
+	}
+]

@@ -1,0 +1,182 @@
+---
+/**
+ * The end: the ice pop and the brand's own name melt together as the page runs out. The frames are
+ * drawn by scripts/melt.ts; without it, everything is already melted.
+ */
+import { Image } from 'astro:assets';
+import meltedPhoto from '../assets/images/pops/melancia-derretida.webp';
+import { boxUrl } from '../lib/urls';
+---
+
+<section class="act" data-melt>
+	<div class="stage" data-melt-stage>
+		<div class="copy">
+			<h2>Corre, que derrete</h2>
+			<p>No sol de dezembro, um Derrete dura uns cinco minutos. Ninguém nunca reclamou.</p>
+			<a class="btn" href={boxUrl}>
+				Montar minha caixa
+			</a>
+		</div>
+		<div class="pop">
+			<Image
+				class="photo"
+				src={meltedPhoto}
+				alt="Picolé de melancia quase todo derretido, com o palito aparecendo"
+				widths={[240, 400, 600]}
+				sizes="30vh"
+				loading="lazy"
+			/>
+			<canvas data-melt-canvas width="400" height="1109" aria-hidden="true"></canvas>
+			<span class="stick" data-melt-stick>
+				vale outro
+			</span>
+		</div>
+		<p class="word" data-melt-word aria-hidden="true">
+			<span>DER</span>
+			<span>RETE</span>
+		</p>
+	</div>
+</section>
+
+<script>
+	import '../scripts/melt';
+</script>
+
+<style>
+	.act {
+		background: var(--peel);
+	}
+
+	.stage {
+		position: relative;
+		height: 100svh;
+		min-height: 600px;
+		overflow: clip;
+	}
+
+	.copy {
+		position: absolute;
+		top: clamp(40px, 11svh, 110px);
+		left: max(var(--space-gutter), (100vw - var(--wrap-width)) / 2 + var(--space-gutter));
+		z-index: 3;
+		width: min(500px, 42vw);
+	}
+
+	.copy p {
+		max-width: 22em;
+		margin: 20px 0 28px;
+	}
+
+	.pop {
+		position: absolute;
+		top: 5svh;
+		right: 17vw;
+		z-index: 2;
+		width: calc(84svh * 790 / 2190);
+		aspect-ratio: var(--pop-ratio);
+		transform: rotate(9deg);
+	}
+
+	.photo,
+	canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	canvas {
+		visibility: hidden;
+	}
+
+	.is-drawn canvas {
+		visibility: visible;
+	}
+
+	.is-drawn .photo {
+		visibility: hidden;
+	}
+
+	/* Burnt into the wood, along the stick. */
+	.stick {
+		position: absolute;
+		top: 83.5%;
+		left: 49.6%;
+		color: #7a4218;
+		font-size: calc(84svh * 0.031);
+		font-weight: 700;
+		line-height: 1;
+		white-space: nowrap;
+		mix-blend-mode: multiply;
+		transform: translate(-50%, -50%) rotate(-90deg);
+	}
+
+	.word {
+		position: absolute;
+		bottom: 1.4vw;
+		left: 50%;
+		color: var(--word);
+		font-family: var(--font-word);
+		font-size: 14.6vw;
+		line-height: 0.9;
+		white-space: nowrap;
+		font-variation-settings: 'YEAR' 2036;
+		transform: translateX(-50%);
+		contain: layout style;
+		will-change: transform;
+	}
+
+	@media (width <= 700px) {
+		.copy {
+			top: 5svh;
+			width: auto;
+			right: var(--space-gutter);
+		}
+
+		.copy p {
+			margin: 12px 0 18px;
+			font-size: 18px;
+		}
+
+		.pop {
+			top: 36svh;
+			right: 4vw;
+			width: calc(58svh * 790 / 2190);
+		}
+
+		.stick {
+			font-size: calc(58svh * 0.031);
+		}
+
+		.word {
+			bottom: 2vw;
+			left: var(--space-gutter);
+			font-size: 25vw;
+			transform: none;
+		}
+
+		.word span {
+			display: block;
+		}
+	}
+
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		.act {
+			position: relative;
+			height: 260svh;
+		}
+
+		.stage {
+			position: sticky;
+			top: 0;
+		}
+
+		.word {
+			font-variation-settings: 'YEAR' 1979;
+		}
+
+		.stick {
+			opacity: 0;
+		}
+	}
+</style>

@@ -1,0 +1,189 @@
+---
+/** What it is made of: each ingredient costs the ice pop a bite, as the page scrolls. */
+import { getOrdered } from '../lib/content';
+import shadow from '../assets/images/pops/sombra.webp';
+import firstBite from '../assets/images/pops/sombra-mordida-1.webp';
+import secondBite from '../assets/images/pops/sombra-mordida-2.webp';
+import PopImage from './PopImage.astro';
+
+const bites = await getOrdered('bites');
+---
+
+<section class="act" data-bites>
+	<div class="stage" data-bites-stage data-step="0">
+		<div class="pop" data-bites-pop>
+			<div data-bites-jolt>
+				<PopImage
+					images={bites.map(({ data }) => data.image)}
+					shadows={[shadow, firstBite, secondBite]}
+					alt="Picolé de melancia"
+					sizes="(max-width: 700px) 18vh, 34vh"
+				/>
+			</div>
+			<span class="chips" data-chips aria-hidden="true">
+				{Array.from({ length: 8 }, () => (
+					<i />
+				))}
+			</span>
+		</div>
+		<div class="copy">
+			<h2>Só três coisas</h2>
+			<ol>
+				{bites.map(({ data }) => (
+					<li>
+						<h3>{data.title}</h3>
+						<p>{data.text}</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<script>
+	import '../scripts/bites';
+</script>
+
+<style>
+	.act {
+		background: var(--peel);
+	}
+
+	.stage {
+		display: grid;
+		grid-template-columns: 1fr 1.15fr;
+		gap: clamp(28px, 5vw, 90px);
+		align-items: center;
+		max-width: var(--wrap-width);
+		min-height: 100svh;
+		margin: 0 auto;
+		padding: var(--space-section) var(--space-gutter);
+	}
+
+	.pop {
+		position: relative;
+		justify-self: center;
+		width: min(calc(94svh * 790 / 2190), 40vw);
+		transform: rotate(-7deg);
+	}
+
+	ol {
+		margin-top: clamp(28px, 4vw, 48px);
+		list-style: none;
+	}
+
+	li {
+		padding: 16px 0;
+	}
+
+	h3 {
+		font-size: clamp(28px, 3vw, 42px);
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.01em;
+	}
+
+	li p {
+		max-width: 27em;
+		margin-top: 6px;
+	}
+
+	.chips {
+		position: absolute;
+		top: 13%;
+		left: 84%;
+	}
+
+	/* Crumbs of ice that jump at each bite. */
+	.chips i {
+		position: absolute;
+		width: 14px;
+		height: 11px;
+		border-radius: 3px;
+		background: #ff7d80;
+		opacity: 0;
+	}
+
+	.chips i:nth-child(even) {
+		width: 8px;
+		height: 8px;
+		background: #ffc9ca;
+	}
+
+	@media (width <= 700px) {
+		.stage {
+			grid-template-columns: 1fr;
+			gap: 20px;
+			align-content: center;
+		}
+
+		.pop {
+			width: calc(50svh * 790 / 2190);
+		}
+	}
+
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		.act {
+			position: relative;
+			height: 330svh;
+		}
+
+		.stage {
+			position: sticky;
+			top: 0;
+			height: 100svh;
+			padding-block: 24px;
+			overflow: clip;
+		}
+
+		/* The ingredient being bitten is lit; the others wait. */
+		li {
+			color: rgb(255 255 255 / 62%);
+			transition: color 0.25s ease;
+		}
+
+		li p {
+			max-height: 0;
+			margin: 0;
+			overflow: hidden;
+			visibility: hidden;
+			opacity: 0;
+			transition: opacity 0.25s ease;
+		}
+
+		.stage[data-step='0'] li:nth-child(1),
+		.stage[data-step='1'] li:nth-child(2),
+		.stage[data-step='2'] li:nth-child(3) {
+			color: #fff;
+		}
+
+		.stage[data-step='0'] li:nth-child(1) p,
+		.stage[data-step='1'] li:nth-child(2) p,
+		.stage[data-step='2'] li:nth-child(3) p {
+			max-height: none;
+			margin-top: 6px;
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width <= 700px) {
+		.stage {
+			align-content: start;
+			padding-top: 7svh;
+		}
+
+		li {
+			padding: 8px 0;
+		}
+
+		ol {
+			margin-top: 14px;
+		}
+
+		/* The same height for every step, so the list does not push the ice pop around. */
+		.copy {
+			min-height: 38svh;
+		}
+	}
+</style>

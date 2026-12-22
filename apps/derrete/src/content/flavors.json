@@ -1,0 +1,38 @@
+[
+	{
+		"id": "melancia",
+		"order": 1,
+		"name": "Melancia",
+		"line": "Polpa batida na hora, com a semente que a gente cospe longe.",
+		"image": "../assets/images/pops/melancia.webp",
+		"alt": "Picolé de melancia com sementes pretas e uma faixa de casca perto do palito",
+		"colors": { "peel": "#0c6b43", "word": "#ff8f97", "pulp": "#f2283f", "deep": "#05311f" }
+	},
+	{
+		"id": "maracuja",
+		"order": 2,
+		"name": "Maracujá",
+		"line": "Azedo na primeira mordida, doce na segunda. Vai com semente.",
+		"image": "../assets/images/pops/maracuja.webp",
+		"alt": "Picolé de maracujá amarelo com sementes pretas",
+		"colors": { "peel": "#4f1f63", "word": "#ffb000", "pulp": "#ffb81c", "deep": "#2a0d37" }
+	},
+	{
+		"id": "coco",
+		"order": 3,
+		"name": "Coco",
+		"line": "Coco ralado de verdade, com pedacinho que gruda no dente.",
+		"image": "../assets/images/pops/coco.webp",
+		"alt": "Picolé de coco branco com lascas de coco",
+		"colors": { "peel": "#5a3220", "word": "#f0c49a", "pulp": "#fbf5ea", "deep": "#33190d" }
+	},
+	{
+		"id": "pitaia",
+		"order": 4,
+		"name": "Pitaia",
+		"line": "Suave, branca por dentro e cheia de pontinhos que estalam.",
+		"image": "../assets/images/pops/pitaia.webp",
+		"alt": "Picolé de pitaia branco com sementes bem pequenas",
+		"colors": { "peel": "#cf1a69", "word": "#ffd0e2", "pulp": "#fff7fa", "deep": "#5c0a2e" }
+	}
+]

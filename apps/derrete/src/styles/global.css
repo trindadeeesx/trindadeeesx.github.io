@@ -1,0 +1,121 @@
+/* Reset, base elements and buttons. Section styles live in each component. */
+@import url('./tokens.css');
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: 20px;
+	line-height: 1.45;
+	color: #fff;
+	background: var(--peel);
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+
+.wrap {
+	max-width: var(--wrap-width);
+	margin: 0 auto;
+	padding: 0 var(--space-gutter);
+}
+
+h2 {
+	font-size: clamp(44px, 6.4vw, 92px);
+	font-weight: 700;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.skip-link {
+	position: absolute;
+	left: -999px;
+	top: 8px;
+	z-index: 100;
+	padding: 10px 18px;
+	border-radius: 99px;
+	background: #fff;
+	color: #05311f;
+}
+
+.skip-link:focus {
+	left: 8px;
+}
+
+/* Takes the colors of the flavor around it. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 56px;
+	padding: 0 28px;
+	border: 0;
+	border-radius: 99px;
+	background: var(--word);
+	color: var(--deep);
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.5s ease,
+		transform 0.16s var(--ease-out);
+}
+
+.btn:active {
+	transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn:hover {
+		background: #fff;
+		transition-duration: 0.15s, 0.16s;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.btn:active {
+		transform: none;
+	}
+}

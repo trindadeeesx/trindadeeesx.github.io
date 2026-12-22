@@ -1,0 +1,21 @@
+---
+import Bites from '../components/Bites.astro';
+import BoxBuilder from '../components/BoxBuilder.astro';
+import FlavorStage from '../components/FlavorStage.astro';
+import Melt from '../components/Melt.astro';
+import Stops from '../components/Stops.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Derrete · Picolé de fruta"
+	description="Picolé de melancia, maracujá, coco e pitaia, com fruta, água e um pouco de açúcar. Monte a sua caixa com oito."
+>
+	<main id="conteudo">
+		<FlavorStage />
+		<Bites />
+		<BoxBuilder />
+		<Stops />
+		<Melt />
+	</main>
+</SiteLayout>

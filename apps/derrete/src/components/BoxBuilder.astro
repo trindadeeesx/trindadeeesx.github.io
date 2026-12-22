@@ -1,0 +1,358 @@
+---
+/** Eight ice pops, mixed however the visitor likes. The box fills up on the side. */
+import { Image } from 'astro:assets';
+import mold from '../assets/images/pops/encaixe.webp';
+import { BOX_PRICE, BOX_SIZE } from '../lib/box';
+import { getOrdered } from '../lib/content';
+import { flavorStyle } from '../lib/flavor';
+
+const flavors = await getOrdered('flavors');
+const slots = Array.from({ length: BOX_SIZE });
+---
+
+<section id="caixa" data-box data-size={BOX_SIZE}>
+	<div class="wrap grid">
+		<header>
+			<h2>Monte a caixa</h2>
+			<p class="lead">
+				São {BOX_SIZE} picolés por {BOX_PRICE}, misturados do jeito que você quiser.
+			</p>
+		</header>
+		<div class="controls">
+			<ul class="flavors">
+				{flavors.map(({ id, data }) => (
+					<li style={flavorStyle(data.colors)}>
+						<span class="slice" aria-hidden="true"></span>
+						<span class="name">{data.name}</span>
+						<button type="button" data-remove={id} aria-label={`Tirar um de ${data.name}`}>
+							<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+								<path
+									d="M5 12h14"
+									stroke="currentColor"
+									stroke-width="3.4"
+									stroke-linecap="round"
+								/>
+							</svg>
+						</button>
+						<output data-count={id}>0</output>
+						<button type="button" data-add={id} aria-label={`Pôr um de ${data.name}`}>
+							<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+								<path
+									d="M12 5v14M5 12h14"
+									stroke="currentColor"
+									stroke-width="3.4"
+									stroke-linecap="round"
+								/>
+							</svg>
+						</button>
+					</li>
+				))}
+			</ul>
+			<div class="actions">
+				<button class="btn" type="button" data-order>
+					Pedir a caixa
+				</button>
+				<button class="text" type="button" data-surprise>
+					Me surpreenda
+				</button>
+				<button class="text" type="button" data-empty>
+					Esvaziar
+				</button>
+			</div>
+			<p class="note">Pedido demonstrativo: nada é enviado nem cobrado.</p>
+		</div>
+		<div class="side">
+			<div class="box">
+				{slots.map(() => (
+					<div class="slot" data-slot>
+						<img class="mold" src={mold.src} width={mold.width} height={mold.height} alt="" />
+						{flavors.map(({ id, data }) => (
+							<Image
+								src={data.image}
+								alt=""
+								widths={[120, 240]}
+								sizes="110px"
+								loading="lazy"
+								data-of={id}
+								hidden
+							/>
+						))}
+					</div>
+				))}
+			</div>
+			<p class="total" role="status" data-total>
+				A caixa está vazia
+			</p>
+		</div>
+	</div>
+	<a class="pill" href="#caixa" data-pill hidden>
+		Sua caixa
+	</a>
+</section>
+
+<script>
+	import '../scripts/box';
+</script>
+
+<style>
+	section {
+		--word: #cf1a69;
+		--deep: #fff;
+
+		padding: var(--space-section) 0;
+		background: #ffd0e2;
+		color: #5c0a2e;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 32px clamp(40px, 7vw, 110px);
+	}
+
+	header {
+		align-self: end;
+	}
+
+	.side {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		align-self: center;
+	}
+
+	.lead {
+		max-width: 24em;
+		margin-top: 18px;
+	}
+
+	.flavors {
+		list-style: none;
+	}
+
+	.flavors li {
+		display: grid;
+		grid-template-columns: 40px 1fr 52px 44px 52px;
+		gap: 14px;
+		align-items: center;
+		padding: 12px 0;
+		border-top: 2px solid rgb(92 10 46 / 22%);
+	}
+
+	.slice {
+		width: 40px;
+		height: 40px;
+		border: 7px solid var(--peel);
+		border-radius: 50%;
+		background: var(--pulp);
+	}
+
+	.name {
+		font-size: 26px;
+		font-weight: 700;
+	}
+
+	.flavors button {
+		display: grid;
+		width: 52px;
+		height: 52px;
+		place-items: center;
+		border: 0;
+		border-radius: 50%;
+		background: #fff;
+		cursor: pointer;
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease,
+			transform 0.16s var(--ease-out);
+	}
+
+	.flavors button:active {
+		transform: scale(0.9);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.flavors button:hover {
+			background: #5c0a2e;
+			color: #fff;
+		}
+	}
+
+	output {
+		font-size: 26px;
+		font-weight: 700;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 26px;
+		margin-top: 26px;
+	}
+
+	.actions .btn:hover {
+		color: #5c0a2e;
+	}
+
+	.text {
+		padding: 12px 0;
+		border: 0;
+		background: none;
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 5px;
+		cursor: pointer;
+	}
+
+	.note {
+		margin-top: 12px;
+		font-size: 17px;
+	}
+
+	/* Seen from above: cardboard rim and eight molds. */
+	.box {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: clamp(10px, 1.4vw, 18px);
+		padding: clamp(18px, 2.4vw, 34px);
+		border: clamp(10px, 1.2vw, 16px) solid #cf1a69;
+		border-radius: 26px;
+		background: #a50f50;
+	}
+
+	.slot {
+		position: relative;
+		aspect-ratio: var(--pop-ratio);
+	}
+
+	.slot img {
+		width: 100%;
+		height: 100%;
+	}
+
+	.slot .mold {
+		position: absolute;
+		inset: 0;
+		opacity: 0.34;
+	}
+
+	.slot [data-of] {
+		position: relative;
+	}
+
+	.slot [hidden] {
+		display: none;
+	}
+
+	.total {
+		margin-top: 18px;
+		font-size: 24px;
+		font-weight: 700;
+		text-align: center;
+	}
+
+	/* Follows the page while there is something in the box. */
+	.pill {
+		position: fixed;
+		top: 14px;
+		right: 0;
+		left: 0;
+		z-index: 20;
+		width: fit-content;
+		margin: 0 auto;
+		padding: 14px 26px;
+		border-radius: 99px;
+		background: #fff;
+		box-shadow: 0 10px 30px rgb(0 0 0 / 28%);
+		color: #5c0a2e;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.pill[hidden] {
+		display: none;
+	}
+
+	@media (scripting: none) {
+		.flavors button,
+		output,
+		.actions,
+		.note,
+		.total {
+			display: none;
+		}
+	}
+
+	/* On phones the box is a strip that stays on top, so the ice pops are seen falling in. */
+	@media (width <= 900px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.side {
+			position: sticky;
+			top: 10px;
+			z-index: 2;
+			order: 1;
+			grid-row: auto;
+			grid-column: auto;
+			align-self: start;
+		}
+
+		.controls {
+			order: 2;
+		}
+
+		.box {
+			grid-template-columns: repeat(8, 1fr);
+			gap: 7px;
+			padding: 12px;
+			border-width: 7px;
+			border-radius: 18px;
+			box-shadow: 0 12px 24px rgb(92 10 46 / 22%);
+		}
+
+		.total {
+			width: fit-content;
+			margin: 0 auto;
+			padding: 6px 16px;
+			border-radius: 0 0 14px 14px;
+			background: #cf1a69;
+			color: #fff;
+			font-size: 18px;
+		}
+	}
+
+	@media (width <= 700px) {
+		.pill {
+			top: auto;
+			bottom: 12px;
+			padding: 12px 24px;
+		}
+	}
+
+	@media (width <= 480px) {
+		.flavors li {
+			grid-template-columns: 36px 1fr 48px 32px 48px;
+			gap: 10px;
+		}
+
+		.slice {
+			width: 36px;
+			height: 36px;
+		}
+
+		.name,
+		output {
+			font-size: 23px;
+		}
+
+		.flavors button {
+			width: 48px;
+			height: 48px;
+		}
+	}
+</style>

@@ -1,0 +1,25 @@
+---
+/** Shell shared by every page: fonts and footer. */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import ogImage from '../assets/images/og.jpg';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage} themeColor="#0c6b43">
+	<Font slot="head" cssVariable="--font-melting" preload />
+	<Font slot="head" cssVariable="--font-gabarito" />
+	<a class="skip-link" href="#conteudo">
+		Pular para o conteúdo
+	</a>
+	<slot />
+	<SiteFooter />
+</BaseLayout>

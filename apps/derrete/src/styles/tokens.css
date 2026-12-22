@@ -1,0 +1,31 @@
+/* Derrete: picolé de fruta. A regra é "o fundo é a casca e o picolé é o miolo": cada sabor traz as
+   suas cores (src/content/flavors.json) e trocar o sabor muda a página. A letra da marca derrete de
+   verdade: o eixo YEAR da Climate Crisis vai de inteira (1979) a derretida (2050). O final da página é
+   o único lugar em que ela derrete, junto com o picolé. */
+
+:root {
+	/* Flavor on display. The stage and each column override these. */
+	--peel: #0c6b43;
+	--word: #ff8f97;
+	--pulp: #f2283f;
+	--deep: #05311f;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-word: var(--font-melting);
+	--font-body: var(--font-gabarito);
+	--wrap-width: 1280px;
+	--space-gutter: clamp(20px, 3.4vw, 48px);
+	--space-section: clamp(72px, 10vw, 140px);
+
+	/* Every ice pop photo has this frame (see derrete-imagens/recortar.mjs). */
+	--pop-ratio: 790 / 2190;
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--ease-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+
+	/* Toasts from @trindade/ui (demo buttons). */
+	--toast-bg: #2a0d37;
+	--toast-color: #fff;
+	--toast-radius: 18px;
+	--toast-font: var(--font-body);
+}

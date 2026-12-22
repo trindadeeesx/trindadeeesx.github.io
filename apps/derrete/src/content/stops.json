@@ -1,0 +1,30 @@
+[
+	{
+		"id": "beach",
+		"order": 1,
+		"day": "Sábado e domingo",
+		"place": "Carrinho na praia",
+		"detail": "Das 10h até acabar. É o amarelo, com sino."
+	},
+	{
+		"id": "fair",
+		"order": 2,
+		"day": "Quinta",
+		"place": "Feira do bairro",
+		"detail": "Das 16h às 21h, do lado da barraca de pastel."
+	},
+	{
+		"id": "freezer",
+		"order": 3,
+		"day": "Todo dia",
+		"place": "Freezer dos mercadinhos",
+		"detail": "Procure a tampa roxa. Se estiver vazio, avise a gente."
+	},
+	{
+		"id": "party",
+		"order": 4,
+		"day": "Quando você marcar",
+		"place": "Na sua festa",
+		"detail": "O carrinho vai cheio e volta vazio. Fale com uma semana de folga."
+	}
+]
