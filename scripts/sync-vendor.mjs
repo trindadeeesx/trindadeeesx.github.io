@@ -1,6 +1,6 @@
 // Copies packages/ into the vendor/ folder of a client repo that lives outside
-// the monorepo (ph-barbearia, gui-fotografia), and notes which commit it came from.
-// Usage: node scripts/sync-vendor.mjs ../ph-barbearia
+// the monorepo, and notes which commit it came from.
+// Usage: node scripts/sync-vendor.mjs ../client-site
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { copyVendor } from './lib/vendor.mjs';

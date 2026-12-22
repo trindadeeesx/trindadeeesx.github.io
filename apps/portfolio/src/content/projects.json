@@ -1,37 +1,5 @@
 [
 	{
-		"id": "ph-barbearia",
-		"order": 1,
-		"name": "PH Barbearia",
-		"url": "/ph-barbearia/",
-		"client": true,
-		"pinned": false,
-		"type": "Barbearia",
-		"typeEn": "Barbershop",
-		"note": "2026",
-		"description": "Site com planos mensais, serviços e horários, e WhatsApp com a mensagem pronta. Agendamento online em desenvolvimento.",
-		"image": "../assets/images/ph-barbearia.jpg",
-		"alt": "Página inicial do site da PH Barbearia",
-		"altEn": "Home page of the PH Barbearia website",
-		"published": false
-	},
-	{
-		"id": "gui-fotografia",
-		"order": 2,
-		"name": "Guilherme Emanuel",
-		"url": "/gui-fotografia/",
-		"client": true,
-		"pinned": false,
-		"type": "Fotógrafo",
-		"typeEn": "Photographer",
-		"note": "2026",
-		"description": "Portfólio de fotografia de rua, eventos e casamentos, com galeria e visualização ampliada.",
-		"image": "../assets/images/gui-fotografia.jpg",
-		"alt": "Página inicial do site do fotógrafo Guilherme Emanuel",
-		"altEn": "Home page of photographer Guilherme Emanuel's website",
-		"published": false
-	},
-	{
 		"id": "derrete",
 		"order": 3,
 		"name": "Derrete",
