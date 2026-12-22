@@ -46,7 +46,15 @@ const hours = await getOrdered('hours');
 					</fieldset>
 					<fieldset>
 						<legend>2. Dia</legend>
-						<div class="days" data-days></div>
+						<div class="days" data-days>
+							{/* Same size as the chips the script puts here, so the page doesn't shift when they arrive. */}
+							{Array.from({ length: 10 }, () => (
+								<span class="placeholder" aria-hidden="true">
+									qua
+									<small>00/00</small>
+								</span>
+							))}
+						</div>
 						<noscript>
 							<p>Pra ver os horários, ative o JavaScript ou chame a clínica no WhatsApp.</p>
 						</noscript>
@@ -222,6 +230,10 @@ const hours = await getOrdered('hours');
 		text-decoration: line-through;
 		background: var(--color-mist);
 		cursor: not-allowed;
+	}
+
+	.placeholder {
+		visibility: hidden;
 	}
 
 	.hint {
