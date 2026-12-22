@@ -41,7 +41,7 @@
 		"type": "Segurança eletrônica",
 		"typeEn": "Security systems",
 		"note": "Demonstração",
-		"description": "Empresa de monitoramento com uma página por serviço, a régua das 24 horas da central e pedido de visita.",
+		"description": "Empresa de monitoramento em que a home é uma noite de vigia: as luzes da cidade viram casa, câmera, cerca e ruas conforme a página rola.",
 		"image": "../assets/images/gavea-monitoramento.jpg",
 		"alt": "Página inicial do site da Gávea Monitoramento",
 		"altEn": "Home page of the Gávea Monitoramento website"
