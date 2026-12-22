@@ -1,0 +1,167 @@
+---
+/** Top of the inner pages: where you are, title, intro, buttons and a photo. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
+import { homeUrl, quoteUrl } from '../lib/urls';
+
+interface Props {
+	/** Name of the page in the breadcrumb. */
+	name: string;
+	title: string;
+	intro: string;
+	image: ImageMetadata;
+	alt: string;
+	/** Quote page address, when it should open with an option marked. */
+	href?: string;
+	/** Links to the sections of a long page. */
+	sections?: readonly { id: string; name: string }[];
+}
+
+const { name, title, intro, image, alt, href = quoteUrl, sections } = Astro.props;
+---
+
+<section class="top">
+	<div class="wrap grid">
+		<div class="copy">
+			<p class="breadcrumb">
+				<a href={homeUrl}>Início</a> / {name}
+			</p>
+			<h1>{title}</h1>
+			<p class="intro">{intro}</p>
+			<div class="actions">
+				<a class="btn" href={href}>
+					Pedir uma visita
+				</a>
+				<WhatsAppLink class="btn btn-line">Chamar no WhatsApp</WhatsAppLink>
+			</div>
+		</div>
+		<Image
+			src={image}
+			alt={alt}
+			loading="eager"
+			fetchpriority="high"
+			widths={[480, 800, 1200]}
+			sizes="(max-width: 900px) 100vw, 50vw"
+		/>
+	</div>
+</section>
+{sections && (
+	<nav class="sections" aria-label="Nesta página">
+		<ul class="wrap">
+			{sections.map((section) => (
+				<li>
+					<a href={`#${section.id}`}>{section.name}</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+)}
+
+<style>
+	.top {
+		background: var(--color-mist);
+	}
+
+	/* The photo runs to the right edge of the screen. */
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(28px, 5vw, 72px);
+	}
+
+	.copy {
+		align-self: center;
+		padding: clamp(36px, 5vw, 76px) 0;
+	}
+
+	.breadcrumb {
+		color: var(--color-muted);
+		font-size: 16px;
+	}
+
+	h1 {
+		margin-top: 20px;
+		font-size: clamp(38px, 4.4vw, 58px);
+		line-height: 1.04;
+		text-wrap: balance;
+	}
+
+	.intro {
+		max-width: 34em;
+		margin-top: 18px;
+		color: var(--color-muted);
+		font-size: clamp(18px, 1.5vw, 20px);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 28px;
+	}
+
+	img {
+		width: calc(
+			100% + max(var(--space-gutter), (100vw - var(--wrap-width)) / 2 + var(--space-gutter))
+		);
+		max-width: none;
+		height: 100%;
+		max-height: 620px;
+		object-fit: cover;
+	}
+
+	.top,
+	.sections {
+		overflow-x: clip;
+	}
+
+	.sections {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.sections ul {
+		display: flex;
+		gap: 6px 30px;
+		overflow-x: auto;
+		list-style: none;
+		scrollbar-width: none;
+	}
+
+	.sections a {
+		display: block;
+		padding: 16px 0;
+		color: var(--color-muted);
+		font-size: 17px;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.sections a:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 5px;
+	}
+
+	.sections a:focus-visible {
+		outline-offset: -3px;
+	}
+
+	@media (width <= 900px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.copy {
+			padding: 26px 0 32px;
+		}
+
+		img {
+			width: calc(100% + 2 * var(--space-gutter));
+			height: auto;
+			margin: 0 calc(var(--space-gutter) * -1);
+			aspect-ratio: 16 / 10;
+		}
+	}
+</style>

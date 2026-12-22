@@ -14,12 +14,6 @@ html {
 	scroll-padding-top: calc(var(--header-height) + 12px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-}
-
 body {
 	font-family: var(--font-body);
 	font-size: 18px;
@@ -47,7 +41,7 @@ textarea {
 }
 
 :focus-visible {
-	outline: 3px solid var(--color-signal-text);
+	outline: 3px solid var(--color-brand);
 	outline-offset: 3px;
 }
 
@@ -90,31 +84,65 @@ h2 {
 	min-height: 52px;
 	padding: 0 24px;
 	border: 0;
-	border-radius: 3px;
-	background: var(--color-signal);
-	color: var(--color-ink);
+	border-radius: var(--radius);
+	background: var(--color-brand);
+	color: #fff;
 	font-weight: 600;
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background 0.15s;
+	transition:
+		background 0.15s ease,
+		transform 0.14s var(--ease-out);
 }
 
-.btn:hover {
-	background: var(--color-signal-light);
+/* Presses in, as an answer to the finger or the click. */
+.btn:active {
+	transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn:hover {
+		background: var(--color-brand-dark);
+	}
+}
+
+/* On the green bands the main button turns white. */
+.on-night .btn {
+	background: #fff;
+	color: var(--color-night);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.on-night .btn:hover {
+		background: var(--color-mist);
+	}
 }
 
 /* Secondary button, takes the color of the text around it. */
-.btn-line {
+.btn.btn-line {
 	background: transparent;
 	color: inherit;
 	box-shadow: inset 0 0 0 2px currentColor;
 }
 
-.btn-line:hover {
-	background: rgb(127 140 133 / 20%);
+@media (hover: hover) and (pointer: fine) {
+	.btn.btn-line:hover {
+		background: rgb(127 140 133 / 18%);
+	}
 }
 
 .on-night :focus-visible {
 	outline-color: var(--color-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.btn,
+	.btn:active {
+		transform: none;
+	}
 }

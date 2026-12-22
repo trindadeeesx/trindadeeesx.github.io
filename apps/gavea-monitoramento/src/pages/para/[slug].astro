@@ -1,0 +1,137 @@
+---
+/** One page per kind of property, from src/content/places.json. */
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import CallToAction from '../../components/CallToAction.astro';
+import PageTop from '../../components/PageTop.astro';
+import PointsFigure from '../../components/PointsFigure.astro';
+import Questions from '../../components/Questions.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getOrdered } from '../../lib/content';
+import { quoteForPlaceUrl, serviceUrl } from '../../lib/urls';
+
+export const getStaticPaths = (async () => {
+	const places = await getOrdered('places');
+	return places.map((place) => ({ params: { slug: place.id }, props: { place } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	place: CollectionEntry<'places'>;
+}
+
+const { id, data } = Astro.props.place;
+const services = new Map(
+	(await getOrdered('services')).map((service) => [service.id, service.data.name]),
+);
+const link = (service: string) => ({
+	href: serviceUrl(service),
+	name: services.get(service) ?? service,
+});
+const points = data.weakSpots.map(({ service, ...spot }) => ({ ...spot, link: link(service.id) }));
+---
+
+<SiteLayout
+	title={`${data.heading} · Gávea Monitoramento`}
+	description={`${data.title}, em Peruíbe e região: os pontos fracos de cada imóvel e o que resolve.`}
+	ogImage={data.image}
+	current={id}
+>
+	<main id="conteudo">
+		<PageTop
+			name={data.heading}
+			title={data.title}
+			intro={data.intro}
+			image={data.image}
+			alt={data.alt}
+			href={quoteForPlaceUrl(id)}
+		/>
+		<PointsFigure
+			title="Por onde alguém entraria"
+			text="É a primeira coisa que a gente procura na visita. Estes são os pontos de um imóvel de exemplo."
+			scene={data.scene}
+			label={data.drawing}
+			points={points}
+		/>
+		<section class="setups on-night">
+			<div class="wrap">
+				<h2>Três jeitos de começar</h2>
+				<ul>
+					{data.setups.map((setup) => (
+						<li>
+							<h3>{setup.title}</h3>
+							<p>{setup.description}</p>
+							<ul class="links">
+								{setup.services.map(({ id: service }) => (
+									<li>
+										<a href={link(service).href}>{link(service).name}</a>
+									</li>
+								))}
+							</ul>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+		<ServiceList title="Os serviços" />
+		<Questions title="Dúvidas de quem já perguntou" questions={data.questions} />
+		<CallToAction
+			title="O primeiro passo é andar pelo imóvel"
+			text="Escolha o melhor dia e a gente vai até aí. A visita não custa nada, e o projeto chega com o preço de cada item."
+			href={quoteForPlaceUrl(id)}
+		/>
+	</main>
+</SiteLayout>
+
+<style>
+	.setups {
+		padding: var(--space-section) 0;
+		background: var(--color-night);
+		color: #fff;
+	}
+
+	.setups .wrap > ul {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 36px clamp(24px, 4vw, 56px);
+		margin-top: clamp(28px, 4vw, 44px);
+	}
+
+	ul {
+		list-style: none;
+	}
+
+	.setups .wrap > ul > li {
+		display: flex;
+		flex-direction: column;
+		padding-top: 20px;
+		border-top: 1px solid #5c7a6d;
+	}
+
+	h3 {
+		font-size: 28px;
+	}
+
+	p {
+		margin: 8px 0 20px;
+		color: var(--color-soft-on-night);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+		margin-top: auto;
+	}
+
+	.links a {
+		font-weight: 600;
+		text-underline-offset: 4px;
+	}
+
+	@media (width <= 900px) {
+		.setups .wrap > ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

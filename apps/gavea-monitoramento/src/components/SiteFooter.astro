@@ -1,61 +1,80 @@
 ---
 import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
 import { getOrdered } from '../lib/content';
-import { homeUrl, howUrl, privacyUrl, quoteUrl, serviceUrl } from '../lib/urls';
+import { aboutUrl, homeUrl, howUrl, placeUrl, privacyUrl, quoteUrl, serviceUrl } from '../lib/urls';
 import Logo from './Logo.astro';
 
 const services = await getOrdered('services');
+const places = await getOrdered('places');
+const columns = [
+	{
+		title: 'Serviços',
+		links: services.map(({ id, data }) => ({ href: serviceUrl(id), name: data.name })),
+	},
+	{
+		title: 'Para quem',
+		links: places.map(({ id, data }) => ({ href: placeUrl(id), name: data.heading })),
+	},
+	{
+		title: 'A Gávea',
+		links: [
+			{ href: aboutUrl, name: 'A empresa' },
+			{ href: howUrl, name: 'Como funciona' },
+			{ href: privacyUrl, name: 'Política de privacidade' },
+		],
+	},
+];
 ---
 
 <footer class="site-footer on-night">
 	<div class="wrap columns">
-		<div>
+		<div class="about">
 			<a class="brand" href={homeUrl}>
 				<Logo />
 			</a>
-			<p>Alarme, câmeras, cerca elétrica e ronda noturna em Peruíbe e região.</p>
+			<p>
+				Projeto, instalação e monitoramento de segurança eletrônica em Peruíbe, Itanhaém e região.
+			</p>
 		</div>
-		<nav aria-label="Serviços">
-			<h2>Serviços</h2>
-			<ul>
-				{services.map(({ id, data }) => (
-					<li>
-						<a href={serviceUrl(id)}>{data.name}</a>
-					</li>
-				))}
-			</ul>
-		</nav>
+		{columns.map(({ title, links }) => (
+			<nav aria-label={title}>
+				<h2>{title}</h2>
+				<ul>
+					{links.map(({ href, name }) => (
+						<li>
+							<a href={href}>{name}</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		))}
 		<nav aria-label="Atendimento">
 			<h2>Atendimento</h2>
 			<ul>
 				<li>
-					<a href={howUrl}>Como funciona</a>
+					<a href={quoteUrl}>Pedir uma visita</a>
 				</li>
 				<li>
-					<a href={quoteUrl}>Pedir visita</a>
-				</li>
-				<li>
-					<WhatsAppLink>Chamar no WhatsApp</WhatsAppLink>
+					<WhatsAppLink>WhatsApp</WhatsAppLink>
 				</li>
 			</ul>
 		</nav>
 	</div>
 	<div class="wrap legal">
 		<p>
-			No site de uma empresa real, aqui vão o CNPJ, o endereço e as autorizações para prestar o
-			serviço.
+			No site de uma empresa real, aqui vão o CNPJ, o endereço e o número da autorização da Polícia
+			Federal.
 		</p>
 		<p>
 			Projeto demonstrativo: a Gávea é uma empresa fictícia. Fotos do Unsplash. Site por{' '}
-			<a href="https://github.com/trindadeeesx">Trindade</a>.{' '}
-			<a href={privacyUrl}>Política de privacidade</a>.
+			<a href="https://github.com/trindadeeesx">Trindade</a>.
 		</p>
 	</div>
 </footer>
 
 <style>
 	.site-footer {
-		padding: clamp(48px, 6vw, 72px) 0 30px;
+		padding: clamp(48px, 6vw, 76px) 0 30px;
 		background: var(--color-night);
 		color: var(--color-soft-on-night);
 		font-size: 16px;
@@ -63,7 +82,7 @@ const services = await getOrdered('services');
 
 	.columns {
 		display: grid;
-		grid-template-columns: 1.6fr 1fr 1fr;
+		grid-template-columns: 1.7fr repeat(4, 1fr);
 		gap: 36px;
 	}
 
@@ -72,8 +91,8 @@ const services = await getOrdered('services');
 		text-decoration: none;
 	}
 
-	.columns p {
-		max-width: 24em;
+	.about p {
+		max-width: 21em;
 		margin-top: 16px;
 	}
 
@@ -101,13 +120,19 @@ const services = await getOrdered('services');
 	.legal {
 		display: grid;
 		gap: 6px;
-		margin-top: 44px;
+		margin-top: 52px;
+		padding-top: 22px;
+		border-top: 1px solid var(--color-night-2);
 		font-size: 15px;
 	}
 
-	@media (width <= 700px) {
+	@media (width <= 1000px) {
 		.columns {
-			grid-template-columns: 1fr;
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.about {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

@@ -1,17 +1,28 @@
 ---
 import { Image } from 'astro:assets';
-import housePhoto from '../assets/images/casa.jpg';
-import { howUrl, quoteUrl } from '../lib/urls';
-import WatchRuler from './WatchRuler.astro';
+import housePhoto from '../assets/images/casa-dia.jpg';
+import { getOrdered } from '../lib/content';
+import { howUrl, placeUrl, quoteUrl } from '../lib/urls';
+
+const places = await getOrdered('places');
 ---
 
-<section class="hero on-night">
-	<div class="wrap grid">
-		<div class="copy">
-			<h1>Enquanto você dorme, tem alguém na gávea</h1>
+<section class="hero">
+	<Image
+		class="photo"
+		src={housePhoto}
+		alt="Casa de dois andares com fachada de pedra e madeira, palmeiras e gramado"
+		loading="eager"
+		fetchpriority="high"
+		widths={[640, 1000, 1400, 1800]}
+		sizes="100vw"
+	/>
+	<div class="wrap">
+		<div class="panel">
+			<h1>Segurança eletrônica com central acompanhando 24 horas</h1>
 			<p>
-				Gávea é o posto de vigia no alto do mastro. A nossa é uma central que acompanha o alarme, as
-				câmeras e a cerca da sua casa ou comércio, dia e noite, em Peruíbe e região.
+				A Gávea projeta, instala e monitora alarme, câmeras e cerca elétrica em Peruíbe e região. Se
+				algo acontece, um operador vê, liga pra você e manda a equipe.
 			</p>
 			<div class="actions">
 				<a class="btn" href={quoteUrl}>
@@ -22,72 +33,160 @@ import WatchRuler from './WatchRuler.astro';
 				</a>
 			</div>
 		</div>
-		<Image
-			class="photo"
-			src={housePhoto}
-			alt="Casa moderna de dois andares com as janelas acesas ao anoitecer"
-			loading="eager"
-			fetchpriority="high"
-			widths={[480, 800, 1200]}
-			sizes="(max-width: 900px) 100vw, 620px"
-		/>
-	</div>
-	<div class="wrap ruler-wrap">
-		<WatchRuler />
 	</div>
 </section>
 
+<nav class="places" aria-label="Escolha o tipo de imóvel">
+	<ul class="wrap">
+		{places.map(({ id, data }) => (
+			<li>
+				<a href={placeUrl(id)}>
+					<strong>{data.heading}</strong>
+					<span>{data.summary}</span>
+				</a>
+			</li>
+		))}
+	</ul>
+</nav>
+
 <style>
 	.hero {
-		padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 60px);
-		background: var(--color-night);
-		color: #fff;
+		position: relative;
+		display: grid;
+		align-items: end;
+		min-height: min(720px, calc(100vh - var(--header-height) - var(--utility-height) - 130px));
+		padding-top: 120px;
+		background: var(--color-night-2);
 	}
 
-	.grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(28px, 5vw, 64px);
-		align-items: center;
+	.photo {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 60%;
+	}
+
+	.hero .wrap {
+		position: relative;
+		width: 100%;
+	}
+
+	.panel {
+		width: min(640px, 100%);
+		padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 52px) clamp(28px, 3vw, 44px) 0;
+		background: #fff;
+	}
+
+	/* White continues to the left edge of the screen. */
+	.panel::before {
+		content: '';
+		position: absolute;
+		inset: 0 calc(100% - var(--space-gutter)) 0 -50vw;
+		background: #fff;
 	}
 
 	h1 {
-		font-size: clamp(44px, 6.2vw, 80px);
-		line-height: 1;
+		position: relative;
+		font-size: clamp(38px, 4.4vw, 58px);
+		line-height: 1.03;
+		text-wrap: balance;
 	}
 
-	.copy p {
+	.panel p {
 		max-width: 32em;
-		margin-top: 22px;
-		color: var(--color-soft-on-night);
-		font-size: clamp(18px, 1.6vw, 20px);
+		margin-top: 18px;
+		color: var(--color-muted);
+		font-size: clamp(18px, 1.5vw, 20px);
 	}
 
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px;
-		margin-top: 30px;
+		margin-top: 28px;
 	}
 
-	.photo {
-		width: 100%;
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
-		border-radius: 3px;
+	.places {
+		border-bottom: 1px solid var(--color-line);
 	}
 
-	.ruler-wrap {
-		margin-top: clamp(36px, 5vw, 56px);
+	.places ul {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		list-style: none;
 	}
 
-	@media (width <= 900px) {
-		.grid {
-			grid-template-columns: 1fr;
+	.places li + li {
+		border-left: 1px solid var(--color-line);
+	}
+
+	.places a {
+		display: grid;
+		gap: 2px;
+		height: 100%;
+		padding: 26px 28px 28px;
+		border-bottom: 4px solid transparent;
+		text-decoration: none;
+	}
+
+	.places li:first-child a {
+		padding-left: 0;
+	}
+
+	.places a:hover {
+		border-bottom-color: var(--color-brand);
+	}
+
+	.places strong {
+		font-family: var(--font-heading);
+		font-size: 28px;
+		font-weight: 600;
+		line-height: 1.15;
+	}
+
+	.places span {
+		color: var(--color-muted);
+	}
+
+	@media (width <= 800px) {
+		.hero {
+			display: block;
+			min-height: 0;
+			padding-top: 0;
+			background: #fff;
 		}
 
 		.photo {
+			position: static;
+			height: auto;
 			aspect-ratio: 16 / 10;
+		}
+
+		.panel {
+			padding-right: 0;
+		}
+
+		.panel::before {
+			content: none;
+		}
+
+		.places {
+			border-top: 1px solid var(--color-line);
+		}
+
+		.places ul {
+			grid-template-columns: 1fr;
+		}
+
+		.places li + li {
+			border-top: 1px solid var(--color-line);
+			border-left: 0;
+		}
+
+		.places a {
+			padding: 16px 0;
 		}
 	}
 </style>

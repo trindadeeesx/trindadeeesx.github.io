@@ -1,10 +1,10 @@
 ---
 /**
  * Asking for a visit: the property, what to protect and how to get in touch. Service pages open it
- * with their service ticked (scripts/quote.ts). The form only shows a toast.
+ * with their option marked (scripts/quote.ts). The form only shows a toast.
  */
 import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
-import wallPhoto from '../assets/images/camera-parede.jpg';
+import technicianPhoto from '../assets/images/tecnico.jpg';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getOrdered } from '../lib/content';
 import { homeUrl, privacyUrl } from '../lib/urls';
@@ -21,7 +21,7 @@ const next = [
 <SiteLayout
 	title="Pedir uma visita · Gávea Monitoramento"
 	description="Conte onde é e o que você quer proteger. A Gávea visita o imóvel em Peruíbe e região e manda o projeto com preço."
-	ogImage={wallPhoto}
+	ogImage={technicianPhoto}
 	current="orcamento"
 >
 	<main id="conteudo" class="quote">
@@ -33,12 +33,12 @@ const next = [
 			<div class="layout">
 				<form data-demo-form="Pedido de visita recebido! A Gávea é uma empresa fictícia, então nada foi enviado de verdade.">
 					<fieldset>
-						<legend>Onde é</legend>
+						<legend>Que tipo de imóvel</legend>
 						<div class="options">
-							{places.map(({ data }, index) => (
+							{places.map(({ id, data }, index) => (
 								<label class="option">
-									<input type="radio" name="imovel" value={data.title} checked={index === 0} />
-									<span>{data.title}</span>
+									<input type="radio" name="imovel" value={id} checked={index === 0} />
+									<span>{data.name}</span>
 								</label>
 							))}
 						</div>
@@ -126,8 +126,8 @@ const next = [
 	}
 
 	h1 {
-		margin-top: 18px;
-		font-size: clamp(42px, 5.4vw, 70px);
+		margin-top: 20px;
+		font-size: clamp(38px, 4.4vw, 58px);
 	}
 
 	.layout {
@@ -168,14 +168,14 @@ const next = [
 		min-height: 50px;
 		padding: 0 18px 0 14px;
 		border: 1px solid #7b8a82;
-		border-radius: 3px;
+		border-radius: var(--radius);
 		cursor: pointer;
 	}
 
 	.option input {
 		width: 20px;
 		height: 20px;
-		accent-color: var(--color-signal-text);
+		accent-color: var(--color-brand);
 	}
 
 	.option:has(:checked) {
@@ -201,7 +201,7 @@ const next = [
 		min-height: 50px;
 		padding: 10px 14px;
 		border: 1px solid #7b8a82;
-		border-radius: 3px;
+		border-radius: var(--radius);
 		background: #fff;
 		font-weight: 400;
 	}
@@ -230,7 +230,7 @@ const next = [
 		display: grid;
 		gap: 16px;
 		padding: 28px;
-		border-radius: 3px;
+		border-radius: var(--radius);
 		background: var(--color-night);
 		color: #fff;
 	}
@@ -247,7 +247,7 @@ const next = [
 	}
 
 	aside li::marker {
-		color: var(--color-signal);
+		color: #fff;
 		font-weight: 600;
 	}
 

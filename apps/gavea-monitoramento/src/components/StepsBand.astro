@@ -1,0 +1,103 @@
+---
+/** Numbered steps on the green band: what happens, in order. */
+interface Props {
+	title: string;
+	text?: string;
+	steps: readonly { title: string; description: string }[];
+}
+
+const { title, text, steps } = Astro.props;
+---
+
+<section class="band on-night">
+	<div class="wrap">
+		<h2>{title}</h2>
+		{text && <p class="text">{text}</p>}
+		<ol>
+			{steps.map((step) => (
+				<li>
+					<h3>{step.title}</h3>
+					<p>{step.description}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.band {
+		padding: var(--space-section) 0;
+		background: var(--color-night);
+		color: #fff;
+	}
+
+	.text {
+		max-width: 34em;
+		margin-top: 12px;
+		color: var(--color-soft-on-night);
+	}
+
+	ol {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 0 clamp(20px, 3vw, 40px);
+		margin-top: clamp(32px, 4vw, 52px);
+		counter-reset: step;
+		list-style: none;
+	}
+
+	li {
+		padding-top: 22px;
+		border-top: 1px solid #5c7a6d;
+		counter-increment: step;
+	}
+
+	li::before {
+		content: counter(step);
+		display: block;
+		color: var(--color-soft-on-night);
+		font-family: var(--font-heading);
+		font-size: 44px;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	h3 {
+		margin-top: 18px;
+		font-size: 25px;
+	}
+
+	li p {
+		margin-top: 8px;
+		color: var(--color-soft-on-night);
+	}
+
+	@media (width <= 900px) {
+		ol {
+			grid-template-columns: 1fr 1fr;
+			gap: 32px 28px;
+		}
+	}
+
+	@media (width <= 560px) {
+		ol {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+
+		li {
+			display: grid;
+			grid-template-columns: 48px minmax(0, 1fr);
+			padding: 20px 0;
+		}
+
+		li::before {
+			grid-row: span 2;
+			font-size: 36px;
+		}
+
+		h3 {
+			margin-top: 4px;
+		}
+	}
+</style>

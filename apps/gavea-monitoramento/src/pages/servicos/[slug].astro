@@ -1,13 +1,18 @@
 ---
 /** One page per service, from src/content/services.json. The company is fictional. */
 import type { GetStaticPaths } from 'astro';
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import CallToAction from '../../components/CallToAction.astro';
+import CompareTable from '../../components/CompareTable.astro';
+import PageTop from '../../components/PageTop.astro';
+import PointsFigure from '../../components/PointsFigure.astro';
+import Questions from '../../components/Questions.astro';
 import ServiceList from '../../components/ServiceList.astro';
+import StepsBand from '../../components/StepsBand.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getOrdered } from '../../lib/content';
-import { homeUrl, quoteForUrl } from '../../lib/urls';
+import type { Layer } from '../../lib/property/iso';
+import { placeUrl, quoteForUrl } from '../../lib/urls';
 
 export const getStaticPaths = (async () => {
 	const services = await getOrdered('services');
@@ -19,6 +24,15 @@ interface Props {
 }
 
 const { id, data } = Astro.props.service;
+const places = await getOrdered('places');
+const sections = [
+	{ id: 'onde-fica', name: 'Onde fica' },
+	{ id: 'como-funciona', name: 'Como funciona' },
+	{ id: 'ficha', name: 'Ficha do serviço' },
+	{ id: 'comparar', name: 'Com e sem' },
+	{ id: 'cuidados', name: 'Cuidados' },
+	{ id: 'duvidas', name: 'Dúvidas' },
+];
 ---
 
 <SiteLayout
@@ -28,176 +42,213 @@ const { id, data } = Astro.props.service;
 	current={id}
 >
 	<main id="conteudo">
-		<section class="top on-night">
-			<div class="wrap grid">
-				<div>
-					<p class="breadcrumb">
-						<a href={homeUrl}>Início</a> / {data.name}
-					</p>
-					<h1>{data.title}</h1>
-					<p class="intro">{data.intro}</p>
-					<a class="btn" href={quoteForUrl(id)}>
-						Pedir uma visita
-					</a>
+		<PageTop
+			name={data.name}
+			title={data.title}
+			intro={data.intro}
+			image={data.image}
+			alt={data.alt}
+			href={quoteForUrl(id)}
+			sections={sections}
+		/>
+
+		<PointsFigure
+			title={id === 'ronda-noturna' ? 'O que a equipe confere' : 'Onde fica cada peça'}
+			text="Uma casa de exemplo. No seu imóvel, os pontos saem da visita."
+			scene="house"
+			layer={id as Layer}
+			label={`Desenho de uma casa com muro e garagem, com os pontos de ${data.name.toLowerCase()} numerados`}
+			points={data.points}
+		/>
+
+		<div id="como-funciona">
+			<StepsBand title={data.stepsTitle} steps={data.steps} />
+		</div>
+
+		<section class="sheet" id="ficha">
+			<div class="wrap">
+				<h2>Ficha do serviço</h2>
+				<div class="grid">
+					<dl>
+						{data.specs.map(({ name, value }) => (
+							<div>
+								<dt>{name}</dt>
+								<dd>{value}</dd>
+							</div>
+						))}
+					</dl>
+					<aside aria-labelledby="honest-title">
+						<h3 id="honest-title">Bom saber antes</h3>
+						<p>{data.honest}</p>
+					</aside>
 				</div>
-				<Image
-					src={data.image}
-					alt={data.alt}
-					loading="eager"
-					fetchpriority="high"
-					widths={[480, 800, 1200]}
-					sizes="(max-width: 900px) 100vw, 560px"
-				/>
 			</div>
 		</section>
 
-		<section class="details">
+		<div class="mist-edge">
+			<CompareTable title="O que muda na prática" {...data.compare} />
+		</div>
+
+		<section class="where">
 			<div class="wrap">
-				<h2>O que vem junto</h2>
-				<dl>
-					{data.parts.map((part) => (
-						<div>
-							<dt>{part.title}</dt>
-							<dd>{part.description}</dd>
-						</div>
+				<h2>Em cada tipo de imóvel</h2>
+				<ul>
+					{places.map((place) => (
+						<li>
+							<h3>
+								<a href={placeUrl(place.id)}>{place.data.name}</a>
+							</h3>
+							<p>{data.places[place.id as keyof typeof data.places]}</p>
+						</li>
 					))}
-				</dl>
+				</ul>
+			</div>
+		</section>
+
+		<section class="care" id="cuidados">
+			<div class="wrap">
+				<h2>Depois de instalado</h2>
 				<div class="pair">
 					<div>
-						<h2>Pra quem faz sentido</h2>
+						<h3>A Gávea cuida</h3>
 						<ul>
-							{data.fit.map((item) => (
+							{data.ours.map((item) => (
 								<li>{item}</li>
 							))}
 						</ul>
 					</div>
-					<div class="honest">
-						<h2>Bom saber antes</h2>
-						<p>{data.honest}</p>
+					<div>
+						<h3>Fica com você</h3>
+						<ul>
+							{data.yours.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
 					</div>
 				</div>
 			</div>
 		</section>
 
+		<Questions title={`Dúvidas sobre ${data.name.toLowerCase()}`} questions={data.questions} />
+		<div class="mist-edge">
+			<ServiceList title="Funciona melhor junto com" exclude={id} />
+		</div>
 		<CallToAction
 			title="Vamos ver se é o que você precisa?"
 			text="Na visita a gente confere o imóvel e diz se esse serviço resolve, ou se outro resolve melhor."
 			href={quoteForUrl(id)}
 		/>
-		<ServiceList title="Os outros serviços" exclude={id} />
 	</main>
 </SiteLayout>
 
 <style>
-	.top {
-		padding: clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 76px);
-		background: var(--color-night);
-		color: #fff;
-	}
-
-	.grid {
-		display: grid;
-		grid-template-columns: 1.05fr 0.95fr;
-		gap: clamp(28px, 5vw, 64px);
-		align-items: center;
-	}
-
-	.breadcrumb {
-		margin-bottom: 22px;
-		color: var(--color-soft-on-night);
-		font-size: 16px;
-	}
-
-	h1 {
-		font-size: clamp(40px, 5.2vw, 66px);
-		line-height: 1.02;
-	}
-
-	.intro {
-		max-width: 34em;
-		margin: 18px 0 28px;
-		color: var(--color-soft-on-night);
-		font-size: clamp(18px, 1.6vw, 20px);
-	}
-
-	img {
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-		border-radius: 3px;
-	}
-
-	.details {
+	section {
 		padding: var(--space-section) 0;
 	}
 
+	.sheet .grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+		gap: clamp(28px, 5vw, 72px);
+		align-items: start;
+		margin-top: clamp(24px, 3vw, 40px);
+	}
+
 	dl {
-		margin-top: 28px;
-		border-top: 2px solid var(--color-ink);
+		border-top: 1px solid var(--color-line);
 	}
 
 	dl div {
 		display: grid;
-		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-		gap: 6px 40px;
-		padding: 20px 0;
+		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+		gap: 4px 32px;
+		padding: 15px 0;
 		border-bottom: 1px solid var(--color-line);
 	}
 
 	dt {
-		font-family: var(--font-heading);
-		font-size: 26px;
 		font-weight: 600;
-		line-height: 1.15;
 	}
 
 	dd {
 		color: var(--color-muted);
 	}
 
-	.pair {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(28px, 5vw, 64px);
-		align-items: start;
-		margin-top: clamp(48px, 6vw, 76px);
-	}
-
-	.pair h2 {
-		font-size: clamp(28px, 3vw, 36px);
-	}
-
-	.pair ul {
-		display: grid;
-		gap: 10px;
-		margin-top: 16px;
-		padding-left: 1.2em;
-	}
-
-	.pair li::marker {
-		color: var(--color-signal-text);
-	}
-
-	.honest {
+	aside {
 		padding: clamp(22px, 3vw, 32px);
-		border-radius: 3px;
+		border-top: 4px solid var(--color-signal);
 		background: var(--color-mist);
 	}
 
-	.honest p {
-		margin-top: 12px;
+	h3 {
+		font-size: 27px;
+	}
+
+	aside p {
+		margin-top: 10px;
+	}
+
+	.mist-edge {
+		border-top: 1px solid var(--color-line);
+	}
+
+	.where {
+		background: var(--color-mist);
+	}
+
+	.where ul {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 28px clamp(24px, 4vw, 56px);
+		margin-top: 32px;
+		list-style: none;
+	}
+
+	.where li {
+		padding-top: 18px;
+		border-top: 1px solid #b9c7be;
+	}
+
+	.where a {
+		color: var(--color-brand);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 5px;
+	}
+
+	.where p {
+		margin-top: 8px;
+		color: var(--color-muted);
+	}
+
+	.pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(28px, 5vw, 72px);
+		margin-top: 32px;
+	}
+
+	.pair ul {
+		margin-top: 14px;
+		border-top: 1px solid var(--color-line);
+		list-style: none;
+	}
+
+	.pair li {
+		padding: 13px 0;
+		border-bottom: 1px solid var(--color-line);
 	}
 
 	@media (width <= 900px) {
-		.grid,
+		.sheet .grid,
+		.where ul,
 		.pair {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	@media (width <= 600px) {
+	@media (width <= 560px) {
 		dl div {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

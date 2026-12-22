@@ -16,21 +16,19 @@ const services = (await getOrdered('services')).filter(({ id }) => id !== exclud
 <section class="services">
 	<div class="wrap">
 		<h2>{title}</h2>
-		<ul>
+		<ul style={`--columns: ${services.length}`}>
 			{services.map(({ id, data }) => (
 				<li>
 					<Image
 						src={data.image}
 						alt=""
-						widths={[360, 640]}
-						sizes="(max-width: 600px) 104px, 260px"
+						widths={[240, 400, 640]}
+						sizes="(max-width: 600px) 112px, (max-width: 1000px) 50vw, 400px"
 					/>
-					<div>
-						<h3>
-							<a href={serviceUrl(id)}>{data.name}</a>
-						</h3>
-						<p>{data.summary}</p>
-					</div>
+					<h3>
+						<a href={serviceUrl(id)}>{data.name}</a>
+					</h3>
+					<p>{data.summary}</p>
 				</li>
 			))}
 		</ul>
@@ -43,38 +41,28 @@ const services = (await getOrdered('services')).filter(({ id }) => id !== exclud
 	}
 
 	ul {
-		margin-top: 36px;
-		border-top: 2px solid var(--color-ink);
+		display: grid;
+		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+		gap: 32px 24px;
+		margin-top: 32px;
 		list-style: none;
 	}
 
-	/* The whole row is clickable through the title link. */
+	/* The whole block is clickable through the title link. */
 	li {
 		position: relative;
-		display: grid;
-		grid-template-columns: 260px minmax(0, 1fr);
-		gap: clamp(20px, 4vw, 48px);
-		align-items: center;
-		padding: 20px 0;
-		border-bottom: 1px solid var(--color-line);
 	}
 
 	img {
 		width: 100%;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: 3 / 2;
 		object-fit: cover;
-		border-radius: 3px;
-	}
-
-	li > div {
-		display: grid;
-		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-		gap: 8px 32px;
-		align-items: center;
+		border-radius: var(--radius);
 	}
 
 	h3 {
-		font-size: clamp(28px, 3vw, 38px);
+		margin-top: 16px;
+		font-size: 27px;
 	}
 
 	h3 a {
@@ -88,27 +76,45 @@ const services = (await getOrdered('services')).filter(({ id }) => id !== exclud
 	}
 
 	li:hover h3 {
-		color: var(--color-signal-text);
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 5px;
 	}
 
 	p {
+		margin-top: 6px;
 		color: var(--color-muted);
 	}
 
-	@media (width <= 900px) {
-		li > div {
-			grid-template-columns: 1fr;
+	@media (width <= 1000px) {
+		ul {
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 
 	@media (width <= 600px) {
+		ul {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		/* Photo on the side, so four services fit in one screen. */
 		li {
-			grid-template-columns: 104px minmax(0, 1fr);
-			align-items: start;
+			display: grid;
+			grid-template-columns: 112px minmax(0, 1fr);
+			gap: 0 18px;
+			padding: 18px 0;
+			border-top: 1px solid var(--color-line);
 		}
 
 		img {
+			grid-row: span 2;
 			aspect-ratio: 1;
+		}
+
+		h3 {
+			margin-top: 0;
 		}
 	}
 </style>

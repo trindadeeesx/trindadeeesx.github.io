@@ -1,0 +1,183 @@
+---
+/** The four services on the same house: picking one lights up its equipment in the drawing. */
+import { getOrdered } from '../lib/content';
+import { serviceUrl } from '../lib/urls';
+import Property from './Property.astro';
+
+const services = await getOrdered('services');
+const tabs = [
+	{ id: 'tudo', name: 'Tudo junto', layer: 'all' },
+	...services.map(({ id, data }) => ({ id, name: data.name, layer: id })),
+];
+---
+
+<section class="explorer" data-property-explorer>
+	<div class="wrap">
+		<header>
+			<h2>Quatro serviços, uma central só</h2>
+			<p>Cada um cobre um pedaço do imóvel. Escolha e veja onde fica o equipamento.</p>
+		</header>
+		<div class="tabs" role="tablist" aria-label="Serviços no desenho">
+			{tabs.map(({ id, name, layer }, index) => (
+				<button
+					type="button"
+					role="tab"
+					id={`tab-${id}`}
+					aria-controls={`panel-${id}`}
+					aria-selected={index === 0 ? 'true' : 'false'}
+					tabindex={index === 0 ? 0 : -1}
+					data-layer={layer}
+				>
+					{name}
+				</button>
+			))}
+		</div>
+		<div class="stage">
+			<div class="drawing">
+				<Property
+					scene="house"
+					label="Desenho de uma casa com muro, garagem e jardim, com sensores nas portas e janelas, câmeras na fachada, cerca elétrica no muro e uma moto da ronda na rua"
+				/>
+			</div>
+			<div class="panels">
+				<div role="tabpanel" id="panel-tudo" aria-labelledby="tab-tudo">
+					<h3>Tudo no mesmo sistema</h3>
+					<p>
+						Alarme, câmeras e cerca falam com o mesmo painel, e o painel fala com a central. Quando
+						um avisa, os outros ajudam a entender o que aconteceu.
+					</p>
+					<p>Dá pra começar com um só e juntar o resto depois.</p>
+				</div>
+				{services.map(({ id, data }) => (
+					<div role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden>
+						<h3>{data.name}</h3>
+						<p>{data.summary}</p>
+						<ul>
+							{data.points.slice(0, 4).map(({ title }) => (
+								<li>{title}</li>
+							))}
+						</ul>
+						<a class="more" href={serviceUrl(id)}>
+							Conhecer{' '}
+							{id === 'cameras'
+								? 'as câmeras'
+								: `${id === 'alarme-monitorado' ? 'o' : 'a'} ${data.name.toLowerCase()}`}
+						</a>
+					</div>
+				))}
+			</div>
+		</div>
+	</div>
+	<noscript>
+		<style>
+			[role='tabpanel'][hidden] {
+				display: block !important;
+			}
+		</style>
+	</noscript>
+</section>
+
+<script>
+	import '../scripts/property-explorer';
+</script>
+
+<style>
+	.explorer {
+		padding: var(--space-section) 0;
+	}
+
+	header p {
+		max-width: 34em;
+		margin-top: 12px;
+		color: var(--color-muted);
+	}
+
+	.tabs {
+		display: flex;
+		gap: 4px;
+		margin-top: 32px;
+		overflow-x: auto;
+		border-bottom: 1px solid var(--color-line);
+		scrollbar-width: none;
+	}
+
+	[role='tab'] {
+		flex: none;
+		min-height: 52px;
+		padding: 0 18px;
+		border: 0;
+		border-bottom: 4px solid transparent;
+		background: none;
+		color: var(--color-muted);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	[role='tab']:hover {
+		color: var(--color-ink);
+	}
+
+	[role='tab'][aria-selected='true'] {
+		border-bottom-color: var(--color-brand);
+		color: var(--color-ink);
+	}
+
+	[role='tab']:focus-visible {
+		outline-offset: -4px;
+	}
+
+	.stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+		background: var(--color-mist);
+	}
+
+	.drawing {
+		padding: clamp(12px, 2vw, 28px);
+	}
+
+	.panels {
+		align-self: center;
+		padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 44px) clamp(28px, 3vw, 44px) 0;
+	}
+
+	h3 {
+		font-size: clamp(28px, 2.6vw, 36px);
+	}
+
+	.panels p {
+		margin-top: 12px;
+		color: var(--color-muted);
+	}
+
+	.panels ul {
+		display: grid;
+		gap: 6px;
+		margin-top: 16px;
+		padding-left: 1.1em;
+	}
+
+	.panels li::marker {
+		color: var(--color-signal-text);
+	}
+
+	.more {
+		display: inline-block;
+		margin-top: 20px;
+		color: var(--color-brand);
+		font-weight: 600;
+		text-underline-offset: 4px;
+	}
+
+	@media (width <= 900px) {
+		.stage {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.panels {
+			align-self: start;
+			min-height: 290px;
+			padding: 0 20px 28px;
+		}
+	}
+</style>

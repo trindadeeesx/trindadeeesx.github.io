@@ -1,0 +1,92 @@
+---
+interface Props {
+	title: string;
+	questions: readonly { question: string; answer: string }[];
+}
+
+const { title, questions } = Astro.props;
+---
+
+<section class="questions" id="duvidas">
+	<div class="wrap grid">
+		<h2>{title}</h2>
+		<div>
+			{questions.map(({ question, answer }) => (
+				<details>
+					<summary>
+						{question}
+						<svg width="14" height="9" viewBox="0 0 12 8" aria-hidden="true">
+							<path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+						</svg>
+					</summary>
+					<p>{answer}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.questions {
+		padding: var(--space-section) 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: clamp(24px, 5vw, 72px);
+		align-items: start;
+	}
+
+	details {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 18px 0;
+		font-size: 19px;
+		font-weight: 600;
+		line-height: 1.4;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	details:first-child summary {
+		padding-top: 8px;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary svg {
+		flex: none;
+		color: var(--color-brand);
+		transition: transform 0.18s var(--ease-out);
+	}
+
+	[open] summary svg {
+		transform: rotate(180deg);
+	}
+
+	summary:hover {
+		color: var(--color-brand);
+	}
+
+	details p {
+		max-width: 38em;
+		padding-bottom: 20px;
+		color: var(--color-muted);
+	}
+
+	@media (width <= 900px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

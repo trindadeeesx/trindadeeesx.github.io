@@ -1,97 +1,130 @@
 ---
-/** From the first visit to an alarm going off, plus common questions. */
-import centralPhoto from '../assets/images/central.jpg';
+/** From the first visit to an alarm going off, plus the contract and common questions. */
+import technicianPhoto from '../assets/images/tecnico.jpg';
 import CallToAction from '../components/CallToAction.astro';
+import PageTop from '../components/PageTop.astro';
+import Questions from '../components/Questions.astro';
+import StepsBand from '../components/StepsBand.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getOrdered } from '../lib/content';
-import { homeUrl } from '../lib/urls';
 
 const steps = await getOrdered('steps');
-const questions = await getOrdered('questions');
+const questions = (await getOrdered('questions')).map(({ data }) => data);
 /** What the central does when an alarm goes off, in this order. */
 const response = [
 	{
 		title: 'O sinal aparece na tela',
-		text: 'Com o endereço, o ponto que disparou e quem chamar.',
+		description: 'Com o endereço, o ponto que disparou, a planta do imóvel e quem chamar.',
 	},
 	{
 		title: 'O operador confere',
-		text: 'Abre a câmera do ponto ou liga pro local. Se foi engano, encerra ali.',
+		description: 'Abre a câmera do ponto ou liga pro local. Se foi engano, encerra ali.',
 	},
 	{
 		title: 'Você fica sabendo',
-		text: 'A central liga pros contatos que você deixou, na ordem que você escolheu.',
+		description: 'A central liga pros contatos que você deixou, na ordem que você escolheu.',
 	},
 	{
-		title: 'A ronda vai e a polícia é chamada',
-		text: 'Se tiver sinal de invasão, as duas coisas acontecem ao mesmo tempo.',
+		title: 'A equipe vai e a polícia é chamada',
+		description: 'Se tiver sinal de invasão, as duas coisas acontecem ao mesmo tempo.',
+	},
+];
+const contract = [
+	{
+		title: 'Os primeiros contatos',
+		description: 'Quem recebe a ligação, em que ordem e o que cada um pode decidir.',
+	},
+	{
+		title: 'A palavra de segurança',
+		description:
+			'Você fala ao telefone pra provar que é você. Sem ela, a central não encerra nada.',
+	},
+	{
+		title: 'As revisões',
+		description: 'De quanto em quanto tempo a equipe volta e o que ela testa.',
+	},
+	{
+		title: 'Os relatórios',
+		description: 'O que chega pra você no fim do mês e por quanto tempo fica guardado.',
+	},
+	{
+		title: 'A saída',
+		description: 'Prazo do contrato, aviso pra cancelar e o que é retirado do imóvel.',
 	},
 ];
 ---
 
 <SiteLayout
 	title="Como funciona · Gávea Monitoramento"
-	description="Da visita à central: como a Gávea monta a sua segurança, o que acontece quando o alarme dispara e as dúvidas mais comuns."
-	ogImage={centralPhoto}
+	description="Da visita à central: como a Gávea monta a sua segurança, o que acontece quando o alarme dispara e o que fica no contrato."
+	ogImage={technicianPhoto}
 	current="como-funciona"
 >
 	<main id="conteudo">
-		<section class="top on-night">
-			<div class="wrap">
-				<p class="breadcrumb">
-					<a href={homeUrl}>Início</a> / Como funciona
-				</p>
-				<h1>Da primeira visita ao alarme que toca de madrugada</h1>
-			</div>
-		</section>
+		<PageTop
+			name="Como funciona"
+			title="Da primeira visita ao alarme que toca de madrugada"
+			intro="Nada é instalado antes de alguém andar pelo imóvel. Aqui está o caminho inteiro, com o que você recebe em cada etapa."
+			image={technicianPhoto}
+			alt="Técnico de boné e agasalho azul mexendo num quadro de energia na parede externa"
+			sections={[
+				{ id: 'etapas', name: 'Da visita à central' },
+				{ id: 'disparo', name: 'Quando o alarme dispara' },
+				{ id: 'contrato', name: 'O que fica combinado' },
+				{ id: 'duvidas', name: 'Dúvidas' },
+			]}
+		/>
 
-		<section class="block">
+		<section id="etapas">
 			<div class="wrap">
-				<h2>Antes de ligar</h2>
+				<h2>Da visita à central</h2>
 				<ol class="steps">
 					{steps.map(({ data }) => (
 						<li>
-							<h3>{data.title}</h3>
-							<p>{data.description}</p>
+							<div>
+								<h3>{data.title}</h3>
+								<p>{data.description}</p>
+							</div>
+							<ul>
+								{data.details.map((detail) => (
+									<li>{detail}</li>
+								))}
+							</ul>
 						</li>
 					))}
 				</ol>
 			</div>
 		</section>
 
-		<section class="block mist">
+		<div id="disparo">
+			<StepsBand
+				title="Quando o alarme dispara"
+				text="A ordem é sempre a mesma, às três da tarde ou às três da manhã."
+				steps={response}
+			/>
+		</div>
+
+		<section id="contrato">
 			<div class="wrap split">
 				<div>
-					<h2>Quando o alarme dispara</h2>
+					<h2>O que fica combinado por escrito</h2>
 					<p class="note">
-						A senha de segurança que você combina com a gente evita trote e engano.
+						Contrato de monitoramento costuma ser lido só quando dá problema. O nosso é explicado na
+						visita, item por item.
 					</p>
 				</div>
-				<ol class="response">
-					{response.map(({ title, text }) => (
-						<li>
-							<h3>{title}</h3>
-							<p>{text}</p>
-						</li>
+				<dl>
+					{contract.map(({ title, description }) => (
+						<div>
+							<dt>{title}</dt>
+							<dd>{description}</dd>
+						</div>
 					))}
-				</ol>
+				</dl>
 			</div>
 		</section>
 
-		<section class="block">
-			<div class="wrap split">
-				<h2>Perguntas de quem está pensando</h2>
-				<div>
-					{questions.map(({ data }) => (
-						<details>
-							<summary>{data.question}</summary>
-							<p>{data.answer}</p>
-						</details>
-					))}
-				</div>
-			</div>
-		</section>
-
+		<Questions title="Dúvidas de quem está pensando" questions={questions} />
 		<CallToAction
 			title="O primeiro passo é andar pelo imóvel"
 			text="Escolha o melhor dia e a gente vai até aí. A visita não custa nada."
@@ -100,72 +133,75 @@ const response = [
 </SiteLayout>
 
 <style>
-	.top {
-		padding: clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 76px);
-		background: var(--color-night);
-		color: #fff;
-	}
-
-	.breadcrumb {
-		margin-bottom: 22px;
-		color: var(--color-soft-on-night);
-		font-size: 16px;
-	}
-
-	h1 {
-		max-width: 14em;
-		font-size: clamp(40px, 5.4vw, 70px);
-		line-height: 1.02;
-	}
-
-	.block {
+	section {
 		padding: var(--space-section) 0;
 	}
 
-	.mist {
-		background: var(--color-mist);
-	}
-
-	ol {
+	.steps {
+		margin-top: clamp(28px, 4vw, 44px);
+		counter-reset: step;
 		list-style: none;
 	}
 
-	h3 {
-		font-size: 26px;
+	.steps > li {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		gap: 16px clamp(28px, 5vw, 72px);
+		padding: 0 0 clamp(32px, 4vw, 48px) 76px;
+		counter-increment: step;
 	}
 
-	li p {
+	.steps > li:last-child {
+		padding-bottom: 0;
+	}
+
+	.steps > li::before {
+		content: counter(step);
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: grid;
+		width: 48px;
+		height: 48px;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--color-brand);
+		color: #fff;
+		font-family: var(--font-heading);
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	/* The line that ties one step to the next. */
+	.steps > li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 48px;
+		bottom: 0;
+		left: 23px;
+		width: 2px;
+		background: var(--color-line);
+	}
+
+	h3 {
+		font-size: 32px;
+	}
+
+	.steps p {
 		margin-top: 6px;
 		color: var(--color-muted);
 	}
 
-	/* The visit-to-central line, with a stop per step. */
-	.steps {
+	.steps ul {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		margin-top: 40px;
+		gap: 8px;
+		padding: 6px 0 0 1.1em;
+		list-style: disc;
 	}
 
-	.steps li {
-		position: relative;
-		padding: 28px 24px 0 0;
-		border-top: 3px solid var(--color-ink);
-	}
-
-	.steps li::before {
-		content: '';
-		position: absolute;
-		top: -11px;
-		left: 0;
-		width: 19px;
-		height: 19px;
-		border: 3px solid var(--color-ink);
-		border-radius: 50%;
-		background: #fff;
-	}
-
-	.steps li:last-child::before {
-		background: var(--color-signal);
+	.steps ul li::marker {
+		color: var(--color-brand);
 	}
 
 	.split {
@@ -176,77 +212,40 @@ const response = [
 	}
 
 	.note {
-		max-width: 26em;
+		max-width: 28em;
 		margin-top: 14px;
 		color: var(--color-muted);
 	}
 
-	.response {
-		counter-reset: step;
-	}
-
-	.response li {
-		position: relative;
-		padding: 0 0 26px 54px;
-		counter-increment: step;
-	}
-
-	.response li::before {
-		content: counter(step);
-		position: absolute;
-		top: 0;
-		left: 0;
-		color: var(--color-signal-text);
-		font-family: var(--font-heading);
-		font-size: 34px;
-		font-weight: 600;
-		line-height: 0.9;
-	}
-
-	details {
+	dl div {
+		padding: 16px 0;
 		border-bottom: 1px solid var(--color-line);
 	}
 
-	details:first-child {
-		border-top: 2px solid var(--color-ink);
+	dl div:first-child {
+		padding-top: 4px;
 	}
 
-	summary {
-		padding: 16px 0;
-		font-size: 19px;
+	dt {
+		font-family: var(--font-heading);
+		font-size: 25px;
 		font-weight: 600;
-		cursor: pointer;
+		line-height: 1.15;
 	}
 
-	details p {
-		padding-bottom: 18px;
+	dd {
+		margin-top: 4px;
 		color: var(--color-muted);
 	}
 
 	@media (width <= 900px) {
-		.split {
-			grid-template-columns: 1fr;
+		.split,
+		.steps > li {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
-		/* The line turns vertical. */
-		.steps {
-			grid-template-columns: 1fr;
-		}
-
-		.steps li {
-			margin-left: 8px;
-			padding: 0 0 26px 32px;
-			border-top: 0;
-			border-left: 3px solid var(--color-ink);
-		}
-
-		.steps li:last-child {
-			padding-bottom: 0;
-		}
-
-		.steps li::before {
-			top: 3px;
-			left: -11px;
+		.steps > li {
+			padding-left: 64px;
 		}
 	}
 </style>

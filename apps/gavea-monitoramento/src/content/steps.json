@@ -3,24 +3,44 @@
 		"id": "visit",
 		"order": 1,
 		"title": "Visita",
-		"description": "A gente anda pelo imóvel com você e marca por onde alguém entraria."
+		"description": "Um técnico anda pelo imóvel com você e marca por onde alguém entraria.",
+		"details": [
+			"De graça e sem compromisso.",
+			"De dia, pra ver o muro e a fachada. Se precisar, a gente volta à noite pra medir a luz.",
+			"Você conta a rotina: quem entra, a que horas e quando o lugar fica vazio."
+		]
 	},
 	{
 		"id": "plan",
 		"order": 2,
 		"title": "Projeto",
-		"description": "Você recebe uma planta simples com cada equipamento, o motivo de ele estar ali e o preço."
+		"description": "Você recebe uma planta simples com cada equipamento, o motivo de ele estar ali e o preço.",
+		"details": [
+			"Preço separado por item, pra você tirar ou deixar pra depois.",
+			"O que você já tem e ainda serve entra no projeto.",
+			"O contrato vai junto, com prazo e regra de saída."
+		]
 	},
 	{
 		"id": "install",
 		"order": 3,
 		"title": "Instalação",
-		"description": "A equipe instala, testa tudo na sua frente e ensina a usar o aplicativo."
+		"description": "A equipe instala, testa tudo na sua frente e ensina a usar o aplicativo.",
+		"details": [
+			"Data combinada e técnico identificado.",
+			"Cada sensor é disparado de propósito, pra você ver o aviso chegando.",
+			"As senhas de fábrica são trocadas ali, por você."
+		]
 	},
 	{
 		"id": "watch",
 		"order": 4,
-		"title": "Central",
-		"description": "O sistema entra na tela da central e fica acompanhado dia e noite."
+		"title": "Monitoramento",
+		"description": "O sistema entra na tela da central e fica acompanhado dia e noite.",
+		"details": [
+			"Você define a lista de contatos e a palavra de segurança.",
+			"Nos primeiros dias a gente ajusta o que estiver disparando à toa.",
+			"As revisões ficam marcadas no aplicativo."
+		]
 	}
 ]

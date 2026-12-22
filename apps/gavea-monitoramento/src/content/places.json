@@ -1,20 +1,230 @@
 [
 	{
-		"id": "home",
+		"id": "casa",
 		"order": 1,
-		"title": "Casa",
-		"description": "A de morar e a de temporada, que passa meses fechada e precisa de alguém olhando."
+		"name": "Casa",
+		"heading": "Sua casa",
+		"summary": "A de morar e a de temporada, que passa meses fechada.",
+		"title": "Segurança pra casa de morar e de temporada",
+		"intro": "Cada casa tem um lado que ninguém vê. A gente começa por ele e monta a proteção em volta da sua rotina, sem transformar a casa numa fortaleza.",
+		"image": "../assets/images/casa-dia.jpg",
+		"alt": "Casa de dois andares com fachada de pedra e madeira, palmeiras e gramado",
+		"scene": "house",
+		"drawing": "Desenho de uma casa de dois andares com muro, garagem e jardim, com cinco pontos fracos numerados",
+		"weakSpots": [
+			{
+				"title": "Portão da garagem",
+				"description": "Abre todo dia, na mesma hora, com você de costas pra rua. Uma câmera de frente e um aviso de portão aberto resolvem boa parte.",
+				"at": [16.3, 15.95, 1],
+				"service": "cameras"
+			},
+			{
+				"title": "Muro com terreno vazio do lado",
+				"description": "Ninguém vê quem está do outro lado. A cerca avisa quando mexem nela.",
+				"at": [20, 6, 1.2],
+				"service": "cerca-eletrica"
+			},
+			{
+				"title": "Janelas do térreo",
+				"description": "Sensor de abertura em cada uma, armado mesmo com a família dormindo.",
+				"at": [6.3, 10, 1.6],
+				"service": "alarme-monitorado"
+			},
+			{
+				"title": "Varanda de cima",
+				"description": "A laje da garagem serve de degrau. O andar de cima também precisa de sensor.",
+				"at": [7.3, 9, 4.7],
+				"service": "alarme-monitorado"
+			},
+			{
+				"title": "Cara de casa vazia",
+				"description": "Conta no portão e luz apagada por semanas dizem que não tem ninguém. A ronda passa e repara.",
+				"at": [9.6, 15.95, 1],
+				"service": "ronda-noturna"
+			}
+		],
+		"setups": [
+			{
+				"title": "Moro aqui o ano todo",
+				"services": ["alarme-monitorado", "cameras"],
+				"description": "Alarme nas aberturas e câmera no portão. Depois dá pra aumentar sem trocar o que já está lá."
+			},
+			{
+				"title": "Venho só na temporada",
+				"services": ["alarme-monitorado", "cameras", "ronda-noturna"],
+				"description": "A central acompanha a casa fechada e a equipe passa na frente. Você olha pelo celular."
+			},
+			{
+				"title": "Meu muro é o problema",
+				"services": ["cerca-eletrica", "alarme-monitorado"],
+				"description": "Cerca em volta do terreno, ligada ao mesmo painel do alarme."
+			}
+		],
+		"questions": [
+			{
+				"question": "Alugo a casa por temporada. Funciona?",
+				"answer": "Funciona. Cada hóspede pode ter uma senha com data pra acabar, e as câmeras ficam só do lado de fora, com aviso no anúncio."
+			},
+			{
+				"question": "Dá pra liberar a entrada de quem trabalha em casa?",
+				"answer": "Dá. Cada pessoa tem a própria senha, e você vê a hora em que ela entrou e saiu."
+			},
+			{
+				"question": "Tenho criança e cachorro. Atrapalha?",
+				"answer": "Não. Com gente em casa, você arma só portas e janelas. Pro cachorro, existe sensor próprio."
+			}
+		]
 	},
 	{
-		"id": "condo",
+		"id": "comercio",
 		"order": 2,
-		"title": "Condomínio",
-		"description": "Portaria, garagem e muro no mesmo sistema, com relatório pro síndico levar à assembleia."
+		"name": "Comércio",
+		"heading": "Seu comércio",
+		"summary": "Loja, escritório, clínica e galpão, com a porta aberta ou fechada.",
+		"title": "Segurança pro comércio, com a porta aberta ou fechada",
+		"intro": "De dia, a preocupação é o caixa e o estoque. De noite, é a porta de aço. O mesmo sistema cuida dos dois horários, com um responsável avisado quando algo foge do combinado.",
+		"image": "../assets/images/lojista.jpg",
+		"alt": "Lojista de camisa preta sorri e mostra um molho de chaves dentro da loja",
+		"scene": "shop",
+		"drawing": "Desenho de uma loja de rua com porta de aço, vitrine e corredor lateral, com cinco pontos fracos numerados",
+		"weakSpots": [
+			{
+				"title": "Porta de aço",
+				"description": "Sensor próprio pra porta de enrolar, que avisa assim que ela sobe um palmo.",
+				"at": [7.5, 15.05, 1.2],
+				"service": "alarme-monitorado"
+			},
+			{
+				"title": "Vitrine",
+				"description": "Sensor de quebra de vidro e uma câmera virada pra calçada.",
+				"at": [12.4, 15.05, 1.7],
+				"service": "cameras"
+			},
+			{
+				"title": "Corredor lateral",
+				"description": "Escuro e fora da vista da rua. Cerca no muro e câmera com imagem noturna.",
+				"at": [17.4, 14.9, 1.1],
+				"service": "cerca-eletrica"
+			},
+			{
+				"title": "Porta dos fundos",
+				"description": "A que recebe mercadoria e às vezes fica só encostada. A central avisa se ela não fechar.",
+				"at": [15.05, 6.6, 1.4],
+				"service": "alarme-monitorado"
+			},
+			{
+				"title": "Telhado",
+				"description": "Forro leve é caminho. Um sensor de movimento no salão pega quem descer por ali.",
+				"at": [8.3, 7.4, 5.9],
+				"service": "alarme-monitorado"
+			}
+		],
+		"setups": [
+			{
+				"title": "Loja de rua",
+				"services": ["alarme-monitorado", "cameras"],
+				"description": "Alarme na porta e na vitrine, câmera na entrada e no caixa."
+			},
+			{
+				"title": "Escritório ou clínica",
+				"services": ["alarme-monitorado"],
+				"description": "Uma senha por funcionário e aviso se alguém abrir fora do horário."
+			},
+			{
+				"title": "Galpão ou loja com pátio",
+				"services": ["cerca-eletrica", "cameras", "ronda-noturna"],
+				"description": "O muro protegido, o pátio filmado e a equipe passando de madrugada."
+			}
+		],
+		"questions": [
+			{
+				"question": "A central sabe a que horas a loja abre?",
+				"answer": "Sabe, porque você combina os horários com a gente. Abriu antes, fechou depois ou ninguém armou o alarme, o responsável recebe uma ligação."
+			},
+			{
+				"question": "Posso filmar os funcionários?",
+				"answer": "Nas áreas de trabalho, com aviso de que o local é filmado. Em banheiro, vestiário e lugar de descanso, nunca."
+			},
+			{
+				"question": "Um funcionário saiu. E a senha dele?",
+				"answer": "Você apaga pelo aplicativo na mesma hora, sem mexer na dos outros."
+			}
+		]
 	},
 	{
-		"id": "shop",
+		"id": "condominio",
 		"order": 3,
-		"title": "Comércio",
-		"description": "Câmera na entrada, no caixa e no estoque, e o alarme armado quando a porta desce."
+		"name": "Condomínio",
+		"heading": "Seu condomínio",
+		"summary": "Portaria, garagem e muro no mesmo sistema, com relatório pro síndico.",
+		"title": "Segurança pro condomínio, com contas pro síndico prestar",
+		"intro": "Portaria, garagem, muro e áreas comuns no mesmo sistema. O síndico recebe um relatório que dá pra levar pra assembleia, com o que aconteceu e o que foi feito.",
+		"image": "../assets/images/condominio.jpg",
+		"alt": "Prédio residencial com varandas e plantas, visto de baixo",
+		"scene": "condo",
+		"drawing": "Desenho de um prédio com guarita, garagem, muro e piscina, com cinco pontos fracos numerados",
+		"weakSpots": [
+			{
+				"title": "Guarita",
+				"description": "Botão de pânico pra quem está sozinho no turno, ligado direto à central.",
+				"at": [12.2, 15.75, 1.6],
+				"service": "alarme-monitorado"
+			},
+			{
+				"title": "Portão da garagem",
+				"description": "Um carro entra e outro aproveita. A câmera mostra quem foi e a que horas.",
+				"at": [16.3, 15.95, 1],
+				"service": "cameras"
+			},
+			{
+				"title": "Muro",
+				"description": "Comprido demais pra vigiar só com câmera. A cerca avisa o corte.",
+				"at": [20, 5, 1.2],
+				"service": "cerca-eletrica"
+			},
+			{
+				"title": "Entrada do prédio",
+				"description": "Câmera de frente pra porta, na altura do rosto de quem chega.",
+				"at": [8.5, 9.25, 1],
+				"service": "cameras"
+			},
+			{
+				"title": "Madrugada sem porteiro",
+				"description": "A equipe passa, confere portões e registra o horário.",
+				"at": [6, 20.5, 2.9],
+				"service": "ronda-noturna"
+			}
+		],
+		"setups": [
+			{
+				"title": "Prédio com portaria",
+				"services": ["cameras", "alarme-monitorado"],
+				"description": "Câmeras nas áreas comuns e botão de pânico na guarita."
+			},
+			{
+				"title": "Prédio sem porteiro à noite",
+				"services": ["cameras", "alarme-monitorado", "ronda-noturna"],
+				"description": "A central acompanha a madrugada e a equipe confere os portões."
+			},
+			{
+				"title": "Condomínio de casas",
+				"services": ["cerca-eletrica", "cameras", "ronda-noturna"],
+				"description": "Cerca em volta do terreno todo e ronda pelas ruas de dentro."
+			}
+		],
+		"questions": [
+			{
+				"question": "Quem pode ver as imagens do condomínio?",
+				"answer": "Quem a convenção ou a assembleia autorizar, em geral o síndico e a portaria. Morador que precisa de um trecho pede ao síndico, e o pedido fica registrado."
+			},
+			{
+				"question": "Vocês apresentam o projeto na assembleia?",
+				"answer": "Sim. A gente leva o projeto impresso, mostra os pontos e responde os moradores. Isso não tem custo."
+			},
+			{
+				"question": "O condomínio já tem câmeras de outra empresa.",
+				"answer": "A gente testa o que existe e diz o que continua servindo. Trocar tudo raramente é necessário."
+			}
+		]
 	}
 ]

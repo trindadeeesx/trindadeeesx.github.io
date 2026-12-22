@@ -1,0 +1,246 @@
+---
+/** The company: what the central does, who works in it and what to ask before hiring anyone. */
+import { Image } from 'astro:assets';
+import centralPhoto from '../assets/images/central.jpg';
+import operatorPhoto from '../assets/images/operador.jpg';
+import CallToAction from '../components/CallToAction.astro';
+import NightLog from '../components/NightLog.astro';
+import PageTop from '../components/PageTop.astro';
+import WatchRuler from '../components/WatchRuler.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+/** The first three follow the federal law on private security (14.967/2024, article 26). */
+const roles = [
+	{
+		title: 'Operador de monitoramento',
+		description:
+			'Acompanha alarmes e câmeras, confere cada disparo e decide o próximo passo. É a voz que liga pra você.',
+	},
+	{
+		title: 'Supervisor',
+		description:
+			'Responde pelo turno. Revisa as ocorrências e ajuda o operador quando mais de uma coisa acontece ao mesmo tempo.',
+	},
+	{
+		title: 'Técnico externo',
+		description:
+			'Vai ao endereço quando o alarme dispara. Desarmado, verifica, registra e conta pra central o que encontrou.',
+	},
+	{
+		title: 'Técnico de instalação',
+		description: 'Faz a visita, desenha o projeto, instala, testa e volta pras revisões.',
+	},
+];
+const checks = [
+	{
+		title: 'Autorização da Polícia Federal',
+		description:
+			'Pela lei 14.967/2024, empresa de monitoramento só pode trabalhar com ela. Peça pra ver.',
+	},
+	{
+		title: 'O que acontece no disparo, por escrito',
+		description: 'Quem liga, pra quem, em que ordem e quando a polícia é chamada.',
+	},
+	{
+		title: 'De quem é o equipamento',
+		description: 'Comprado ou emprestado enquanto durar o contrato. Muda o preço e a saída.',
+	},
+	{
+		title: 'Quem vê as suas imagens',
+		description: 'E por quantos dias elas ficam guardadas.',
+	},
+	{
+		title: 'Como sair',
+		description: 'Prazo, multa e o que é retirado do seu imóvel no fim.',
+	},
+];
+---
+
+<SiteLayout
+	title="A empresa · Gávea Monitoramento"
+	description="A central da Gávea, quem trabalha nela e o que conferir antes de contratar uma empresa de monitoramento."
+	ogImage={operatorPhoto}
+	current="a-gavea"
+>
+	<main id="conteudo">
+		<PageTop
+			name="A empresa"
+			title="Gávea é o posto de vigia no alto do mastro"
+			intro="Era de lá que alguém avisava o navio inteiro. A nossa é uma central em terra, com gente treinada olhando por casas, comércios e condomínios do litoral."
+			image={operatorPhoto}
+			alt="Operador de camisa preta trabalhando diante de monitores com imagens de câmeras"
+		/>
+
+		<section class="central">
+			<div class="wrap grid">
+				<Image
+					src={centralPhoto}
+					alt="Operador de costas diante de uma parede de monitores com imagens de câmeras"
+					widths={[480, 800, 1200]}
+					sizes="(max-width: 900px) 100vw, 560px"
+				/>
+				<div>
+					<h2>A central não fecha</h2>
+					<p>
+						São três turnos, todos os dias do ano. A troca acontece com os dois operadores na mesa,
+						e quem sai passa o que ficou em aberto.
+					</p>
+					<p>
+						O operador só abre a sua câmera quando um alarme dispara ou quando você pede. Fora
+						disso, a tela mostra o estado do sistema, não a sua sala.
+					</p>
+					<div class="ruler on-night">
+						<WatchRuler />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<NightLog />
+
+		<section class="roles">
+			<div class="wrap">
+				<h2>Quem trabalha aqui</h2>
+				<dl>
+					{roles.map(({ title, description }) => (
+						<div>
+							<dt>{title}</dt>
+							<dd>{description}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+
+		<section class="checks">
+			<div class="wrap split">
+				<div>
+					<h2>Antes de contratar qualquer empresa, confira</h2>
+					<p>
+						Vale pra gente também. Leve esta lista pra visita e pergunte tudo.{' '}
+						<a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L14967.htm">
+							Lei 14.967/2024
+						</a>
+						.
+					</p>
+				</div>
+				<ul>
+					{checks.map(({ title, description }) => (
+						<li>
+							<h3>{title}</h3>
+							<p>{description}</p>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<CallToAction
+			title="Quer conhecer o trabalho de perto?"
+			text="Peça uma visita. A gente anda pelo imóvel com você, mostra os pontos fracos e responde o que precisar."
+		/>
+	</main>
+</SiteLayout>
+
+<style>
+	section {
+		padding: var(--space-section) 0;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(28px, 5vw, 72px);
+		align-items: center;
+	}
+
+	.grid > img {
+		width: 100%;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+		border-radius: var(--radius);
+	}
+
+	.grid p {
+		max-width: 36em;
+		margin-top: 14px;
+		color: var(--color-muted);
+	}
+
+	.ruler {
+		margin-top: 28px;
+		padding: 24px;
+		border-radius: var(--radius);
+		background: var(--color-night);
+		color: #fff;
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 28px clamp(20px, 3vw, 40px);
+		margin-top: clamp(28px, 4vw, 44px);
+	}
+
+	dl div {
+		padding-top: 18px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	dt,
+	h3 {
+		font-family: var(--font-heading);
+		font-size: 25px;
+		font-weight: 600;
+		line-height: 1.15;
+	}
+
+	dd,
+	.checks p {
+		margin-top: 8px;
+		color: var(--color-muted);
+	}
+
+	.checks {
+		background: var(--color-mist);
+	}
+
+	.split {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: clamp(28px, 5vw, 72px);
+		align-items: start;
+	}
+
+	.checks ul {
+		list-style: none;
+	}
+
+	.checks li {
+		padding: 18px 0;
+		border-top: 1px solid #b9c7be;
+	}
+
+	.checks li p {
+		margin-top: 4px;
+	}
+
+	@media (width <= 1000px) {
+		dl {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (width <= 900px) {
+		.grid,
+		.split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (width <= 560px) {
+		dl {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

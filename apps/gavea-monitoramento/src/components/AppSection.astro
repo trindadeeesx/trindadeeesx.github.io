@@ -1,0 +1,223 @@
+---
+/** What the client sees on the phone. The screen is a drawing in HTML, not a real app. */
+import { Image } from 'astro:assets';
+import cameraView from '../assets/images/casa.jpg';
+
+const features = [
+	{
+		title: 'Armar e desarmar de longe',
+		description: 'A casa inteira ou só as portas e janelas, com a senha de cada pessoa.',
+	},
+	{
+		title: 'Ver as câmeras',
+		description: 'Ao vivo ou no horário que você escolher, sem depender da central.',
+	},
+	{
+		title: 'Saber quem entrou e saiu',
+		description: 'Cada senha fica registrada com nome e hora.',
+	},
+	{
+		title: 'Pedir ajuda em silêncio',
+		description: 'O botão de pânico fala direto com o operador, sem tocar sirene.',
+	},
+];
+const events = [
+	{ time: '22h14', text: 'Alarme armado por Lúcia' },
+	{ time: '19h40', text: 'Portão da garagem fechado' },
+	{ time: '19h38', text: 'Senha de Lúcia, entrada' },
+];
+---
+
+<section class="app">
+	<div class="wrap grid">
+		<div class="copy">
+			<h2>A central trabalha e você acompanha</h2>
+			<p class="lead">
+				O aplicativo mostra o mesmo que o operador vê do seu imóvel: o que está armado, o que
+				disparou e o que foi feito.
+			</p>
+			<dl>
+				{features.map(({ title, description }) => (
+					<div>
+						<dt>{title}</dt>
+						<dd>{description}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+		<figure>
+			<div class="phone" aria-hidden="true">
+				<div class="screen">
+					<p class="place">
+						Casa da praia
+						<span>Armada desde 22h14</span>
+					</p>
+					<div class="camera">
+						<Image src={cameraView} alt="" widths={[320, 640]} sizes="300px" />
+						<span>Frente, ao vivo</span>
+					</div>
+					<p class="action">Desarmar</p>
+					<ul>
+						{events.map(({ time, text }) => (
+							<li>
+								<span>{time}</span> {text}
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+			<figcaption>
+				Tela ilustrativa: câmera da frente ao vivo, botão pra desarmar e os últimos registros.
+			</figcaption>
+		</figure>
+	</div>
+</section>
+
+<style>
+	.app {
+		padding: var(--space-section) 0;
+		background: var(--color-mist);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+		gap: clamp(36px, 7vw, 110px);
+		align-items: center;
+	}
+
+	.lead {
+		max-width: 34em;
+		margin-top: 14px;
+		color: var(--color-muted);
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 28px 36px;
+		margin-top: 36px;
+	}
+
+	dl div {
+		padding-top: 16px;
+		border-top: 1px solid #b9c7be;
+	}
+
+	dt {
+		font-family: var(--font-heading);
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.15;
+	}
+
+	dd {
+		margin-top: 6px;
+		color: var(--color-muted);
+	}
+
+	figure {
+		display: grid;
+		justify-items: center;
+		gap: 16px;
+	}
+
+	figcaption {
+		max-width: 20em;
+		color: var(--color-muted);
+		font-size: 15px;
+		text-align: center;
+	}
+
+	.phone {
+		width: min(310px, 100%);
+		padding: 10px;
+		border-radius: 38px;
+		background: var(--color-night);
+	}
+
+	.screen {
+		display: grid;
+		gap: 16px;
+		padding: 26px 18px 24px;
+		border-radius: 29px;
+		background: #fff;
+		font-size: 15px;
+		line-height: 1.4;
+	}
+
+	.place {
+		font-family: var(--font-heading);
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+
+	.place span {
+		display: block;
+		color: var(--color-brand);
+		font-family: var(--font-body);
+		font-size: 15px;
+	}
+
+	.camera {
+		position: relative;
+		overflow: hidden;
+		border-radius: 8px;
+	}
+
+	.camera img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.camera span {
+		position: absolute;
+		left: 8px;
+		bottom: 8px;
+		padding: 2px 8px;
+		border-radius: 3px;
+		background: var(--color-night);
+		color: #fff;
+		font-size: 13px;
+	}
+
+	.action {
+		padding: 13px;
+		border-radius: 8px;
+		background: var(--color-brand);
+		color: #fff;
+		font-size: 17px;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.screen ul {
+		list-style: none;
+	}
+
+	.screen li {
+		display: grid;
+		grid-template-columns: 52px 1fr;
+		padding: 9px 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.screen li span {
+		color: var(--color-muted);
+	}
+
+	@media (width <= 900px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (width <= 560px) {
+		dl {
+			grid-template-columns: 1fr;
+			gap: 22px;
+		}
+	}
+</style>

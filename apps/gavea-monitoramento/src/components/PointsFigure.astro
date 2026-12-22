@@ -1,0 +1,142 @@
+---
+/** The property drawing with numbered marks and the list that explains each one. */
+import type { Layer, Point3 } from '../lib/property/iso';
+import type { SceneName } from '../lib/property/scenes';
+import Property from './Property.astro';
+
+interface Props {
+	title: string;
+	text: string;
+	scene: SceneName;
+	layer?: Layer;
+	/** Text alternative of the drawing. */
+	label: string;
+	points: readonly {
+		title: string;
+		description: string;
+		at: Point3;
+		/** Service that takes care of the point. */
+		link?: { href: string; name: string };
+	}[];
+}
+
+const { title, text, scene, layer, label, points } = Astro.props;
+---
+
+<section class="points" id="onde-fica">
+	<div class="wrap">
+		<header>
+			<h2>{title}</h2>
+			<p>{text}</p>
+		</header>
+		<div class="grid">
+			<div class="drawing">
+				<Property scene={scene} layer={layer} marks={points.map(({ at }) => at)} label={label} />
+			</div>
+			<ol>
+				{points.map((point) => (
+					<li>
+						<h3>{point.title}</h3>
+						<p>
+							{point.description}
+							{point.link && (
+								<>
+									{' '}
+									<a href={point.link.href}>{point.link.name}</a>
+								</>
+							)}
+						</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<style>
+	.points {
+		padding: var(--space-section) 0;
+	}
+
+	header p {
+		max-width: 36em;
+		margin-top: 12px;
+		color: var(--color-muted);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+		gap: clamp(28px, 4vw, 60px);
+		align-items: start;
+		margin-top: clamp(28px, 4vw, 44px);
+	}
+
+	.drawing {
+		position: sticky;
+		top: calc(var(--header-height) + 20px);
+		padding: clamp(10px, 2vw, 28px);
+		border-radius: var(--radius);
+		background: var(--color-mist);
+	}
+
+	ol {
+		counter-reset: point;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		padding: 18px 0 18px 52px;
+		border-top: 1px solid var(--color-line);
+		counter-increment: point;
+	}
+
+	li:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	/* Same mark as in the drawing. */
+	li::before {
+		content: counter(point);
+		position: absolute;
+		left: 0;
+		display: grid;
+		width: 34px;
+		height: 34px;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--color-night);
+		color: #fff;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	h3 {
+		padding-top: 3px;
+		font-size: 25px;
+	}
+
+	li p {
+		margin-top: 4px;
+		color: var(--color-muted);
+	}
+
+	a {
+		color: var(--color-brand);
+		font-weight: 600;
+		text-underline-offset: 3px;
+		white-space: nowrap;
+	}
+
+	@media (width <= 900px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.drawing {
+			position: static;
+		}
+	}
+</style>

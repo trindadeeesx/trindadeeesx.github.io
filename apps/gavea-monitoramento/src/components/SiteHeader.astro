@@ -1,19 +1,59 @@
 ---
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
 import { getOrdered } from '../lib/content';
-import { homeUrl, howUrl, quoteUrl, serviceUrl } from '../lib/urls';
+import { aboutUrl, homeUrl, howUrl, placeUrl, quoteUrl, serviceUrl } from '../lib/urls';
 import Logo from './Logo.astro';
 
 interface Props {
-	/** Page being shown ("como-funciona", "orcamento" or a service id), marked in the menu. */
+	/** Page being shown ("como-funciona", "a-gavea", "orcamento" or an entry id), marked in the menu. */
 	current?: string | undefined;
 }
 
 const { current } = Astro.props;
 const services = await getOrdered('services');
+const places = await getOrdered('places');
+const groups = [
+	{
+		title: 'Serviços',
+		links: services.map(({ id, data }) => ({
+			id,
+			href: serviceUrl(id),
+			name: data.name,
+			summary: data.summary,
+		})),
+	},
+	{
+		title: 'Para quem',
+		links: places.map(({ id, data }) => ({
+			id,
+			href: placeUrl(id),
+			name: data.heading,
+			summary: data.summary,
+		})),
+	},
+];
 const ariaCurrent = (id: string) => (id === current ? 'page' : undefined);
 ---
 
-<header class="site-header on-night" data-site-header>
+<header class="site-header" data-site-header>
+	<div class="utility on-night">
+		<div class="wrap">
+			<p>Central 24 horas</p>
+			<ul>
+				<li>
+					<WhatsAppLink>WhatsApp</WhatsAppLink>
+				</li>
+				<li>
+					<button
+						type="button"
+						data-demo-link="Projeto demonstrativo: num site de verdade, aqui o cliente veria o alarme, as câmeras e os relatórios."
+					>
+						Área do cliente
+					</button>
+				</li>
+			</ul>
+		</div>
+	</div>
 	<div class="wrap bar">
 		<a class="brand" href={homeUrl}>
 			<Logo />
@@ -35,34 +75,88 @@ const ariaCurrent = (id: string) => (id === current ? 'page' : undefined);
 				></path>
 			</svg>
 		</button>
-		<nav id="main-nav" class="main-nav" aria-label="Principal" data-mobile-nav>
-			{services.map(({ id, data }) => (
-				<a href={serviceUrl(id)} aria-current={ariaCurrent(id)}>
-					{data.shortName}
-				</a>
+		<nav id="main-nav" class="main-nav" aria-label="Principal" data-main-nav>
+			{groups.map(({ title, links }) => (
+				<details name="main-nav" data-menu-group>
+					<summary class:list={{ current: links.some(({ id }) => id === current) }}>
+						{title}
+						<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+							<path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+						</svg>
+					</summary>
+					<ul class="group">
+						{links.map(({ id, href, name, summary }) => (
+							<li>
+								<a href={href} aria-current={ariaCurrent(id)}>
+									<strong>{name}</strong>
+									<span>{summary}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</details>
 			))}
-			<a href={howUrl} aria-current={ariaCurrent('como-funciona')}>
+			<a class="plain" href={howUrl} aria-current={ariaCurrent('como-funciona')}>
 				Como funciona
 			</a>
+			<a class="plain" href={aboutUrl} aria-current={ariaCurrent('a-gavea')}>
+				A empresa
+			</a>
 			<a class="btn" href={quoteUrl} aria-current={ariaCurrent('orcamento')}>
-				Pedir visita
+				Pedir uma visita
 			</a>
 		</nav>
 	</div>
 </header>
 
 <script>
-	import '../scripts/menu-toggle';
+	import '../scripts/menu';
 </script>
 
 <style>
+	/* The green strip scrolls away; the menu stays. */
 	.site-header {
 		position: sticky;
-		top: 0;
+		top: calc(var(--utility-height) * -1);
 		z-index: 40;
+		background: #fff;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.utility {
 		background: var(--color-night);
+		color: var(--color-soft-on-night);
+		font-size: 15px;
+	}
+
+	.utility .wrap {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		height: var(--utility-height);
+	}
+
+	.utility ul {
+		display: flex;
+		gap: 24px;
+		list-style: none;
+	}
+
+	.utility button,
+	.utility li :global(a) {
+		display: inline-block;
+		padding: 6px 0;
+		border: 0;
+		background: none;
 		color: #fff;
-		border-bottom: 1px solid var(--color-night-2);
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.utility button:hover,
+	.utility li :global(a:hover) {
+		text-decoration: underline;
 	}
 
 	.bar {
@@ -80,19 +174,80 @@ const ariaCurrent = (id: string) => (id === current ? 'page' : undefined);
 	.main-nav {
 		display: flex;
 		align-items: center;
-		gap: 26px;
+		gap: 30px;
 		font-size: 17px;
 	}
 
-	.main-nav a:not(.btn) {
-		padding: 8px 0;
-		border-bottom: 3px solid transparent;
+	summary,
+	.plain {
+		padding: 10px 0;
+		border-bottom: 2px solid transparent;
+		font-weight: 600;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary svg {
+		transition: transform 0.18s var(--ease-out);
+	}
+
+	details[open] summary svg {
+		transform: rotate(180deg);
+	}
+
+	summary:hover,
+	.plain:hover,
+	summary.current,
+	.plain[aria-current='page'],
+	details[open] summary {
+		border-bottom-color: var(--color-brand);
+	}
+
+	details {
+		position: relative;
+	}
+
+	.group {
+		position: absolute;
+		top: calc(100% + 14px);
+		left: -20px;
+		width: 380px;
+		padding: 8px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius);
+		background: #fff;
+		box-shadow: 0 18px 40px rgb(18 38 31 / 14%);
+		list-style: none;
+	}
+
+	.group a {
+		display: grid;
+		gap: 2px;
+		padding: 12px;
+		border-radius: 2px;
+		line-height: 1.35;
 		text-decoration: none;
 	}
 
-	.main-nav a:not(.btn):hover,
-	.main-nav a:not(.btn)[aria-current='page'] {
-		border-bottom-color: var(--color-signal);
+	.group a:hover,
+	.group [aria-current='page'] {
+		background: var(--color-mist);
+	}
+
+	.group span {
+		color: var(--color-muted);
+		font-size: 16px;
 	}
 
 	.main-nav .btn {
@@ -105,13 +260,13 @@ const ariaCurrent = (id: string) => (id === current ? 'page' : undefined);
 		width: 46px;
 		height: 46px;
 		place-items: center;
-		border: 1px solid rgb(255 255 255 / 35%);
-		border-radius: 3px;
+		border: 1px solid #7b8a82;
+		border-radius: var(--radius);
 		background: transparent;
 		cursor: pointer;
 	}
 
-	@media (width <= 1000px) {
+	@media (width <= 1020px) {
 		.menu-toggle {
 			display: grid;
 		}
@@ -119,28 +274,56 @@ const ariaCurrent = (id: string) => (id === current ? 'page' : undefined);
 		.main-nav {
 			display: none;
 			position: absolute;
-			top: var(--header-height);
+			top: 100%;
 			left: 0;
 			right: 0;
 			flex-direction: column;
 			align-items: stretch;
 			gap: 0;
-			padding: 4px var(--space-gutter) 22px;
-			background: var(--color-night);
-			border-bottom: 1px solid var(--color-night-2);
+			max-height: calc(100dvh - var(--header-height));
+			padding: 4px var(--space-gutter) 24px;
+			overflow-y: auto;
+			background: #fff;
+			border-bottom: 1px solid var(--color-line);
 		}
 
-		.main-nav a:not(.btn) {
-			padding: 14px 0;
-			border-bottom: 1px solid var(--color-night-2);
+		summary,
+		.plain {
+			justify-content: space-between;
+			padding: 15px 0;
+			border-bottom: 1px solid var(--color-line);
+		}
+
+		.group {
+			position: static;
+			width: auto;
+			padding: 6px 0;
+			border: 0;
+			box-shadow: none;
 		}
 
 		.main-nav .btn {
-			margin-top: 18px;
+			margin-top: 20px;
+			min-height: 52px;
 		}
 
 		.is-open .main-nav {
 			display: flex;
+		}
+	}
+
+	@media (width <= 520px) {
+		.utility {
+			font-size: 14px;
+		}
+
+		.utility .wrap {
+			gap: 12px;
+		}
+
+		.utility ul {
+			gap: 14px;
+			white-space: nowrap;
 		}
 	}
 </style>

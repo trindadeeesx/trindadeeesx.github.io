@@ -1,11 +1,57 @@
 ---
-import housePhoto from '../assets/images/casa.jpg';
+import housePhoto from '../assets/images/casa-dia.jpg';
+import AppSection from '../components/AppSection.astro';
 import CallToAction from '../components/CallToAction.astro';
+import CompareTable from '../components/CompareTable.astro';
 import Hero from '../components/Hero.astro';
-import NightLog from '../components/NightLog.astro';
-import Places from '../components/Places.astro';
+import PropertyExplorer from '../components/PropertyExplorer.astro';
+import Questions from '../components/Questions.astro';
 import ServiceList from '../components/ServiceList.astro';
+import StepsBand from '../components/StepsBand.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { getOrdered } from '../lib/content';
+
+const questions = (await getOrdered('questions')).map(({ data }) => data);
+const response = [
+	{
+		title: 'O sinal chega',
+		description: 'A tela mostra o endereço, o ponto que disparou e pra quem ligar.',
+	},
+	{
+		title: 'O operador confere',
+		description: 'Abre a câmera do ponto ou liga pro local. Se foi engano, encerra ali.',
+	},
+	{
+		title: 'Você fica sabendo',
+		description: 'A central liga pros contatos que você deixou, na ordem que você escolheu.',
+	},
+	{
+		title: 'A equipe vai até lá',
+		description: 'Com sinal de invasão, a polícia é chamada no mesmo momento.',
+	},
+];
+const compare = [
+	{
+		topic: 'Quem percebe',
+		without: 'Quem estiver por perto e ouvir a sirene.',
+		with: 'Um operador, na hora, com o ponto exato na tela.',
+	},
+	{
+		topic: 'Se você estiver viajando',
+		without: 'Chega um aviso no celular e o resto é com você.',
+		with: 'A central liga, manda a equipe e chama a polícia se precisar.',
+	},
+	{
+		topic: 'Se faltar luz',
+		without: 'O sistema pode parar sem ninguém saber.',
+		with: 'A bateria assume e a central recebe o aviso.',
+	},
+	{
+		topic: 'Manutenção',
+		without: 'Quando dá problema.',
+		with: 'Revisão combinada, com teste de cada peça.',
+	},
+];
 ---
 
 <SiteLayout
@@ -15,9 +61,21 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 >
 	<main id="conteudo">
 		<Hero />
-		<ServiceList title="O que a gente vigia" />
-		<NightLog />
-		<Places />
+		<PropertyExplorer />
+		<StepsBand
+			title="O que acontece quando o alarme dispara"
+			text="A ordem é sempre a mesma, às três da tarde ou às três da manhã."
+			steps={response}
+		/>
+		<ServiceList title="O que a Gávea faz" />
+		<AppSection />
+		<CompareTable
+			title="A diferença é ter alguém do outro lado"
+			without="Só o equipamento"
+			with="Equipamento e central"
+			rows={compare}
+		/>
+		<Questions title="Perguntas de quem está pensando" questions={questions} />
 		<CallToAction
 			title="Quer saber por onde alguém entraria?"
 			text="A gente visita o imóvel, mostra os pontos fracos e manda o projeto com preço. A visita não custa nada."
