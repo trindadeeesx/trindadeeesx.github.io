@@ -25,7 +25,9 @@ const href = productUrl(id);
 	</Heading>
 	<div class="product-line">
 		<span class="price">{brl(data.price)}</span>
-		<button data-add-to-bag>Adicionar</button>
+		<button data-add-to-bag={id} data-name={data.name}>
+			Adicionar
+		</button>
 	</div>
 </article>
 

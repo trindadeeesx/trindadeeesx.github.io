@@ -7,6 +7,7 @@ import ProductGrid from '../../components/ProductGrid.astro';
 import StoreLayout from '../../layouts/StoreLayout.astro';
 import { getOrdered } from '../../lib/content';
 import { brl } from '../../lib/format';
+import { sizes } from '../../lib/sizes';
 import { categoryUrl, exchangeUrl, homeUrl } from '../../lib/urls';
 
 /** One static page per product: /produtos/<id>/. */
@@ -41,7 +42,6 @@ const gallery = [
 	})),
 ];
 const related = sameCategory.slice(2, 6);
-const sizes = ['P', 'M', 'G', 'GG'];
 const installments = `ou 6x de ${brl(Math.ceil(data.price / 6))} sem juros, ou ${brl(Math.round(data.price * 0.95))} no Pix`;
 ---
 
@@ -64,7 +64,7 @@ const installments = `ou 6x de ${brl(Math.ceil(data.price / 6))} sem juros, ou $
 				<h1>{data.name}</h1>
 				<p class="price">{brl(data.price)}</p>
 				<p class="installments">{installments}</p>
-				<form data-buy-form>
+				<form data-buy-form={product.id} data-name={data.name}>
 					<fieldset>
 						<legend>Tamanho</legend>
 						<div class="sizes">

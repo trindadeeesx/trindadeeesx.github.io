@@ -1,0 +1,332 @@
+---
+/**
+ * The bag. The pieces come from the browser (scripts/bag.ts); the page renders one row template
+ * per product so the rows keep the store's images and prices. The store is fictional.
+ */
+import { Image } from 'astro:assets';
+import sharePhoto from '../assets/images/vestido.jpg';
+import StoreLayout from '../layouts/StoreLayout.astro';
+import { getOrdered } from '../lib/content';
+import { brl } from '../lib/format';
+import { sizes } from '../lib/sizes';
+import { categoryUrl, exchangeUrl, homeUrl, productUrl } from '../lib/urls';
+
+const products = await getOrdered('products');
+---
+
+<StoreLayout
+	title="Sacola · Restinga"
+	description="As peças que você separou na Restinga, com tamanho, quantidade e o total no Pix ou em 6x sem juros."
+	ogImage={sharePhoto}
+	current="sacola"
+>
+	<main id="conteudo" class="wrap bag-page">
+		<p class="breadcrumb">
+			<a href={homeUrl}>Início</a> / Sacola
+		</p>
+		<h1 tabindex="-1" data-bag-title>
+			Sacola
+		</h1>
+		<div class="filled" data-bag-filled hidden>
+			<ul class="rows" data-bag-list aria-label="Peças na sacola"></ul>
+			<aside class="summary" aria-labelledby="summary-title">
+				<h2 id="summary-title">Resumo</h2>
+				<dl>
+					<div>
+						<dt>
+							Subtotal, <span data-bag-pieces></span>
+						</dt>
+						<dd data-bag-subtotal></dd>
+					</div>
+					<div>
+						<dt>Frete</dt>
+						<dd>Grátis em Peruíbe</dd>
+					</div>
+					<div class="pix">
+						<dt>No Pix, com 5% de desconto</dt>
+						<dd data-bag-pix></dd>
+					</div>
+				</dl>
+				<p class="installments">
+					ou <span data-bag-installments></span> no cartão
+				</p>
+				<button class="btn" type="button" data-checkout>
+					Finalizar compra
+				</button>
+				<p class="note">
+					Pra outras cidades, o frete é calculado no pagamento. Troca sem custo em 30 dias:{' '}
+					<a href={exchangeUrl}>como funciona</a>.
+				</p>
+			</aside>
+		</div>
+		<div class="empty" data-bag-empty>
+			<p>Sua sacola está vazia por enquanto.</p>
+			<p class="links">
+				<a class="btn" href={categoryUrl('feminino')}>
+					Ver feminino
+				</a>
+				<a class="btn btn-light" href={categoryUrl('masculino')}>
+					Ver masculino
+				</a>
+			</p>
+		</div>
+		{products.map(({ id, data }) => (
+			<template data-bag-row={id} data-price={data.price}>
+				<li class="row">
+					<a class="thumb" href={productUrl(id)} tabindex="-1">
+						<Image src={data.image} alt={data.name} width={180} />
+					</a>
+					<div class="info">
+						<a class="name" href={productUrl(id)}>
+							{data.name}
+						</a>
+						<p class="price">{brl(data.price)} cada</p>
+						<div class="controls">
+							<label>
+								Tamanho
+								<select data-size>
+									{sizes.map((size) => (
+										<option>{size}</option>
+									))}
+								</select>
+							</label>
+							<div class="qty" role="group" aria-label={`Quantidade de ${data.name}`}>
+								<button type="button" data-step="-1" aria-label="Uma a menos">
+									−
+								</button>
+								<output data-qty>1</output>
+								<button type="button" data-step="1" aria-label="Uma a mais">
+									+
+								</button>
+							</div>
+							<button class="remove" type="button" data-remove>
+								Remover
+							</button>
+						</div>
+					</div>
+					<p class="line-total" data-line-total></p>
+				</li>
+			</template>
+		))}
+	</main>
+</StoreLayout>
+
+<script>
+	import '../scripts/bag-page';
+</script>
+
+<style>
+	.bag-page {
+		padding-top: clamp(20px, 3vw, 36px);
+		padding-bottom: clamp(60px, 8vw, 100px);
+	}
+
+	.breadcrumb {
+		color: var(--color-muted);
+		font-size: 14px;
+	}
+
+	.breadcrumb a {
+		color: inherit;
+	}
+
+	h1 {
+		margin: 10px 0 28px;
+		font-size: clamp(32px, 4vw, 48px);
+		font-weight: 500;
+		letter-spacing: -0.02em;
+	}
+
+	h1:focus {
+		outline: none;
+	}
+
+	.filled:not([hidden]) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 360px;
+		gap: clamp(24px, 4vw, 56px);
+		align-items: start;
+	}
+
+	.rows {
+		list-style: none;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 110px minmax(0, 1fr) auto;
+		gap: 18px;
+		padding: 18px 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.thumb img {
+		width: 100%;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		background: var(--color-linen);
+	}
+
+	.name {
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.name:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.price {
+		margin-top: 2px;
+		color: var(--color-muted);
+		font-size: 14px;
+	}
+
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+		margin-top: 14px;
+		font-size: 14px;
+	}
+
+	label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	select {
+		min-height: 40px;
+		padding: 0 8px;
+		border: 1px solid var(--color-chip-border);
+		background: #fff;
+		font: inherit;
+	}
+
+	.qty {
+		display: flex;
+		align-items: center;
+		border: 1px solid var(--color-chip-border);
+	}
+
+	.qty button {
+		width: 40px;
+		height: 40px;
+		font-size: 18px;
+	}
+
+	.qty button:disabled {
+		color: var(--color-muted);
+		cursor: default;
+	}
+
+	.qty output {
+		min-width: 24px;
+		text-align: center;
+	}
+
+	.remove {
+		min-height: 40px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.remove:hover {
+		color: var(--color-lilac-dark);
+	}
+
+	.line-total {
+		font-weight: 600;
+	}
+
+	.summary {
+		position: sticky;
+		top: 88px;
+		padding: 24px;
+		background: var(--color-linen);
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		font-size: 20px;
+		font-weight: 500;
+	}
+
+	dl > div {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 8px 0;
+		border-bottom: 1px solid var(--color-chip-border);
+	}
+
+	.pix dd {
+		font-weight: 600;
+	}
+
+	.installments {
+		margin-top: 10px;
+		color: var(--color-muted);
+		font-size: 14px;
+	}
+
+	.summary .btn {
+		width: 100%;
+		margin-top: 18px;
+	}
+
+	.note {
+		margin-top: 14px;
+		color: var(--color-muted);
+		font-size: 13.5px;
+	}
+
+	.note a {
+		color: inherit;
+	}
+
+	.empty p:first-child {
+		font-size: 18px;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 20px;
+	}
+
+	.btn-light {
+		background: #fff;
+		color: var(--color-ink);
+		border: 1px solid var(--color-ink);
+	}
+
+	.btn-light:hover {
+		color: #fff;
+	}
+
+	@media (width <= 900px) {
+		.filled:not([hidden]) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.summary {
+			position: static;
+		}
+	}
+
+	@media (width <= 560px) {
+		.row {
+			grid-template-columns: 84px minmax(0, 1fr);
+		}
+
+		.line-total {
+			grid-column: 2;
+		}
+	}
+</style>

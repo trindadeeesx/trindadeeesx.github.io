@@ -1,5 +1,5 @@
 ---
-import { categoryUrl, homeUrl } from '../lib/urls';
+import { bagUrl, categoryUrl, homeUrl } from '../lib/urls';
 
 interface Props {
 	/** Category page being shown, marked as the current page in the menu. */
@@ -30,9 +30,9 @@ const categories = [
 		<a class="logo" href={homeUrl}>
 			restinga
 		</a>
-		<p class="bag">
+		<a class="bag" href={bagUrl} aria-current={current === 'sacola' ? 'page' : undefined}>
 			Sacola <b data-bag-count>0</b>
-		</p>
+		</a>
 	</div>
 </header>
 
@@ -85,10 +85,16 @@ const categories = [
 
 	.bag {
 		justify-self: end;
+		min-height: 44px;
+		text-decoration: none;
 		display: flex;
 		align-items: center;
 		gap: 8px;
 		font-size: 15px;
+	}
+
+	.bag:hover {
+		color: var(--color-lilac-dark);
 	}
 
 	.bag b {

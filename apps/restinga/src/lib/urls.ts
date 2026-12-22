@@ -6,3 +6,4 @@ export const categoryUrl = (category: string) => `${base}${category}/`;
 export const productUrl = (id: string) => `${base}produtos/${id}/`;
 export const exchangeUrl = `${base}trocas-e-devolucoes/`;
 export const privacyUrl = `${base}privacidade/`;
+export const bagUrl = `${base}sacola/`;
