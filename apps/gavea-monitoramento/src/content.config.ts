@@ -15,8 +15,6 @@ const services = defineCollection({
 			/** Label in the menu, where space is short. */
 			shortName: z.string(),
 			summary: z.string(),
-			/** The service's moment in the night told by the home page. */
-			night: z.object({ time: z.string(), event: z.string() }),
 			title: z.string(),
 			intro: z.string(),
 			image: image(),
@@ -28,10 +26,17 @@ const services = defineCollection({
 		}),
 });
 
-/** What happens on the home page's example night after the wire is cut, at 2h47. */
+/** An example night at the central, hour by hour. */
 const nightLog = defineCollection({
 	loader: file('src/content/night-log.json'),
-	schema: z.object({ order, time: z.string(), event: z.string(), action: z.string() }),
+	schema: z.object({
+		order,
+		time: z.string(),
+		event: z.string(),
+		action: z.string(),
+		/** "alert" is the one entry that needs the patrol. */
+		kind: z.enum(['routine', 'alert']),
+	}),
 });
 
 /** From the first visit to the central, in order. */

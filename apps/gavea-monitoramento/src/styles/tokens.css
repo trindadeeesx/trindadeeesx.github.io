@@ -1,7 +1,6 @@
 /* Gávea Monitoramento: gávea é o posto de vigia no alto do mastro. Verde-garrafa da noite e o
-   laranja de sinalização de boia e colete, com letra de placa (Barlow). O que marca são as luzes da
-   cidade vistas do mastro: na home, as mesmas janelas acesas viram casa, câmera, cerca e ruas ao
-   longo de uma noite, das 18h30 às 6h30. */
+   laranja de sinalização de boia e colete, com letra de placa (Barlow). O que marca é o tempo: a
+   régua das 24 horas da central, com a hora de agora, e o registro de uma noite de trabalho. */
 
 :root {
 	--color-night: #12261f;
@@ -24,9 +23,6 @@
 	--wrap-width: 1200px;
 	--space-gutter: clamp(18px, 4vw, 40px);
 	--space-section: clamp(72px, 9vw, 120px);
-
-	/* Motion: things that arrive slow down at the end. */
-	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
 	/* Toasts from @trindade/ui (demo forms and buttons). */
 	--toast-bg: var(--color-signal);

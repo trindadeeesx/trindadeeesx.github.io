@@ -7,10 +7,6 @@
 		"summary": "Sensores ligados à central. Se um dispara, alguém vê na hora e age.",
 		"title": "Alarme que avisa gente, não só a rua",
 		"intro": "Sirene sozinha todo mundo ignora. Aqui, cada disparo chega na tela de um operador, que confere o que houve, liga pra você e manda a ronda se precisar.",
-		"night": {
-			"time": "19h12",
-			"event": "A família saiu e armou o alarme. Daqui até de manhã, qualquer sensor que disparar aparece na tela de um operador, com o ponto exato."
-		},
 		"image": "../assets/images/central.jpg",
 		"alt": "Operador de costas diante de uma parede de monitores com imagens de câmeras",
 		"parts": [
@@ -46,10 +42,6 @@
 		"summary": "Imagem no celular, gravação guardada e a central vendo junto quando o alarme toca.",
 		"title": "Câmera no lugar certo vale por três",
 		"intro": "A gente escolhe os pontos andando pelo imóvel com você: entrada, garagem, caixa, muro dos fundos. Você acompanha pelo celular e a gravação fica guardada pra quando precisar.",
-		"night": {
-			"time": "21h40",
-			"event": "Barulho no quintal. O operador abre a câmera daquele canto e vê o cachorro. Ninguém precisou levantar da cama."
-		},
 		"image": "../assets/images/cftv.jpg",
 		"alt": "Duas câmeras de segurança brancas presas a uma parede de ripas escuras",
 		"parts": [
@@ -85,10 +77,6 @@
 		"summary": "Protege o muro inteiro e avisa a central se alguém cortar ou encostar.",
 		"title": "O muro também precisa de vigia",
 		"intro": "A cerca é a primeira barreira. Ela dá um choque que assusta e afasta, sem ser mortal, e avisa a central quando um fio é cortado.",
-		"night": {
-			"time": "23h30",
-			"event": "A cerca pulsa em volta do muro a noite inteira. Se alguém cortar um fio, a central sabe em que trecho foi."
-		},
 		"image": "../assets/images/cerca.jpg",
 		"alt": "Fios de cerca elétrica com isoladores no alto de um muro coberto de musgo",
 		"parts": [
@@ -124,10 +112,6 @@
 		"summary": "Uma equipe de moto passa pelo seu endereço de madrugada e atende os disparos.",
 		"title": "Alguém passa na sua rua de madrugada",
 		"intro": "Pra quem não tem vigia à noite. A ronda passa em horários variados, confere portão, porta e cadeado, e é ela que chega quando a central vê alguma coisa errada.",
-		"night": {
-			"time": "1h05",
-			"event": "A moto passa em horário que muda todo dia e confere os portões. Um deles ficou aberto, e a central ligou pro morador."
-		},
 		"image": "../assets/images/moto.jpg",
 		"alt": "Motociclista passando por uma avenida à noite",
 		"parts": [

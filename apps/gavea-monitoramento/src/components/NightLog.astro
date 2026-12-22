@@ -1,0 +1,123 @@
+---
+/** An example night at the central: what came in and what the operator did about it. */
+import { getOrdered } from '../lib/content';
+
+const entries = await getOrdered('nightLog');
+---
+
+<section class="night on-night">
+	<div class="wrap grid">
+		<div class="lead">
+			<h2>Uma noite na central</h2>
+			<p>
+				Quase tudo que chega se resolve sem acordar ninguém. O operador existe pra saber a
+				diferença.
+			</p>
+			<p class="caption">Registro de exemplo, pra mostrar como a central trabalha.</p>
+		</div>
+		<ol>
+			{entries.map(({ data }) => (
+				<li class={data.kind}>
+					<span class="time">{data.time}</span>
+					<div>
+						<h3>{data.event}</h3>
+						<p>{data.action}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.night {
+		padding: var(--space-section) 0;
+		background: var(--color-night);
+		color: #fff;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: clamp(32px, 6vw, 80px);
+		align-items: start;
+	}
+
+	.lead {
+		position: sticky;
+		top: calc(var(--header-height) + 32px);
+	}
+
+	.lead > p {
+		max-width: 28em;
+		margin-top: 16px;
+		color: var(--color-soft-on-night);
+	}
+
+	.lead .caption {
+		margin-top: 28px;
+		font-size: 15px;
+	}
+
+	ol {
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: 84px minmax(0, 1fr);
+		gap: 18px;
+		padding: 20px 18px;
+		border-top: 1px solid rgb(255 255 255 / 18%);
+	}
+
+	.time {
+		font-family: var(--font-heading);
+		font-size: 25px;
+		font-weight: 600;
+		line-height: 1.1;
+	}
+
+	h3 {
+		font-size: 25px;
+	}
+
+	li p {
+		margin-top: 6px;
+		color: var(--color-soft-on-night);
+	}
+
+	/* The one entry that needs the patrol. */
+	.alert {
+		border-top-color: transparent;
+		border-radius: 3px;
+		background: var(--color-signal);
+		color: var(--color-ink);
+	}
+
+	.alert p {
+		color: var(--color-ink);
+	}
+
+	.alert + li {
+		border-top-color: transparent;
+	}
+
+	@media (width <= 900px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+
+		.lead {
+			position: static;
+		}
+	}
+
+	@media (width <= 480px) {
+		li {
+			grid-template-columns: 62px minmax(0, 1fr);
+			gap: 12px;
+			padding-inline: 12px;
+		}
+	}
+</style>
