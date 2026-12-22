@@ -5,6 +5,8 @@ import MailIcon from './icons/MailIcon.astro';
 import Logo from './Logo.astro';
 
 const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/`;
+const demo = (place: string): string =>
+	`Projeto demonstrativo: num site de verdade, aqui abriria ${place} da cantina.`;
 ---
 
 <footer class="site-footer">
@@ -12,14 +14,15 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 		<Logo variant="footer" />
 		<nav class="footer-links" aria-label="Redes sociais">
 			{/* eslint-disable-next-line astro/jsx-a11y/anchor-is-valid -- demo: no real profile */}
-			<a href="#" aria-label="Instagram">
+			<a href="#" aria-label="Instagram" data-demo-link={demo('o Instagram')}>
 				<InstagramIcon />
 			</a>
 			{/* eslint-disable-next-line astro/jsx-a11y/anchor-is-valid -- demo: no real profile */}
-			<a href="#" aria-label="Facebook">
+			<a href="#" aria-label="Facebook" data-demo-link={demo('o Facebook')}>
 				<FacebookIcon />
 			</a>
-			<a href="mailto:contato@cantinamarealta.com.br" aria-label="E-mail">
+			{/* eslint-disable-next-line astro/jsx-a11y/anchor-is-valid -- demo: no real inbox */}
+			<a href="#" aria-label="E-mail" data-demo-link={demo('o e-mail')}>
 				<MailIcon />
 			</a>
 		</nav>
@@ -31,6 +34,10 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 		<a href={privacyUrl}>Política de privacidade</a>.
 	</p>
 </footer>
+
+<script>
+	import '@trindade/ui/scripts/demo-link';
+</script>
 
 <style>
 	.site-footer {
