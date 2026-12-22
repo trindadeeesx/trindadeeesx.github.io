@@ -47,7 +47,15 @@ const occasions = [
 			<form class="booking" data-table-booking novalidate>
 				<fieldset>
 					<legend>Dia</legend>
-					<div class="chips days" data-days></div>
+					<div class="chips days" data-days>
+						{/* Same size as the chips the script puts here, so the page doesn't shift when they arrive. */}
+						{Array.from({ length: 10 }, () => (
+							<span class="placeholder" aria-hidden="true">
+								qua
+								<small>00/00</small>
+							</span>
+						))}
+					</div>
 					<noscript>
 						<p>Pra ver os dias, ative o JavaScript ou chame a cantina no WhatsApp.</p>
 					</noscript>
@@ -70,7 +78,14 @@ const occasions = [
 				</fieldset>
 				<fieldset>
 					<legend>Horário</legend>
-					<div class="chips" data-times></div>
+					<div class="chips" data-times>
+						{/* Same size as the chips the script puts here, so the page doesn't shift when they arrive. */}
+						{Array.from({ length: 6 }, () => (
+							<span class="placeholder" aria-hidden="true">
+								11h30
+							</span>
+						))}
+					</div>
 				</fieldset>
 				<div class="pair">
 					<label>
@@ -249,6 +264,10 @@ const occasions = [
 	.chips :global(input:focus-visible + span) {
 		outline: 2px solid var(--color-tomato);
 		outline-offset: 3px;
+	}
+
+	.placeholder {
+		visibility: hidden;
 	}
 
 	.pair {
