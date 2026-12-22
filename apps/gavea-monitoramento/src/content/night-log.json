@@ -1,0 +1,50 @@
+[
+	{
+		"id": "shop-armed",
+		"order": 1,
+		"time": "19h12",
+		"event": "Loja fechou e armou o alarme",
+		"action": "Fica registrado com dia e hora. Nada a fazer.",
+		"kind": "routine"
+	},
+	{
+		"id": "power-out",
+		"order": 2,
+		"time": "22h40",
+		"event": "Faltou luz num condomínio",
+		"action": "O sistema passa pra bateria e a central avisa o síndico.",
+		"kind": "routine"
+	},
+	{
+		"id": "dog",
+		"order": 3,
+		"time": "1h05",
+		"event": "Sensor de quintal disparou",
+		"action": "O operador abre a câmera: era o cachorro. Ninguém precisou acordar.",
+		"kind": "routine"
+	},
+	{
+		"id": "fence-cut",
+		"order": 4,
+		"time": "2h47",
+		"event": "Fio da cerca foi cortado",
+		"action": "A câmera mostra gente no muro. A central liga pro dono, chama a polícia e manda a ronda.",
+		"kind": "alert"
+	},
+	{
+		"id": "patrol",
+		"order": 5,
+		"time": "4h20",
+		"event": "Ronda achou um portão aberto",
+		"action": "A equipe avisa, a central liga pro morador e espera ele fechar.",
+		"kind": "routine"
+	},
+	{
+		"id": "disarmed",
+		"order": 6,
+		"time": "6h30",
+		"event": "Casa desarmada pelo morador",
+		"action": "Bom dia. O próximo turno já está chegando.",
+		"kind": "routine"
+	}
+]

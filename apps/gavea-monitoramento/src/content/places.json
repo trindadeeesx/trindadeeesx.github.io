@@ -1,0 +1,20 @@
+[
+	{
+		"id": "home",
+		"order": 1,
+		"title": "Casa",
+		"description": "A de morar e a de temporada, que passa meses fechada e precisa de alguém olhando."
+	},
+	{
+		"id": "condo",
+		"order": 2,
+		"title": "Condomínio",
+		"description": "Portaria, garagem e muro no mesmo sistema, com relatório pro síndico levar à assembleia."
+	},
+	{
+		"id": "shop",
+		"order": 3,
+		"title": "Comércio",
+		"description": "Câmera na entrada, no caixa e no estoque, e o alarme armado quando a porta desce."
+	}
+]

@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import { getOrdered } from '../lib/content';
+import { serviceUrl } from '../lib/urls';
+
+interface Props {
+	title: string;
+	/** Service page being shown, left out of the list. */
+	exclude?: string;
+}
+
+const { title, exclude } = Astro.props;
+const services = (await getOrdered('services')).filter(({ id }) => id !== exclude);
+---
+
+<section class="services">
+	<div class="wrap">
+		<h2>{title}</h2>
+		<ul>
+			{services.map(({ id, data }) => (
+				<li>
+					<Image
+						src={data.image}
+						alt=""
+						widths={[360, 640]}
+						sizes="(max-width: 600px) 104px, 260px"
+					/>
+					<div>
+						<h3>
+							<a href={serviceUrl(id)}>{data.name}</a>
+						</h3>
+						<p>{data.summary}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.services {
+		padding: var(--space-section) 0;
+	}
+
+	ul {
+		margin-top: 36px;
+		border-top: 2px solid var(--color-ink);
+		list-style: none;
+	}
+
+	/* The whole row is clickable through the title link. */
+	li {
+		position: relative;
+		display: grid;
+		grid-template-columns: 260px minmax(0, 1fr);
+		gap: clamp(20px, 4vw, 48px);
+		align-items: center;
+		padding: 20px 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 3px;
+	}
+
+	li > div {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+		gap: 8px 32px;
+		align-items: center;
+	}
+
+	h3 {
+		font-size: clamp(28px, 3vw, 38px);
+	}
+
+	h3 a {
+		text-decoration: none;
+	}
+
+	h3 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	li:hover h3 {
+		color: var(--color-signal-text);
+	}
+
+	p {
+		color: var(--color-muted);
+	}
+
+	@media (width <= 900px) {
+		li > div {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (width <= 600px) {
+		li {
+			grid-template-columns: 104px minmax(0, 1fr);
+			align-items: start;
+		}
+
+		img {
+			aspect-ratio: 1;
+		}
+	}
+</style>

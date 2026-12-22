@@ -1,0 +1,32 @@
+/* Gávea Monitoramento: gávea é o posto de vigia no alto do mastro. Verde-garrafa da noite e o
+   laranja de sinalização de boia e colete, com letra de placa (Barlow). O que marca é o tempo: a
+   régua das 24 horas da central, com a hora de agora, e o registro de uma noite de trabalho. */
+
+:root {
+	--color-night: #12261f;
+	--color-night-2: #1c382e;
+	--color-signal: #ff7a1a;
+	--color-signal-light: #ff9549;
+
+	/* Orange for text on light backgrounds (AA). */
+	--color-signal-text: #a84300;
+	--color-ink: #14201b;
+	--color-muted: #4e5d56;
+	--color-soft-on-night: #c3d0c8;
+	--color-mist: #eff3ef;
+	--color-line: #d3dbd5;
+
+	/* Families and fallbacks are set in astro.config.ts (fonts). */
+	--font-heading: var(--font-barlow-condensed);
+	--font-body: var(--font-barlow);
+	--header-height: 74px;
+	--wrap-width: 1200px;
+	--space-gutter: clamp(18px, 4vw, 40px);
+	--space-section: clamp(72px, 9vw, 120px);
+
+	/* Toasts from @trindade/ui (demo forms and buttons). */
+	--toast-bg: var(--color-signal);
+	--toast-color: var(--color-ink);
+	--toast-radius: 3px;
+	--toast-font: var(--font-body);
+}

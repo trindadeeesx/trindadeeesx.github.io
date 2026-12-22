@@ -1,0 +1,146 @@
+---
+import { getOrdered } from '../lib/content';
+import { homeUrl, howUrl, quoteUrl, serviceUrl } from '../lib/urls';
+import Logo from './Logo.astro';
+
+interface Props {
+	/** Page being shown ("como-funciona", "orcamento" or a service id), marked in the menu. */
+	current?: string | undefined;
+}
+
+const { current } = Astro.props;
+const services = await getOrdered('services');
+const ariaCurrent = (id: string) => (id === current ? 'page' : undefined);
+---
+
+<header class="site-header on-night" data-site-header>
+	<div class="wrap bar">
+		<a class="brand" href={homeUrl}>
+			<Logo />
+		</a>
+		<button
+			class="menu-toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="main-nav"
+			aria-label="Abrir menu"
+			data-menu-toggle
+		>
+			<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M3 7h18M3 12h18M3 17h18"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+				></path>
+			</svg>
+		</button>
+		<nav id="main-nav" class="main-nav" aria-label="Principal" data-mobile-nav>
+			{services.map(({ id, data }) => (
+				<a href={serviceUrl(id)} aria-current={ariaCurrent(id)}>
+					{data.shortName}
+				</a>
+			))}
+			<a href={howUrl} aria-current={ariaCurrent('como-funciona')}>
+				Como funciona
+			</a>
+			<a class="btn" href={quoteUrl} aria-current={ariaCurrent('orcamento')}>
+				Pedir visita
+			</a>
+		</nav>
+	</div>
+</header>
+
+<script>
+	import '../scripts/menu-toggle';
+</script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		background: var(--color-night);
+		color: #fff;
+		border-bottom: 1px solid var(--color-night-2);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		height: var(--header-height);
+	}
+
+	.brand {
+		text-decoration: none;
+	}
+
+	.main-nav {
+		display: flex;
+		align-items: center;
+		gap: 26px;
+		font-size: 17px;
+	}
+
+	.main-nav a:not(.btn) {
+		padding: 8px 0;
+		border-bottom: 3px solid transparent;
+		text-decoration: none;
+	}
+
+	.main-nav a:not(.btn):hover,
+	.main-nav a:not(.btn)[aria-current='page'] {
+		border-bottom-color: var(--color-signal);
+	}
+
+	.main-nav .btn {
+		min-height: 46px;
+		padding: 0 20px;
+	}
+
+	.menu-toggle {
+		display: none;
+		width: 46px;
+		height: 46px;
+		place-items: center;
+		border: 1px solid rgb(255 255 255 / 35%);
+		border-radius: 3px;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	@media (width <= 1000px) {
+		.menu-toggle {
+			display: grid;
+		}
+
+		.main-nav {
+			display: none;
+			position: absolute;
+			top: var(--header-height);
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			padding: 4px var(--space-gutter) 22px;
+			background: var(--color-night);
+			border-bottom: 1px solid var(--color-night-2);
+		}
+
+		.main-nav a:not(.btn) {
+			padding: 14px 0;
+			border-bottom: 1px solid var(--color-night-2);
+		}
+
+		.main-nav .btn {
+			margin-top: 18px;
+		}
+
+		.is-open .main-nav {
+			display: flex;
+		}
+	}
+</style>

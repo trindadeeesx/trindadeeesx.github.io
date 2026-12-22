@@ -1,0 +1,26 @@
+[
+	{
+		"id": "visit",
+		"order": 1,
+		"title": "Visita",
+		"description": "A gente anda pelo imóvel com você e marca por onde alguém entraria."
+	},
+	{
+		"id": "plan",
+		"order": 2,
+		"title": "Projeto",
+		"description": "Você recebe uma planta simples com cada equipamento, o motivo de ele estar ali e o preço."
+	},
+	{
+		"id": "install",
+		"order": 3,
+		"title": "Instalação",
+		"description": "A equipe instala, testa tudo na sua frente e ensina a usar o aplicativo."
+	},
+	{
+		"id": "watch",
+		"order": 4,
+		"title": "Central",
+		"description": "O sistema entra na tela da central e fica acompanhado dia e noite."
+	}
+]

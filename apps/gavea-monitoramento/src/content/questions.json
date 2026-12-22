@@ -1,0 +1,32 @@
+[
+	{
+		"id": "power",
+		"order": 1,
+		"question": "E se faltar luz ou internet?",
+		"answer": "O alarme passa pra bateria e fala com a central pelo chip de celular. A central também recebe um aviso de que faltou energia, então a gente fica sabendo mesmo com você longe."
+	},
+	{
+		"id": "pets",
+		"order": 2,
+		"question": "Meu cachorro vai disparar o alarme?",
+		"answer": "Existe sensor próprio pra quem tem animal, e a posição dele também ajuda. Conte na visita o tamanho do bicho e por onde ele anda."
+	},
+	{
+		"id": "reuse",
+		"order": 3,
+		"question": "Já tenho câmeras. Dá pra aproveitar?",
+		"answer": "Muitas vezes, sim. Na visita a gente testa o que você já tem e só troca o que não der conta."
+	},
+	{
+		"id": "privacy",
+		"order": 4,
+		"question": "Quem pode ver as minhas imagens?",
+		"answer": "Você e quem você autorizar. O operador da central só abre a câmera quando um alarme dispara ou quando você pede."
+	},
+	{
+		"id": "rental",
+		"order": 5,
+		"question": "Minha casa é de temporada e eu alugo. Funciona?",
+		"answer": "Funciona. Cada hóspede pode ter uma senha com data pra acabar, e as câmeras ficam só do lado de fora."
+	}
+]

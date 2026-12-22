@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import housePhoto from '../assets/images/casa.jpg';
+import { howUrl, quoteUrl } from '../lib/urls';
+import WatchRuler from './WatchRuler.astro';
+---
+
+<section class="hero on-night">
+	<div class="wrap grid">
+		<div class="copy">
+			<h1>Enquanto você dorme, tem alguém na gávea</h1>
+			<p>
+				Gávea é o posto de vigia no alto do mastro. A nossa é uma central que acompanha o alarme, as
+				câmeras e a cerca da sua casa ou comércio, dia e noite, em Peruíbe e região.
+			</p>
+			<div class="actions">
+				<a class="btn" href={quoteUrl}>
+					Pedir uma visita
+				</a>
+				<a class="btn btn-line" href={howUrl}>
+					Como funciona
+				</a>
+			</div>
+		</div>
+		<Image
+			class="photo"
+			src={housePhoto}
+			alt="Casa moderna de dois andares com as janelas acesas ao anoitecer"
+			loading="eager"
+			fetchpriority="high"
+			widths={[480, 800, 1200]}
+			sizes="(max-width: 900px) 100vw, 620px"
+		/>
+	</div>
+	<div class="wrap ruler-wrap">
+		<WatchRuler />
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 60px);
+		background: var(--color-night);
+		color: #fff;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(28px, 5vw, 64px);
+		align-items: center;
+	}
+
+	h1 {
+		font-size: clamp(44px, 6.2vw, 80px);
+		line-height: 1;
+	}
+
+	.copy p {
+		max-width: 32em;
+		margin-top: 22px;
+		color: var(--color-soft-on-night);
+		font-size: clamp(18px, 1.6vw, 20px);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 30px;
+	}
+
+	.photo {
+		width: 100%;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+		border-radius: 3px;
+	}
+
+	.ruler-wrap {
+		margin-top: clamp(36px, 5vw, 56px);
+	}
+
+	@media (width <= 900px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+
+		.photo {
+			aspect-ratio: 16 / 10;
+		}
+	}
+</style>

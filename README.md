@@ -25,6 +25,7 @@ builda e publica tudo no GitHub Pages.
 | [Atalaia Software](https://trindadeeesx.github.io/atalaia-software/)           | Software sob medida     |
 | [Cantina Maré Alta](https://trindadeeesx.github.io/cantina-mare-alta/)         | Restaurante italiano    |
 | [Código Caiçara](https://trindadeeesx.github.io/codigo-caicara/)               | Escola de programação   |
+| [Gávea Monitoramento](https://trindadeeesx.github.io/gavea-monitoramento/)     | Segurança eletrônica    |
 | [Grão de Areia](https://trindadeeesx.github.io/grao-de-areia/)                 | Café e cowork           |
 | [Lume Odontologia](https://trindadeeesx.github.io/lume-odontologia/)           | Clínica odontológica    |
 | [Quiosque Maresia](https://trindadeeesx.github.io/quiosque-maresia/)           | Quiosque de praia       |

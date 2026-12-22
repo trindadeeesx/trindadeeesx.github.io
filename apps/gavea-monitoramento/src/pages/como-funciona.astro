@@ -1,0 +1,252 @@
+---
+/** From the first visit to an alarm going off, plus common questions. */
+import centralPhoto from '../assets/images/central.jpg';
+import CallToAction from '../components/CallToAction.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getOrdered } from '../lib/content';
+import { homeUrl } from '../lib/urls';
+
+const steps = await getOrdered('steps');
+const questions = await getOrdered('questions');
+/** What the central does when an alarm goes off, in this order. */
+const response = [
+	{
+		title: 'O sinal aparece na tela',
+		text: 'Com o endereço, o ponto que disparou e quem chamar.',
+	},
+	{
+		title: 'O operador confere',
+		text: 'Abre a câmera do ponto ou liga pro local. Se foi engano, encerra ali.',
+	},
+	{
+		title: 'Você fica sabendo',
+		text: 'A central liga pros contatos que você deixou, na ordem que você escolheu.',
+	},
+	{
+		title: 'A ronda vai e a polícia é chamada',
+		text: 'Se tiver sinal de invasão, as duas coisas acontecem ao mesmo tempo.',
+	},
+];
+---
+
+<SiteLayout
+	title="Como funciona · Gávea Monitoramento"
+	description="Da visita à central: como a Gávea monta a sua segurança, o que acontece quando o alarme dispara e as dúvidas mais comuns."
+	ogImage={centralPhoto}
+	current="como-funciona"
+>
+	<main id="conteudo">
+		<section class="top on-night">
+			<div class="wrap">
+				<p class="breadcrumb">
+					<a href={homeUrl}>Início</a> / Como funciona
+				</p>
+				<h1>Da primeira visita ao alarme que toca de madrugada</h1>
+			</div>
+		</section>
+
+		<section class="block">
+			<div class="wrap">
+				<h2>Antes de ligar</h2>
+				<ol class="steps">
+					{steps.map(({ data }) => (
+						<li>
+							<h3>{data.title}</h3>
+							<p>{data.description}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+		</section>
+
+		<section class="block mist">
+			<div class="wrap split">
+				<div>
+					<h2>Quando o alarme dispara</h2>
+					<p class="note">
+						A senha de segurança que você combina com a gente evita trote e engano.
+					</p>
+				</div>
+				<ol class="response">
+					{response.map(({ title, text }) => (
+						<li>
+							<h3>{title}</h3>
+							<p>{text}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+		</section>
+
+		<section class="block">
+			<div class="wrap split">
+				<h2>Perguntas de quem está pensando</h2>
+				<div>
+					{questions.map(({ data }) => (
+						<details>
+							<summary>{data.question}</summary>
+							<p>{data.answer}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<CallToAction
+			title="O primeiro passo é andar pelo imóvel"
+			text="Escolha o melhor dia e a gente vai até aí. A visita não custa nada."
+		/>
+	</main>
+</SiteLayout>
+
+<style>
+	.top {
+		padding: clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 76px);
+		background: var(--color-night);
+		color: #fff;
+	}
+
+	.breadcrumb {
+		margin-bottom: 22px;
+		color: var(--color-soft-on-night);
+		font-size: 16px;
+	}
+
+	h1 {
+		max-width: 14em;
+		font-size: clamp(40px, 5.4vw, 70px);
+		line-height: 1.02;
+	}
+
+	.block {
+		padding: var(--space-section) 0;
+	}
+
+	.mist {
+		background: var(--color-mist);
+	}
+
+	ol {
+		list-style: none;
+	}
+
+	h3 {
+		font-size: 26px;
+	}
+
+	li p {
+		margin-top: 6px;
+		color: var(--color-muted);
+	}
+
+	/* The visit-to-central line, with a stop per step. */
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		margin-top: 40px;
+	}
+
+	.steps li {
+		position: relative;
+		padding: 28px 24px 0 0;
+		border-top: 3px solid var(--color-ink);
+	}
+
+	.steps li::before {
+		content: '';
+		position: absolute;
+		top: -11px;
+		left: 0;
+		width: 19px;
+		height: 19px;
+		border: 3px solid var(--color-ink);
+		border-radius: 50%;
+		background: #fff;
+	}
+
+	.steps li:last-child::before {
+		background: var(--color-signal);
+	}
+
+	.split {
+		display: grid;
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: clamp(28px, 5vw, 72px);
+		align-items: start;
+	}
+
+	.note {
+		max-width: 26em;
+		margin-top: 14px;
+		color: var(--color-muted);
+	}
+
+	.response {
+		counter-reset: step;
+	}
+
+	.response li {
+		position: relative;
+		padding: 0 0 26px 54px;
+		counter-increment: step;
+	}
+
+	.response li::before {
+		content: counter(step);
+		position: absolute;
+		top: 0;
+		left: 0;
+		color: var(--color-signal-text);
+		font-family: var(--font-heading);
+		font-size: 34px;
+		font-weight: 600;
+		line-height: 0.9;
+	}
+
+	details {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	details:first-child {
+		border-top: 2px solid var(--color-ink);
+	}
+
+	summary {
+		padding: 16px 0;
+		font-size: 19px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	details p {
+		padding-bottom: 18px;
+		color: var(--color-muted);
+	}
+
+	@media (width <= 900px) {
+		.split {
+			grid-template-columns: 1fr;
+		}
+
+		/* The line turns vertical. */
+		.steps {
+			grid-template-columns: 1fr;
+		}
+
+		.steps li {
+			margin-left: 8px;
+			padding: 0 0 26px 32px;
+			border-top: 0;
+			border-left: 3px solid var(--color-ink);
+		}
+
+		.steps li:last-child {
+			padding-bottom: 0;
+		}
+
+		.steps li::before {
+			top: 3px;
+			left: -11px;
+		}
+	}
+</style>

@@ -1,0 +1,26 @@
+---
+import housePhoto from '../assets/images/casa.jpg';
+import CallToAction from '../components/CallToAction.astro';
+import Hero from '../components/Hero.astro';
+import NightLog from '../components/NightLog.astro';
+import Places from '../components/Places.astro';
+import ServiceList from '../components/ServiceList.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Gávea Monitoramento · Segurança 24 horas em Peruíbe"
+	description="Alarme monitorado, câmeras, cerca elétrica e ronda noturna em Peruíbe e região, com uma central acompanhando dia e noite."
+	ogImage={housePhoto}
+>
+	<main id="conteudo">
+		<Hero />
+		<ServiceList title="O que a gente vigia" />
+		<NightLog />
+		<Places />
+		<CallToAction
+			title="Quer saber por onde alguém entraria?"
+			text="A gente visita o imóvel, mostra os pontos fracos e manda o projeto com preço. A visita não custa nada."
+		/>
+	</main>
+</SiteLayout>

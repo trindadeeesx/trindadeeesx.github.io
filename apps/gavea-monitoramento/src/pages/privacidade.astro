@@ -1,0 +1,93 @@
+---
+import wallPhoto from '../assets/images/camera-parede.jpg';
+import PrivacyPolicy from '@trindade/ui/PrivacyPolicy.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Política de privacidade · Gávea Monitoramento"
+	description="Política de privacidade do site Gávea Monitoramento: que dados chegam, para que são usados e seus direitos pela LGPD."
+	ogImage={wallPhoto}
+>
+	<main id="conteudo" class="legal">
+		<div class="wrap">
+			<article>
+				<PrivacyPolicy
+					siteName="Gávea Monitoramento"
+					kind="demo"
+					controller="Gávea Monitoramento, negócio fictício deste projeto demonstrativo"
+					contacts={[
+						{
+							label: 'Autor do projeto',
+							value: 'trindadeeesx.github.io',
+							href: 'https://trindadeeesx.github.io/#contato',
+						},
+					]}
+					collected={[
+						'O que você escrever no pedido de visita ou ao chamar no WhatsApp: nome, telefone, bairro e o que quer proteger.',
+					]}
+					purposes={['Combinar a visita e montar o projeto que você pediu.']}
+					updated="22 de dezembro de 2026"
+				/>
+			</article>
+		</div>
+	</main>
+</SiteLayout>
+
+<style>
+	.legal {
+		--legal-accent: var(--color-signal-text);
+		--legal-heading: var(--color-ink);
+
+		padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 110px);
+	}
+
+	.legal article {
+		max-width: 46rem;
+	}
+
+	.legal :global(h1) {
+		color: var(--legal-heading);
+		font-size: clamp(34px, 4.4vw, 52px);
+		line-height: 1.1;
+	}
+
+	.legal :global(h2) {
+		color: var(--legal-heading);
+		font-size: clamp(22px, 2.4vw, 27px);
+		line-height: 1.2;
+		margin-top: 40px;
+	}
+
+	.legal :global(p),
+	.legal :global(ul) {
+		margin-top: 14px;
+	}
+
+	.legal :global(ul) {
+		list-style: disc;
+		padding-left: 1.3em;
+	}
+
+	.legal :global(li + li) {
+		margin-top: 6px;
+	}
+
+	.legal :global(a) {
+		color: var(--legal-accent);
+		text-underline-offset: 3px;
+		overflow-wrap: anywhere;
+	}
+
+	.legal :global(.privacy-updated) {
+		opacity: 0.75;
+		font-size: 15px;
+	}
+
+	.legal :global(.privacy-demo) {
+		margin-top: 24px;
+		padding: 16px 18px;
+		border-left: 4px solid var(--legal-accent);
+		background: rgb(127 127 127 / 10%);
+	}
+</style>

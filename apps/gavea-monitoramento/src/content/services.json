@@ -1,0 +1,142 @@
+[
+	{
+		"id": "alarme-monitorado",
+		"order": 1,
+		"name": "Alarme monitorado",
+		"shortName": "Alarme",
+		"summary": "Sensores ligados à central. Se um dispara, alguém vê na hora e age.",
+		"title": "Alarme que avisa gente, não só a rua",
+		"intro": "Sirene sozinha todo mundo ignora. Aqui, cada disparo chega na tela de um operador, que confere o que houve, liga pra você e manda a ronda se precisar.",
+		"image": "../assets/images/central.jpg",
+		"alt": "Operador de costas diante de uma parede de monitores com imagens de câmeras",
+		"parts": [
+			{
+				"title": "Sensores de abertura e movimento",
+				"description": "Nas portas, janelas e corredores por onde alguém entraria, escolhidos na visita."
+			},
+			{
+				"title": "Bateria e chip de celular",
+				"description": "Faltou luz ou caiu a internet, o alarme continua falando com a central."
+			},
+			{
+				"title": "Aplicativo pra armar e desarmar",
+				"description": "Você vê quem armou, quem desarmou e a que horas, de onde estiver."
+			},
+			{
+				"title": "Botão de pânico",
+				"description": "Um toque avisa a central sem fazer barulho no local."
+			}
+		],
+		"fit": [
+			"Casa que passa o dia vazia ou fica fechada fora da temporada.",
+			"Loja que guarda mercadoria ou dinheiro à noite.",
+			"Quem mora sozinho e quer ter pra quem pedir ajuda."
+		],
+		"honest": "O alarme não impede a entrada sozinho. Ele encurta o tempo entre a tentativa e a resposta, e é isso que a central faz render."
+	},
+	{
+		"id": "cameras",
+		"order": 2,
+		"name": "Câmeras",
+		"shortName": "Câmeras",
+		"summary": "Imagem no celular, gravação guardada e a central vendo junto quando o alarme toca.",
+		"title": "Câmera no lugar certo vale por três",
+		"intro": "A gente escolhe os pontos andando pelo imóvel com você: entrada, garagem, caixa, muro dos fundos. Você acompanha pelo celular e a gravação fica guardada pra quando precisar.",
+		"image": "../assets/images/cftv.jpg",
+		"alt": "Duas câmeras de segurança brancas presas a uma parede de ripas escuras",
+		"parts": [
+			{
+				"title": "Visão noturna",
+				"description": "A imagem continua legível no escuro, que é quando ela mais importa."
+			},
+			{
+				"title": "Gravação guardada",
+				"description": "Combinamos no projeto por quantos dias as imagens ficam salvas."
+			},
+			{
+				"title": "Acesso com senha sua",
+				"description": "Você decide quem da casa ou da empresa pode abrir as câmeras."
+			},
+			{
+				"title": "Ligada ao alarme",
+				"description": "Quando um sensor dispara, o operador abre a câmera daquele ponto."
+			}
+		],
+		"fit": [
+			"Comércio que quer acompanhar entrada, caixa e estoque.",
+			"Condomínio, na portaria, na garagem e nas áreas comuns.",
+			"Casa de temporada, pra olhar de longe se está tudo em ordem."
+		],
+		"honest": "Câmera não aponta pra casa do vizinho nem pra dentro de banheiro e vestiário. Em condomínio e empresa, a gente coloca o aviso de que o local é filmado."
+	},
+	{
+		"id": "cerca-eletrica",
+		"order": 3,
+		"name": "Cerca elétrica",
+		"shortName": "Cerca elétrica",
+		"summary": "Protege o muro inteiro e avisa a central se alguém cortar ou encostar.",
+		"title": "O muro também precisa de vigia",
+		"intro": "A cerca é a primeira barreira. Ela dá um choque que assusta e afasta, sem ser mortal, e avisa a central quando um fio é cortado.",
+		"image": "../assets/images/cerca.jpg",
+		"alt": "Fios de cerca elétrica com isoladores no alto de um muro coberto de musgo",
+		"parts": [
+			{
+				"title": "Contorno completo",
+				"description": "Muro, portão e divisa com terreno vazio, sem deixar um canto de fora."
+			},
+			{
+				"title": "Material que aguenta maresia",
+				"description": "Perto do mar, fio e haste comuns enferrujam rápido. A gente usa inox e alumínio."
+			},
+			{
+				"title": "Placas de aviso",
+				"description": "Dos dois lados da cerca, em lugar visível, como pede a lei federal 13.477/2018."
+			},
+			{
+				"title": "Aviso de corte",
+				"description": "Fio cortado ou aterrado vira alerta na central, com o trecho do muro."
+			}
+		],
+		"fit": [
+			"Casa com muro baixo ou ao lado de terreno vazio.",
+			"Condomínio com muro comprido, difícil de acompanhar só com câmera.",
+			"Galpão ou loja com pátio nos fundos."
+		],
+		"honest": "Planta encostando no fio dá alarme falso. Quem cuida do jardim precisa podar perto da cerca, e a gente mostra onde."
+	},
+	{
+		"id": "ronda-noturna",
+		"order": 4,
+		"name": "Ronda noturna",
+		"shortName": "Ronda",
+		"summary": "Uma equipe de moto passa pelo seu endereço de madrugada e atende os disparos.",
+		"title": "Alguém passa na sua rua de madrugada",
+		"intro": "Pra quem não tem vigia à noite. A ronda passa em horários variados, confere portão, porta e cadeado, e é ela que chega quando a central vê alguma coisa errada.",
+		"image": "../assets/images/moto.jpg",
+		"alt": "Motociclista passando por uma avenida à noite",
+		"parts": [
+			{
+				"title": "Horário que muda",
+				"description": "Ronda que passa sempre na mesma hora vira rotina pra quem está de olho."
+			},
+			{
+				"title": "Registro de cada passagem",
+				"description": "Você recebe a hora em que a equipe passou e o que ela encontrou."
+			},
+			{
+				"title": "Atendimento de disparo",
+				"description": "A central chama, a ronda vai até o endereço e espera por você ou pela polícia."
+			},
+			{
+				"title": "Portão esquecido aberto",
+				"description": "Acontece bastante. A equipe avisa a central, e a central liga pra você."
+			}
+		],
+		"fit": [
+			"Condomínio sem portaria durante a madrugada.",
+			"Comércio de rua que fecha cedo.",
+			"Casa em rua com pouco movimento fora da temporada."
+		],
+		"honest": "A ronda observa, registra e chama a polícia. Ela não entra em confronto nem substitui o 190."
+	}
+]
