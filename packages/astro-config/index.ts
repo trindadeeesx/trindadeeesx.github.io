@@ -45,6 +45,8 @@ export interface GoogleFontOptions {
 	fallbacks: string[];
 	/** Extra variable axes besides weight, e.g. { opsz: [[6, 72]] } for optical size. */
 	variableAxis?: Record<string, ([number, number] | number)[]>;
+	/** Only these characters, for a font used in a single word (a logo, a big title). */
+	glyphs?: string;
 }
 
 /**
@@ -53,13 +55,20 @@ export interface GoogleFontOptions {
  */
 export type GoogleFont = ReturnType<typeof googleFont>;
 
-export function googleFont({ weights, styles, variableAxis, ...font }: GoogleFontOptions) {
+export function googleFont({ weights, styles, variableAxis, glyphs, ...font }: GoogleFontOptions) {
 	return {
 		provider: fontProviders.google(),
 		display: 'swap' as const,
 		...font,
 		...(weights && { weights }),
 		...(styles && { styles }),
-		...(variableAxis && { options: { experimental: { variableAxis } } }),
+		...((variableAxis || glyphs) && {
+			options: {
+				experimental: {
+					...(variableAxis && { variableAxis }),
+					...(glyphs && { glyphs: [glyphs] }),
+				},
+			},
+		}),
 	};
 }
