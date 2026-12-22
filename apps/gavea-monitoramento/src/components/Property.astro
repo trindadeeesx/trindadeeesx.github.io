@@ -1,0 +1,286 @@
+---
+/**
+ * Drawing of a protected property, made at build time from lib/property. Shows every service or only
+ * one, and can carry numbered marks that match a list next to it.
+ */
+import { project, toStrokes, type Layer, type Point3 } from '../lib/property/iso';
+import { scenes, type SceneName } from '../lib/property/scenes';
+
+interface Props {
+	scene: SceneName;
+	/** Service on display. Leave it out to show all of them. */
+	layer?: Layer | undefined;
+	/** Numbered marks, in the order of the list they match. */
+	marks?: readonly Point3[] | undefined;
+	/** Says what the drawing shows. */
+	label: string;
+}
+
+const { scene, layer, marks = [], label } = Astro.props;
+const { viewBox, shapes } = scenes[scene];
+---
+
+<svg
+	class="property"
+	viewBox={viewBox}
+	role="img"
+	aria-label={label}
+	data-layer-on={layer ?? 'all'}
+	data-live={marks.length === 0}
+	data-property
+>
+	{toStrokes(shapes).map((stroke) =>
+		stroke.kind === 'path' ? (
+			<path class={stroke.className} data-layer={stroke.layer} d={stroke.d} />
+		) : (
+			<g class="dot" data-layer={stroke.layer}>
+				<circle class="halo" cx={stroke.at[0]} cy={stroke.at[1]} r="11" />
+				<circle cx={stroke.at[0]} cy={stroke.at[1]} r="5" />
+			</g>
+		),
+	)}
+	{marks.map((at, index) => {
+		const [x, y] = project(at);
+		return (
+			<g class="mark">
+				<circle cx={x} cy={y} r="16" />
+				<text x={x} y={y} dy="0.35em">
+					{index + 1}
+				</text>
+			</g>
+		);
+	})}
+</svg>
+
+<style>
+	.property {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	path {
+		stroke-linejoin: round;
+	}
+
+	/* Each material has three lights: top, street side and shaded side. */
+	.ground.top {
+		fill: #e3eae5;
+	}
+
+	.ground.front {
+		fill: #c9d4cd;
+	}
+
+	.ground.side {
+		fill: #b5c3ba;
+	}
+
+	.grass {
+		fill: #c5d8ca;
+	}
+
+	.shade {
+		fill: rgb(18 38 31 / 13%);
+	}
+
+	.path {
+		fill: #eef2ef;
+	}
+
+	.road {
+		fill: #9fafa6;
+	}
+
+	.house.top,
+	.house.front {
+		fill: #fff;
+	}
+
+	.house.side {
+		fill: #dbe4de;
+	}
+
+	.slab.top {
+		fill: #fdfefd;
+	}
+
+	.slab.front {
+		fill: #35604f;
+	}
+
+	.slab.side {
+		fill: #274a3c;
+	}
+
+	.wall.top {
+		fill: #fdfefd;
+	}
+
+	.wall.front {
+		fill: #dfe7e2;
+	}
+
+	.wall.side {
+		fill: #bfccc4;
+	}
+
+	.glass.front {
+		fill: #5f8a7a;
+	}
+
+	.glass.side {
+		fill: #4a7364;
+	}
+
+	.door {
+		fill: #274a3c;
+	}
+
+	.shutter.front {
+		fill: #7d978a;
+	}
+
+	.shutter.side {
+		fill: #67837a;
+	}
+
+	.sign {
+		fill: #1d5a45;
+	}
+
+	.car.top {
+		fill: #e9efeb;
+	}
+
+	.car.front {
+		fill: #a9bbb1;
+	}
+
+	.car.side {
+		fill: #8ba196;
+	}
+
+	.leaf.side {
+		fill: #3f7a61;
+	}
+
+	.leaf.front {
+		fill: #56947a;
+	}
+
+	.leaf.top {
+		fill: #76b096;
+	}
+
+	.water {
+		fill: #a5d3d6;
+	}
+
+	.neighbor.top {
+		fill: #d6dfd9;
+	}
+
+	.neighbor.front {
+		fill: #c6d1ca;
+		stroke: #b8c5bd;
+	}
+
+	.neighbor.side {
+		fill: #b3c1b8;
+	}
+
+	/* Equipment. */
+	[data-layer] {
+		transition: opacity 0.25s ease;
+	}
+
+	.line {
+		fill: none;
+		stroke: var(--color-signal);
+		stroke-width: 1.8;
+		stroke-linecap: round;
+	}
+
+	.dashed {
+		stroke-dasharray: 5 6;
+	}
+
+	.area {
+		fill: rgb(255 122 26 / 26%);
+	}
+
+	.area.solid {
+		fill: var(--color-night);
+	}
+
+	.dot {
+		fill: var(--color-signal);
+		stroke: #fff;
+		stroke-width: 2;
+	}
+
+	.halo {
+		fill: rgb(255 122 26 / 28%);
+		stroke: none;
+	}
+
+	.property[data-layer-on='alarme-monitorado'] [data-layer]:not([data-layer='alarme-monitorado']),
+	.property[data-layer-on='cameras'] [data-layer]:not([data-layer='cameras']),
+	.property[data-layer-on='cerca-eletrica'] [data-layer]:not([data-layer='cerca-eletrica']),
+	.property[data-layer-on='ronda-noturna'] [data-layer]:not([data-layer='ronda-noturna']) {
+		opacity: 0;
+	}
+
+	/* On its own, the drawing works: sensors blink and the patrol rides by, stopping at the gate. */
+	@media (prefers-reduced-motion: no-preference) {
+		[data-live='true'] .halo {
+			animation: blink 2.4s ease-in-out infinite alternate;
+			transform-box: fill-box;
+			transform-origin: center;
+		}
+
+		[data-live='true'] .solid {
+			animation: ride 11s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+		}
+	}
+
+	@keyframes blink {
+		from {
+			transform: scale(0.8);
+		}
+
+		to {
+			transform: scale(1.35);
+		}
+	}
+
+	/* Two units across for each one down: the slope of the street in the drawing. */
+	@keyframes ride {
+		0% {
+			transform: translate(-152px, -87.8px);
+		}
+
+		40%,
+		58% {
+			transform: translate(0, 0);
+		}
+
+		100% {
+			transform: translate(182px, 105px);
+		}
+	}
+
+	.mark circle {
+		fill: var(--color-night);
+		stroke: #fff;
+		stroke-width: 3;
+	}
+
+	.mark text {
+		fill: #fff;
+		font-size: 17px;
+		font-weight: 600;
+		text-anchor: middle;
+	}
+</style>
