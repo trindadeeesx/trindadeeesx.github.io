@@ -28,7 +28,7 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 					<li>Do zero, sem pré-requisito</li>
 				</ul>
 			</div>
-			<form data-demo-form>
+			<form data-demo-form="Recebido! Esta página é demonstrativa, então nada foi enviado de verdade.">
 				<h2>Garanta sua vaga na próxima turma</h2>
 				<p class="subtitle">A gente te chama no WhatsApp com datas e valores.</p>
 				<label>
@@ -58,9 +58,6 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 				<button class="btn" type="submit">
 					Quero minha vaga
 				</button>
-				<p class="sent-message" role="status">
-					Recebido! Esta página é demonstrativa, então nada foi enviado de verdade.
-				</p>
 			</form>
 		</div>
 	</div>
@@ -191,19 +188,6 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 
 	.form-notice a {
 		color: inherit;
-	}
-
-	.sent-message {
-		display: none;
-		padding: 12px 14px;
-		background: #e3f8ee;
-		color: #135c3b;
-		border-radius: 8px;
-		font-size: 15px;
-	}
-
-	form.is-sent .sent-message {
-		display: block;
 	}
 
 	@media (width <= 960px) {

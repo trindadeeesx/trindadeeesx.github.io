@@ -18,4 +18,10 @@
 	--wrap-width: 1240px;
 	--space-gutter: clamp(18px, 4vw, 44px);
 	--space-section: clamp(80px, 10vw, 130px);
+
+	/* Toasts from @trindade/ui (demo forms and buttons). */
+	--toast-bg: var(--color-petrol);
+	--toast-color: #fff;
+	--toast-radius: 2px;
+	--toast-font: var(--font-body);
 }

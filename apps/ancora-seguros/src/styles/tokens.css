@@ -22,4 +22,10 @@
 	--space-gutter: clamp(18px, 4vw, 40px);
 	--space-section: clamp(72px, 9vw, 120px);
 	--radius: 14px;
+
+	/* Toasts from @trindade/ui (demo forms and buttons). */
+	--toast-bg: var(--color-navy);
+	--toast-color: #fff;
+	--toast-radius: var(--radius);
+	--toast-font: var(--font-body);
 }

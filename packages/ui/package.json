@@ -11,7 +11,9 @@
 		"./PrivacyPolicy.astro": "./src/PrivacyPolicy.astro",
 		"./whatsapp": "./src/lib/whatsapp.ts",
 		"./scripts/tabs": "./src/scripts/tabs.ts",
-		"./scripts/demo-form": "./src/scripts/demo-form.ts"
+		"./scripts/demo-form": "./src/scripts/demo-form.ts",
+		"./scripts/demo-link": "./src/scripts/demo-link.ts",
+		"./scripts/toast": "./src/scripts/toast.ts"
 	},
 	"scripts": {
 		"check": "astro check"

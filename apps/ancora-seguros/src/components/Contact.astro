@@ -16,7 +16,7 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 			</p>
 			<p>Atendimento de segunda a sexta, das 9h às 18h, por WhatsApp, telefone ou videochamada.</p>
 		</div>
-		<form data-demo-form>
+		<form data-demo-form="Recebido! Este site é demonstrativo, então nada foi enviado de verdade.">
 			<label>
 				Nome
 				<input name="nome" required autocomplete="name" />
@@ -50,9 +50,6 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 			<button class="btn" type="submit">
 				Pedir cotação
 			</button>
-			<p class="sent-message" role="status">
-				Recebido! Este site é demonstrativo, então nada foi enviado de verdade.
-			</p>
 		</form>
 	</div>
 </section>
@@ -126,18 +123,6 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 
 	.form-notice a {
 		color: inherit;
-	}
-
-	.sent-message {
-		display: none;
-		padding: 12px 14px;
-		border-radius: 10px;
-		background: #e3f1ea;
-		color: #1d5b3d;
-	}
-
-	form.is-sent .sent-message {
-		display: block;
 	}
 
 	@media (width <= 900px) {

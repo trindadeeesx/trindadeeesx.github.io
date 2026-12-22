@@ -14,7 +14,7 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 			</p>
 			<Image src={reviewPhoto} alt="Dois desenvolvedores revisando código num notebook" />
 		</div>
-		<form data-demo-form>
+		<form data-demo-form="Recebido! Esta página é demonstrativa, então nada foi enviado de verdade.">
 			<label>
 				Seu nome
 				<input name="nome" required autocomplete="name" />
@@ -37,9 +37,6 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 			<button class="btn" type="submit">
 				Enviar mensagem
 			</button>
-			<p class="sent-message" role="status">
-				Recebido! Esta página é demonstrativa, então nada foi enviado de verdade.
-			</p>
 		</form>
 	</div>
 </section>
@@ -115,17 +112,6 @@ const privacyUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}privacidade/
 
 	.form-notice a {
 		color: inherit;
-	}
-
-	.sent-message {
-		display: none;
-		padding: 12px 14px;
-		background: rgb(255 255 255 / 12%);
-		border-radius: 10px;
-	}
-
-	form.is-sent .sent-message {
-		display: block;
 	}
 
 	@media (width <= 900px) {
