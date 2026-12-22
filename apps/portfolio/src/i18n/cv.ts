@@ -53,7 +53,7 @@ export const cv: Record<Lang, Cv> = {
 		phone: '(13) 99718-0003',
 		download: 'Baixar em PDF',
 		file: 'vinicius-trindade-curriculo.pdf',
-		note: 'Uma página A4.',
+		note: 'Uma página, num formato simples que os sistemas de recrutamento leem bem.',
 		summaryTitle: 'Resumo',
 		summary:
 			'Desenvolvedor back-end em Java e Spring Boot. Faço APIs com PostgreSQL e RabbitMQ, testadas contra banco e mensageria de verdade.',
@@ -93,8 +93,7 @@ export const cv: Record<Lang, Cv> = {
 			{
 				title: 'Auxiliar de comércio',
 				when: '9 meses',
-				detail:
-					'Conferência de mercadoria, estoque, suporte de TI e e-commerce numa loja com galpão e outras unidades. O estoque de lá deu origem ao StockSentry.',
+				detail: 'Suporte de TI e e-commerce. O estoque da loja deu origem ao StockSentry.',
 			},
 			{
 				title: 'Sites para pequenos negócios, por conta própria',
@@ -136,7 +135,7 @@ export const cv: Record<Lang, Cv> = {
 		phone: '+55 13 99718-0003',
 		download: 'Download PDF',
 		file: 'vinicius-trindade-resume.pdf',
-		note: 'One A4 page.',
+		note: 'One page, in a plain layout that applicant tracking systems read well.',
 		summaryTitle: 'Summary',
 		summary:
 			'Backend developer in Java and Spring Boot. I build APIs with PostgreSQL and RabbitMQ, tested against a real database and message broker.',
@@ -176,8 +175,7 @@ export const cv: Record<Lang, Cv> = {
 			{
 				title: 'Retail assistant',
 				when: '9 months',
-				detail:
-					'Receiving and checking goods, stock control, IT support and e-commerce at a store with a warehouse and other branches. Its inventory is where StockSentry came from.',
+				detail: "IT support and e-commerce. The store's inventory is where StockSentry came from.",
 			},
 			{
 				title: 'Websites for small businesses, freelance',
