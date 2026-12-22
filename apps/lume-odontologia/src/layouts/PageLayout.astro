@@ -1,0 +1,26 @@
+---
+/** Shell of every page but the privacy policy: fonts, header and footer. */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import consultationPhoto from '../assets/images/consulta.jpg';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Header item for the page being shown. */
+	current?: 'booking' | undefined;
+}
+
+const { title, description, current } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={consultationPhoto}>
+	<Font slot="head" cssVariable="--font-newsreader" />
+	<Font slot="head" cssVariable="--font-figtree" />
+	<SiteHeader current={current} />
+	<slot />
+	<SiteFooter />
+</BaseLayout>

@@ -1,13 +1,23 @@
+---
+import { bookingUrl, homeUrl } from '../lib/urls';
+
+interface Props {
+	current?: 'booking' | undefined;
+}
+
+const { current } = Astro.props;
+---
+
 <header class="site-header">
 	<div class="wrap">
-		<a class="brand" href="#top">
+		<a class="brand" href={homeUrl}>
 			Lume <i>Odontologia</i>
 		</a>
 		<nav aria-label="Seções">
-			<a href="#tratamentos">Tratamentos</a>
-			<a href="#primeira-consulta">Primeira consulta</a>
-			<a href="#clinica">A clínica</a>
-			<a class="btn" href="#agendar">
+			<a href={`${homeUrl}#tratamentos`}>Tratamentos</a>
+			<a href={`${homeUrl}#primeira-consulta`}>Primeira consulta</a>
+			<a href={`${homeUrl}#clinica`}>A clínica</a>
+			<a class="btn" href={bookingUrl} aria-current={current === 'booking' ? 'page' : undefined}>
 				Agendar avaliação
 			</a>
 		</nav>

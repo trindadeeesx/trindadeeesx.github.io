@@ -1,0 +1,245 @@
+---
+/** One page per treatment, from src/content/treatments.json. The clinic is fictional. */
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getOrdered } from '../../lib/content';
+import { bookingUrl, homeUrl, treatmentUrl } from '../../lib/urls';
+
+export const getStaticPaths = (async () => {
+	const treatments = await getOrdered('treatments');
+	return treatments.map((treatment) => ({
+		params: { slug: treatment.data.slug },
+		props: { treatment, others: treatments.filter((other) => other.id !== treatment.id) },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	treatment: CollectionEntry<'treatments'>;
+	others: CollectionEntry<'treatments'>[];
+}
+
+const { treatment, others } = Astro.props;
+const { data } = treatment;
+const book = `${bookingUrl}?tratamento=${data.slug}`;
+---
+
+<PageLayout title={`${data.title} · Lume Odontologia`} description={data.intro}>
+	<main id="conteudo" class="treatment">
+		<div class="wrap">
+			<p class="breadcrumb">
+				<a href={homeUrl}>Início</a> / <a href={`${homeUrl}#tratamentos`}>Tratamentos</a> /{' '}
+				{data.title}
+			</p>
+			<h1>{data.title}</h1>
+			<p class="intro">{data.intro}</p>
+			<div class="layout">
+				<div class="content">
+					<section>
+						<h2>Como funciona</h2>
+						<ol class="steps">
+							{data.steps.map((step) => (
+								<li>{step}</li>
+							))}
+						</ol>
+					</section>
+					<section>
+						<h2>Pra quem é</h2>
+						<p>{data.forWho}</p>
+					</section>
+					<section>
+						<h2>Depois da consulta</h2>
+						<ul class="care">
+							{data.care.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</section>
+					<section>
+						<h2>Perguntas que a gente sempre ouve</h2>
+						{data.faq.map(({ q, a }) => (
+							<details>
+								<summary>{q}</summary>
+								<p>{a}</p>
+							</details>
+						))}
+					</section>
+				</div>
+				<aside class="side" aria-label="Agendar">
+					<dl>
+						<dt>Tempo</dt>
+						<dd>{data.duration}</dd>
+					</dl>
+					<p>Todo tratamento começa por uma avaliação, com o valor fechado antes de começar.</p>
+					<a class="btn" href={book}>
+						Agendar avaliação
+					</a>
+				</aside>
+			</div>
+			<nav class="others" aria-labelledby="others-title">
+				<h2 id="others-title">Outros tratamentos</h2>
+				<ul>
+					{others.map((other) => (
+						<li>
+							<a href={treatmentUrl(other.data.slug)}>{other.data.title}</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		</div>
+	</main>
+</PageLayout>
+
+<style>
+	.treatment {
+		padding: clamp(28px, 4vw, 48px) 0 var(--space-section);
+	}
+
+	.breadcrumb {
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	h1 {
+		margin-top: 14px;
+		font-size: clamp(44px, 6vw, 76px);
+	}
+
+	.intro {
+		max-width: 36em;
+		margin-top: 18px;
+		color: var(--color-muted);
+		font-size: clamp(18px, 2vw, 21px);
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 340px;
+		gap: clamp(28px, 5vw, 72px);
+		align-items: start;
+		margin-top: clamp(36px, 5vw, 60px);
+	}
+
+	.content {
+		display: grid;
+		gap: 44px;
+		max-width: 40em;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		font-size: clamp(28px, 3vw, 36px);
+	}
+
+	.steps {
+		display: grid;
+		gap: 12px;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+
+	.steps li {
+		display: flex;
+		gap: 14px;
+		align-items: baseline;
+		counter-increment: step;
+	}
+
+	.steps li::before {
+		content: counter(step);
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: var(--color-mint);
+		color: var(--color-slate-dark);
+		font-weight: 600;
+		font-size: 15px;
+	}
+
+	.care {
+		display: grid;
+		gap: 8px;
+		padding-left: 20px;
+	}
+
+	details {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	summary {
+		padding: 14px 0;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	details p {
+		padding-bottom: 16px;
+		color: var(--color-muted);
+	}
+
+	.side {
+		position: sticky;
+		top: 100px;
+		display: grid;
+		gap: 16px;
+		padding: 28px;
+		border-radius: 24px;
+		background: var(--color-mist);
+	}
+
+	dt {
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	dd {
+		font-weight: 600;
+	}
+
+	.side p {
+		color: var(--color-muted);
+		font-size: 16px;
+	}
+
+	.others {
+		margin-top: var(--space-section);
+		padding-top: 36px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.others ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		list-style: none;
+	}
+
+	.others a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		text-decoration: none;
+	}
+
+	.others a:hover {
+		border-color: var(--color-slate);
+		color: var(--color-slate-dark);
+	}
+
+	@media (width <= 900px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.side {
+			position: static;
+		}
+	}
+</style>

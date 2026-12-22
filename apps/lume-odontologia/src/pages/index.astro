@@ -1,25 +1,16 @@
 ---
-import BaseLayout from '@trindade/ui/BaseLayout.astro';
-import { Font } from 'astro:assets';
-import consultationPhoto from '../assets/images/consulta.jpg';
 import Booking from '../components/Booking.astro';
 import Clinic from '../components/Clinic.astro';
 import FirstVisit from '../components/FirstVisit.astro';
 import Hero from '../components/Hero.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import SiteHeader from '../components/SiteHeader.astro';
 import Treatments from '../components/Treatments.astro';
-import '../styles/global.css';
+import PageLayout from '../layouts/PageLayout.astro';
 ---
 
-<BaseLayout
+<PageLayout
 	title="Lume Odontologia · Dentista em Peruíbe"
 	description="Clínica odontológica em Peruíbe: limpeza, clareamento, implantes, alinhadores e atendimento infantil. Agende sua avaliação."
-	ogImage={consultationPhoto}
 >
-	<Font slot="head" cssVariable="--font-newsreader" />
-	<Font slot="head" cssVariable="--font-figtree" />
-	<SiteHeader />
 	<main>
 		<Hero />
 		<Treatments />
@@ -27,5 +18,4 @@ import '../styles/global.css';
 		<Clinic />
 		<Booking />
 	</main>
-	<SiteFooter />
-</BaseLayout>
+</PageLayout>

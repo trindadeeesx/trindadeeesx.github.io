@@ -2,37 +2,184 @@
 	{
 		"id": "cleaning",
 		"order": 1,
+		"slug": "limpeza",
 		"title": "Limpeza e prevenção",
-		"description": "Profilaxia, aplicação de flúor e o check-up de rotina que evita problema maior lá na frente."
+		"description": "Profilaxia, aplicação de flúor e o check-up de rotina que evita problema maior lá na frente.",
+		"intro": "A consulta de rotina tira o tártaro que a escova não alcança, confere dentes e gengiva e pega a cárie enquanto ela ainda é pequena.",
+		"steps": [
+			"Conversa rápida sobre a sua saúde e o que está incomodando",
+			"Exame da boca e, se precisar, radiografia",
+			"Raspagem do tártaro e polimento",
+			"Aplicação de flúor quando é indicada",
+			"Orientação de escovação e fio dental, com a próxima visita combinada"
+		],
+		"duration": "Cerca de 40 minutos a 1 hora.",
+		"forWho": "Todo mundo. O mais comum é voltar a cada seis meses, mas o intervalo depende da sua gengiva e do seu histórico.",
+		"care": [
+			"Se recebeu flúor, espere 30 minutos pra comer ou beber.",
+			"Uma sensibilidade leve no mesmo dia é normal e passa sozinha."
+		],
+		"faq": [
+			{
+				"q": "Limpeza desgasta o dente?",
+				"a": "Não. A raspagem tira só o tártaro, que é placa endurecida. O esmalte fica como está."
+			},
+			{
+				"q": "Minha gengiva sangrou. É normal?",
+				"a": "Um pouco de sangramento acontece quando a gengiva está inflamada. Com a limpeza e a escovação certa, costuma parar em poucos dias. Se continuar, avise a gente."
+			}
+		]
 	},
 	{
 		"id": "whitening",
 		"order": 2,
+		"slug": "clareamento",
 		"title": "Clareamento",
-		"description": "No consultório ou com moldeira em casa, com acompanhamento pra não deixar os dentes sensíveis."
+		"description": "No consultório ou com moldeira em casa, com acompanhamento pra não deixar os dentes sensíveis.",
+		"intro": "Deixa os dentes mais claros com um gel próprio pra isso, sempre depois de uma avaliação: cárie ou gengiva inflamada precisam ser tratadas antes.",
+		"steps": [
+			"Avaliação e limpeza antes de começar",
+			"Registro da cor atual, pra comparar no final",
+			"No consultório: sessões com o gel e proteção da gengiva",
+			"Em casa: moldeira feita sob medida e gel mais suave, com acompanhamento",
+			"Revisão da cor e orientação pra manter o resultado"
+		],
+		"duration": "No consultório, sessões de cerca de 1 hora. Em casa, o uso costuma levar de duas a três semanas.",
+		"forWho": "Quem tem dentes e gengiva saudáveis. Restaurações e coroas não clareiam, então, se você tem alguma na frente, a gente planeja junto.",
+		"care": [
+			"Durante o tratamento, evite café, vinho, refrigerante escuro e cigarro.",
+			"Se aparecer sensibilidade, avise: o dentista ajusta o tempo de uso."
+		],
+		"faq": [
+			{
+				"q": "O clareamento estraga o esmalte?",
+				"a": "Feito com acompanhamento e na concentração certa, não. O que pode aparecer é uma sensibilidade passageira."
+			},
+			{
+				"q": "Quanto tempo dura o resultado?",
+				"a": "Depende dos hábitos. Café, vinho e cigarro escurecem de novo mais rápido. Dá pra fazer manutenção com a moldeira de casa."
+			}
+		]
 	},
 	{
 		"id": "implants",
 		"order": 3,
+		"slug": "implantes",
 		"title": "Implantes",
-		"description": "Reposição de um ou mais dentes, com planejamento por tomografia antes da cirurgia."
+		"description": "Reposição de um ou mais dentes, com planejamento por tomografia antes da cirurgia.",
+		"intro": "O implante é um pino de titânio colocado no osso, que faz o papel da raiz e recebe uma coroa por cima. Repõe um dente ou vários sem desgastar os vizinhos.",
+		"steps": [
+			"Avaliação e tomografia pra ver como está o osso",
+			"Planejamento da posição de cada implante",
+			"Cirurgia com anestesia local",
+			"Tempo de cicatrização, enquanto o implante se firma no osso",
+			"Moldagem e instalação da coroa definitiva"
+		],
+		"duration": "Do planejamento à coroa, costuma levar alguns meses, por causa da cicatrização.",
+		"forWho": "Adultos que perderam um ou mais dentes. Quando falta osso, às vezes é preciso um enxerto antes, e a tomografia mostra isso.",
+		"care": [
+			"Nos primeiros dias, comida fria e pastosa e nada de bochecho forte.",
+			"Siga a medicação indicada e volte nas revisões marcadas.",
+			"Escove e passe fio no implante como num dente natural."
+		],
+		"faq": [
+			{
+				"q": "Dói?",
+				"a": "A cirurgia é feita com anestesia local. Depois, o incômodo costuma ser controlado com a medicação indicada."
+			},
+			{
+				"q": "Implante tem cárie?",
+				"a": "Não, mas a gengiva em volta pode inflamar. Por isso a limpeza e as revisões continuam importantes."
+			}
+		]
 	},
 	{
 		"id": "aligners",
 		"order": 4,
+		"slug": "alinhadores",
 		"title": "Alinhadores",
-		"description": "Ortodontia com placas transparentes, para quem quer alinhar os dentes sem aparelho fixo."
+		"description": "Ortodontia com placas transparentes, para quem quer alinhar os dentes sem aparelho fixo.",
+		"intro": "Placas transparentes, trocadas de tempos em tempos, que movem os dentes aos poucos. Dá pra tirar pra comer e escovar.",
+		"steps": [
+			"Avaliação, fotos e escaneamento dos dentes",
+			"Planejamento digital do movimento, que você vê antes de começar",
+			"Entrega das placas, usadas quase o dia todo",
+			"Troca de placa conforme o plano, com consultas de acompanhamento",
+			"Contenção no final, pra os dentes não voltarem"
+		],
+		"duration": "Depende do caso. Ajustes pequenos levam alguns meses; casos maiores, mais tempo. O planejamento mostra a estimativa.",
+		"forWho": "Adolescentes e adultos com dentes tortos ou espaçados. Alguns casos mais complexos ainda pedem aparelho fixo, e a avaliação diz qual é o seu.",
+		"care": [
+			"Use as placas o tempo indicado: tirar demais atrasa o tratamento.",
+			"Escove os dentes antes de colocar as placas de volta.",
+			"Limpe as placas com água fria e escova macia."
+		],
+		"faq": [
+			{
+				"q": "Atrapalha a fala?",
+				"a": "Nos primeiros dias pode mudar um pouco, e logo a língua se acostuma."
+			},
+			{
+				"q": "Posso comer com as placas?",
+				"a": "Não. Tire pra comer e pra beber qualquer coisa além de água."
+			}
+		]
 	},
 	{
 		"id": "pediatric",
 		"order": 5,
+		"slug": "odontopediatria",
 		"title": "Odontopediatria",
-		"description": "Atendimento pensado pras crianças, do primeiro dentinho à adolescência."
+		"description": "Atendimento pensado pras crianças, do primeiro dentinho à adolescência.",
+		"intro": "Consulta no ritmo da criança, explicando cada passo, pra que o dentista seja um lugar tranquilo desde cedo.",
+		"steps": [
+			"Conversa com os pais sobre alimentação, mamadeira e escovação",
+			"Exame com calma, deixando a criança conhecer os instrumentos",
+			"Limpeza e flúor quando são indicados",
+			"Selante nos dentes de trás, se precisar",
+			"Orientação de escovação pra criança e pra família"
+		],
+		"duration": "Cerca de 30 a 45 minutos, sem pressa.",
+		"forWho": "Do primeiro dentinho à adolescência. A primeira visita é indicada quando nasce o primeiro dente, ou até o primeiro aniversário.",
+		"care": [
+			"Escove os dentes da criança até ela conseguir sozinha direito.",
+			"Evite que a criança durma com mamadeira de leite ou suco."
+		],
+		"faq": [
+			{
+				"q": "Meu filho tem medo. E agora?",
+				"a": "A gente começa devagar, às vezes só conhecendo a sala. Ir no tempo da criança funciona melhor do que forçar."
+			},
+			{
+				"q": "Dente de leite precisa tratar cárie?",
+				"a": "Precisa. Ele guarda o lugar do dente permanente, e uma cárie sem tratamento pode doer e infeccionar."
+			}
+		]
 	},
 	{
 		"id": "urgent",
 		"order": 6,
+		"slug": "urgencia",
 		"title": "Urgência",
-		"description": "Dor de dente, dente quebrado ou inchaço: chama no WhatsApp que a gente encaixa no mesmo dia, sempre que possível."
+		"description": "Dor de dente, dente quebrado ou inchaço: chama no WhatsApp que a gente encaixa no mesmo dia, sempre que possível.",
+		"intro": "Dor forte, dente quebrado, inchaço ou pancada: a gente encaixa no mesmo dia sempre que dá.",
+		"steps": [
+			"Chame no WhatsApp e conte o que aconteceu",
+			"A gente encaixa no primeiro horário possível",
+			"Alívio da dor e exame pra achar a causa",
+			"Plano pra resolver de vez, se precisar de outras sessões"
+		],
+		"duration": "O atendimento de urgência cuida de tirar a dor. O tratamento completo pode pedir outra consulta.",
+		"forWho": "Quem está com dor, inchaço, dente quebrado ou trincado, restauração que caiu ou levou uma pancada na boca.",
+		"care": [
+			"Dente que saiu inteiro numa pancada: segure pela parte branca, não pela raiz, guarde num copo de leite e venha na hora.",
+			"Inchaço no rosto com febre ou dificuldade pra engolir: procure um pronto-socorro."
+		],
+		"faq": [
+			{
+				"q": "Posso tomar antibiótico antes de ir?",
+				"a": "Por conta própria, não. O dentista vê a causa e indica o remédio certo, se precisar."
+			}
+		]
 	}
 ]

@@ -1,5 +1,6 @@
 ---
 import { getOrdered } from '../lib/content';
+import { treatmentUrl } from '../lib/urls';
 
 const treatments = await getOrdered('treatments');
 ---
@@ -10,7 +11,9 @@ const treatments = await getOrdered('treatments');
 		<div class="list">
 			{treatments.map(({ data }) => (
 				<div>
-					<h3>{data.title}</h3>
+					<h3>
+						<a href={treatmentUrl(data.slug)}>{data.title}</a>
+					</h3>
 					<p>{data.description}</p>
 				</div>
 			))}
@@ -47,6 +50,17 @@ const treatments = await getOrdered('treatments');
 	.list h3 {
 		font-size: 26px;
 		margin-bottom: 8px;
+	}
+
+	.list h3 a {
+		text-decoration: none;
+	}
+
+	.list h3 a:hover {
+		color: var(--color-slate);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 5px;
 	}
 
 	.list p {
