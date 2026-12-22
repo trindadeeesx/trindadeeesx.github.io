@@ -13,6 +13,7 @@
 		"format": "prettier --write . && stylelint --fix \"**/*.{css,astro}\"",
 		"serve": "node scripts/serve.mjs",
 		"sync-vendor": "node scripts/sync-vendor.mjs",
+		"sync-mirrors": "node scripts/sync-mirrors.mjs",
 		"prepare": "husky"
 	},
 	"devDependencies": {
