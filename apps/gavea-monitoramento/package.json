@@ -11,7 +11,8 @@
 	"dependencies": {
 		"@trindade/astro-config": "workspace:*",
 		"@trindade/ui": "workspace:*",
-		"astro": "catalog:"
+		"astro": "catalog:",
+		"gsap": "catalog:"
 	},
 	"devDependencies": {
 		"@astrojs/check": "catalog:",

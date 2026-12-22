@@ -1,10 +1,8 @@
 ---
 import housePhoto from '../assets/images/casa.jpg';
 import CallToAction from '../components/CallToAction.astro';
-import Hero from '../components/Hero.astro';
-import NightLog from '../components/NightLog.astro';
+import NightStage from '../components/NightStage.astro';
 import Places from '../components/Places.astro';
-import ServiceList from '../components/ServiceList.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
@@ -14,9 +12,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 	ogImage={housePhoto}
 >
 	<main id="conteudo">
-		<Hero />
-		<ServiceList title="O que a gente vigia" />
-		<NightLog />
+		<NightStage />
 		<Places />
 		<CallToAction
 			title="Quer saber por onde alguém entraria?"

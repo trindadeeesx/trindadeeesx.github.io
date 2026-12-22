@@ -58,8 +58,10 @@ const { title, text, href = quoteUrl } = Astro.props;
 		color: #fff;
 	}
 
-	.dark:hover {
-		background: var(--color-night-2);
+	@media (hover: hover) and (pointer: fine) {
+		.dark:hover {
+			background: var(--color-night-2);
+		}
 	}
 
 	.cta :focus-visible {

@@ -18,6 +18,10 @@ html {
 	html {
 		scroll-behavior: auto;
 	}
+
+	.btn:active {
+		transform: none;
+	}
 }
 
 body {
@@ -97,11 +101,20 @@ h2 {
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background 0.15s;
+	transition:
+		background 0.15s ease,
+		transform 0.14s var(--ease-out);
 }
 
-.btn:hover {
-	background: var(--color-signal-light);
+/* Presses in, as an answer to the finger or the click. */
+.btn:active {
+	transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn:hover {
+		background: var(--color-signal-light);
+	}
 }
 
 /* Secondary button, takes the color of the text around it. */
@@ -111,8 +124,10 @@ h2 {
 	box-shadow: inset 0 0 0 2px currentColor;
 }
 
-.btn-line:hover {
-	background: rgb(127 140 133 / 20%);
+@media (hover: hover) and (pointer: fine) {
+	.btn-line:hover {
+		background: rgb(127 140 133 / 20%);
+	}
 }
 
 .on-night :focus-visible {

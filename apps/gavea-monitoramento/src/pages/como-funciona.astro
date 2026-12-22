@@ -2,6 +2,7 @@
 /** From the first visit to an alarm going off, plus common questions. */
 import centralPhoto from '../assets/images/central.jpg';
 import CallToAction from '../components/CallToAction.astro';
+import WatchRuler from '../components/WatchRuler.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getOrdered } from '../lib/content';
 import { homeUrl } from '../lib/urls';
@@ -42,6 +43,9 @@ const response = [
 					<a href={homeUrl}>Início</a> / Como funciona
 				</p>
 				<h1>Da primeira visita ao alarme que toca de madrugada</h1>
+				<div class="ruler">
+					<WatchRuler />
+				</div>
 			</div>
 		</section>
 
@@ -116,6 +120,10 @@ const response = [
 		max-width: 14em;
 		font-size: clamp(40px, 5.4vw, 70px);
 		line-height: 1.02;
+	}
+
+	.ruler {
+		margin-top: clamp(32px, 4vw, 52px);
 	}
 
 	.block {
