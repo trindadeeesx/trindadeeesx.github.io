@@ -1,4 +1,5 @@
-# Builds every app in apps/ and publishes them together on GitHub Pages.
+# Builds every app in apps/ and publishes them together on GitHub Pages, then brings the
+# repository of each site up to date.
 # Pull requests only run the checks and the build.
 name: Deploy
 
@@ -47,6 +48,34 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      mirrors: ${{ secrets.MIRROR_TOKEN != '' }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Needs MIRROR_TOKEN: a fine-grained token that can write contents and workflows in the
+  # repositories listed in scripts/lib/mirrors.mjs. Without it the job is skipped.
+  mirrors:
+    needs: deploy
+    if: needs.deploy.outputs.mirrors == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # vendor/README.md names the last commit that touched packages/.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          pnpm sync-mirrors
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.MIRROR_TOKEN }}@github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/
