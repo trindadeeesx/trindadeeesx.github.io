@@ -1,11 +1,20 @@
 ---
+import { bookingUrl, homeUrl } from '../lib/urls';
 import Logo from './Logo.astro';
 
+interface Props {
+	current?: 'booking' | undefined;
+}
+
+const { current } = Astro.props;
+const onHome = Astro.url.pathname.replace(/\/?$/, '/') === homeUrl;
+const at = (hash: string) => (onHome ? hash : `${homeUrl}${hash}`);
 const links = [
-	{ href: '#historia', label: 'A casa' },
-	{ href: '#cardapio', label: 'Cardápio' },
-	{ href: '#visite', label: 'Visite' },
+	{ href: at('#historia'), label: 'A casa' },
+	{ href: at('#cardapio'), label: 'Cardápio' },
+	{ href: at('#visite'), label: 'Visite' },
 ];
+const bookingCurrent = current === 'booking' ? 'page' : undefined;
 ---
 
 <header class="site-header" data-site-header>
@@ -15,7 +24,7 @@ const links = [
 			{links.map((link) => (
 				<a href={link.href}>{link.label}</a>
 			))}
-			<a class="btn btn-red btn-small" href="#reservar">
+			<a class="btn btn-red btn-small" href={bookingUrl} aria-current={bookingCurrent}>
 				Reservar mesa
 			</a>
 		</nav>
@@ -38,7 +47,9 @@ const links = [
 		{links.map((link) => (
 			<a href={link.href}>{link.label}</a>
 		))}
-		<a href="#reservar">Reservar mesa</a>
+		<a href={bookingUrl} aria-current={bookingCurrent}>
+			Reservar mesa
+		</a>
 	</nav>
 </header>
 

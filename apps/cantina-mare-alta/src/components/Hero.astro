@@ -1,5 +1,6 @@
 ---
 import { heroImage, heroImageMobile } from '../lib/hero-image';
+import { bookingUrl } from '../lib/urls';
 ---
 
 <section
@@ -18,8 +19,8 @@ import { heroImage, heroImageMobile } from '../lib/hero-image';
 				<a class="btn btn-red" href="#cardapio">
 					Ver o cardápio
 				</a>
-				<a class="btn btn-outline" href="#reservar">
-					Reservar pelo WhatsApp
+				<a class="btn btn-outline" href={bookingUrl}>
+					Reservar mesa
 				</a>
 			</div>
 		</div>

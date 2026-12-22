@@ -1,0 +1,329 @@
+---
+/**
+ * Table booking, written on a waiter's pad over the checkered tablecloth (the same element as the
+ * menu). Days, times and the summary are worked out in the browser (scripts/table-booking.ts); the
+ * form only shows a toast. The cantina is fictional.
+ */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import WhatsAppLink from '@trindade/ui/WhatsAppLink.astro';
+import { Font } from 'astro:assets';
+import banner from '../assets/images/banner.jpg';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { getOrdered } from '../lib/content';
+import { privacyUrl } from '../lib/urls';
+import '../styles/global.css';
+
+const hours = await getOrdered('hours');
+const occasions = [
+	'Nenhuma em especial',
+	'Aniversário',
+	'Encontro a dois',
+	'Almoço de família',
+	'Trabalho',
+];
+---
+
+<BaseLayout
+	title="Reservar mesa · Cantina Maré Alta"
+	description="Reserve sua mesa na Cantina Maré Alta, em Peruíbe: escolha o dia, almoço ou jantar, o horário e quantas pessoas."
+	themeColor="#d52a1e"
+	ogImage={banner}
+>
+	<Font slot="head" cssVariable="--font-oswald" />
+	<Font slot="head" cssVariable="--font-lora" />
+	<Font slot="head" cssVariable="--font-sacramento" />
+	<a class="skip-link" href="#conteudo">
+		Pular para o conteúdo
+	</a>
+	<SiteHeader current="booking" />
+	<main id="conteudo" class="tablecloth">
+		<div class="pad">
+			<h1>Reservar mesa</h1>
+			<p class="intro">
+				A gente guarda sua mesa por 15 minutos depois do horário. Grupo grande ou festa? Conta nas
+				observações que a gente monta a mesa comprida.
+			</p>
+			<form class="booking" data-table-booking novalidate>
+				<fieldset>
+					<legend>Dia</legend>
+					<div class="chips days" data-days></div>
+					<noscript>
+						<p>Pra ver os dias, ative o JavaScript ou chame a cantina no WhatsApp.</p>
+					</noscript>
+				</fieldset>
+				<fieldset>
+					<legend>Almoço ou jantar</legend>
+					<div class="chips">
+						{hours
+							.filter(({ data }) => data.time !== 'Fechado')
+							.map(({ id, data }, index) => (
+								<label>
+									<input type="radio" name="refeicao" value={id} checked={index === 0} />
+									<span>
+										{data.label.split(',')[0]}
+										<small>{data.time}</small>
+									</span>
+								</label>
+							))}
+					</div>
+				</fieldset>
+				<fieldset>
+					<legend>Horário</legend>
+					<div class="chips" data-times></div>
+				</fieldset>
+				<div class="pair">
+					<label>
+						Pessoas
+						<select name="pessoas" data-people>
+							{Array.from({ length: 20 }, (_, index) => (
+								<option value={index + 1} selected={index === 1}>
+									{index + 1}
+								</option>
+							))}
+						</select>
+					</label>
+					<label>
+						Ocasião
+						<select name="ocasiao">
+							{occasions.map((occasion) => (
+								<option>{occasion}</option>
+							))}
+						</select>
+					</label>
+				</div>
+				<label class="full">
+					Observações
+					<textarea
+						name="observacoes"
+						rows="3"
+						placeholder="Cadeirinha de criança, restrição alimentar, mesa na varanda..."
+					></textarea>
+				</label>
+				<div class="pair">
+					<label>
+						Nome
+						<input name="nome" required autocomplete="name" />
+					</label>
+					<label>
+						WhatsApp
+						<input name="telefone" type="tel" required autocomplete="tel" />
+					</label>
+				</div>
+				<p class="order" data-summary aria-live="polite">
+					Falta escolher o dia.
+				</p>
+				<p class="error" role="alert" data-booking-error></p>
+				<button class="btn btn-red" type="submit">
+					Reservar mesa
+				</button>
+				<p class="notice">
+					Formulário demonstrativo: nada do que você digitar é enviado ou guardado.{' '}
+					<a href={privacyUrl}>Política de privacidade</a>.
+				</p>
+			</form>
+			<p class="alt">
+				Delivery, retirada ou dúvida? <WhatsAppLink>Chame no WhatsApp</WhatsAppLink>.
+			</p>
+		</div>
+	</main>
+	<SiteFooter />
+</BaseLayout>
+
+<script>
+	import '../scripts/table-booking';
+</script>
+
+<style>
+	.tablecloth {
+		padding: clamp(36px, 6vw, 80px) var(--space-gutter);
+		background-color: #fff;
+		background-image:
+			linear-gradient(90deg, rgb(213 42 30 / 55%) 50%, transparent 50%),
+			linear-gradient(rgb(213 42 30 / 55%) 50%, transparent 50%);
+		background-size: 56px 56px;
+	}
+
+	.pad {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: clamp(28px, 6vw, 56px) clamp(20px, 6vw, 60px);
+		background: var(--color-paper);
+		box-shadow:
+			0 2px 0 rgb(0 0 0 / 6%),
+			0 24px 50px rgb(60 10 5 / 28%);
+	}
+
+	h1 {
+		font-family: var(--font-logo);
+		font-size: clamp(52px, 8vw, 72px);
+		font-weight: 400;
+		line-height: 1;
+		color: var(--color-tomato);
+		text-align: center;
+	}
+
+	.intro {
+		margin: 14px auto 0;
+		max-width: 34em;
+		color: var(--color-muted);
+		text-align: center;
+		font-style: italic;
+	}
+
+	.booking {
+		display: grid;
+		gap: 26px;
+		margin-top: 34px;
+	}
+
+	fieldset {
+		min-width: 0;
+		border: 0;
+	}
+
+	legend,
+	.booking label {
+		font-family: var(--font-heading);
+		font-size: 17px;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		color: var(--color-sea);
+	}
+
+	legend {
+		margin-bottom: 10px;
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.chips :global(label) {
+		position: relative;
+		display: inline-flex;
+	}
+
+	.chips :global(input) {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.chips :global(span) {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		min-width: 66px;
+		min-height: 46px;
+		padding: 6px 14px;
+		border: 1px solid #d9d2c8;
+		border-radius: 4px;
+		background: #fff;
+		color: var(--color-ink);
+		font-family: var(--font-heading);
+		font-size: 16px;
+		line-height: 1.2;
+		cursor: pointer;
+	}
+
+	.chips :global(small) {
+		font-family: var(--font-body);
+		font-size: 13px;
+		color: var(--color-muted);
+	}
+
+	.chips :global(input:checked + span) {
+		border-color: var(--color-sea);
+		background: var(--color-sea);
+		color: #fff;
+	}
+
+	.chips :global(input:checked + span small) {
+		color: #cfe0e6;
+	}
+
+	.chips :global(input:focus-visible + span) {
+		outline: 2px solid var(--color-tomato);
+		outline-offset: 3px;
+	}
+
+	.pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+	}
+
+	.pair label,
+	.full {
+		display: grid;
+		gap: 6px;
+	}
+
+	input,
+	select,
+	textarea {
+		min-height: 46px;
+		padding: 0 12px;
+		border: 0;
+		border-bottom: 1px solid #bfb6aa;
+		background: transparent;
+		color: var(--color-ink);
+		font-family: var(--font-body);
+		font-size: 17px;
+		letter-spacing: 0;
+	}
+
+	textarea {
+		padding: 10px 12px;
+		resize: vertical;
+	}
+
+	.order {
+		padding: 14px 16px;
+		border: 1px dashed #bfb6aa;
+		font-style: italic;
+	}
+
+	.error:empty {
+		display: none;
+	}
+
+	.error {
+		color: var(--color-tomato-dark);
+		font-weight: 700;
+	}
+
+	.booking .btn {
+		justify-self: center;
+		border: 0;
+		cursor: pointer;
+	}
+
+	.notice,
+	.alt {
+		color: var(--color-muted);
+		font-size: 14.5px;
+		text-align: center;
+	}
+
+	.alt {
+		margin-top: 22px;
+		padding-top: 18px;
+		border-top: 1px solid #e8e4de;
+	}
+
+	@media (width <= 560px) {
+		.tablecloth {
+			padding-inline: 10px;
+			background-size: 40px 40px;
+		}
+
+		.pair {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
