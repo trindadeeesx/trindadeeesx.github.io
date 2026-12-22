@@ -32,8 +32,23 @@
 		"published": false
 	},
 	{
-		"id": "gavea-monitoramento",
+		"id": "derrete",
 		"order": 3,
+		"name": "Derrete",
+		"url": "/derrete/",
+		"client": false,
+		"pinned": false,
+		"type": "Marca de picolé",
+		"typeEn": "Ice pop brand",
+		"note": "Demonstração",
+		"description": "Marca de picolé em que trocar o sabor muda o site inteiro. Na rolagem, os picolés voam pras colunas, levam mordida e derretem com o nome da marca.",
+		"image": "../assets/images/derrete.jpg",
+		"alt": "Página inicial do site da Derrete",
+		"altEn": "Home page of the Derrete website"
+	},
+	{
+		"id": "gavea-monitoramento",
+		"order": 4,
 		"name": "Gávea Monitoramento",
 		"url": "/gavea-monitoramento/",
 		"client": false,
@@ -48,7 +63,7 @@
 	},
 	{
 		"id": "cantina-mare-alta",
-		"order": 4,
+		"order": 5,
 		"name": "Cantina Maré Alta",
 		"url": "/cantina-mare-alta/",
 		"client": false,
@@ -63,7 +78,7 @@
 	},
 	{
 		"id": "varandas-do-atlantico",
-		"order": 5,
+		"order": 6,
 		"name": "Varandas do Atlântico",
 		"url": "/varandas-do-atlantico/",
 		"client": false,
@@ -78,7 +93,7 @@
 	},
 	{
 		"id": "quiosque-maresia",
-		"order": 6,
+		"order": 7,
 		"name": "Quiosque Maresia",
 		"url": "/quiosque-maresia/",
 		"client": false,
@@ -93,7 +108,7 @@
 	},
 	{
 		"id": "lume-odontologia",
-		"order": 7,
+		"order": 8,
 		"name": "Lume Odontologia",
 		"url": "/lume-odontologia/",
 		"client": false,
@@ -108,7 +123,7 @@
 	},
 	{
 		"id": "restinga",
-		"order": 8,
+		"order": 9,
 		"name": "Restinga",
 		"url": "/restinga/",
 		"client": false,
@@ -123,7 +138,7 @@
 	},
 	{
 		"id": "grao-de-areia",
-		"order": 9,
+		"order": 10,
 		"name": "Grão de Areia",
 		"url": "/grao-de-areia/",
 		"client": false,
@@ -138,7 +153,7 @@
 	},
 	{
 		"id": "atalaia-software",
-		"order": 10,
+		"order": 11,
 		"name": "Atalaia Software",
 		"url": "/atalaia-software/",
 		"client": false,
@@ -153,7 +168,7 @@
 	},
 	{
 		"id": "codigo-caicara",
-		"order": 11,
+		"order": 12,
 		"name": "Código Caiçara",
 		"url": "/codigo-caicara/",
 		"client": false,
@@ -168,7 +183,7 @@
 	},
 	{
 		"id": "ancora-seguros",
-		"order": 12,
+		"order": 13,
 		"name": "Âncora Seguros",
 		"url": "/ancora-seguros/",
 		"client": false,
