@@ -1,4 +1,5 @@
 ---
+import CookieNotice from '@trindade/ui/CookieNotice.astro';
 import { whatsappUrl } from '@trindade/ui/whatsapp';
 import { pageUrl, ui, type Lang } from '../i18n/ui';
 import GitHubIcon from './icons/GitHubIcon.astro';
@@ -39,6 +40,9 @@ const whatsapp = whatsappUrl('5513997180003', t.whatsappMessage);
 			<p class="legal-links">
 				<a href={pageUrl(lang, 'privacy/')}>{t.privacy}</a>
 				<a href={pageUrl(lang, 'terms/')}>{t.terms}</a>
+				<button type="button" class="consent-link" data-consent-open>
+					{t.cookies}
+				</button>
 			</p>
 		</div>
 		<ul class="social" aria-label={t.social}>
@@ -60,6 +64,7 @@ const whatsapp = whatsappUrl('5513997180003', t.whatsappMessage);
 		</ul>
 	</div>
 </footer>
+<CookieNotice lang={lang} privacyHref={pageUrl(lang, 'privacy/')} />
 
 <style>
 	.contact {
@@ -130,7 +135,8 @@ const whatsapp = whatsappUrl('5513997180003', t.whatsappMessage);
 		color: var(--color-muted);
 	}
 
-	.legal-links a:hover {
+	.legal-links a:hover,
+	.legal-links button:hover {
 		color: var(--color-blue);
 	}
 
