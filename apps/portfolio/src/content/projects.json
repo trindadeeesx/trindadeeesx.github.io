@@ -163,5 +163,20 @@
 		"image": "../assets/images/ancora-seguros.jpg",
 		"alt": "Página inicial do site da Âncora Seguros",
 		"altEn": "Home page of the Âncora Seguros website"
+	},
+	{
+		"id": "departamento-de-discos",
+		"order": 14,
+		"name": "Departamento de Discos",
+		"url": "/departamento-de-discos/",
+		"client": false,
+		"pinned": false,
+		"type": "Loja de discos",
+		"typeEn": "Record shop",
+		"note": "Demonstração",
+		"description": "Loja de discos fictícia com cara de repartição, inspirada na web de 2000 a 2002: diretório por gênero, busca no acervo e carrinho.",
+		"image": "../assets/images/departamento-de-discos.jpg",
+		"alt": "Página inicial do site do Departamento de Discos",
+		"altEn": "Home page of the Departamento de Discos website"
 	}
 ]

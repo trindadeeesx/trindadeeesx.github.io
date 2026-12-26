@@ -20,19 +20,20 @@ builda e publica tudo no GitHub Pages.
 
 ## Sites
 
-| Site                                                                           | Nicho                   | Repositório                                                                      |
-| ------------------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------------------- |
-| [Âncora Seguros](https://trindadeeesx.github.io/ancora-seguros/)               | Corretora de seguros    | [`ancora-seguros`](https://github.com/trindadeeesx/ancora-seguros)               |
-| [Atalaia Software](https://trindadeeesx.github.io/atalaia-software/)           | Software sob medida     | [`atalaia-software`](https://github.com/trindadeeesx/atalaia-software)           |
-| [Cantina Maré Alta](https://trindadeeesx.github.io/cantina-mare-alta/)         | Restaurante italiano    | [`cantina-mare-alta`](https://github.com/trindadeeesx/cantina-mare-alta)         |
-| [Código Caiçara](https://trindadeeesx.github.io/codigo-caicara/)               | Escola de programação   | [`codigo-caicara`](https://github.com/trindadeeesx/codigo-caicara)               |
-| [Derrete](https://trindadeeesx.github.io/derrete/)                             | Marca de picolé         | [`derrete`](https://github.com/trindadeeesx/derrete)                             |
-| [Gávea Monitoramento](https://trindadeeesx.github.io/gavea-monitoramento/)     | Segurança eletrônica    | [`gavea-monitoramento`](https://github.com/trindadeeesx/gavea-monitoramento)     |
-| [Grão de Areia](https://trindadeeesx.github.io/grao-de-areia/)                 | Café e cowork           | [`grao-de-areia`](https://github.com/trindadeeesx/grao-de-areia)                 |
-| [Lume Odontologia](https://trindadeeesx.github.io/lume-odontologia/)           | Clínica odontológica    | [`lume-odontologia`](https://github.com/trindadeeesx/lume-odontologia)           |
-| [Quiosque Maresia](https://trindadeeesx.github.io/quiosque-maresia/)           | Quiosque de praia       | [`quiosque-maresia`](https://github.com/trindadeeesx/quiosque-maresia)           |
-| [Restinga](https://trindadeeesx.github.io/restinga/)                           | Loja de roupas de linho | [`restinga`](https://github.com/trindadeeesx/restinga)                           |
-| [Varandas do Atlântico](https://trindadeeesx.github.io/varandas-do-atlantico/) | Lançamento imobiliário  | [`varandas-do-atlantico`](https://github.com/trindadeeesx/varandas-do-atlantico) |
+| Site                                                                             | Nicho                   | Repositório                                                                        |
+| -------------------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------- |
+| [Âncora Seguros](https://trindadeeesx.github.io/ancora-seguros/)                 | Corretora de seguros    | [`ancora-seguros`](https://github.com/trindadeeesx/ancora-seguros)                 |
+| [Atalaia Software](https://trindadeeesx.github.io/atalaia-software/)             | Software sob medida     | [`atalaia-software`](https://github.com/trindadeeesx/atalaia-software)             |
+| [Cantina Maré Alta](https://trindadeeesx.github.io/cantina-mare-alta/)           | Restaurante italiano    | [`cantina-mare-alta`](https://github.com/trindadeeesx/cantina-mare-alta)           |
+| [Código Caiçara](https://trindadeeesx.github.io/codigo-caicara/)                 | Escola de programação   | [`codigo-caicara`](https://github.com/trindadeeesx/codigo-caicara)                 |
+| [Derrete](https://trindadeeesx.github.io/derrete/)                               | Marca de picolé         | [`derrete`](https://github.com/trindadeeesx/derrete)                               |
+| [Gávea Monitoramento](https://trindadeeesx.github.io/gavea-monitoramento/)       | Segurança eletrônica    | [`gavea-monitoramento`](https://github.com/trindadeeesx/gavea-monitoramento)       |
+| [Grão de Areia](https://trindadeeesx.github.io/grao-de-areia/)                   | Café e cowork           | [`grao-de-areia`](https://github.com/trindadeeesx/grao-de-areia)                   |
+| [Lume Odontologia](https://trindadeeesx.github.io/lume-odontologia/)             | Clínica odontológica    | [`lume-odontologia`](https://github.com/trindadeeesx/lume-odontologia)             |
+| [Quiosque Maresia](https://trindadeeesx.github.io/quiosque-maresia/)             | Quiosque de praia       | [`quiosque-maresia`](https://github.com/trindadeeesx/quiosque-maresia)             |
+| [Restinga](https://trindadeeesx.github.io/restinga/)                             | Loja de roupas de linho | [`restinga`](https://github.com/trindadeeesx/restinga)                             |
+| [Varandas do Atlântico](https://trindadeeesx.github.io/varandas-do-atlantico/)   | Lançamento imobiliário  | [`varandas-do-atlantico`](https://github.com/trindadeeesx/varandas-do-atlantico)   |
+| [Departamento de Discos](https://trindadeeesx.github.io/departamento-de-discos/) | Loja de discos          | [`departamento-de-discos`](https://github.com/trindadeeesx/departamento-de-discos) |
 
 Front-ends dos projetos em Java:
 
