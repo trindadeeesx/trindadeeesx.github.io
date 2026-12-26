@@ -1,0 +1,56 @@
+---
+import Page from '../layouts/Page.astro';
+import { hearings } from '../data/records';
+import { date } from '../lib/urls';
+---
+
+<Page title="Expediente" heading="Expediente">
+	<table>
+		<thead>
+			<tr>
+				<th>Dias</th>
+				<th>Horário</th>
+				<th>Onde</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>Terça a sexta</td>
+				<td>10h às 19h</td>
+				<td>Guichê 2</td>
+			</tr>
+			<tr>
+				<td>Sábado</td>
+				<td>10h às 14h</td>
+				<td>Guichê 1</td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>Audições</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>Data</th>
+				<th>O quê</th>
+				<th>Onde</th>
+			</tr>
+		</thead>
+		<tbody>
+			{hearings.map(([day, act, place]) => (
+				<tr>
+					<td>{date(day)}</td>
+					<td>{act}</td>
+					<td>{place}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+	<h2>Contato</h2>
+	<p>protocolo@discos.example (endereço de mentira)</p>
+	<h2>Normas</h2>
+	<ul>
+		<li>Trocas somente com a capa.</li>
+		<li>É proibido riscar o disco do próximo.</li>
+		<li>O almoço não interrompe a música.</li>
+	</ul>
+</Page>

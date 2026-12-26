@@ -1,0 +1,47 @@
+---
+// Small invented sleeve: one of eight line motifs on one of three papers.
+import type { Item } from '../data/records';
+interface Props {
+	record: Item;
+	size?: number;
+}
+const { record, size = 84 } = Astro.props;
+const n = record.number;
+const [paper, ink] = ([
+	['#111', '#fff'],
+	['#fff', '#000'],
+	['#d8d0bd', '#000'],
+][(n * 2 + Math.floor(n / 8)) % 3] ?? ['#fff', '#000']) as string[];
+const motif = (n + Math.floor(n / 8) * 3) % 8;
+const steps = Array.from({ length: 7 }, (_, i) => i);
+---
+
+<svg
+	class="cover"
+	width={size}
+	height={size}
+	viewBox="0 0 100 100"
+	role="img"
+	aria-label={`Capa de ${record.title}`}
+>
+	<rect width="100" height="100" fill={paper} stroke="#000" />
+	<g fill="none" stroke={ink} stroke-width="2">
+		{motif === 0 && steps.map((i) => <path d={`M12 ${20 + i * 10}q10-8 19 0t19 0t19 0t19 0`} />)}
+		{motif === 1 && steps.slice(0, 5).map((i) => <circle cx="50" cy="50" r={8 + i * 8} />)}
+		{motif === 2 &&
+			steps.map((i) => <path d={`M14 ${20 + i * 10}h${30 + ((i * 29 + n * 7) % 44)}`} />)}
+		{motif === 3 &&
+			steps.map((i) => <path d={`M${14 + i * 12} 16l7 9-7 9 7 9-7 9 7 9-7 9 7 9-7 9`} />)}
+		{motif === 4 && <path d="M22 16h40v54H22zM32 24h40v54H32zM42 32h40v54H42z" />}
+		{motif === 5 && <path d="M10 62h80M28 62a22 22 0 0 1 44 0M30 70h40M36 78h28M42 86h16" />}
+		{motif === 6 &&
+			steps.map((i) => (
+				<path
+					d={`M50 50L${(50 + 38 * Math.cos(i * 0.9)).toFixed(1)} ${(50 + 38 * Math.sin(i * 0.9)).toFixed(1)}`}
+				/>
+			))}
+		{motif === 7 && (
+			<path d="M16 66c12-38 26-46 24-26-2 20-20 44-8 40s18-36 28-32-6 30 4 28 12-20 20-18M14 84h72" />
+		)}
+	</g>
+</svg>

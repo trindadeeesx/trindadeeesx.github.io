@@ -1,0 +1,32 @@
+---
+// Shelves: by drawer or subcategory, by decade, by label.
+import Page from '../../layouts/Page.astro';
+import Records from '../../components/Records.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { decade, records, slug, type Item } from '../../data/records';
+
+export function getStaticPaths() {
+	const shelves = new Map<string, { kind: string; slug: string; heading: string; list: Item[] }>();
+	const put = (kind: string, id: string, heading: string, record: Item) => {
+		const key = `${kind}/${id}`;
+		const shelf = shelves.get(key) ?? { kind, slug: id, heading, list: [] };
+		shelf.list.push(record);
+		shelves.set(key, shelf);
+	};
+	for (const r of records) {
+		put('gaveta', slug(r.drawer), `Gaveta: ${r.drawer}`, r);
+		put('gaveta', slug(r.sub), `${r.drawer}: ${r.sub}`, r);
+		put('decada', decade(r), `Anos ${decade(r).slice(2)}`, r);
+		put('selo', slug(r.label), `Selo ${r.label}`, r);
+	}
+	return [...shelves.values()].map((s) => ({ params: { kind: s.kind, slug: s.slug }, props: s }));
+}
+const { heading, list } = Astro.props as { heading: string; list: Item[] };
+---
+
+<Page title={heading} heading={`${heading} (${list.length})`}>
+	<div class="with-side">
+		<Records records={list} />
+		<Sidebar />
+	</div>
+</Page>

@@ -1,0 +1,36 @@
+---
+import Page from '../layouts/Page.astro';
+import { records } from '../data/records';
+import { url } from '../lib/urls';
+const catalog = records.map(({ id, title, artist, price }) => ({ id, title, artist, price }));
+---
+
+<Page title="Carrinho" heading="Seu requerimento">
+	<p id="empty">
+		Nada requerido ainda. <a href={url('novidades/')}>Ver as novidades</a>.
+	</p>
+	<table id="cart" hidden>
+		<thead>
+			<tr>
+				<th>Disco</th>
+				<th>Preço</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody id="lines"></tbody>
+		<tfoot>
+			<tr>
+				<th>Total</th>
+				<th id="total"></th>
+				<th></th>
+			</tr>
+		</tfoot>
+	</table>
+	<p>
+		<button type="button" id="checkout" hidden>
+			Protocolar requerimento
+		</button>
+	</p>
+	<p id="done" role="status" hidden></p>
+	<div id="catalog" data-items={JSON.stringify(catalog)} hidden></div>
+</Page>

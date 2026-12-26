@@ -1,0 +1,31 @@
+---
+import { editions, hearings } from '../data/records';
+import { date, url } from '../lib/urls';
+---
+
+<aside>
+	<h2>Edições do boletim</h2>
+	<ul>
+		{editions.map((e) => (
+			<li>
+				<a href={url(`novidades/${e}/`)}>{date(e)}</a>
+			</li>
+		))}
+	</ul>
+	<h2>Receba por e-mail</h2>
+	<p>
+		<a href={url('boletim/')}>Inscrever no boletim</a>
+	</p>
+	<h2>Próximas audições</h2>
+	<ul class="plain">
+		{hearings.map(([day, act, place]) => (
+			<li>
+				<b>{date(day)}</b>
+				<br />
+				{act}
+				<br />
+				{place}
+			</li>
+		))}
+	</ul>
+</aside>

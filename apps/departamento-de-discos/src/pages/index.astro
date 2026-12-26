@@ -1,0 +1,103 @@
+---
+import Page from '../layouts/Page.astro';
+import { decade, editions, records, slug, tally } from '../data/records';
+import { date, money, url } from '../lib/urls';
+
+const drawers = tally(records.map((r) => r.drawer));
+const subs = (drawer: string) =>
+	tally(records.filter((r) => r.drawer === drawer).map((r) => r.sub));
+const columns = [
+	{
+		title: 'Por década',
+		links: tally(records.map(decade)).map(
+			([d, n]) => [`Anos ${d.slice(2)}`, url(`decada/${d}/`), n] as const,
+		),
+	},
+	{
+		title: 'Por selo',
+		links: tally(records.map((r) => r.label)).map(
+			([l, n]) => [l, url(`selo/${slug(l)}/`), n] as const,
+		),
+	},
+	{
+		title: 'Boletim',
+		links: editions.map(
+			(e) =>
+				[
+					`Edição de ${date(e)}`,
+					url(`novidades/${e}/`),
+					records.filter((r) => r.edition === e).length,
+				] as const,
+		),
+	},
+];
+const latest = records.slice(0, 5);
+const updated = date(new Date().toISOString().slice(0, 10));
+---
+
+<Page>
+	<h1 class="hidden">Departamento Municipal de Discos</h1>
+	<table class="directory">
+		<caption>Gavetas do acervo ({`${records.length} discos`})</caption>
+		<tbody>
+			{Array.from({ length: Math.ceil(drawers.length / 2) }, (_, row) => (
+				<tr>
+					{drawers.slice(row * 2, row * 2 + 2).map(([drawer, count]) => (
+						<td>
+							<a class="drawer" href={url(`gaveta/${slug(drawer)}/`)}>
+								{drawer}
+							</a>{' '}
+							({count})
+							<ul class="subs">
+								{subs(drawer).map(([sub, n]) => (
+									<li>
+										<a href={url(`gaveta/${slug(sub)}/`)}>{sub}</a> ({n})
+									</li>
+								))}
+							</ul>
+						</td>
+					))}
+				</tr>
+			))}
+		</tbody>
+	</table>
+
+	<div class="columns">
+		{columns.map((column) => (
+			<section>
+				<h2>{column.title}</h2>
+				<ul>
+					{column.links.map(([label, href, n]) => (
+						<li>
+							<a href={href}>{label}</a> ({n})
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
+	</div>
+
+	<h2>Chegaram nesta semana</h2>
+	<table class="latest">
+		<tbody>
+			{latest.map((r) => (
+				<tr>
+					<td>
+						<a href={url(`disco/${r.id}/`)}>{r.title}</a>
+						<br />
+						{r.artist}
+					</td>
+					<td class="price">{r.soldOut ? 'esgotado' : money(r.price)}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+	<p>
+		<a href={url('novidades/')}>Ler o boletim inteiro, com resenhas</a>
+	</p>
+
+	<p class="counter">
+		Última atualização em {updated}. Você é o visitante nº <span id="visitor">00047</span> (número
+		sorteado).
+	</p>
+</Page>

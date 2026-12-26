@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Boletim" heading="Boletim por e-mail">
+	<p>Toda terça, os discos que chegaram, com resenha. Às vezes atrasa.</p>
+	<form id="newsletter">
+		<input type="email" required aria-label="Seu e-mail" placeholder="seu e-mail" />
+		<button type="submit">Inscrever</button>
+	</form>
+	<p id="thanks" role="status" hidden>
+		Pedido anotado. Como o Departamento não existe, nada foi enviado nem guardado.
+	</p>
+	<p>
+		<small>Demonstração: o formulário não envia nada.</small>
+	</p>
+</Page>

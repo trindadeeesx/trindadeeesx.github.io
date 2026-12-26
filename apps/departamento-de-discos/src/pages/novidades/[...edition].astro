@@ -1,0 +1,19 @@
+---
+import Page from '../../layouts/Page.astro';
+import Records from '../../components/Records.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { editions, records } from '../../data/records';
+import { date } from '../../lib/urls';
+
+export function getStaticPaths() {
+	return [undefined, ...editions].map((edition) => ({ params: { edition } }));
+}
+const edition = Astro.params.edition ?? editions[0] ?? '';
+---
+
+<Page title={`Boletim de ${date(edition)}`} heading={`Boletim de ${date(edition)}`}>
+	<div class="with-side">
+		<Records records={records.filter((r) => r.edition === edition)} />
+		<Sidebar />
+	</div>
+</Page>

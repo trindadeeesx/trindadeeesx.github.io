@@ -1,0 +1,79 @@
+---
+import Page from '../../layouts/Page.astro';
+import Cover from '../../components/Cover.astro';
+import { records, slug, type Item } from '../../data/records';
+import { date, money, url } from '../../lib/urls';
+
+export function getStaticPaths() {
+	return records.map((record) => ({ params: { id: record.id }, props: { record } }));
+}
+const { record } = Astro.props as { record: Item };
+---
+
+<Page title={`${record.title}, ${record.artist}`}>
+	<p>
+		<a href={url()}>Diretório</a> &gt;{' '}
+		<a href={url(`gaveta/${slug(record.drawer)}/`)}>{record.drawer}</a> &gt;{' '}
+		<a href={url(`gaveta/${slug(record.sub)}/`)}>{record.sub}</a>
+	</p>
+	<h1>
+		{record.artist} "{record.title}"
+	</h1>
+	<div class="sheet">
+		<Cover record={record} size={240} />
+		<table>
+			<tbody>
+				<tr>
+					<th>Selo</th>
+					<td>
+						<a href={url(`selo/${slug(record.label)}/`)}>{record.label}</a>
+					</td>
+				</tr>
+				<tr>
+					<th>Ano</th>
+					<td>{record.year}</td>
+				</tr>
+				<tr>
+					<th>Formato</th>
+					<td>LP</td>
+				</tr>
+				<tr>
+					<th>Catálogo</th>
+					<td>DMD {String(record.number).padStart(3, '0')}</td>
+				</tr>
+				<tr>
+					<th>Chegou em</th>
+					<td>
+						<a href={url(`novidades/${record.edition}/`)}>{date(record.edition)}</a>
+					</td>
+				</tr>
+				<tr>
+					<th>Preço</th>
+					<td>{money(record.price)}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<p>
+		{record.soldOut ? (
+			<span class="out">Esgotado.</span>
+		) : (
+			<button type="button" class="link big" data-add={record.id}>
+				Requerer por {money(record.price)}
+			</button>
+		)}
+	</p>
+	<p>{record.review}</p>
+	<h2>Lado A</h2>
+	<ol>
+		{record.sideA.map((t) => (
+			<li>{t}</li>
+		))}
+	</ol>
+	<h2>Lado B</h2>
+	<ol>
+		{record.sideB.map((t) => (
+			<li>{t}</li>
+		))}
+	</ol>
+</Page>

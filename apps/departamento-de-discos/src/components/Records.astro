@@ -1,0 +1,41 @@
+---
+import Cover from './Cover.astro';
+import { slug, type Item } from '../data/records';
+import { money, url } from '../lib/urls';
+interface Props {
+	records: Item[];
+}
+const { records } = Astro.props;
+---
+
+<ol class="records">
+	{records.map((r) => (
+		<li
+			data-search={`${r.title} ${r.artist} ${r.label} ${r.drawer} ${r.sub} ${r.year} ${r.sideA.join(' ')} ${r.sideB.join(' ')}`}
+		>
+			<a class="thumb" href={url(`disco/${r.id}/`)} tabindex="-1" aria-hidden="true">
+				<Cover record={r} />
+			</a>
+			<div>
+				<p>
+					<a href={url(`disco/${r.id}/`)}>
+						<b>
+							{r.artist} "{r.title}"
+						</b>
+					</a>{' '}
+					LP, {r.year} (<a href={url(`selo/${slug(r.label)}/`)}>{r.label}</a>)
+				</p>
+				<p>{r.review}</p>
+				<p>
+					{r.soldOut ? (
+						<span class="out">Esgotado. Era {money(r.price)}.</span>
+					) : (
+						<button type="button" class="link" data-add={r.id}>
+							Requerer por {money(r.price)}
+						</button>
+					)}
+				</p>
+			</div>
+		</li>
+	))}
+</ol>
