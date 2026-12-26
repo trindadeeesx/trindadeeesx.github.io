@@ -25,4 +25,13 @@
 	--font-main: var(--font-bricolage), system-ui, sans-serif;
 	--font-display: var(--font-bricolage), system-ui, sans-serif;
 	--font-code: var(--font-spline-mono), ui-monospace, monospace;
+
+	/* Cookie notice (@trindade/ui). */
+	--consent-bg: var(--color-sheet);
+	--consent-text: var(--color-ink);
+	--consent-border: 1px solid var(--color-ink);
+	--consent-radius: 10px;
+	--consent-button-bg: var(--color-sea);
+	--consent-button-text: #fff;
+	--consent-button-radius: min(10px, 999px);
 }

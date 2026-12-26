@@ -23,4 +23,13 @@
 	--toast-color: #fff;
 	--toast-radius: 12px;
 	--toast-font: var(--font-main);
+
+	/* Cookie notice (@trindade/ui). */
+	--consent-bg: #fff;
+	--consent-text: var(--color-ink);
+	--consent-border: 1px solid var(--color-ink);
+	--consent-radius: 8px;
+	--consent-button-bg: var(--color-purple);
+	--consent-button-text: #fff;
+	--consent-button-radius: min(8px, 999px);
 }

@@ -28,4 +28,13 @@
 	--font-main: var(--font-onest), system-ui, sans-serif;
 	--font-display: var(--font-young), georgia, serif;
 	--font-code: ui-monospace, 'Cascadia Mono', consolas, monospace;
+
+	/* Cookie notice (@trindade/ui). */
+	--consent-bg: var(--color-sheet);
+	--consent-text: var(--color-ink);
+	--consent-border: 1px solid var(--color-ink);
+	--consent-radius: 6px;
+	--consent-button-bg: var(--color-cobalt);
+	--consent-button-text: #fff;
+	--consent-button-radius: min(6px, 999px);
 }

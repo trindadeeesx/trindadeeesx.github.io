@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import livingRoom from '../assets/images/sala-vista.jpg';
+import TermsOfUse from '@trindade/ui/TermsOfUse.astro';
+import { Font } from 'astro:assets';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+const homeUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout
+	title="Termos de uso · Varandas do Atlântico"
+	description="Termos de uso do site de demonstração Varandas do Atlântico."
+	ogImage={livingRoom}
+>
+	<Font slot="head" cssVariable="--font-marcellus" />
+	<Font slot="head" cssVariable="--font-karla" />
+	<header class="legal-bar">
+		<div class="wrap">
+			<a href={homeUrl}>← Voltar para Varandas do Atlântico</a>
+		</div>
+	</header>
+	<main id="conteudo" class="legal">
+		<div class="wrap">
+			<article>
+				<TermsOfUse
+					siteName="Varandas do Atlântico"
+					niche={['Não é oferta de imóvel. Plantas, metragens, prazos e imagens são ilustrativos.']}
+					updated="26 de dezembro de 2026"
+				/>
+			</article>
+		</div>
+	</main>
+	<SiteFooter />
+</BaseLayout>
+
+<style>
+	.legal {
+		--legal-accent: var(--color-petrol);
+		--legal-heading: var(--color-petrol);
+
+		padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 110px);
+	}
+
+	.legal article {
+		max-width: 46rem;
+	}
+
+	.legal :global(h1) {
+		color: var(--legal-heading);
+		font-size: clamp(34px, 4.4vw, 52px);
+		line-height: 1.1;
+	}
+
+	.legal :global(h2) {
+		color: var(--legal-heading);
+		font-size: clamp(22px, 2.4vw, 27px);
+		line-height: 1.2;
+		margin-top: 40px;
+	}
+
+	.legal :global(p),
+	.legal :global(ul) {
+		margin-top: 14px;
+	}
+
+	.legal :global(ul) {
+		list-style: disc;
+		padding-left: 1.3em;
+	}
+
+	.legal :global(li + li) {
+		margin-top: 6px;
+	}
+
+	.legal :global(a) {
+		color: var(--legal-accent);
+		text-underline-offset: 3px;
+		overflow-wrap: anywhere;
+	}
+
+	.legal :global(.privacy-updated) {
+		opacity: 0.75;
+		font-size: 15px;
+	}
+
+	.legal :global(.privacy-demo) {
+		margin-top: 24px;
+		padding: 16px 18px;
+		border-left: 4px solid var(--legal-accent);
+		background: rgb(127 127 127 / 10%);
+	}
+
+	.legal-bar {
+		padding: 18px 0;
+		border-bottom: 1px solid rgb(127 127 127 / 30%);
+	}
+
+	.legal-bar a {
+		color: var(--legal-accent, inherit);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.legal-bar a:hover {
+		text-decoration: underline;
+	}
+</style>

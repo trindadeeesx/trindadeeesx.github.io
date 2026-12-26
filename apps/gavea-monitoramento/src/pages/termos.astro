@@ -1,0 +1,84 @@
+---
+import wallPhoto from '../assets/images/camera-parede.jpg';
+import TermsOfUse from '@trindade/ui/TermsOfUse.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Termos de uso · Gávea Monitoramento"
+	description="Termos de uso do site de demonstração Gávea Monitoramento."
+	ogImage={wallPhoto}
+>
+	<main id="conteudo" class="legal">
+		<div class="wrap">
+			<article>
+				<TermsOfUse
+					siteName="Gávea Monitoramento"
+					niche={[
+						'Não há serviço de monitoramento de verdade. Em uma emergência, ligue 190.',
+						'Equipamentos, planos e áreas atendidas são exemplos.',
+					]}
+					updated="26 de dezembro de 2026"
+				/>
+			</article>
+		</div>
+	</main>
+</SiteLayout>
+
+<style>
+	.legal {
+		--legal-accent: var(--color-signal-text);
+		--legal-heading: var(--color-ink);
+
+		padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 110px);
+	}
+
+	.legal article {
+		max-width: 46rem;
+	}
+
+	.legal :global(h1) {
+		color: var(--legal-heading);
+		font-size: clamp(34px, 4.4vw, 52px);
+		line-height: 1.1;
+	}
+
+	.legal :global(h2) {
+		color: var(--legal-heading);
+		font-size: clamp(22px, 2.4vw, 27px);
+		line-height: 1.2;
+		margin-top: 40px;
+	}
+
+	.legal :global(p),
+	.legal :global(ul) {
+		margin-top: 14px;
+	}
+
+	.legal :global(ul) {
+		list-style: disc;
+		padding-left: 1.3em;
+	}
+
+	.legal :global(li + li) {
+		margin-top: 6px;
+	}
+
+	.legal :global(a) {
+		color: var(--legal-accent);
+		text-underline-offset: 3px;
+		overflow-wrap: anywhere;
+	}
+
+	.legal :global(.privacy-updated) {
+		opacity: 0.75;
+		font-size: 15px;
+	}
+
+	.legal :global(.privacy-demo) {
+		margin-top: 24px;
+		padding: 16px 18px;
+		border-left: 4px solid var(--legal-accent);
+		background: rgb(127 127 127 / 10%);
+	}
+</style>

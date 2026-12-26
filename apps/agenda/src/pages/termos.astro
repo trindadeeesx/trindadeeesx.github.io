@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import TermsOfUse from '@trindade/ui/TermsOfUse.astro';
+import { Font } from 'astro:assets';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout
+	title="Termos de uso · Estúdio Jundu"
+	description="Termos de uso do site de demonstração Estúdio Jundu."
+	themeColor="#6b2c84"
+	ogImage="og.png"
+>
+	<Font slot="head" cssVariable="--font-bodoni" />
+	<Font slot="head" cssVariable="--font-hanken" />
+	<Font slot="head" cssVariable="--font-redhat" />
+	<main id="conteudo">
+		<p>
+			<a href={home}>← Voltar para Estúdio Jundu</a>
+		</p>
+		<TermsOfUse
+			siteName="Estúdio Jundu"
+			niche={[
+				'A agenda é uma simulação: nenhum horário é marcado de verdade e nada sai desta aba.',
+			]}
+			updated="26 de dezembro de 2026"
+			unsplash={false}
+		/>
+	</main>
+	<SiteFooter />
+</BaseLayout>
+
+<style>
+	main {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: 32px 18px 72px;
+	}
+
+	main :global(h1) {
+		font-size: clamp(30px, 4.4vw, 46px);
+		line-height: 1.1;
+	}
+
+	main :global(h2) {
+		font-size: 22px;
+		margin-top: 36px;
+	}
+
+	main :global(p),
+	main :global(ul) {
+		margin-top: 14px;
+	}
+
+	main :global(ul) {
+		list-style: disc;
+		padding-left: 1.3em;
+	}
+
+	main :global(a) {
+		color: var(--color-plum);
+		overflow-wrap: anywhere;
+	}
+</style>

@@ -1,4 +1,5 @@
 ---
+import CookieNotice from '@trindade/ui/CookieNotice.astro';
 import { exchangeUrl, privacyUrl } from '../lib/urls';
 ---
 
@@ -9,10 +10,15 @@ import { exchangeUrl, privacyUrl } from '../lib/urls';
 			Projeto demonstrativo: a Restinga é uma marca fictícia e esta loja não vende de verdade. Fotos
 			do Unsplash. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.{' '}
 			<a href={exchangeUrl}>Trocas e devoluções</a> ·{' '}
-			<a href={privacyUrl}>Política de privacidade</a>.
+			<a href={privacyUrl}>Política de privacidade</a> ·{' '}
+			<a href={privacyUrl.replace('privacidade', 'termos')}>Termos de uso</a> ·{' '}
+			<button type="button" class="consent-link" data-consent-open>
+				Preferências de cookies
+			</button>
 		</span>
 	</div>
 </footer>
+<CookieNotice />
 <style>
 	.site-footer {
 		padding: 34px 0 40px;

@@ -27,4 +27,13 @@
 	--font-main: var(--font-hanken), system-ui, sans-serif;
 	--font-display: var(--font-bodoni), Georgia, serif;
 	--font-code: var(--font-redhat), ui-monospace, monospace;
+
+	/* Cookie notice (@trindade/ui). */
+	--consent-bg: var(--color-sheet);
+	--consent-text: var(--color-ink);
+	--consent-border: 1px solid var(--color-ink);
+	--consent-radius: 10px;
+	--consent-button-bg: var(--color-plum);
+	--consent-button-text: #fff;
+	--consent-button-radius: min(10px, 999px);
 }

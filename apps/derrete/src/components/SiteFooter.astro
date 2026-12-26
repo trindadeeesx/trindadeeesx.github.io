@@ -1,4 +1,5 @@
 ---
+import CookieNotice from '@trindade/ui/CookieNotice.astro';
 import { homeUrl, privacyUrl } from '../lib/urls';
 ---
 
@@ -10,10 +11,15 @@ import { homeUrl, privacyUrl } from '../lib/urls';
 		<p>
 			Projeto demonstrativo: a Derrete é uma marca fictícia. Imagens feitas com IA a partir de
 			modelos 3D do projeto. Site por <a href="https://github.com/trindadeeesx">Trindade</a>.{' '}
-			<a href={privacyUrl}>Política de privacidade</a>.
+			<a href={privacyUrl}>Política de privacidade</a> ·{' '}
+			<a href={privacyUrl.replace('privacidade', 'termos')}>Termos de uso</a> ·{' '}
+			<button type="button" class="consent-link" data-consent-open>
+				Preferências de cookies
+			</button>
 		</p>
 	</div>
 </footer>
+<CookieNotice />
 
 <style>
 	footer {
