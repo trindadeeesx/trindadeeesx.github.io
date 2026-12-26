@@ -120,23 +120,6 @@ $('#newsletter')?.addEventListener('submit', (event) => {
 	must('#thanks').hidden = false;
 });
 
-/* Cookie notice: there is nothing to consent to, so it only informs, once. */
-const NOTICE = 'dmd-notice';
-const notice = must('#notice');
-try {
-	notice.hidden = localStorage.getItem(NOTICE) === 'seen';
-} catch {
-	notice.hidden = false;
-}
-must('#notice-ok').addEventListener('click', () => {
-	notice.hidden = true;
-	try {
-		localStorage.setItem(NOTICE, 'seen');
-	} catch {
-		// Private mode: the notice comes back on the next page.
-	}
-});
-
 // The visitor number is a joke, drawn at random on each visit.
 const visitor = $('#visitor');
 if (visitor) visitor.textContent = String(10000 + Math.floor(Math.random() * 89999));

@@ -1,32 +1,23 @@
 ---
 import Page from '../layouts/Page.astro';
 import { author } from '../lib/author';
-import { url } from '../lib/urls';
 ---
 
 <Page title="Termos de uso" heading="Termos de uso">
+	<p>Última atualização: 26 de dezembro de 2026</p>
 	<h2>Art. 1º: o Departamento não existe</h2>
 	<p>
-		Este site é um projeto de portfólio de <a href={author.url}>{author.name}</a>. Não é órgão
-		público, não tem ligação com prefeitura alguma e não é uma loja.
+		É um projeto de portfólio de <a href={author.url}>{author.name}</a>, sem ligação com prefeitura
+		alguma.
 	</p>
 	<h2>Art. 2º: nada está à venda</h2>
 	<p>
-		Artistas, selos, discos, faixas, datas, audições e preços são inventados. "Requerer" e
-		"Protocolar" não criam pedido, contrato nem cobrança, e nada será enviado.
+		Artistas, selos, discos, datas e preços são inventados. "Requerer" e "Protocolar" não criam
+		pedido nem cobrança, e nada será enviado.
 	</p>
-	<h2>Art. 3º: uso do site</h2>
-	<p>
-		Pode navegar, buscar, requerer e riscar à vontade. O site é uma demonstração, oferecida como
-		está, e pode mudar ou sair do ar sem aviso em três vias.
-	</p>
-	<h2>Art. 4º: textos e imagens</h2>
+	<h2>Art. 3º: textos e imagens</h2>
 	<p>
 		Os textos, as capas e a gravura do gramofone foram feitos para este projeto. Se quiser usar
 		algum, peça antes ao autor.
-	</p>
-	<h2>Art. 5º: dados</h2>
-	<p>
-		O que o site guarda está na <a href={url('privacidade/')}>política de privacidade</a>.
 	</p>
 </Page>

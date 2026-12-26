@@ -1,3 +1,20 @@
+/* Cookie notice (@trindade/ui): a yellow office slip with the grey buttons of the period. */
+:root {
+	--consent-bg: #ffffe1;
+	--consent-text: #000;
+	--consent-border: 1px solid #000;
+	--consent-radius: 0;
+	--consent-shadow: 3px 3px 0 #999;
+	--consent-button-bg: #ddd;
+	--consent-button-text: #000;
+	--consent-button-border: 2px outset #ccc;
+	--consent-button-radius: 0;
+}
+
+.consent a {
+	color: #00c;
+}
+
 *,
 *::before,
 *::after {
@@ -79,7 +96,7 @@ button {
 	font: inherit;
 }
 
-button:not(.link) {
+button:not(.link, .consent-link) {
 	padding: 4px 12px;
 	border: 2px outset #ccc;
 	background: #ddd;
@@ -87,7 +104,7 @@ button:not(.link) {
 	cursor: pointer;
 }
 
-button:not(.link):active {
+button:not(.link, .consent-link):active {
 	border-style: inset;
 }
 
@@ -288,31 +305,9 @@ footer {
 	gap: 0 18px;
 }
 
-.notice {
-	position: sticky;
-	bottom: 0;
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	margin-top: 12px;
-	padding: 8px 10px;
-	background: #ffffe1;
-	border: 1px solid #000;
-	font-size: 15px;
-}
-
-.notice p {
-	flex: 1;
-	margin: 0;
-}
-
 @media (width <= 640px) {
 	.legal a {
 		padding-block: 10px;
-	}
-
-	.notice button {
-		min-height: 44px;
 	}
 
 	body {

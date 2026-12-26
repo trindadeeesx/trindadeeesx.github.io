@@ -1,4 +1,5 @@
 ---
+import CookieNotice from '@trindade/ui/CookieNotice.astro';
 import { Font, Image } from 'astro:assets';
 import '../styles/global.css';
 import engraving from '../assets/engraving.png';
@@ -81,18 +82,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 			</p>
 			<p class="legal">
 				<a href={url('privacidade/')}>Política de privacidade</a>{' '}
-				<a href={url('termos/')}>Termos de uso</a>
+				<a href={url('termos/')}>Termos de uso</a>{' '}
+				<button type="button" class="consent-link" data-consent-open>
+					Preferências de cookies
+				</button>
 			</p>
 		</footer>
-		<div class="notice" id="notice" role="region" aria-label="Aviso de cookies" hidden>
-			<p>
-				<b>Aviso nº 1:</b> este site não usa cookies nem rastreia ninguém. Só guarda, no seu
-				navegador, o carrinho e o seu "Entendi". <a href={url('privacidade/')}>Saber mais</a>
-			</p>
-			<button type="button" id="notice-ok">
-				Entendi
-			</button>
-		</div>
+		<CookieNotice />
 		<script>
 			import '../scripts/main';
 		</script>
