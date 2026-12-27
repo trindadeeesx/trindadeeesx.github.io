@@ -5,10 +5,12 @@ interface Props {
 	hidden?: boolean;
 }
 
+// Off the portfolio for now. Set to true when it comes back (and publish it in projects.json).
+const listed = false;
 const { hidden = false } = Astro.props;
 ---
 
-{hidden && <meta name="robots" content="noindex" />}
+{(hidden || !listed) && <meta name="robots" content="noindex" />}
 <meta property="og:site_name" content="Querubim Skate Shop" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
