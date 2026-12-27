@@ -1,0 +1,64 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+	/** The kind of piece: the same name its pictures use. */
+	file: string;
+}
+
+const entry = await getEntry('sizes', Astro.props.file);
+if (!entry) throw new Error(`Falta a tabela de medidas de ${Astro.props.file}`);
+const { columns, rows, note } = entry.data;
+---
+
+<details>
+	<summary>Guia de medidas</summary>
+	<table>
+		<thead>
+			<tr>
+				{columns.map((column) => (
+					<th scope="col">{column}</th>
+				))}
+			</tr>
+		</thead>
+		<tbody>
+			{rows.map(([first, ...rest]) => (
+				<tr>
+					<th scope="row">{first}</th>
+					{rest.map((value) => (
+						<td>{value}</td>
+					))}
+				</tr>
+			))}
+		</tbody>
+	</table>
+	<p>{note}</p>
+</details>
+
+<style>
+	summary {
+		min-height: 44px;
+		align-content: center;
+		color: var(--color-lime);
+		cursor: pointer;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font: 13px var(--font-mono);
+	}
+
+	th,
+	td {
+		padding: 8px 4px;
+		border-bottom: 1px solid rgb(243 239 232 / 25%);
+		text-align: left;
+	}
+
+	p {
+		margin-top: 8px;
+		font-size: 15px;
+		opacity: 0.8;
+	}
+</style>

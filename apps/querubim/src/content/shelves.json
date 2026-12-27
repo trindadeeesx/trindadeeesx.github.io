@@ -1,0 +1,20 @@
+[
+	{
+		"id": "novidades",
+		"order": 1,
+		"name": "Novidades",
+		"pieces": ["calca", "bermuda", "fenix", "serpente", "vela", "adesivos"]
+	},
+	{
+		"id": "drop",
+		"order": 2,
+		"name": "Drop",
+		"pieces": ["moletom", "camiseta", "calca", "bermuda", "bone", "tenis", "meia"]
+	},
+	{
+		"id": "vendidos",
+		"order": 3,
+		"name": "Mais vendidos",
+		"pieces": ["camiseta", "anjo", "bone", "gargula"]
+	}
+]

@@ -1,0 +1,30 @@
+[
+	{
+		"id": "w775",
+		"order": 1,
+		"width": "7.75",
+		"feet": "34 a 38",
+		"use": "Leve pra girar. Bom pra flip e pra pé menor."
+	},
+	{
+		"id": "w80",
+		"order": 2,
+		"width": "8.0",
+		"feet": "38 a 41",
+		"use": "O meio do caminho. Na dúvida, é esse."
+	},
+	{
+		"id": "w825",
+		"order": 3,
+		"width": "8.25",
+		"feet": "40 a 43",
+		"use": "Mais base no pé. Rua e pista."
+	},
+	{
+		"id": "w85",
+		"order": 4,
+		"width": "8.5",
+		"feet": "42 pra cima",
+		"use": "Firme no bowl, no rolê e na ladeira."
+	}
+]

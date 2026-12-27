@@ -1,0 +1,73 @@
+---
+import { getOrdered } from '../lib/content';
+
+const widths = await getOrdered('widths');
+---
+
+<section id="medidas" aria-labelledby="medidas-title">
+	<h2 id="medidas-title">Qual largura é a tua</h2>
+	<p class="lead">Largura do shape em polegadas e a numeração do tênis que costuma casar.</p>
+	<ol>
+		{widths.map(({ data }) => (
+			<li style={{ '--w': data.width }}>
+				<span class="size">{data.width}"</span>
+				<span class="deck" aria-hidden="true" />
+				<h3>Tênis {data.feet}</h3>
+				<p>{data.use}</p>
+			</li>
+		))}
+	</ol>
+</section>
+
+<style>
+	section {
+		padding: clamp(72px, 10vw, 140px) clamp(16px, 4vw, 56px);
+		background: var(--color-violet);
+	}
+
+	.lead {
+		margin-top: 14px;
+	}
+
+	ol {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(16px, 3vw, 40px);
+		margin-top: 48px;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.size {
+		font-size: clamp(56px, 7vw, 108px);
+		font-weight: 900;
+		line-height: 0.9;
+		color: var(--color-lime);
+	}
+
+	/* A shape seen from above, as wide as it really is in proportion. */
+	.deck {
+		height: 28px;
+		width: calc((var(--w) - 6) * 40%);
+		border-radius: 999px;
+		background: var(--color-night);
+	}
+
+	h3 {
+		font-size: 26px;
+		font-weight: 800;
+		text-transform: uppercase;
+	}
+
+	@media (width < 800px) {
+		ol {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

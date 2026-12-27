@@ -1,0 +1,120 @@
+---
+/** The drop as a gallery: each piece is a work on the wall, with its plaque. */
+import Page from '../components/Page.astro';
+import { getOrdered } from '../lib/content';
+import { photo } from '../lib/drop';
+import { home, money } from '../lib/urls';
+
+const works = await Promise.all(
+	(await getOrdered('clothes')).map(async ({ id, data }) => {
+		// The hoodie shows its back in the gallery: that is where the work is.
+		const picture = data.file === 'hoodie' ? `${data.color}-gargula` : data.color;
+		return { id, ...data, src: await photo(`${data.file}-${picture}`) };
+	}),
+);
+---
+
+<Page title="Drop Sacristia" description="O drop da Querubim, loja de skate fictícia.">
+	<header>
+		<h1>Drop Sacristia</h1>
+		<p>Uma sala só pra ele. Chega perto, mas pode tocar.</p>
+	</header>
+	<ul>
+		{works.map((work) => (
+			<li data-reveal>
+				<a href={`${home}peca/${work.id}/`}>
+					<img src={work.src} alt={work.alt} width="600" height="720" loading="lazy" />
+					<span class="plaque">
+						<b>{work.name}</b>
+						<i>{work.detail}</i>
+						<span>{money(work.price)}</span>
+					</span>
+				</a>
+			</li>
+		))}
+	</ul>
+</Page>
+
+<script>
+	import '../scripts/reveal';
+</script>
+
+<style>
+	header {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 40px 18px 32px;
+		text-align: center;
+	}
+
+	h1 {
+		font-size: clamp(56px, 11vw, 150px);
+		font-weight: 900;
+		line-height: 0.88;
+		text-transform: uppercase;
+	}
+
+	header p {
+		margin-top: 16px;
+		font: italic 24px var(--font-cormorant);
+	}
+
+	ul {
+		display: grid;
+		gap: clamp(64px, 10vw, 140px);
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 24px 24px 100px;
+		list-style: none;
+	}
+
+	li {
+		width: min(460px, 100%);
+	}
+
+	li:nth-child(even) {
+		justify-self: end;
+	}
+
+	a {
+		display: grid;
+		gap: 18px;
+		justify-items: center;
+		text-decoration: none;
+	}
+
+	/* A gilded frame: two rings around a dark passe-partout. */
+	img {
+		width: 100%;
+		height: auto;
+		padding: 10px;
+		background: #15110c;
+		border: 8px solid #8a6d35;
+		outline: 2px solid #c9a95c;
+		outline-offset: -12px;
+		box-shadow: 0 30px 60px rgb(0 0 0 / 60%);
+	}
+
+	.plaque {
+		display: grid;
+		gap: 2px;
+		min-width: 70%;
+		padding: 12px 20px;
+		background: var(--color-bone);
+		color: var(--color-night);
+		text-align: center;
+	}
+
+	.plaque b {
+		font-size: 24px;
+		text-transform: uppercase;
+	}
+
+	.plaque i {
+		font: italic 18px var(--font-cormorant);
+	}
+
+	.plaque span {
+		font-family: var(--font-mono);
+	}
+</style>

@@ -1,0 +1,358 @@
+---
+/** Ready-made sets. The discount is the cart's own rule, shown here before adding. */
+import { getImage } from 'astro:assets';
+import Page from '../components/Page.astro';
+import { getOrdered } from '../lib/content';
+import { discount } from '../lib/discount';
+import { colorNames, photo, printNames } from '../lib/drop';
+import { home, money } from '../lib/urls';
+
+interface Option {
+	value: string;
+	label: string;
+	name: string;
+	detail: string;
+	price: number;
+	image: string;
+}
+
+interface Part {
+	title: string;
+	href?: string;
+	/** Deck or wheels: the choice is the product itself. */
+	choices?: Option[];
+	colors?: { value: string; label: string }[];
+	prints?: { value: string; label: string }[];
+	sizes?: string[];
+	photos?: Record<string, string>;
+	color?: string;
+	name: string;
+	detail: string;
+	price: number;
+	image: string;
+}
+
+const clothes = await getOrdered('clothes');
+
+const decks: Option[] = await Promise.all(
+	(await getOrdered('decks')).map(async ({ id, data }) => ({
+		value: id,
+		label: data.name,
+		name: `Shape ${data.name}`,
+		detail: '8.0',
+		price: data.price,
+		image: (await getImage({ src: data.art, width: 128, format: 'webp' })).src,
+	})),
+);
+const wheels: Option[] = (await getOrdered('wheels')).map(({ id, data }) => ({
+	value: id,
+	label: data.name,
+	name: `Rodas ${data.name}`,
+	detail: `${data.size}, jogo com quatro`,
+	price: data.price,
+	image: '',
+}));
+
+/** The option a kit starts with. */
+function first(options: Option[]): Option {
+	const [option] = options;
+	if (!option) throw new Error('Faltam shapes ou rodas pros kits');
+	return option;
+}
+
+async function build(
+	part: Awaited<ReturnType<typeof getOrdered<'kits'>>>[number]['data']['parts'][number],
+): Promise<Part> {
+	if (part.kind === 'deck') return { title: 'Shape', choices: decks, ...first(decks) };
+	if (part.kind === 'wheels') return { title: 'Rodas', choices: wheels, ...first(wheels) };
+	if (part.kind === 'extra') return { title: part.name, ...part, image: '' };
+
+	const piece = clothes.find((entry) => entry.id === part.piece);
+	if (!piece) throw new Error(`Não achei ${part.piece} pro kit`);
+	const { name, price, file, color, colors, prints, sizes } = piece.data;
+	const photos: Record<string, string> = {};
+	for (const c of colors) {
+		if (!prints) photos[c] = await photo(`${file}-${c}`);
+		for (const print of prints ?? [])
+			photos[`${c}-${print}`] = await photo(`${file}-${c}-${print}`);
+	}
+	return {
+		title: name,
+		href: `${home}peca/${piece.id}/`,
+		colors: colors.map((value) => ({ value, label: colorNames[value] })),
+		...(prints && { prints: prints.map((value) => ({ value, label: printNames[value] })) }),
+		sizes,
+		photos,
+		color,
+		name,
+		detail: '',
+		price,
+		image: photos[prints?.[0] ? `${color}-${prints[0]}` : color] ?? '',
+	};
+}
+
+const kits = await Promise.all(
+	(await getOrdered('kits')).map(async ({ id, data }) => {
+		const parts: Part[] = await Promise.all(data.parts.map(build));
+		const full = parts.reduce((sum, part) => sum + part.price, 0);
+		return { id, ...data, parts, full, off: discount(full, parts.length, '') };
+	}),
+);
+---
+
+<Page title="Kits" description="Kits com desconto da Querubim, loja de skate fictícia.">
+	<header>
+		<h1>Kits da casa</h1>
+		<p>
+			Na sacola, qualquer combinação conta: 3 peças dão 10% de desconto, 5 ou mais dão 15%. Não soma
+			com cupom.
+		</p>
+	</header>
+
+	{kits.map((kit) => (
+		<section data-kit={kit.name} aria-labelledby={`${kit.id}-title`}>
+			<div class="head">
+				<h2 id={`${kit.id}-title`}>{kit.name}</h2>
+				<p>{kit.text}</p>
+			</div>
+			<ul>
+				{kit.parts.map((part) => (
+					<li
+						data-part
+						data-name={part.name}
+						data-detail={part.detail}
+						data-price={part.price}
+						data-image={part.image}
+						data-photos={part.photos && JSON.stringify(part.photos)}
+					>
+						{part.image ? (
+							<img src={part.image} alt="" width="96" height="115" loading="lazy" />
+						) : (
+							<span
+								class:list={[
+									'blank',
+									part.choices ? 'wheel' : part.name === 'Lixa' ? 'grip' : 'truck',
+								]}
+								aria-hidden="true"
+							/>
+						)}
+						<div>
+							<h3>{part.href ? <a href={part.href}>{part.title}</a> : part.title}</h3>
+							<span class="price" data-part-price>
+								{money(part.price)}
+							</span>
+							<div class="picks">
+								{part.choices && (
+									<select data-choice aria-label={`${part.title} do kit`}>
+										{part.choices.map((option) => (
+											<option
+												value={option.value}
+												data-name={option.name}
+												data-detail={option.detail}
+												data-price={option.price}
+												data-image={option.image}
+											>
+												{option.label}
+											</option>
+										))}
+									</select>
+								)}
+								{part.colors && part.colors.length > 1 && (
+									<select data-color aria-label={`Cor: ${part.title}`}>
+										{part.colors.map(({ value, label }) => (
+											<option value={value} selected={value === part.color}>
+												{label}
+											</option>
+										))}
+									</select>
+								)}
+								{part.colors && part.colors.length === 1 && (
+									<input type="hidden" data-color value={part.color} />
+								)}
+								{part.prints && (
+									<select data-print aria-label={`Estampa: ${part.title}`}>
+										{part.prints.map(({ value, label }) => (
+											<option value={value}>{label}</option>
+										))}
+									</select>
+								)}
+								{part.sizes && part.sizes.length > 1 && (
+									<select data-size aria-label={`Tamanho: ${part.title}`}>
+										{part.sizes.map((size) => (
+											<option selected={size === 'M' || size === '40'}>{size}</option>
+										))}
+									</select>
+								)}
+							</div>
+						</div>
+					</li>
+				))}
+			</ul>
+			<div class="buy">
+				<p aria-live="polite">
+					<s data-kit-full>{money(kit.full)}</s>{' '}
+					<b data-kit-due>{money(kit.full - kit.off.value)}</b>{' '}
+					<span data-kit-off>{`${String(kit.off.percent)}% de desconto`}</span>
+				</p>
+				<button type="button" data-kit-buy>
+					Pôr o kit na sacola
+				</button>
+			</div>
+		</section>
+	))}
+</Page>
+
+<script>
+	import '../scripts/kits';
+</script>
+
+<style>
+	header,
+	section {
+		max-width: 900px;
+		margin: 0 auto;
+		padding-inline: clamp(16px, 4vw, 40px);
+	}
+
+	header {
+		padding-top: 32px;
+	}
+
+	h1 {
+		font-size: clamp(56px, 10vw, 128px);
+		font-weight: 900;
+		line-height: 0.9;
+		text-transform: uppercase;
+	}
+
+	header p {
+		margin-top: 14px;
+		max-width: 34em;
+	}
+
+	section {
+		margin-top: 56px;
+		margin-bottom: 24px;
+	}
+
+	h2 {
+		font-size: clamp(34px, 5vw, 56px);
+		text-transform: uppercase;
+		line-height: 1;
+	}
+
+	ul {
+		margin-block: 18px;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: 16px;
+		padding-block: 14px;
+		border-top: 1px solid rgb(243 239 232 / 25%);
+	}
+
+	img,
+	.blank {
+		width: 96px;
+		height: 115px;
+		object-fit: cover;
+	}
+
+	/* Parts without a picture are drawn: a wheel, a truck and a sheet of grip tape. */
+	.blank {
+		background: var(--color-lime);
+	}
+
+	.wheel {
+		height: 96px;
+		border-radius: 50%;
+		background: radial-gradient(circle, var(--color-night) 0 16%, var(--color-lime) 17% 100%);
+		align-self: center;
+	}
+
+	.truck {
+		background: none;
+		border: solid var(--color-violet-light);
+		border-width: 18px 6px 0;
+		height: 48px;
+		align-self: center;
+	}
+
+	.grip {
+		width: 40px;
+		justify-self: center;
+		border-radius: 20px;
+		background: radial-gradient(rgb(243 239 232 / 45%) 1px, #1b191e 1px) 0 0 / 5px 5px;
+		border: 1px solid rgb(243 239 232 / 35%);
+	}
+
+	h3 {
+		font-size: 22px;
+		text-transform: uppercase;
+		line-height: 1.1;
+	}
+
+	.price {
+		font: 14px var(--font-mono);
+	}
+
+	.picks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 10px;
+	}
+
+	select {
+		min-height: 44px;
+		max-width: 100%;
+		padding-inline: 8px;
+		background: var(--color-night);
+		border: 1px solid rgb(243 239 232 / 35%);
+		color: var(--color-bone);
+		font: 14px var(--font-mono);
+	}
+
+	.buy {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		padding: 18px;
+		border: 2px solid var(--color-violet);
+	}
+
+	.buy p {
+		font-family: var(--font-mono);
+	}
+
+	s {
+		opacity: 0.6;
+	}
+
+	b {
+		font-size: 28px;
+	}
+
+	.buy span {
+		color: var(--color-lime);
+	}
+
+	button {
+		flex: 1 1 220px;
+		max-width: 320px;
+		min-height: 52px;
+		background: var(--color-lime);
+		border: 0;
+		color: var(--color-night);
+		font: inherit;
+		font-size: 20px;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+</style>

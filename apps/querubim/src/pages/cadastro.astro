@@ -1,0 +1,56 @@
+---
+import painting from '../assets/images/sky.jpg';
+import Account from '../components/Account.astro';
+import Page from '../components/Page.astro';
+import { home } from '../lib/urls';
+---
+
+<Page title="Criar conta" description="Cadastro de demonstração da Querubim, loja fictícia.">
+	<Account
+		title="Entra pro bando"
+		painting={painting}
+		action="Criar conta"
+		done="Conta de mentira criada. Nada foi enviado nem guardado."
+	>
+		<label>
+			Como te chamam
+			<input type="text" required autocomplete="off" />
+		</label>
+		<label>
+			E-mail
+			<input type="email" required autocomplete="off" />
+		</label>
+		<label>
+			Senha, com pelo menos 6 caracteres
+			<input type="password" required minlength="6" autocomplete="off" />
+		</label>
+		<label class="agree">
+			<input type="checkbox" required />
+			<span>
+				Li os <a href={`${home}termos/`}>Termos de uso</a> e a{' '}
+				<a href={`${home}privacidade/`}>Política de privacidade</a>.
+			</span>
+		</label>
+		<Fragment slot="other">
+			Já tem conta? <a href={`${home}entrar/`}>Entrar</a>
+		</Fragment>
+	</Account>
+</Page>
+
+<style>
+	.agree {
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: start;
+		gap: 10px;
+	}
+
+	.agree input {
+		width: 20px;
+		height: 20px;
+		accent-color: var(--color-lime);
+	}
+
+	.agree a {
+		color: var(--color-lime);
+	}
+</style>

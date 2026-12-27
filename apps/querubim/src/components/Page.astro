@@ -1,0 +1,37 @@
+---
+/** An inner page of the shop: same bar, footer and cart as the front page. */
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import Cart from './Cart.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import Ticker from './Ticker.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={`${title} · Querubim`} description={description} themeColor="#0c0a10">
+	<Font slot="head" cssVariable="--font-barlow" preload />
+	<Font slot="head" cssVariable="--font-cormorant" />
+	<Font slot="head" cssVariable="--font-mono" />
+	<SiteHeader solid />
+	<main id="conteudo">
+		<slot />
+	</main>
+	<Ticker />
+	<SiteFooter />
+	<Cart />
+</BaseLayout>
+
+<style>
+	main {
+		min-height: 80vh;
+		padding-top: 72px;
+	}
+</style>

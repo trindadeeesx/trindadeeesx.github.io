@@ -1,0 +1,27 @@
+---
+import painting from '../assets/images/night.jpg';
+import Account from '../components/Account.astro';
+import Page from '../components/Page.astro';
+import { home } from '../lib/urls';
+---
+
+<Page title="Entrar" description="Entrada de demonstração da Querubim, loja de skate fictícia.">
+	<Account
+		title="Volta pra rua"
+		painting={painting}
+		action="Entrar"
+		done="Entrou de mentira. Nada foi enviado nem guardado."
+	>
+		<label>
+			E-mail
+			<input type="email" required autocomplete="off" />
+		</label>
+		<label>
+			Senha
+			<input type="password" required minlength="6" autocomplete="off" />
+		</label>
+		<Fragment slot="other">
+			Primeira vez aqui? <a href={`${home}cadastro/`}>Criar conta</a>
+		</Fragment>
+	</Account>
+</Page>

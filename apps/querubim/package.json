@@ -1,0 +1,24 @@
+{
+	"name": "querubim",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"check": "astro check"
+	},
+	"dependencies": {
+		"@trindade/astro-config": "workspace:*",
+		"@trindade/ui": "workspace:*",
+		"astro": "catalog:",
+		"gsap": "catalog:",
+		"three": "catalog:"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:",
+		"@trindade/tsconfig": "workspace:*",
+		"@types/three": "catalog:",
+		"typescript": "catalog:"
+	}
+}

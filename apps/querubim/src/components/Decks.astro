@@ -1,0 +1,141 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { getOrdered } from '../lib/content';
+import { home, money } from '../lib/urls';
+import Heart from './Heart.astro';
+
+const decks = await getOrdered('decks');
+const small = await Promise.all(
+	decks.map(({ data }) => getImage({ src: data.art, width: 128, format: 'webp' })),
+);
+---
+
+<section id="shapes" aria-labelledby="shapes-title">
+	<h2 id="shapes-title">Seis shapes, seis santos</h2>
+	<p class="lead">Maple de sete lâminas, concave médio. Escolha o desenho que aguenta você.</p>
+	<ul>
+		{decks.map(({ data }, index) => (
+			<li>
+				<figure>
+					<Image
+						src={data.art}
+						alt={`Desenho do shape ${data.name}`}
+						widths={[256, 480]}
+						sizes="(width < 700px) 36vw, 16vw"
+					/>
+					<Heart
+						name={`Shape ${data.name}`}
+						href={`${home}#shapes`}
+						image={small[index]?.src ?? ''}
+					/>
+				</figure>
+				<h3>{data.name}</h3>
+				<p>{data.story}</p>
+				<button
+					type="button"
+					data-add
+					data-name={`Shape ${data.name}`}
+					data-detail="8.0"
+					data-price={data.price}
+					data-image={small[index]?.src}
+				>
+					Pôr na sacola, {money(data.price)}
+				</button>
+			</li>
+		))}
+	</ul>
+</section>
+
+<style>
+	section {
+		padding: clamp(72px, 10vw, 150px) clamp(16px, 4vw, 56px);
+	}
+
+	.lead {
+		margin-top: 14px;
+		max-width: 30em;
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(16px, 3vw, 44px);
+		margin-top: 56px;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	li:nth-child(even) {
+		translate: 0 56px;
+	}
+
+	figure {
+		position: relative;
+		display: grid;
+		place-items: center;
+		padding: 8px 0 18px;
+	}
+
+	figure :global(img) {
+		width: 62%;
+		height: auto;
+		aspect-ratio: 1 / 3.8;
+		object-fit: cover;
+		border-radius: 999px;
+		box-shadow: 0 30px 50px rgb(0 0 0 / 60%);
+		transition:
+			rotate 0.4s,
+			translate 0.4s;
+	}
+
+	li:hover :global(img) {
+		rotate: -5deg;
+		translate: 0 -10px;
+	}
+
+	h3 {
+		font-size: clamp(24px, 2.4vw, 34px);
+		font-weight: 900;
+		text-transform: uppercase;
+		line-height: 1;
+	}
+
+	li p {
+		flex: 1;
+	}
+
+	button {
+		min-height: 46px;
+		padding: 10px 12px;
+		background: none;
+		border: 2px solid var(--color-lime);
+		color: var(--color-lime);
+		font: inherit;
+		font-size: 19px;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	button:hover {
+		background: var(--color-lime);
+		color: var(--color-night);
+	}
+
+	@media (width < 900px) {
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		figure :global(img) {
+			transition: none;
+		}
+	}
+</style>

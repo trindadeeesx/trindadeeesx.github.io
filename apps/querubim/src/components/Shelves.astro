@@ -1,0 +1,150 @@
+---
+/** New, drop and best sellers: three rows to swipe. */
+import { getImage } from 'astro:assets';
+import { getOrdered } from '../lib/content';
+import { photo } from '../lib/drop';
+import { home, money } from '../lib/urls';
+
+const clothes = await getOrdered('clothes');
+const decks = await getOrdered('decks');
+
+async function find(id: string) {
+	const piece = clothes.find((entry) => entry.id === id);
+	if (piece) {
+		const { name, price, file, color } = piece.data;
+		const src = await photo(`${file}-${color}`);
+		return { name, price, src, href: `${home}peca/${id}/` };
+	}
+	const deck = decks.find((entry) => entry.id === id);
+	if (!deck) throw new Error(`Não achei ${id} pra prateleira`);
+	const art = await getImage({ src: deck.data.art, width: 240, format: 'webp' });
+	return {
+		name: `Shape ${deck.data.name}`,
+		price: deck.data.price,
+		src: art.src,
+		href: `${home}#shapes`,
+	};
+}
+
+const shelves = await Promise.all(
+	(await getOrdered('shelves')).map(async ({ id, data }) => ({
+		id,
+		name: data.name,
+		items: await Promise.all(data.pieces.map(find)),
+	})),
+);
+---
+
+<section aria-label="Vitrine" data-tabs>
+	<div class="tabs" role="tablist" aria-label="Vitrine">
+		{shelves.map((shelf, index) => (
+			<button
+				type="button"
+				role="tab"
+				id={`tab-${shelf.id}`}
+				aria-controls={`shelf-${shelf.id}`}
+				aria-selected={index === 0}
+				tabindex={index === 0 ? 0 : -1}
+			>
+				{shelf.name}
+			</button>
+		))}
+	</div>
+	{shelves.map((shelf, index) => (
+		<ul
+			role="tabpanel"
+			id={`shelf-${shelf.id}`}
+			aria-labelledby={`tab-${shelf.id}`}
+			hidden={index !== 0}
+		>
+			{shelf.items.map((item) => (
+				<li>
+					<a href={item.href}>
+						<img src={item.src} alt="" width="240" height="288" loading="lazy" />
+						<b>{item.name}</b>
+						<span>{money(item.price)}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	))}
+</section>
+
+<script>
+	import '@trindade/ui/scripts/tabs';
+</script>
+
+<style>
+	section {
+		padding: clamp(48px, 6vw, 96px) 0 0;
+	}
+
+	.tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px clamp(16px, 3vw, 40px);
+		padding-inline: clamp(16px, 4vw, 64px);
+	}
+
+	button {
+		padding: 6px 0;
+		background: none;
+		border: 0;
+		border-bottom: 4px solid transparent;
+		color: inherit;
+		font: inherit;
+		font-size: clamp(26px, 4vw, 52px);
+		font-weight: 900;
+		text-transform: uppercase;
+		opacity: 0.5;
+		cursor: pointer;
+	}
+
+	button[aria-selected='true'] {
+		border-color: var(--color-lime);
+		opacity: 1;
+	}
+
+	ul {
+		display: flex;
+		gap: 16px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: clamp(16px, 4vw, 64px);
+		padding: 24px clamp(16px, 4vw, 64px);
+		list-style: none;
+	}
+
+	ul[hidden] {
+		display: none;
+	}
+
+	li {
+		flex: 0 0 min(260px, 62vw);
+		scroll-snap-align: start;
+	}
+
+	a {
+		display: grid;
+		gap: 6px;
+		text-decoration: none;
+	}
+
+	img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 5 / 6;
+		object-fit: contain;
+		background: #1b1620;
+	}
+
+	b {
+		font-size: 21px;
+		text-transform: uppercase;
+	}
+
+	span {
+		font-family: var(--font-mono);
+		color: var(--color-lime);
+	}
+</style>

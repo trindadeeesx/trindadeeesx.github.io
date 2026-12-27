@@ -1,0 +1,135 @@
+---
+import { home } from '../lib/urls';
+import '../styles/cart-list.css';
+---
+
+<dialog data-cart aria-labelledby="cart-title">
+	<form method="dialog">
+		<button class="close">Fechar</button>
+	</form>
+	<h2 id="cart-title">Sacola</h2>
+	<p data-cart-empty>Ainda não tem nada aqui. Começa por um shape.</p>
+	<ul data-cart-list></ul>
+	<p class="off" data-cart-discounted hidden>
+		<span data-cart-discount-label></span> <span data-cart-discount></span>
+	</p>
+	<p class="total">
+		Total{' '}
+		<span>
+			<s data-cart-discounted data-cart-total hidden></s> <b data-cart-after>R$ 0</b>
+		</span>
+	</p>
+	<p class="hint" data-cart-hint></p>
+	<a class="finish" href={`${home}sacola/`}>
+		Abrir a sacola
+	</a>
+</dialog>
+<p class="status" role="status" data-cart-status></p>
+
+<script>
+	import '../scripts/cart';
+</script>
+
+<style>
+	dialog {
+		width: min(460px, 100%);
+		height: 100%;
+		max-height: 100%;
+		margin: 0 0 0 auto;
+		padding: 24px;
+		background: var(--color-night);
+		color: var(--color-bone);
+		border: 0;
+		border-left: 3px solid var(--color-violet);
+	}
+
+	dialog::backdrop {
+		background: rgb(0 0 0 / 65%);
+	}
+
+	.close {
+		float: right;
+		padding: 8px 12px;
+		background: none;
+		border: 2px solid var(--color-bone);
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.total {
+		display: flex;
+		justify-content: space-between;
+		font-size: 24px;
+		margin-bottom: 16px;
+	}
+
+	.off {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		color: var(--color-lime);
+		font: 14px var(--font-mono);
+	}
+
+	[hidden] {
+		display: none;
+	}
+
+	s {
+		opacity: 0.6;
+		font-size: 18px;
+	}
+
+	.hint {
+		margin-bottom: 12px;
+		font-size: 15px;
+		opacity: 0.8;
+	}
+
+	.hint:empty {
+		display: none;
+	}
+
+	.finish {
+		display: grid;
+		place-items: center;
+		min-height: 52px;
+		margin-bottom: 14px;
+		text-decoration: none;
+		background: var(--color-lime);
+		border: 0;
+		color: var(--color-night);
+		font: inherit;
+		font-size: 22px;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	.status {
+		position: fixed;
+		z-index: 30;
+		top: 64px;
+		right: 16px;
+		max-width: 80vw;
+		padding: 10px 16px;
+		background: var(--color-lime);
+		color: var(--color-night);
+		animation: fade 3s forwards;
+	}
+
+	.status:empty {
+		display: none;
+	}
+
+	@keyframes fade {
+		80% {
+			opacity: 1;
+		}
+
+		100% {
+			opacity: 0;
+			visibility: hidden;
+		}
+	}
+</style>

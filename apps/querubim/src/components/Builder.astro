@@ -1,0 +1,235 @@
+---
+import { getImage } from 'astro:assets';
+import { getOrdered } from '../lib/content';
+
+const decks = await Promise.all(
+	(await getOrdered('decks')).map(async ({ data }) => ({
+		...data,
+		texture: (await getImage({ src: data.art, width: 512, format: 'webp', quality: 76 })).src,
+		thumb: (await getImage({ src: data.art, width: 96, format: 'webp' })).src,
+	})),
+);
+const wheels = await getOrdered('wheels');
+const widths = await getOrdered('widths');
+---
+
+<section id="montar" data-builder aria-labelledby="montar-title">
+	<div class="view">
+		<h2 id="montar-title">Monta o teu</h2>
+		<canvas aria-hidden="true"></canvas>
+		<p class="hint">Arraste para girar</p>
+		<div class="sides">
+			<button type="button" data-side="art">
+				Ver o desenho
+			</button>
+			<button type="button" data-side="grip">
+				Ver a lixa
+			</button>
+		</div>
+	</div>
+	<form>
+		<fieldset class="decks">
+			<legend>Desenho</legend>
+			{decks.map((deck, index) => (
+				<label>
+					<input
+						type="radio"
+						name="deck"
+						value={deck.name}
+						data-art={deck.texture}
+						data-price={deck.price}
+						checked={index === 0}
+					/>
+					<img src={deck.thumb} alt="" width="48" height="192" loading="lazy" />
+					<span>{deck.name}</span>
+				</label>
+			))}
+		</fieldset>
+		<fieldset>
+			<legend>Largura</legend>
+			{widths.map(({ data }) => (
+				<label>
+					<input type="radio" name="width" value={data.width} checked={data.width === '8.0'} />
+					<span>{data.width}</span>
+				</label>
+			))}
+		</fieldset>
+		<fieldset>
+			<legend>Rodas</legend>
+			{wheels.map(({ data }, index) => (
+				<label>
+					<input
+						type="radio"
+						name="wheels"
+						value={data.name}
+						data-color={data.color}
+						data-price={data.price}
+						checked={index === 0}
+					/>
+					<i style={{ background: data.color }} />
+					<span>{data.name}</span>
+				</label>
+			))}
+		</fieldset>
+		<p class="total">
+			Shape, trucks e rodas <b data-total />
+		</p>
+		<button type="submit" class="buy">
+			Pôr o skate na sacola
+		</button>
+	</form>
+</section>
+
+<script>
+	import '../scripts/builder';
+</script>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+		gap: clamp(24px, 4vw, 64px);
+		align-items: center;
+		padding: clamp(72px, 9vw, 130px) clamp(16px, 4vw, 56px);
+		background:
+			radial-gradient(60% 70% at 30% 50%, rgb(122 44 240 / 45%), transparent 70%),
+			var(--color-night);
+	}
+
+	canvas {
+		width: 100%;
+		height: min(62svh, 560px);
+		cursor: grab;
+		touch-action: pan-y;
+	}
+
+	.hint {
+		text-align: center;
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+
+	.sides {
+		display: flex;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 12px;
+	}
+
+	.sides button {
+		min-height: 44px;
+		padding: 8px 18px;
+		background: none;
+		border: 2px solid var(--color-bone);
+		color: inherit;
+		font: inherit;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	form {
+		display: grid;
+		gap: 26px;
+	}
+
+	fieldset {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding: 0;
+		border: 0;
+	}
+
+	legend {
+		margin-bottom: 10px;
+		font-size: 24px;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	label {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 46px;
+		padding: 8px 14px;
+		border: 2px solid rgb(243 239 232 / 25%);
+		cursor: pointer;
+	}
+
+	input {
+		position: absolute;
+		opacity: 0;
+	}
+
+	label:has(:checked) {
+		border-color: var(--color-lime);
+		background: rgb(200 255 61 / 14%);
+	}
+
+	label:has(:focus-visible) {
+		outline: 3px solid var(--color-lime);
+		outline-offset: 2px;
+	}
+
+	.decks label {
+		flex-direction: column;
+		flex: 1;
+		min-width: 80px;
+		padding: 10px 4px;
+		text-align: center;
+		font-size: 16px;
+		line-height: 1.1;
+	}
+
+	.decks img {
+		width: 30px;
+		height: 112px;
+		object-fit: cover;
+		border-radius: 999px;
+	}
+
+	i {
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		border: 2px solid rgb(243 239 232 / 50%);
+	}
+
+	.total {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		font-size: 22px;
+	}
+
+	b {
+		font-family: var(--font-mono);
+		font-weight: 400;
+		font-size: 34px;
+		color: var(--color-lime);
+	}
+
+	.buy {
+		min-height: 56px;
+		background: var(--color-lime);
+		border: 0;
+		color: var(--color-night);
+		font: inherit;
+		font-size: 26px;
+		font-weight: 800;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	@media (width < 900px) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		canvas {
+			height: 40svh;
+		}
+	}
+</style>

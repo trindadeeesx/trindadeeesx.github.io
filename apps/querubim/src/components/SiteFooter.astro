@@ -1,0 +1,46 @@
+---
+import CookieNotice from '@trindade/ui/CookieNotice.astro';
+import { home } from '../lib/urls';
+---
+
+<footer>
+	<p class="word" aria-hidden="true">
+		QUERUBIM
+	</p>
+	<p>
+		Projeto demonstrativo: a Querubim é uma loja fictícia e nada é vendido. Site por{' '}
+		<a href="https://trindadeeesx.github.io">Trindade</a>.
+	</p>
+	<p class="links">
+		<a href={`${home}privacidade/`}>Política de privacidade</a>
+		<a href={`${home}termos/`}>Termos de uso</a>
+		<button type="button" class="consent-link" data-consent-open>
+			Preferências de cookies
+		</button>
+	</p>
+</footer>
+<CookieNotice />
+
+<style>
+	footer {
+		padding: 40px clamp(16px, 4vw, 56px) 48px;
+		border-top: 2px solid var(--color-violet);
+		font-size: 17px;
+		overflow: hidden;
+	}
+
+	.word {
+		font-size: 22vw;
+		font-weight: 900;
+		line-height: 0.9;
+		text-align: center;
+		margin-bottom: 32px;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 22px;
+		margin-top: 14px;
+	}
+</style>

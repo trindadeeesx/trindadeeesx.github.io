@@ -1,0 +1,68 @@
+[
+	{
+		"id": "skate-completo",
+		"order": 1,
+		"name": "Skate completo",
+		"text": "Do shape à lixa. Chegou, montou, desceu.",
+		"parts": [
+			{
+				"kind": "deck"
+			},
+			{
+				"kind": "extra",
+				"name": "Par de trucks",
+				"detail": "8.0",
+				"price": 189
+			},
+			{
+				"kind": "wheels"
+			},
+			{
+				"kind": "extra",
+				"name": "Lixa",
+				"detail": "preta, com a marca recortada",
+				"price": 30
+			}
+		]
+	},
+	{
+		"id": "look-do-drop",
+		"order": 2,
+		"name": "Look do drop",
+		"text": "Moletom, calça e boné da mesma sacristia.",
+		"parts": [
+			{
+				"kind": "piece",
+				"piece": "moletom"
+			},
+			{
+				"kind": "piece",
+				"piece": "calca"
+			},
+			{
+				"kind": "piece",
+				"piece": "bone"
+			}
+		]
+	},
+	{
+		"id": "primeiro-role",
+		"order": 3,
+		"name": "Primeiro rolê",
+		"text": "O básico pra começar, sem pesar no bolso.",
+		"parts": [
+			{
+				"kind": "piece",
+				"piece": "camiseta"
+			},
+			{
+				"kind": "piece",
+				"piece": "meia"
+			},
+			{
+				"kind": "piece",
+				"piece": "adesivos"
+			}
+		]
+	}
+]

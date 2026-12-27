@@ -1,0 +1,327 @@
+---
+import { colorNames, photo, printNames } from '../lib/drop';
+import { home, money } from '../lib/urls';
+import Heart from './Heart.astro';
+import SizeGuide from './SizeGuide.astro';
+
+interface Props {
+	id: string;
+	name: string;
+	detail: string;
+	price: number;
+	file: string;
+	alt: string;
+	color: keyof typeof colorNames;
+	colors: (keyof typeof colorNames)[];
+	prints?: (keyof typeof printNames)[] | undefined;
+	sizes: string[];
+	/** The piece alone on its own page: big picture, name as the page title. */
+	large?: boolean;
+}
+
+const {
+	id,
+	name,
+	detail,
+	price,
+	file,
+	alt,
+	color,
+	colors,
+	prints,
+	sizes,
+	large = false,
+} = Astro.props;
+const href = `${home}peca/${id}/`;
+// Hoodie and tee carry the name on the chest and the print on the back.
+const twoSided = file === 'hoodie' || file === 'tee';
+const firstPrint = prints?.[0];
+
+const photos: Record<string, string> = {};
+for (const c of colors) {
+	if (twoSided || !prints) photos[c] = await photo(`${file}-${c}`);
+	for (const print of prints ?? []) photos[`${c}-${print}`] = await photo(`${file}-${c}-${print}`);
+}
+const start = photos[twoSided || !firstPrint ? color : `${color}-${firstPrint}`];
+---
+
+<article
+	class:list={{ large }}
+	data-product
+	data-name={name}
+	data-price={price}
+	data-photos={JSON.stringify(photos)}
+>
+	<div class="photo">
+		<img
+			src={start}
+			alt={colors.length > 1 ? `${alt}, ${colorNames[color].toLowerCase()}` : alt}
+			data-alt={alt}
+			width="600"
+			height="720"
+			loading={large ? 'eager' : 'lazy'}
+		/>
+		<Heart name={name} href={href} image={start ?? ''} />
+		{twoSided && (
+			<button type="button" class="turn" data-turn aria-pressed="false">
+				Ver as costas
+			</button>
+		)}
+	</div>
+	{large ? (
+		<h1>{name}</h1>
+	) : (
+		<h3>
+			<a href={href}>{name}</a>
+		</h3>
+	)}
+	<p>{detail}</p>
+
+	<fieldset class="colors" hidden={colors.length === 1}>
+		<legend class="hidden">Cor</legend>
+		{colors.map((c) => (
+			<label class={c} title={colorNames[c]}>
+				<input type="radio" name={`${id}-color`} value={c} checked={c === color} />
+				<span class="hidden">{colorNames[c]}</span>
+			</label>
+		))}
+	</fieldset>
+
+	{prints && (
+		<fieldset class="prints">
+			<legend class="hidden">Estampa</legend>
+			{prints.map((print) => (
+				<label>
+					<input type="radio" name={`${id}-print`} value={print} checked={print === firstPrint} />
+					{printNames[print]}
+				</label>
+			))}
+		</fieldset>
+	)}
+
+	<div class="buy">
+		<label>
+			<span class="hidden">Tamanho</span>
+			<select data-size disabled={sizes.length === 1}>
+				{sizes.map((size) => (
+					<option value={size} selected={size === 'M' || size === '40'}>
+						{size}
+					</option>
+				))}
+			</select>
+		</label>
+		<button type="button" data-buy aria-label={`Pôr ${name} na sacola, ${money(price)}`}>
+			{money(price)} +
+		</button>
+	</div>
+	{large && <SizeGuide file={file} />}
+</article>
+
+<script>
+	import '../scripts/product';
+</script>
+
+<style>
+	article {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		height: 100%;
+	}
+
+	.photo {
+		position: relative;
+	}
+
+	img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 5 / 6;
+		object-fit: cover;
+	}
+
+	.turn {
+		position: absolute;
+		right: 8px;
+		bottom: 8px;
+		min-height: 40px;
+		padding-inline: 12px;
+		background: var(--color-night);
+		border: 0;
+		color: var(--color-bone);
+		font: 13px var(--font-mono);
+		cursor: pointer;
+	}
+
+	h3 a {
+		text-decoration: none;
+	}
+
+	h3 a:hover {
+		color: var(--color-lime);
+	}
+
+	h1 {
+		font-size: clamp(44px, 6vw, 88px);
+		font-weight: 900;
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin-top: 4px;
+		font-size: clamp(22px, 2vw, 28px);
+		font-weight: 800;
+		text-transform: uppercase;
+		line-height: 1.05;
+	}
+
+	[hidden] {
+		display: none;
+	}
+
+	fieldset {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		padding: 0;
+		border: 0;
+	}
+
+	.hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.colors label {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		cursor: pointer;
+	}
+
+	.colors label::after {
+		content: '';
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		border: 1px solid rgb(243 239 232 / 45%);
+		background: var(--swatch);
+	}
+
+	.preto {
+		--swatch: #1b191e;
+	}
+
+	.osso {
+		--swatch: #e2d9c4;
+	}
+
+	.roxo {
+		--swatch: #5c2d8e;
+	}
+
+	.lima {
+		--swatch: #9eb434;
+	}
+
+	input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.colors label:has(input:checked)::after {
+		outline: 2px solid var(--color-bone);
+		outline-offset: 3px;
+	}
+
+	label:has(input:focus-visible) {
+		outline: 3px solid var(--color-lime);
+	}
+
+	.prints label {
+		position: relative;
+		display: grid;
+		place-items: center;
+		min-height: 34px;
+		padding-inline: 10px;
+		border: 1px solid rgb(243 239 232 / 35%);
+		font: 13px var(--font-mono);
+		cursor: pointer;
+	}
+
+	.prints label:has(input:checked) {
+		background: var(--color-bone);
+		color: var(--color-night);
+		border-color: var(--color-bone);
+	}
+
+	.buy {
+		display: flex;
+		gap: 8px;
+		margin-top: auto;
+		padding-top: 4px;
+	}
+
+	select {
+		height: 100%;
+		min-height: 46px;
+		padding-inline: 8px;
+		background: var(--color-night);
+		border: 1px solid rgb(243 239 232 / 35%);
+		color: var(--color-bone);
+		font: 15px var(--font-mono);
+	}
+
+	select:disabled {
+		appearance: none;
+		opacity: 0.6;
+	}
+
+	.buy button {
+		flex: 1;
+		min-height: 46px;
+		background: none;
+		border: 2px solid var(--color-lime);
+		color: var(--color-lime);
+		font: 15px var(--font-mono);
+		cursor: pointer;
+	}
+
+	.buy button:hover {
+		background: var(--color-lime);
+		color: var(--color-night);
+	}
+
+	@media (width >= 800px) {
+		.large {
+			display: grid;
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+			grid-template-rows: repeat(6, auto) 1fr;
+			column-gap: 48px;
+			align-content: start;
+		}
+
+		.large > * {
+			grid-column: 2;
+		}
+
+		.large .photo {
+			grid-column: 1;
+			grid-row: 1 / -1;
+		}
+
+		.large .buy {
+			margin-top: 8px;
+			align-self: start;
+		}
+	}
+</style>

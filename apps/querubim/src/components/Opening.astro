@@ -1,0 +1,234 @@
+---
+import { getImage } from 'astro:assets';
+import riders from '../assets/images/boards-riders.png';
+import crouch from '../assets/images/crouch.png';
+import deck from '../assets/images/deck.jpg';
+import leap from '../assets/images/leap.png';
+import night from '../assets/images/night.jpg';
+import posterTall from '../assets/images/poster-tall.jpg';
+import posterWide from '../assets/images/poster-wide.jpg';
+import sky from '../assets/images/sky.jpg';
+import word from '../assets/images/wordmark.png';
+
+/** Textures for the canvas. The second, smaller size is picked by phones. */
+const texture = async (src: typeof sky, width: number) =>
+	(await getImage({ src, width, format: 'webp', quality: 78 })).src;
+const files = {
+	word: [await texture(word, 2048), await texture(word, 2048)],
+	sky: [await texture(sky, 1800), await texture(sky, 1500)],
+	night: [await texture(night, 1344), await texture(night, 1344)],
+	leap: [await texture(leap, 900), await texture(leap, 600)],
+	crouch: [await texture(crouch, 900), await texture(crouch, 600)],
+	art: [await texture(deck, 640), await texture(deck, 384)],
+	riders: [await texture(riders, 2048), await texture(riders, 1536)],
+};
+
+// Still frames with the riders and the name: shown while loading and whenever 3D cannot run.
+const tall = await getImage({ src: posterTall, width: 780, format: 'webp', quality: 74 });
+const wide = await getImage({ src: posterWide, width: 1600, format: 'webp', quality: 74 });
+---
+
+<div class="stage" data-stage data-files={JSON.stringify(files)}>
+	<div class="pin">
+		<picture>
+			<source media="(orientation: portrait)" srcset={tall.src} />
+			<img class="poster" src={wide.src} alt="" fetchpriority="high" />
+		</picture>
+		<canvas aria-hidden="true"></canvas>
+		<p class="described">
+			Pinturas no estilo da Renascença: uma moça de vestido roxo e um rapaz de gibão, de tênis lima,
+			voando sobre seus skates.
+		</p>
+		<div class="scene first" data-scene="1">
+			<h1>Desce a ladeira</h1>
+			<p class="script">Skate shop em Peruíbe. Shapes, trucks e rodas.</p>
+			<a class="button" href="#shapes">
+				Ver os shapes
+			</a>
+		</div>
+		<div class="scene second" data-scene="2">
+			<h2>Sete lâminas e um anjo</h2>
+			<p class="script">Maple, concave médio e gravura que aguenta ralada.</p>
+		</div>
+		<div class="scene third" data-scene="3">
+			<h2>Monta o teu</h2>
+			<p class="script">Shape, truck e roda, do jeito que você anda.</p>
+			<a class="button" href="#montar">
+				Começar pelo shape
+			</a>
+		</div>
+	</div>
+</div>
+
+<script>
+	import '../scripts/stage';
+</script>
+
+<style>
+	.stage {
+		height: 560vh;
+		font-family: var(--font-barlow);
+	}
+
+	.pin {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		height: 100svh;
+		overflow: hidden;
+	}
+
+	.poster,
+	canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.poster {
+		object-fit: cover;
+		object-position: center top;
+	}
+
+	.pin::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 45%;
+		background: linear-gradient(transparent, var(--color-night));
+		pointer-events: none;
+		z-index: 3;
+	}
+
+	canvas {
+		z-index: 2;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.6s;
+	}
+
+	.ready canvas {
+		opacity: 1;
+	}
+
+	/* Without 3D there is nothing to scroll through: one screen, the still frame. */
+	.no-3d {
+		height: auto;
+	}
+
+	.ready .poster {
+		visibility: hidden;
+	}
+
+	.described {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.scene {
+		position: absolute;
+		z-index: 4;
+		left: clamp(16px, 4vw, 56px);
+		bottom: clamp(28px, 7svh, 72px);
+		max-width: 620px;
+		text-wrap: balance;
+		text-shadow: 0 2px 24px rgb(0 0 0 / 80%);
+	}
+
+	h1,
+	h2 {
+		font-size: clamp(52px, 7.6vw, 120px);
+		font-weight: 900;
+		line-height: 0.86;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		max-width: 5.4em;
+	}
+
+	.script {
+		display: block;
+		font-family: var(--font-cormorant);
+		font-style: italic;
+		font-weight: 500;
+		text-transform: none;
+		font-size: clamp(24px, 2.6vw, 38px);
+		line-height: 1.15;
+	}
+
+	p.script {
+		margin-top: 12px;
+		max-width: 16em;
+	}
+
+	.button {
+		display: inline-block;
+		margin-top: 22px;
+		padding: 14px 30px;
+		background: var(--color-lime);
+		color: var(--color-night);
+		font-size: 24px;
+		font-weight: 800;
+		text-transform: uppercase;
+		text-decoration: none;
+		text-shadow: none;
+	}
+
+	.button:hover {
+		background: var(--color-bone);
+	}
+
+	.second,
+	.third {
+		visibility: hidden;
+	}
+
+	.second h2 {
+		font-size: clamp(44px, 5.6vw, 88px);
+		max-width: 6em;
+	}
+
+	.third {
+		left: auto;
+		right: clamp(16px, 4vw, 56px);
+		text-align: right;
+	}
+
+	.third p.script {
+		margin-left: auto;
+	}
+
+	@media (width < 700px) {
+		.third {
+			left: 16px;
+			right: 16px;
+			text-align: left;
+		}
+
+		.third p.script {
+			margin-left: 0;
+		}
+	}
+
+	/* Phones: a shorter scroll and lighter shadows. Same query as scripts/device.ts. */
+	@media (pointer: coarse), (width < 700px) {
+		.stage {
+			height: 460vh;
+		}
+
+		.scene {
+			text-shadow: 0 1px 3px rgb(0 0 0 / 90%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.stage {
+			height: auto;
+		}
+	}
+</style>

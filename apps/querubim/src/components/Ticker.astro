@@ -1,0 +1,60 @@
+---
+const words = ['Shape', 'Truck', 'Roda', 'Lixa', 'Rolamento', 'Parafuso', 'Moletom'];
+---
+
+<div class="ticker" aria-hidden="true">
+	<div class="track">
+		{[0, 1].map(() => (
+			<p>
+				{words.map((word) => (
+					<span>{word}</span>
+				))}
+			</p>
+		))}
+	</div>
+</div>
+
+<style>
+	.ticker {
+		position: relative;
+		z-index: 2;
+		overflow: hidden;
+		background: var(--color-violet);
+		font-size: clamp(30px, 4vw, 54px);
+		font-weight: 900;
+		line-height: 1;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.track {
+		display: flex;
+		width: max-content;
+		animation: run 24s linear infinite;
+	}
+
+	p {
+		display: flex;
+		padding-block: 14px;
+	}
+
+	span {
+		padding-inline: 0.5em;
+	}
+
+	span:nth-child(even) {
+		color: var(--color-lime);
+	}
+
+	@keyframes run {
+		to {
+			translate: -50% 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.track {
+			animation: none;
+		}
+	}
+</style>

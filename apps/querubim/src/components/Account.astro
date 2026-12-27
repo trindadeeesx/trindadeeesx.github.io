@@ -1,0 +1,128 @@
+---
+/**
+ * Sign in and sign up of a shop that does not exist: the fields have no name, so nothing is ever
+ * sent, and nothing is kept.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	title: string;
+	painting: ImageMetadata;
+	done: string;
+	action: string;
+}
+
+const { title, painting, done, action } = Astro.props;
+---
+
+<div class="account">
+	<Image
+		class="painting"
+		src={painting}
+		alt=""
+		widths={[600, 900]}
+		sizes="(width < 800px) 100vw, 50vw"
+	/>
+	<div class="side">
+		<h1>{title}</h1>
+		<p class="demo">Loja de demonstração: nada é enviado nem guardado. Não use senha de verdade.</p>
+		<form data-demo-form={done} autocomplete="off">
+			<slot />
+			<button type="submit">{action}</button>
+		</form>
+		<p class="other">
+			<slot name="other" />
+		</p>
+	</div>
+</div>
+
+<script>
+	import '@trindade/ui/scripts/demo-form';
+</script>
+
+<style>
+	.account {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		min-height: calc(100vh - 72px);
+	}
+
+	.painting {
+		width: 100%;
+		height: 100%;
+		max-height: 100vh;
+		object-fit: cover;
+	}
+
+	.side {
+		align-self: center;
+		width: min(440px, 100%);
+		margin: 0 auto;
+		padding: 40px 20px 64px;
+	}
+
+	h1 {
+		font-size: clamp(52px, 7vw, 100px);
+		font-weight: 900;
+		line-height: 0.9;
+		text-transform: uppercase;
+	}
+
+	.demo {
+		margin-top: 14px;
+		font: italic 20px var(--font-cormorant);
+	}
+
+	form {
+		display: grid;
+		gap: 16px;
+		margin-top: 24px;
+	}
+
+	form :global(label) {
+		display: grid;
+		gap: 6px;
+	}
+
+	form :global(input:not([type='checkbox'])) {
+		min-height: 50px;
+		padding-inline: 14px;
+		background: transparent;
+		border: 0;
+		border-bottom: 2px solid var(--color-violet-light);
+		color: inherit;
+		font: inherit;
+		font-size: 18px;
+	}
+
+	button {
+		min-height: 54px;
+		margin-top: 8px;
+		background: var(--color-lime);
+		border: 0;
+		color: var(--color-night);
+		font: inherit;
+		font-size: 22px;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	.other {
+		margin-top: 20px;
+	}
+
+	.other :global(a) {
+		color: var(--color-lime);
+	}
+
+	@media (width < 800px) {
+		.account {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.painting {
+			height: 30vh;
+		}
+	}
+</style>

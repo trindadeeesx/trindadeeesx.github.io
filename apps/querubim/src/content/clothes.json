@@ -1,0 +1,112 @@
+[
+	{
+		"id": "moletom",
+		"order": 1,
+		"name": "Moletom Sacristia",
+		"detail": "Capuz forrado, gravura nas costas.",
+		"price": 229,
+		"file": "hoodie",
+		"alt": "Moletom com capuz",
+		"color": "preto",
+		"colors": ["preto", "osso", "roxo", "lima"],
+		"prints": ["anjo", "gargula", "sol", "alaude", "fenix", "serpente"],
+		"sizes": ["P", "M", "G", "GG"]
+	},
+	{
+		"id": "camiseta",
+		"order": 2,
+		"name": "Camiseta Afresco",
+		"detail": "Algodão grosso, modelagem larga.",
+		"price": 99,
+		"file": "tee",
+		"alt": "Camiseta larga",
+		"color": "osso",
+		"colors": ["preto", "osso", "roxo", "lima"],
+		"prints": ["lisa", "anjo", "gargula", "sol", "alaude", "fenix", "serpente"],
+		"sizes": ["P", "M", "G", "GG"]
+	},
+	{
+		"id": "calca",
+		"order": 3,
+		"name": "Calça Claustro",
+		"detail": "Sarja grossa, perna larga.",
+		"price": 199,
+		"file": "pants",
+		"alt": "Calça de perna larga",
+		"color": "preto",
+		"colors": ["preto", "osso", "roxo", "lima"],
+		"sizes": ["38", "40", "42", "44", "46"]
+	},
+	{
+		"id": "bermuda",
+		"order": 4,
+		"name": "Bermuda Romaria",
+		"detail": "Sarja, no joelho, com cordão.",
+		"price": 139,
+		"file": "shorts",
+		"alt": "Bermuda na altura do joelho",
+		"color": "preto",
+		"colors": ["preto", "osso", "roxo", "lima"],
+		"sizes": ["P", "M", "G", "GG"]
+	},
+	{
+		"id": "bone",
+		"order": 5,
+		"name": "Boné Cardeal",
+		"detail": "Aba curva, cinco gomos.",
+		"price": 89,
+		"file": "cap",
+		"alt": "Boné de aba curva",
+		"color": "roxo",
+		"colors": ["preto", "osso", "roxo", "lima"],
+		"sizes": ["Único"]
+	},
+	{
+		"id": "tenis",
+		"order": 6,
+		"name": "Tênis Vitral",
+		"detail": "Camurça, sola reta, cano baixo.",
+		"price": 279,
+		"file": "sneakers",
+		"alt": "Par de tênis de camurça",
+		"color": "lima",
+		"colors": ["preto", "osso", "roxo", "lima"],
+		"sizes": ["37", "38", "39", "40", "41", "42", "43", "44"]
+	},
+	{
+		"id": "meia",
+		"order": 7,
+		"name": "Meia Procissão",
+		"detail": "Cano alto, uma listra.",
+		"price": 39,
+		"file": "socks",
+		"alt": "Par de meias de cano alto",
+		"color": "preto",
+		"colors": ["preto", "osso", "roxo", "lima"],
+		"sizes": ["Único"]
+	},
+	{
+		"id": "vela",
+		"order": 8,
+		"name": "Parafina Vigília",
+		"detail": "Pra borda e corrimão. Vai a vela de brinde.",
+		"price": 25,
+		"file": "wax",
+		"alt": "Vela acesa ao lado de um bloco de parafina",
+		"color": "preto",
+		"colors": ["preto"],
+		"sizes": ["Único"]
+	},
+	{
+		"id": "adesivos",
+		"order": 9,
+		"name": "Cartela Anunciação",
+		"detail": "Seis adesivos: anjos, sol e lua.",
+		"price": 19,
+		"file": "stickers",
+		"alt": "Cartela com seis adesivos da casa",
+		"color": "preto",
+		"colors": ["preto"],
+		"sizes": ["Único"]
+	}
+]

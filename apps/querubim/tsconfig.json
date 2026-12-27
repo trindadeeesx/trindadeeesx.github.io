@@ -1,0 +1,5 @@
+{
+	"extends": "@trindade/tsconfig/astro.json",
+	"include": [".astro/types.d.ts", "**/*"],
+	"exclude": ["dist"]
+}

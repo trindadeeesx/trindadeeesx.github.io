@@ -1,0 +1,58 @@
+---
+interface Props {
+	name: string;
+	href: string;
+	image: string;
+}
+
+const { name, href, image } = Astro.props;
+---
+
+<button
+	type="button"
+	class="heart"
+	data-fav={name}
+	data-href={href}
+	data-image={image}
+	aria-pressed="false"
+	aria-label={`Favoritar ${name}`}
+>
+	<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+		<path d="M12 20s-8-4.9-8-11a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 20 9c0 6.1-8 11-8 11z" />
+	</svg>
+</button>
+
+<script>
+	import '../scripts/favorites';
+</script>
+
+<style>
+	.heart {
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		background: rgb(12 10 16 / 70%);
+		border: 0;
+		border-radius: 50%;
+		color: var(--color-bone);
+		cursor: pointer;
+	}
+
+	svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+	}
+
+	.heart[aria-pressed='true'] {
+		color: var(--color-lime);
+	}
+
+	.heart[aria-pressed='true'] svg {
+		fill: currentColor;
+	}
+</style>

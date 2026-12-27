@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import painting from '../assets/images/roupa.jpg';
+import { getOrdered } from '../lib/content';
+import ProductCard from './ProductCard.astro';
+
+const clothes = await getOrdered('clothes');
+---
+
+<section id="roupa" aria-labelledby="roupa-title">
+	<div class="intro">
+		<Image
+			class="painting"
+			src={painting}
+			alt="Natureza-morta pintada com moletom, camiseta, boné, tênis lima e uma roda de skate"
+			widths={[500, 895]}
+			sizes="(width < 700px) 100vw, 45vw"
+		/>
+		<div>
+			<h2 id="roupa-title">Vestido pra cair</h2>
+			<p class="lead">
+				Drop Sacristia: quatro cores, gravuras da casa, roupa que sobrevive ao asfalto.
+			</p>
+		</div>
+	</div>
+	<ul>
+		{clothes.map(({ id, data }) => (
+			<li>
+				<ProductCard id={id} {...data} />
+			</li>
+		))}
+	</ul>
+</section>
+
+<style>
+	section {
+		padding: clamp(56px, 7vw, 110px) clamp(16px, 4vw, 64px);
+	}
+
+	.intro {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: end;
+		gap: clamp(24px, 4vw, 64px);
+	}
+
+	.painting {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.lead {
+		margin-top: 14px;
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 36px 16px;
+		max-width: 1100px;
+		margin: clamp(32px, 5vw, 64px) auto 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (width < 700px) {
+		.intro {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		/* Nine pieces in two columns: the first takes a whole row. */
+		li:first-child {
+			grid-column: span 2;
+		}
+	}
+</style>

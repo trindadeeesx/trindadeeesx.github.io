@@ -1,0 +1,42 @@
+[
+	{
+		"id": "lima",
+		"order": 1,
+		"name": "Limão",
+		"color": "#c8ff3d",
+		"size": "53 mm",
+		"hardness": "101A",
+		"use": "Pista e bowl: dura, rápida e desliza fácil.",
+		"price": 119
+	},
+	{
+		"id": "violeta",
+		"order": 2,
+		"name": "Vinho Santo",
+		"color": "#7a2cf0",
+		"size": "54 mm",
+		"hardness": "99A",
+		"use": "Rua: aguenta manobra e calçada lisa.",
+		"price": 119
+	},
+	{
+		"id": "osso",
+		"order": 3,
+		"name": "Mármore",
+		"color": "#eae4d8",
+		"size": "56 mm",
+		"hardness": "92A",
+		"use": "Chão ruim: segura o tranco da pedra.",
+		"price": 129
+	},
+	{
+		"id": "breu",
+		"order": 4,
+		"name": "Breu",
+		"color": "#2a2730",
+		"size": "60 mm",
+		"hardness": "78A",
+		"use": "Rolê e ladeira: macia, grande e silenciosa.",
+		"price": 139
+	}
+]

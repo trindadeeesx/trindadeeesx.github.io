@@ -1,0 +1,84 @@
+/* One row of the cart, the same in the side panel and on the cart page. */
+[data-cart-list] {
+	margin-block: 20px;
+	padding: 0;
+	list-style: none;
+}
+
+[data-cart-list] li {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr) auto;
+	grid-template-areas:
+		'picture text price'
+		'picture amount remove';
+	gap: 6px 14px;
+	align-items: center;
+	padding-block: 14px;
+	border-top: 1px solid rgb(243 239 232 / 25%);
+}
+
+[data-cart-list] img,
+[data-cart-list] i {
+	grid-area: picture;
+	align-self: start;
+	width: 64px;
+	aspect-ratio: 5 / 6;
+	object-fit: cover;
+}
+
+/* Pieces without a picture, like a whole skate built to order: a small deck. */
+[data-cart-list] i {
+	border-radius: 32px;
+	margin-inline: 20px;
+	width: 24px;
+	aspect-ratio: 1 / 3.2;
+	background: linear-gradient(var(--color-violet), var(--color-lime));
+}
+
+[data-cart-list] li > span:first-of-type {
+	grid-area: text;
+}
+
+[data-cart-list] b {
+	display: block;
+	font-size: 20px;
+	text-transform: uppercase;
+	line-height: 1.1;
+}
+
+[data-cart-list] .price {
+	grid-area: price;
+	justify-self: end;
+	font-family: var(--font-mono);
+}
+
+[data-cart-list] .amount {
+	grid-area: amount;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+[data-cart-list] output {
+	min-width: 2ch;
+	text-align: center;
+	font-family: var(--font-mono);
+}
+
+[data-cart-list] button {
+	min-width: 40px;
+	min-height: 40px;
+	background: none;
+	border: 1px solid rgb(243 239 232 / 35%);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+[data-cart-list] .remove {
+	grid-area: remove;
+	justify-self: end;
+	border: 0;
+	color: var(--color-lime);
+	text-decoration: underline;
+}

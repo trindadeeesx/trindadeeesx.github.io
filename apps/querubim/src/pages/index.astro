@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import Apparel from '../components/Apparel.astro';
+import Builder from '../components/Builder.astro';
+import Cart from '../components/Cart.astro';
+import Decks from '../components/Decks.astro';
+import Opening from '../components/Opening.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Shelves from '../components/Shelves.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Ticker from '../components/Ticker.astro';
+import Visit from '../components/Visit.astro';
+import Wheels from '../components/Wheels.astro';
+import Widths from '../components/Widths.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="Querubim Skate Shop"
+	description="Loja de skate fictícia de Peruíbe: shapes, trucks e rodas."
+	themeColor="#0c0a10"
+>
+	<Font slot="head" cssVariable="--font-barlow" preload />
+	<Font slot="head" cssVariable="--font-cormorant" />
+	<Font slot="head" cssVariable="--font-mono" />
+	<SiteHeader />
+	<main id="conteudo">
+		<Opening />
+		<Ticker />
+		<Shelves />
+		<Decks />
+		<Builder />
+		<Wheels />
+		<Apparel />
+		<Widths />
+		<Visit />
+	</main>
+	<SiteFooter />
+	<Cart />
+</BaseLayout>

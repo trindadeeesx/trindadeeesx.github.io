@@ -1,0 +1,24 @@
+/* Querubim Skate Shop: pintura da Renascença com rua. Preto arroxeado, roxo de céu carregado e um
+   lima ácido que só aparece onde a gente quer o olho. O que marca é o shape em 3D que dá um flip
+   conforme a página rola, entre duas figuras pintadas. */
+:root {
+	--color-night: #0c0a10;
+	--color-violet: #7a2cf0;
+	--color-violet-light: #9d63ff;
+	--color-lime: #c8ff3d;
+	--color-bone: #f3efe8;
+
+	/* Cookie notice (@trindade/ui). */
+	--consent-bg: var(--color-night);
+	--consent-text: var(--color-bone);
+	--consent-border: 2px solid var(--color-violet);
+	--consent-radius: 0;
+	--consent-button-bg: var(--color-lime);
+	--consent-button-text: var(--color-night);
+	--consent-button-radius: 0;
+
+	/* Toast notices (@trindade/ui). */
+	--toast-bg: var(--color-lime);
+	--toast-color: var(--color-night);
+	--toast-radius: 0;
+}

@@ -1,0 +1,50 @@
+[
+	{
+		"id": "anjo",
+		"order": 1,
+		"name": "Anjo da Guarda",
+		"price": 279,
+		"art": "../assets/images/deck.jpg",
+		"story": "O querubim que dá nome à casa. Segura a onda de quem está aprendendo."
+	},
+	{
+		"id": "gargula",
+		"order": 2,
+		"name": "Gárgula",
+		"price": 259,
+		"art": "../assets/images/deck-gargula.jpg",
+		"story": "Pedra, asa de morcego e fogo. Pra quem gosta de corrimão."
+	},
+	{
+		"id": "eclipse",
+		"order": 3,
+		"name": "Sol e Lua",
+		"price": 269,
+		"art": "../assets/images/deck-sol.jpg",
+		"story": "Carta do céu gravada. Fica bonito até pendurado na parede."
+	},
+	{
+		"id": "alaude",
+		"order": 4,
+		"name": "Último Acorde",
+		"price": 289,
+		"art": "../assets/images/deck-alaude.jpg",
+		"story": "Um esqueleto de capa roxa e o alaúde. Rock desde 1500."
+	},
+	{
+		"id": "fenix",
+		"order": 5,
+		"name": "Fênix",
+		"price": 279,
+		"art": "../assets/images/deck-fenix.jpg",
+		"story": "Cai, queima e levanta. Pra quem não desiste da manobra."
+	},
+	{
+		"id": "serpente",
+		"order": 6,
+		"name": "Serpente",
+		"price": 269,
+		"art": "../assets/images/deck-serpente.jpg",
+		"story": "Espada, maçã e cobra. Pra quem gosta de problema."
+	}
+]
