@@ -178,5 +178,20 @@
 		"image": "../assets/images/departamento-de-discos.jpg",
 		"alt": "Página inicial do site do Departamento de Discos",
 		"altEn": "Home page of the Departamento de Discos website"
+	},
+	{
+		"id": "querubim",
+		"order": 15,
+		"name": "Querubim",
+		"url": "/querubim/",
+		"client": false,
+		"pinned": false,
+		"type": "Loja de skate",
+		"typeEn": "Skate shop",
+		"note": "Demonstração",
+		"description": "Loja de skate fictícia com pintura renascentista: abertura em 3D na rolagem, skate que você monta, kits com desconto e a lenda da casa.",
+		"image": "../assets/images/querubim.jpg",
+		"alt": "Página inicial do site da Querubim",
+		"altEn": "Home page of the Querubim website"
 	}
 ]
