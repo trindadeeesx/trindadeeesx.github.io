@@ -6,7 +6,7 @@ const words = ['Shape', 'Truck', 'Roda', 'Lixa', 'Rolamento', 'Parafuso', 'Molet
 	<div class="track">
 		{[0, 1].map(() => (
 			<p>
-				{words.map((word) => (
+				{[...words, ...words].map((word) => (
 					<span>{word}</span>
 				))}
 			</p>
@@ -30,7 +30,7 @@ const words = ['Shape', 'Truck', 'Roda', 'Lixa', 'Rolamento', 'Parafuso', 'Molet
 	.track {
 		display: flex;
 		width: max-content;
-		animation: run 24s linear infinite;
+		animation: run 48s linear infinite;
 	}
 
 	p {
