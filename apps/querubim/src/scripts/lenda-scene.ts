@@ -1,7 +1,7 @@
 /**
  * The legend's paintings on one canvas that stays behind the pages of paper. Each chapter has a
- * window in the page; scrolling through it plays that painting, and a ring of noise with gold grain
- * on its edge dissolves the one before into it. Nothing runs while no window is on screen.
+ * window in the page; scrolling through it plays that painting full screen, and the next page sweeps
+ * up over it with a ragged edge of gold. Nothing runs while no window is on screen.
  */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -22,71 +22,7 @@ const vertex = /* glsl */ `
 	}
 `;
 
-const fragment = /* glsl */ `
-	uniform sampler2D tOld;
-	uniform sampler2D tNew;
-	uniform float progress;
-	uniform vec2 size;
-	varying vec2 vUv;
-
-	float hash(vec2 v) {
-		return fract(sin(dot(v, vec2(127.1, 311.7))) * 43758.5453);
-	}
-
-	float noise(vec2 v) {
-		vec2 i = floor(v);
-		vec2 f = fract(v);
-		f = f * f * (3.0 - 2.0 * f);
-		return mix(
-			mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-			mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0)), f.x),
-			f.y
-		);
-	}
-
-	float tone(sampler2D map, vec2 uv) {
-		return sqrt(dot(texture2D(map, uv).rgb, vec3(0.299, 0.587, 0.114)));
-	}
-
-	// The painting as a sepia engraving, only next to the edge.
-	vec3 engraving(sampler2D map, vec2 uv) {
-		vec2 near = 1.5 / size;
-		float c = tone(map, uv);
-		float slope = abs(c - tone(map, uv + vec2(near.x, 0.0))) + abs(c - tone(map, uv + vec2(0.0, near.y)));
-		return vec3(0.05, 0.04, 0.05) + vec3(0.86, 0.74, 0.5) * clamp(slope * 5.0 - 0.08, 0.0, 1.0);
-	}
-
-	void main() {
-		vec2 q = (vUv - 0.5) * vec2(size.x / size.y, 1.0);
-		float far = length(vec2(size.x / size.y, 1.0)) * 0.5;
-		float radius = progress * (far + 0.45) - 0.2;
-		float edge = length(q) + noise(q * 5.0) * 0.22 + noise(q * 19.0) * 0.07 - 0.145 - radius;
-		float show = smoothstep(0.0, 0.08, progress) * smoothstep(1.0, 0.9, progress);
-
-		vec3 before = texture2D(tOld, vUv).rgb;
-		if (edge > 0.0 && edge < 0.2) {
-			before = mix(before, engraving(tOld, vUv), (1.0 - smoothstep(0.0, 0.2, edge)) * show);
-		}
-		vec3 after = texture2D(tNew, vUv).rgb;
-		if (edge <= 0.0 && edge > -0.14) {
-			after = mix(after, engraving(tNew, vUv), smoothstep(-0.14, 0.0, edge) * show);
-		}
-		vec3 color = mix(after, before, smoothstep(-0.003, 0.003, edge));
-
-		// 240 cells close the circle.
-		float angle = atan(q.y, q.x) * 38.197;
-		vec2 polar = vec2(angle, (length(q) - progress * 0.4) * 60.0);
-		float seed = hash(floor(polar));
-		float grain = (1.0 - smoothstep(0.14, 0.22, length(fract(polar) - 0.5))) * step(0.86, seed);
-		float border = grain * exp(-edge * edge * 900.0);
-		float line = 1.0 - smoothstep(0.001, 0.004, abs(edge));
-		color = mix(color, vec3(0.93, 0.76, 0.38), line * 0.8 * show);
-		color = mix(color, vec3(1.0, 0.87, 0.52), border * show);
-		gl_FragColor = vec4(color, 1.0);
-	}
-`;
-
-/** The parchment past its edge: the same noise and gold grain as the dissolve between paintings. */
+/** The parchment past its edge: torn by noise, with a gold line and gold grain. */
 const fringeFragment = /* glsl */ `
 	uniform sampler2D tile;
 	uniform vec2 size;
@@ -122,8 +58,6 @@ const fringeFragment = /* glsl */ `
 		vec2 at = (px - origin) / 256.0;
 		vec3 paper = texture2D(tile, vec2(at.x, 1.0 - at.y)).rgb;
 		float solid = away <= 0.0 ? 1.0 : 1.0 - smoothstep(-0.02, 0.02, cut);
-		// A thin haze of paper over the painting, so the cut is not dry.
-		float haze = 0.45 * (1.0 - smoothstep(0.0, 0.22, cut)) * step(0.0, away);
 
 		float apart = cut * reach;
 		float line = 1.0 - smoothstep(1.0, 3.5, abs(apart));
@@ -136,7 +70,7 @@ const fringeFragment = /* glsl */ `
 		float gold = max(line * 0.75, grain * exp(-apart * apart / 500.0)) * step(0.0, away);
 
 		vec3 color = mix(paper, mix(vec3(0.93, 0.76, 0.38), vec3(1.0, 0.87, 0.52), grain), gold);
-		gl_FragColor = vec4(color, max(max(solid, haze), gold));
+		gl_FragColor = vec4(color, max(solid, gold));
 	}
 `;
 
@@ -158,10 +92,8 @@ function parchment(color: string) {
 	return sheet;
 }
 
-/** Screens of scroll the dissolve takes, at the start of a window. */
-const TURN = 0.6;
-/** How high in the screen a window starts to play, as the page above it is leaving. */
-const LEAD = 0.35;
+/** A point of a painting, as shares of its width and height from the top left. */
+type Focus = [number, number];
 
 interface Chapter {
 	scene: THREE.Scene;
@@ -235,8 +167,15 @@ function plane(scene: THREE.Scene, map: THREE.Texture, shade = 1) {
 			mesh.position.set(x, y, 0);
 			mesh.scale.set(height * ratio, height, 1);
 		},
-		cover: (width: number, height: number) => Math.max(height, width / ratio),
-		contain: (width: number, height: number) => Math.min(height, width / ratio),
+		/** Fills the screen like `object-fit: cover`, with `focus` as its `object-position`. */
+		cover(width: number, height: number, [x, y]: Focus, zoom: number, dx: number, dy: number) {
+			const tall = Math.max(height, width / ratio) * zoom;
+			this.place(
+				width / 2 + (0.5 - x) * (tall * ratio - width) + dx,
+				height / 2 + (y - 0.5) * (tall - height) + dy,
+				tall,
+			);
+		},
 	};
 }
 
@@ -251,10 +190,18 @@ const STANCE = [
 	{ dx: 0.011, dy: 0.4, length: 0.46, roll: 0.12 },
 ];
 
-/** A painting that fills the screen, with the two skaters in front of it when they are given. */
-function wide(back: THREE.Texture, people: THREE.Texture[] = []) {
+/**
+ * A painting that fills the screen. `next` fades in over it between two film frames, and the two
+ * skaters stand in front of it when they are given.
+ */
+function painting(
+	back: THREE.Texture,
+	focus: Focus,
+	{ people = [], next }: { people?: THREE.Texture[]; next?: THREE.Texture } = {},
+) {
 	const scene = new THREE.Scene();
 	const art = plane(scene, back);
+	const fade = next && plane(scene, next);
 	const figures = people.map((map) => plane(scene, map));
 	let w = 1;
 	let h = 1;
@@ -264,6 +211,11 @@ function wide(back: THREE.Texture, people: THREE.Texture[] = []) {
 	return {
 		scene,
 		feet,
+		/** How much of the next frame shows. */
+		blend(amount: number) {
+			const top = scene.children[1] as THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+			top.material.opacity = amount;
+		},
 		fit(width: number, height: number, bar: number) {
 			w = width;
 			h = height;
@@ -271,11 +223,9 @@ function wide(back: THREE.Texture, people: THREE.Texture[] = []) {
 		},
 		move(local: number) {
 			const drift = local - 0.5;
-			art.place(
-				w / 2 - drift * w * 0.015,
-				h / 2 - drift * h * 0.03,
-				art.cover(w, h) * (1.05 + local * 0.05),
-			);
+			for (const layer of [art, fade]) {
+				layer?.cover(w, h, focus, 1.03 + local * 0.04, -drift * w * 0.01, -drift * h * 0.015);
+			}
 			const upright = w <= h;
 			const size = upright
 				? Math.min((h - over) * 0.85, w * 0.8)
@@ -296,43 +246,6 @@ function wide(back: THREE.Texture, people: THREE.Texture[] = []) {
 					length: tallness * stance.length,
 				});
 			});
-		},
-	};
-}
-
-/** A tall painting over a dim copy of itself; `next` fades in over it between two film frames. */
-function tall(map: THREE.Texture, backdrop: THREE.Texture, next?: THREE.Texture) {
-	const scene = new THREE.Scene();
-	const back = plane(scene, backdrop, 0.16);
-	const art = plane(scene, map);
-	const over = next && plane(scene, next);
-	let w = 1;
-	let h = 1;
-	let box = { x: 0, y: 0, width: 1, height: 1 };
-	return {
-		scene,
-		fit(width: number, height: number, bar: number) {
-			w = width;
-			h = height;
-			const bottom = height * 0.03;
-			const top = bar + height * 0.02;
-			box = {
-				x: width / 2,
-				y: bottom + (height - bottom - top) / 2,
-				width: width - 16,
-				height: height - bottom - top,
-			};
-		},
-		move(local: number) {
-			back.place(w / 2, h / 2 - (local - 0.5) * h * 0.04, back.cover(w, h) * 1.08);
-			const size = art.contain(box.width, box.height) * (0.96 + local * 0.04);
-			art.place(box.x, box.y, size);
-			over?.place(box.x, box.y, size);
-		},
-		/** How much of the next frame shows. */
-		blend(amount: number) {
-			const top = scene.children[2] as THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
-			top.material.opacity = amount;
 		},
 	};
 }
@@ -476,7 +389,7 @@ async function start() {
 		return {
 			id: art.chapter,
 			src: must(small ? art.small : art.big),
-			wide: art.wide === 'true',
+			focus: must(art.focus).split(' ').map(Number) as Focus,
 			hold: Number(art.hold),
 		};
 	});
@@ -495,7 +408,6 @@ async function start() {
 	// Two textures for the whole fall: the frame on screen and the one coming.
 	const reel = texture(must(film[0]), false);
 	const coming = texture(must(film[0]), false);
-	const sill = texture(must(film.at(-1)), false);
 	const show = (map: THREE.Texture, frame: number) => {
 		const img = must(film[frame]);
 		if (map.image === img) return;
@@ -505,15 +417,11 @@ async function start() {
 
 	/** How far into its window each chapter is, from 0 to 1. */
 	const progress = sources.map(() => ({ p: 0 }));
-	/** The share of each window its dissolve takes; the first one has nothing before it. */
-	const turns = sources.map((source, i) => (i ? TURN / (source.hold + LEAD) : 0));
-
 	const fall = sources.findIndex((source) => source.id === 'descida');
 	/** At rest the film eases onto a whole frame, so no double face stays on screen. */
 	const rest = { amount: 0 };
-	const roll = (chapter: ReturnType<typeof tall>) => {
-		const share = must(turns[fall]);
-		const at = clamp((must(progress[fall]).p - share) / (0.95 - share)) * (film.length - 1);
+	const roll = (chapter: ReturnType<typeof painting>) => {
+		const at = clamp(must(progress[fall]).p / 0.95) * (film.length - 1);
 		const settled = at + (Math.round(at) - at) * rest.amount;
 		const first = Math.floor(settled);
 		show(reel, first);
@@ -521,31 +429,14 @@ async function start() {
 		chapter.blend(smooth(clamp((settled - first - 0.3) / 0.4)));
 	};
 
-	let leaping: ReturnType<typeof wide> | undefined;
-	let falling: ReturnType<typeof tall> | undefined;
-	const chapters: Chapter[] = sources.map((source) => {
-		if (source.id === 'descida') return (falling = tall(reel, sill, coming));
-		if (source.id === 'tabua') return (leaping = wide(must(maps.get(source.src)), figures));
-		if (source.wide) return wide(must(maps.get(source.src)));
-		return tall(must(maps.get(source.src)), must(maps.get(source.src)));
+	let leaping: ReturnType<typeof painting> | undefined;
+	let falling: ReturnType<typeof painting> | undefined;
+	const chapters: Chapter[] = sources.map(({ id, src, focus }) => {
+		if (id === 'descida') return (falling = painting(reel, focus, { next: coming }));
+		const map = must(maps.get(src));
+		if (id === 'tabua') return (leaping = painting(map, focus, { people: figures }));
+		return painting(map, focus);
 	});
-
-	const target = () => new THREE.WebGLRenderTarget(1, 1);
-	const before = target();
-	const after = target();
-	const uniforms = {
-		tOld: { value: before.texture },
-		tNew: { value: after.texture },
-		progress: { value: 0 },
-		size: { value: new THREE.Vector2(1, 1) },
-	};
-	const veil = new THREE.Scene();
-	const quad = new THREE.Mesh(
-		new THREE.PlaneGeometry(2, 2),
-		new THREE.ShaderMaterial({ uniforms, vertexShader: vertex, fragmentShader: fragment }),
-	);
-	quad.frustumCulled = false;
-	veil.add(quad);
 	const camera = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1);
 
 	/** One quad for whichever page edges are on screen, drawn over paintings and boards. */
@@ -610,20 +501,14 @@ async function start() {
 
 	const leap = sources.findIndex((source) => source.id === 'tabua');
 
-	/** Both boards at this point of the scroll, or nothing while they are out of the scene. */
-	const pose = (time: number): Pose[] | undefined => {
+	/** Both boards at this point of the scroll; `entered` is how much of the window has come in. */
+	const pose = (time: number, entered: number): Pose[] => {
 		const { clientHeight: height } = stage;
 		const p = must(progress[leap]).p;
-		// They leave while the next painting comes in.
-		const gone = clamp((progress[leap + 1]?.p ?? 0) / (must(turns[leap + 1]) * 0.8));
-		if (p <= must(turns[leap]) * 0.7 || gone >= 1) return undefined;
-
 		must(leaping).move(p);
-		// Up from under the screen turning, and back down the same way.
-		const below = 1 - smooth(clamp((p - must(turns[leap]) * 0.7) / 0.28));
-		const out = smooth(gone);
-		const away = Math.max(below, out);
-		const spin = (out - below) * TAU;
+		// Up from under the screen turning as the painting comes in, and back down the same way.
+		const away = 1 - smooth(clamp(entered));
+		const spin = -away * TAU;
 		return must(leaping).feet.map((feet, i) => {
 			// His trick starts a beat after hers.
 			const trick = smooth(clamp((p - 0.52 - i * 0.1) / 0.3));
@@ -656,29 +541,19 @@ async function start() {
 	const seen = new Set<Element>();
 	const draw = () => {
 		if (!seen.size) return;
+		// The painting of the last window to come in; the one before is already under a full page.
+		const view = stage.getBoundingClientRect();
+		const tops = windows.map((element) => element.getBoundingClientRect().top - view.top);
 		const current = Math.max(
 			0,
-			progress.findLastIndex(({ p }) => p > 0),
+			tops.findLastIndex((top) => top < view.height),
 		);
-		const p = must(progress[current]).p;
-		const share = must(turns[current]);
 		if (falling) roll(falling);
-		if (p >= share) {
-			const chapter = must(chapters[current]);
-			chapter.move(p);
-			renderer.setRenderTarget(null);
-			renderer.render(chapter.scene, camera);
-		} else {
-			[must(chapters[current - 1]), must(chapters[current])].forEach((chapter, i) => {
-				chapter.move(i ? p : 1);
-				renderer.setRenderTarget(i ? after : before);
-				renderer.render(chapter.scene, camera);
-			});
-			uniforms.progress.value = p / share;
-			renderer.setRenderTarget(null);
-			renderer.render(veil, camera);
-		}
-		const boards = pose(performance.now());
+		const chapter = must(chapters[current]);
+		chapter.move(must(progress[current]).p);
+		renderer.render(chapter.scene, camera);
+		const boards =
+			current === leap ? pose(performance.now(), 1 - must(tops[leap]) / view.height) : undefined;
 		if (boards) {
 			paint(boards);
 		}
@@ -727,10 +602,6 @@ async function start() {
 		root.style.setProperty('--consent', `${consent?.offsetHeight ?? 0}px`);
 		const { clientWidth: width, clientHeight: height } = stage;
 		renderer.setSize(width, height, false);
-		const pixels = renderer.getDrawingBufferSize(new THREE.Vector2());
-		before.setSize(pixels.x, pixels.y);
-		after.setSize(pixels.x, pixels.y);
-		uniforms.size.value.copy(pixels);
 		camera.right = width;
 		camera.top = height;
 		camera.updateProjectionMatrix();
@@ -754,9 +625,9 @@ async function start() {
 			},
 			scrollTrigger: {
 				trigger: must(windows[i]),
-				start: i ? `top ${LEAD * 100}%` : 'top top',
-				end: 'bottom bottom',
-				scrub: falls ? 1.5 : 1,
+				start: 'top top',
+				end: `+=${must(sources[i]).hold * 100}%`,
+				scrub: 1.2,
 				invalidateOnRefresh: true,
 				onScrubComplete: () => {
 					if (falls) gsap.to(rest, { amount: 1, duration: 0.3, onUpdate: draw });
@@ -770,7 +641,7 @@ async function start() {
 			p: 1,
 			ease: 'none',
 			onUpdate: draw,
-			scrollTrigger: { trigger, start: 'top 95%', end: 'top 35%', scrub: 0.6 },
+			scrollTrigger: { trigger, start: 'top bottom', end: 'top top', scrub: 1.2 },
 		});
 	papers.forEach((paper, i) => {
 		passage(must(grown[i]), paper);

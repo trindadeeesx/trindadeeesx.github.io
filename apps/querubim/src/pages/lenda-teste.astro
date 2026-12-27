@@ -1,5 +1,5 @@
 ---
-/** The legend as painted windows that dissolve into pages of parchment; see scripts/lenda-scene.ts. */
+/** The legend as full screen paintings swept by pages of parchment; see scripts/lenda-scene.ts. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import boy from '../assets/images/crouch.png';
@@ -17,8 +17,15 @@ const frames = Array.from(
 	(_, i) => `${home}legend/descida/${String(i).padStart(2, '0')}.webp`,
 );
 
-/** How long each window stays on screen, in screens of scroll. */
-const HOLD: Record<string, number> = { ceu: 0.7, tabua: 2.2, descida: 2.8 };
+/** Screens of scroll each painting plays through, full screen, before its page comes. */
+const HOLD: Record<string, number> = { tabua: 2.2, descida: 2.8 };
+/** What stays in sight when `cover` crops a painting, as in `object-position`: x and y from 0 to 1. */
+const FOCUS: Record<string, [number, number]> = {
+	ceu: [0.2, 0.5],
+	bando: [0.5, 0.58],
+	descida: [0.5, 0.15],
+	bencao: [0.2, 0.5],
+};
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 const sorted = [...legend].sort((a, b) => a.order - b.order);
@@ -30,8 +37,8 @@ const chapters = await Promise.all(
 		const wide = painting.width > painting.height;
 		return {
 			...part,
-			wide,
-			hold: HOLD[part.id] ?? 1.2,
+			hold: HOLD[part.id] ?? 1.5,
+			focus: FOCUS[part.id] ?? [0.5, 0.5],
 			numeral: ROMAN[i],
 			big: await webp(painting, painting.width),
 			small: await webp(painting, wide ? 2200 : 1100),
@@ -82,10 +89,14 @@ const people = {
 					data-chapter={part.id}
 					data-big={part.big}
 					data-small={part.small}
-					data-wide={String(part.wide)}
 					data-hold={part.hold}
+					data-focus={part.focus.join(' ')}
 				>
-					<div class="window" data-window style={`--hold: ${part.hold}`}>
+					<div
+						class="window"
+						data-window
+						style={`--hold: ${part.hold}; --focus: ${part.focus.map((at) => `${at * 100}%`).join(' ')}`}
+					>
 						<span class="sr-only" role="img" aria-label={part.alt} />
 						<div class="art">
 							<img src={part.film ? frames[44] : part.big} alt="" loading="lazy" />
@@ -184,14 +195,16 @@ const people = {
 
 	.art {
 		position: relative;
-		max-width: 720px;
-		margin: 0 auto;
+		height: 100svh;
+		overflow: hidden;
 	}
 
 	.art > img {
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		object-fit: cover;
+		object-position: var(--focus);
 	}
 
 	.people {
@@ -203,7 +216,7 @@ const people = {
 	}
 
 	.people img {
-		width: 48%;
+		width: min(48%, 44svh);
 		height: auto;
 	}
 
@@ -285,6 +298,19 @@ const people = {
 		--text: var(--color-bone);
 		--accent: var(--color-lime);
 		--rule: rgb(243 239 232 / 24%);
+	}
+
+	/* A page always fills the screen, so two paintings are never in sight together. */
+	.live .paper {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 100lvh;
+	}
+
+	.live .sheet {
+		box-sizing: border-box;
+		width: 100%;
 	}
 
 	/* Without motion, a still soft edge into each painting. */
