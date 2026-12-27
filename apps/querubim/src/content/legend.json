@@ -3,7 +3,13 @@
 		"id": "ceu",
 		"order": 1,
 		"title": "Antes da rua, o céu",
-		"text": "No começo os querubins só voavam. Guardavam porta, seguravam nuvem, posavam pra pintor. Era bonito e era muito parado.",
+		"kicker": "A vigília",
+		"text": "Celeste guardava os portões altos. Ofan vigiava o vento. Era bonito, e era muito parado.",
+		"story": [
+			"Antes de existir rua, existia vigília. Celeste ficava nos portões altos, onde o dia entra, e conhecia cada dobradiça pelo barulho. Guardar era o serviço dela, e ela fazia com gosto: porta bem guardada é porta que se abre na hora certa.",
+			"Ofan ficava onde o vento faz a curva. Vigiava de olhos abertos, dia e noite, e contava as rajadas como quem reza um terço: sem pressa e sem pular nenhuma. Sabia quando vinha chuva, quando vinha gente, quando alguém lá embaixo pedia ajuda baixinho.",
+			"Os dois gostavam do que faziam. Só que, de tanto olhar para baixo, começaram a reparar numa coisa que do alto parece pequena: os homens corriam, caíam, levantavam e corriam de novo. E pareciam perto uns dos outros de um jeito que as nuvens não ensinam."
+		],
 		"painting": "../assets/images/sky.jpg",
 		"alt": "Céu pintado, carregado de nuvens roxas, sobre um penhasco com ruínas",
 		"verse": {
@@ -16,7 +22,13 @@
 		"id": "escada",
 		"order": 2,
 		"title": "A escada",
-		"text": "Escada eles já tinham. Sobe, desce, sobe de novo. Até que um reparou que, do lado de cá, existia ladeira.",
+		"kicker": "A licença",
+		"text": "Não caíram nem foram mandados embora. Pediram licença, e a licença veio. Desceram pela escada.",
+		"story": [
+			"Escada eles já tinham. Anjo sobe e desce o tempo todo, leva recado, traz pedido, e volta antes do jantar. O que Celeste e Ofan pediram foi outra coisa: descer e demorar.",
+			"Ninguém caiu, ninguém foi posto para fora. Os dois perguntaram, ouviram a resposta e receberam a licença, com uma condição que aceitaram sorrindo: continuar guardando. Só muda o endereço.",
+			"Celeste foi na frente, porque entende de portas. Ofan veio dois degraus atrás, porque alguém precisa olhar as costas. Na metade do caminho o vento mudou de cheiro: maresia, asfalto quente, pão saindo do forno. Ofan parou para anotar. Celeste não parou."
+		],
 		"painting": "../assets/images/legend-escada.jpg",
 		"alt": "Escadaria de pedra subindo até as nuvens, com anjos indo e vindo pelos degraus",
 		"verse": {
@@ -26,20 +38,16 @@
 		"turn": "fall"
 	},
 	{
-		"id": "descida",
-		"order": 3,
-		"title": "A descida",
-		"text": "Numa noite de vento, pediu licença e desceu. O tombo veio na primeira curva. Não quebrou nada, só o orgulho.",
-		"painting": "../assets/images/descida.webp",
-		"alt": "Um anjo de vestido roxo desce das nuvens, pousa num skate e sai andando",
-		"film": true,
-		"turn": "open"
-	},
-	{
 		"id": "tabua",
-		"order": 4,
+		"order": 3,
 		"title": "A primeira tábua",
-		"text": "Numa catedral abandonada achou uma tábua, quatro rodinhas e um buraco redondo no chão. Descobriu que dá pra voar encostado no chão.",
+		"kicker": "A catedral",
+		"text": "Numa catedral abandonada acharam tábua, rodinhas e um jeito de voar encostado no chão.",
+		"story": [
+			"A primeira noite eles passaram numa catedral que ninguém usava mais. O teto tinha ido embora, o que para eles era uma gentileza, e no piso alguém tinha cavado um buraco redondo, liso como o fundo de um cálice.",
+			"Encostada num pilar estava uma tábua. Quatro rodinhas, uma lixa gasta, a ponta lascada. Ofan achou que fosse um banco. Celeste pôs um pé, pôs o outro, e o chão começou a andar.",
+			"Descobriram ali que dá para voar sem sair do chão. Ela aprendeu a girar a tábua debaixo dos pés; ele, a girar a tábua inteira de volta para o começo, que é coisa de quem gosta de conferir. Quando o sino sem corda pareceu tocar, já era de manhã."
+		],
 		"painting": "../assets/images/night.jpg",
 		"alt": "Catedral aberta para o céu estrelado, com uma pista de skate no piso",
 		"verse": {
@@ -49,19 +57,54 @@
 		"turn": "sweep"
 	},
 	{
+		"id": "descida",
+		"order": 4,
+		"title": "A descida",
+		"kicker": "A ladeira",
+		"text": "Na velocidade da ladeira, as asas foram ficando para trás. Eles viram, e não voltaram para buscar.",
+		"story": [
+			"Atrás da catedral começava uma ladeira comprida, dessas que a cidade faz sem pensar em ninguém. Lá de cima ela parecia mansa.",
+			"No começo as asas ajudavam. Na primeira curva atrapalharam. Na segunda, a velocidade levou uma pena, depois um punhado, depois tudo, e o que sobrou foi vento nas costas e o barulho das rodas na pedra.",
+			"Não foi castigo. Foi como tirar o casaco para trabalhar. Quem quer ficar perto de gente precisa caber na calçada, passar no portão, sentar no meio-fio. Celeste caiu uma vez, olhou o joelho ralado com muito espanto, e Ofan disse que era a primeira coisa dela que doía. Ela levantou rindo."
+		],
+		"painting": "../assets/images/descida.webp",
+		"alt": "Um anjo de vestido roxo desce das nuvens, pousa num skate e sai andando",
+		"film": true,
+		"verse": {
+			"text": "Ainda que caia, não ficará prostrado, porque o Senhor o sustenta pela mão.",
+			"reference": "Salmo 36,24"
+		},
+		"turn": "open"
+	},
+	{
 		"id": "bando",
 		"order": 5,
-		"title": "O bando",
-		"text": "Quando os de cima viram, vieram atrás. Alguns ainda estão aprendendo. Se você ralou o joelho, está em boa companhia.",
+		"title": "O Bando",
+		"kicker": "Os que vieram atrás",
+		"text": "Os de cima viram e pediram licença também. Se você ralou o joelho, está em boa companhia.",
+		"story": [
+			"Notícia corre depressa onde todo mundo voa. Os de cima viram os dois descendo a ladeira no fim da tarde e foram pedir a mesma licença. Alguns desceram. Trouxeram mais pressa que jeito.",
+			"Chamaram aquilo de O Bando porque ninguém conseguiu um nome mais sério que durasse até o fim da rua. A regra é pouca: quem chega primeiro espera, quem cai é levantado, ninguém ri antes de saber se machucou.",
+			"Com o tempo apareceu gente de carne e osso, com tábua emprestada e joelho já marcado. O Bando abriu a roda. Celeste ensina a começar; Ofan fica no pé da ladeira, de olho nos carros."
+		],
 		"painting": "../assets/images/legend-bando.jpg",
 		"alt": "Quatro anjos descendo juntos de skate uma ladeira de pedra ao entardecer",
+		"verse": {
+			"text": "Dois homens juntos são mais felizes que um só, porque obterão um bom salário do seu trabalho. Se um vem a cair, o outro o levanta. Mas ai do homem só: se ele cair, não há ninguém para levantá-lo.",
+			"reference": "Eclesiastes 4,9-10"
+		},
 		"turn": "rise"
 	},
 	{
 		"id": "bencao",
 		"order": 6,
 		"title": "Pra quem vai descer a ladeira",
+		"kicker": "O chamado",
 		"text": "Vai com Deus.",
+		"story": [
+			"Celeste e Ofan não voltaram a subir. Também não deixaram o serviço: ela continua guardando portão, agora o da sua casa quando você sai; ele continua vigiando o vento, agora o que bate no seu rosto.",
+			"Se você chegou até aqui, o convite é seu. Calce o tênis, aperte o truck, olhe para os dois lados e desça. Devagar na primeira. E leve alguém junto."
+		],
 		"painting": "../assets/images/sky.jpg",
 		"alt": "Céu pintado, carregado de nuvens",
 		"verse": {

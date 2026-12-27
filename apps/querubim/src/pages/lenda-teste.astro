@@ -1,21 +1,49 @@
 ---
-/** Trial of one scene of the legend as a cloud of points, before redoing the whole page. */
+/** The legend as painted windows that dissolve into pages of parchment; see scripts/lenda-scene.ts. */
+import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import boy from '../assets/images/crouch.png';
 import girl from '../assets/images/leap.png';
-import hall from '../assets/images/night.jpg';
 import Page from '../components/Page.astro';
-import { getOrdered } from '../lib/content';
+import legend from '../content/legend.json';
 import { home } from '../lib/urls';
 
-const art = {
-	hall: (await getImage({ src: hall, width: 1280, format: 'webp' })).src,
-	girl: (await getImage({ src: girl, height: 640, format: 'webp' })).src,
-	boy: (await getImage({ src: boy, height: 640, format: 'webp' })).src,
-	angel: `${home}legend/descida/44.webp`,
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{jpg,webp}');
+const webp = async (src: ImageMetadata, width: number) =>
+	(await getImage({ src, width: Math.min(width, src.width), format: 'webp', quality: 90 })).src;
+
+const frames = Array.from(
+	{ length: 48 },
+	(_, i) => `${home}legend/descida/${String(i).padStart(2, '0')}.webp`,
+);
+
+/** How long each window stays on screen, in screens of scroll. */
+const HOLD: Record<string, number> = { ceu: 0.7, tabua: 2.2, descida: 2.8 };
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+const sorted = [...legend].sort((a, b) => a.order - b.order);
+const chapters = await Promise.all(
+	sorted.map(async (part, i) => {
+		const load = files[part.painting];
+		if (!load) throw new Error(`Missing painting: ${part.painting}`);
+		const painting = (await load()).default;
+		const wide = painting.width > painting.height;
+		return {
+			...part,
+			wide,
+			hold: HOLD[part.id] ?? 1.2,
+			numeral: ROMAN[i],
+			big: await webp(painting, painting.width),
+			small: await webp(painting, wide ? 2200 : 1100),
+		};
+	}),
+);
+const people = {
+	girl: await webp(girl, 1350),
+	girlSmall: await webp(girl, 900),
+	boy: await webp(boy, 1350),
+	boySmall: await webp(boy, 900),
 };
-const legend = await getOrdered('legend');
-const told = [legend[0], legend[2], legend.at(-1)].flatMap((entry) => (entry ? [entry.data] : []));
 ---
 
 <Page title="A lenda, teste" description="Uma cena de teste da lenda da Querubim.">
@@ -36,39 +64,171 @@ const told = [legend[0], legend[2], legend.at(-1)].flatMap((entry) => (entry ? [
 	</div>
 
 	<section
-		data-cloud
-		data-hall={art.hall}
-		data-girl={art.girl}
-		data-boy={art.boy}
-		data-angel={art.angel}
+		class="legend"
+		data-legend
+		data-frames={JSON.stringify(frames)}
+		data-girl={people.girl}
+		data-girl-small={people.girlSmall}
+		data-boy={people.boy}
+		data-boy-small={people.boySmall}
 		aria-label="A lenda da Querubim"
 	>
 		<div class="stage">
 			<canvas aria-hidden="true"></canvas>
-			{told.map((part) => (
-				<div class="caption" data-caption>
-					<h1>{part.title}</h1>
-					<p>{part.text}</p>
-				</div>
+		</div>
+		<div class="story" data-story>
+			{chapters.map((part, i) => (
+				<article
+					data-chapter={part.id}
+					data-big={part.big}
+					data-small={part.small}
+					data-wide={String(part.wide)}
+					data-hold={part.hold}
+				>
+					<div class="window" data-window style={`--hold: ${part.hold}`}>
+						<span class="sr-only" role="img" aria-label={part.alt} />
+						<div class="art">
+							<img src={part.film ? frames[44] : part.big} alt="" loading="lazy" />
+							{part.id === 'tabua' && (
+								<div class="people" aria-hidden="true">
+									<img src={people.girlSmall} alt="" loading="lazy" />
+									<img src={people.boySmall} alt="" loading="lazy" />
+								</div>
+							)}
+						</div>
+						{i === 0 && (
+							<div class="opening">
+								<h1>A lenda da Querubim</h1>
+								<p>Celeste e Ofan, em seis capítulos</p>
+							</div>
+						)}
+					</div>
+
+					<div class={`paper ${i % 2 ? 'dark' : 'cream'}`}>
+						<div class={`sheet ${part.id}`}>
+							<header>
+								<p class="mark">
+									<span>{part.numeral}</span>
+									{part.kicker}
+								</p>
+								<h2>{part.title}</h2>
+								<p class="lead">{part.text}</p>
+							</header>
+							<div class="telling">
+								{part.story.map((paragraph) => (
+									<p>{paragraph}</p>
+								))}
+							</div>
+							{part.verse && (
+								<blockquote>
+									<p>{part.verse.text}</p>
+									<cite>{part.verse.reference}, Bíblia Ave Maria</cite>
+								</blockquote>
+							)}
+							{part.id === 'tabua' && (
+								<details class="egg">
+									<summary aria-label="Selo na margem: abrir nota de estúdio">
+										<svg viewBox="-30 -30 60 60" aria-hidden="true">
+											<circle r="27" />
+											<circle r="22" stroke-dasharray="2 3" />
+											<path d="M-14 -4H14C19 -4 19 4 14 4H-14C-19 4 -19 -4 -14 -4ZM-9 9a3 3 0 1 0 .1 0M9 9a3 3 0 1 0 .1 0M0 -18v9M-4 -15h8" />
+										</svg>
+									</summary>
+									<p>
+										<b>Nota de estúdio.</b> Os dois shapes que flutuam na catedral são os da loja: o
+										do Anjo da Guarda ficou com Celeste, o da Gárgula com Ofan. Gárgula também vigia
+										do alto.
+									</p>
+								</details>
+							)}
+							{part.id === 'bando' && (
+								<details class="egg">
+									<summary aria-label="Pena gravada na margem: abrir segredo">
+										<svg viewBox="-30 -30 60 60" aria-hidden="true">
+											<circle r="27" />
+											<path d="M-15 17C-7 -5 4 -16 17 -19C16 -5 7 8 -9 9M-19 22L4 -3M-6 1l8 1M0 -6l8 0" />
+										</svg>
+									</summary>
+									<p>
+										<b>Pena achada no pé da ladeira.</b> Quem lê até aqui leva o cupom{' '}
+										<code>QUERUBIM10</code>. Use na sacola.
+									</p>
+								</details>
+							)}
+						</div>
+					</div>
+				</article>
 			))}
 		</div>
-		<img class="fallback" src={art.angel} alt={told.at(-1)?.alt ?? ''} />
 	</section>
 </Page>
 
 <script>
-	import '../scripts/cloud';
+	import '../scripts/lenda-scene';
 </script>
 
 <style>
-	section {
-		height: 520svh;
+	.legend {
+		--cream: color-mix(in srgb, var(--color-bone) 58%, #a97c43);
+		--ink: #22160c;
+		--dusk: color-mix(in srgb, var(--color-night) 80%, #553619);
 	}
 
 	.stage {
+		display: none;
+	}
+
+	.story {
+		position: relative;
+	}
+
+	.art {
+		position: relative;
+		max-width: 720px;
+		margin: 0 auto;
+	}
+
+	.art > img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.people {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.people img {
+		width: 48%;
+		height: auto;
+	}
+
+	.opening {
+		padding: 24px 16px;
+		text-align: center;
+	}
+
+	.opening h1 {
+		margin: 0;
+		font-size: clamp(34px, 7vw, 84px);
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+
+	.opening p {
+		margin: 10px 0 0;
+		font: italic clamp(19px, 2.2vw, 28px) var(--font-cormorant);
+	}
+
+	.live .stage {
 		position: sticky;
 		top: 0;
-		height: 100svh;
+		display: block;
+		height: 100lvh;
 		overflow: hidden;
 	}
 
@@ -78,60 +238,283 @@ const told = [legend[0], legend[2], legend.at(-1)].flatMap((entry) => (entry ? [
 		height: 100%;
 	}
 
-	.caption {
+	.live .story {
+		margin-top: -100lvh;
+	}
+
+	.live .window {
+		position: relative;
+		height: calc((1 + var(--hold)) * 100lvh);
+	}
+
+	.live .art {
+		display: none;
+	}
+
+	.live .opening {
 		position: absolute;
-		left: clamp(16px, 4vw, 56px);
-		bottom: clamp(20px, 6vh, 64px);
-		max-width: min(30em, calc(100% - 32px));
-		padding: 16px 18px;
-		background: rgb(12 10 16 / 78%);
-		opacity: 0;
-		translate: 0 16px;
-		transition:
-			opacity 0.5s,
-			translate 0.5s;
+		top: 0;
+		right: 0;
+		left: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		height: 100svh;
+		padding-bottom: calc(9svh + var(--consent, 0px));
+		text-shadow:
+			0 2px 18px rgb(0 0 0 / 80%),
+			0 1px 3px rgb(0 0 0 / 80%);
+	}
+
+	/* The parchment: color and grain come in one tile, which the canvas repeats past the edges. */
+	.paper {
+		position: relative;
+		color: var(--text);
+		background: var(--sheet);
+	}
+
+	.cream {
+		--sheet: var(--cream);
+		--text: var(--ink);
+		--accent: color-mix(in sRGB, var(--color-violet) 52%, var(--color-night));
+		--rule: rgb(34 22 12 / 28%);
+	}
+
+	.dark {
+		--sheet: var(--dusk);
+		--text: var(--color-bone);
+		--accent: var(--color-lime);
+		--rule: rgb(243 239 232 / 24%);
+	}
+
+	/* Without motion, a still soft edge into each painting. */
+	.legend:not(.live) .paper::before {
+		content: '';
+		position: absolute;
+		right: 0;
+		bottom: 100%;
+		left: 0;
+		height: 90px;
+		background: linear-gradient(transparent, var(--sheet));
 		pointer-events: none;
 	}
 
-	.caption.on {
-		opacity: 1;
-		translate: none;
+	/* Each page is set differently, like a printed journal. */
+	.sheet {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-areas: 'head' 'tell' 'verse' 'egg';
+		gap: 36px 64px;
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: clamp(36px, 7vw, 96px) clamp(20px, 5vw, 56px);
 	}
 
-	h1 {
-		font-size: clamp(30px, 4.4vw, 56px);
-		line-height: 1;
-		text-transform: uppercase;
+	.sheet > * {
+		min-width: 0;
 	}
 
-	.fallback {
-		display: none;
-		width: min(560px, 90vw);
-		margin: 24px auto;
+	header {
+		grid-area: head;
 	}
 
-	.flat {
-		height: auto;
+	.telling {
+		grid-area: tell;
+		font-size: clamp(18px, 1.4vw, 20px);
+		line-height: 1.65;
 	}
 
-	.flat .stage {
-		position: static;
-		height: auto;
+	.telling p {
+		margin: 0 0 1em;
+		break-inside: avoid;
 	}
 
-	.flat canvas {
-		display: none;
+	blockquote {
+		grid-area: verse;
+		margin: 0;
+		padding: 22px 0;
+		border-block: 1px solid var(--rule);
 	}
 
-	.flat .caption {
-		position: static;
-		opacity: 1;
-		translate: none;
-		margin: 16px auto;
+	blockquote p {
+		margin: 0;
+		font: italic clamp(22px, 2.4vw, 32px) / 1.3 var(--font-cormorant);
 	}
 
-	.flat .fallback {
+	cite {
 		display: block;
+		margin-top: 12px;
+		font-size: 13px;
+		font-style: normal;
+		color: var(--accent);
+	}
+
+	.mark {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		margin: 0 0 10px;
+		font: italic 20px var(--font-cormorant);
+		color: var(--accent);
+	}
+
+	.mark span {
+		font-style: normal;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(32px, 5vw, 64px);
+		line-height: 0.98;
+		text-transform: uppercase;
+		text-wrap: balance;
+	}
+
+	.lead {
+		margin: 16px 0 0;
+		font: 700 clamp(21px, 2vw, 27px) / 1.3 var(--font-cormorant);
+		text-wrap: balance;
+	}
+
+	.egg {
+		grid-area: egg;
+		justify-self: end;
+		max-width: 26em;
+		text-align: right;
+	}
+
+	summary {
+		display: inline-block;
+		width: 60px;
+		list-style: none;
+		cursor: pointer;
+		color: var(--accent);
+		rotate: -9deg;
+		transition: rotate 0.25s ease-out;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover,
+	[open] summary {
+		rotate: 6deg;
+	}
+
+	summary:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+		border-radius: 50%;
+	}
+
+	summary svg {
+		display: block;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.egg p {
+		margin: 10px 0 0;
+		font-size: 16px;
+		line-height: 1.55;
+	}
+
+	code {
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		user-select: all;
+	}
+
+	@media (width >= 860px) {
+		.ceu {
+			grid-template-columns: 7fr 5fr;
+			grid-template-areas: 'head head' 'tell verse';
+		}
+
+		.ceu blockquote {
+			align-self: center;
+		}
+
+		.ceu .telling p:first-child::first-letter {
+			float: left;
+			margin: 6px 10px 0 0;
+			font: 4em / 0.8 var(--font-cormorant);
+			color: var(--accent);
+		}
+
+		.escada {
+			grid-template-areas: 'verse' 'head' 'tell';
+		}
+
+		.escada blockquote {
+			justify-self: center;
+			max-width: 30em;
+			text-align: center;
+		}
+
+		.escada header {
+			text-align: center;
+		}
+
+		.escada .telling {
+			columns: 2;
+			column-gap: 56px;
+		}
+
+		.tabua {
+			grid-template:
+				'head tell' auto
+				'verse tell' auto
+				'egg tell' 1fr / 5fr 6fr;
+		}
+
+		.tabua .egg {
+			place-self: end start;
+			text-align: left;
+		}
+
+		.descida {
+			grid-template-columns: 2fr 5fr 3fr;
+			grid-template-areas: '. head head' '. tell .' 'verse verse verse';
+		}
+
+		.descida blockquote p {
+			font-size: clamp(30px, 3.4vw, 46px);
+		}
+
+		.bando {
+			grid-template-areas: 'head' 'tell' 'verse' 'egg';
+		}
+
+		.bando header {
+			max-width: 24em;
+		}
+
+		.bando .telling {
+			columns: 3;
+			column-gap: 40px;
+		}
+
+		.bando blockquote {
+			margin-left: 20%;
+		}
+	}
+
+	.bencao {
+		max-width: 760px;
+		text-align: center;
+		padding-bottom: clamp(72px, 12vw, 160px);
+	}
+
+	.bencao .mark {
+		justify-content: center;
 	}
 
 	.loader {
@@ -153,7 +536,7 @@ const told = [legend[0], legend[2], legend.at(-1)].flatMap((entry) => (entry ? [
 		visibility: hidden;
 	}
 
-	svg {
+	.loader svg {
 		width: min(84vmin, 560px);
 		height: auto;
 		overflow: visible;
