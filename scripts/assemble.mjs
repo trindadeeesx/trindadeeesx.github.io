@@ -1,7 +1,7 @@
 // Joins every app's build into one folder for GitHub Pages:
 //   apps/portfolio/dist  → _site/
 //   apps/<name>/dist     → _site/<name>/
-import { cp, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { cp, readdir, rm, stat, writeFile, readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const out = new URL('_site/', root);
@@ -43,7 +43,13 @@ async function pagesIn(dir, path = '') {
 	return found;
 }
 
-const pages = (await pagesIn(out)).sort();
+// Pages that ask to stay out of search results don't go in either.
+const listed = [];
+for (const path of await pagesIn(out)) {
+	const html = await readFile(new URL(`${path}index.html`, out), 'utf8');
+	if (!html.includes('<meta name="robots" content="noindex"')) listed.push(path);
+}
+const pages = listed.sort();
 const urls = pages.map((path) => `\t<url><loc>${ORIGIN}/${path}</loc></url>`).join('\n');
 await writeFile(
 	new URL('sitemap.xml', out),

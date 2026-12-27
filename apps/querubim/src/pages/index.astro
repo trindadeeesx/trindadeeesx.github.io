@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import Social from '../components/Social.astro';
 import { Font } from 'astro:assets';
 import Apparel from '../components/Apparel.astro';
 import Builder from '../components/Builder.astro';
@@ -17,10 +18,12 @@ import '../styles/global.css';
 ---
 
 <BaseLayout
-	title="Querubim Skate Shop"
-	description="Loja de skate fictícia de Peruíbe: shapes, trucks e rodas."
+	title="Querubim Skate Shop · skate e pintura renascentista"
+	description="Shapes, rodas, roupa e uma lenda pintada à moda da Renascença. Loja de skate fictícia, projeto de portfólio."
 	themeColor="#0c0a10"
+	ogImage="og.jpg"
 >
+	<Social slot="head" />
 	<Font slot="head" cssVariable="--font-barlow" preload />
 	<Font slot="head" cssVariable="--font-cormorant" />
 	<Font slot="head" cssVariable="--font-mono" />

@@ -1,6 +1,7 @@
 ---
 /** An inner page of the shop: same bar, footer and cart as the front page. */
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import Social from './Social.astro';
 import { Font } from 'astro:assets';
 import Cart from './Cart.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -11,12 +12,20 @@ import '../styles/global.css';
 interface Props {
 	title: string;
 	description: string;
+	/** Personal pages (cart, account) stay out of search. */
+	hidden?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, hidden = false } = Astro.props;
 ---
 
-<BaseLayout title={`${title} · Querubim`} description={description} themeColor="#0c0a10">
+<BaseLayout
+	title={`${title} · Querubim`}
+	description={`${description} Loja fictícia, projeto de portfólio.`}
+	themeColor="#0c0a10"
+	ogImage="og.jpg"
+>
+	<Social slot="head" hidden={hidden} />
 	<Font slot="head" cssVariable="--font-barlow" preload />
 	<Font slot="head" cssVariable="--font-cormorant" />
 	<Font slot="head" cssVariable="--font-mono" />

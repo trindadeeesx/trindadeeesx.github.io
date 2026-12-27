@@ -1,0 +1,19 @@
+---
+/** Link preview and search tags the shared head doesn't write. Goes in the "head" slot. */
+interface Props {
+	/** Keep the page out of search results. */
+	hidden?: boolean;
+}
+
+const { hidden = false } = Astro.props;
+---
+
+{hidden && <meta name="robots" content="noindex" />}
+<meta property="og:site_name" content="Querubim Skate Shop" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta
+	property="og:image:alt"
+	content="Dois querubins pintados à moda da Renascença voando de skate, sob o nome Querubim"
+/>
+<meta name="twitter:card" content="summary_large_image" />

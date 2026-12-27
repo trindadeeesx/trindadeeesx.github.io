@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import Social from '../components/Social.astro';
 import PrivacyPolicy from '@trindade/ui/PrivacyPolicy.astro';
 import { Font } from 'astro:assets';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -11,7 +12,9 @@ import '../styles/global.css';
 	title="Política de privacidade · Querubim"
 	description="Política de privacidade do site de demonstração Querubim Skate Shop."
 	themeColor="#0c0a10"
+	ogImage="og.jpg"
 >
+	<Social slot="head" />
 	<Font slot="head" cssVariable="--font-barlow" />
 	<main id="conteudo">
 		<p>
