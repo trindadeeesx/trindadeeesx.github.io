@@ -1,0 +1,178 @@
+---
+/** Trial of one scene of the legend as a cloud of points, before redoing the whole page. */
+import { getImage } from 'astro:assets';
+import boy from '../assets/images/crouch.png';
+import girl from '../assets/images/leap.png';
+import hall from '../assets/images/night.jpg';
+import Page from '../components/Page.astro';
+import { getOrdered } from '../lib/content';
+import { home } from '../lib/urls';
+
+const art = {
+	hall: (await getImage({ src: hall, width: 1280, format: 'webp' })).src,
+	girl: (await getImage({ src: girl, height: 640, format: 'webp' })).src,
+	boy: (await getImage({ src: boy, height: 640, format: 'webp' })).src,
+	angel: `${home}legend/descida/44.webp`,
+};
+const legend = await getOrdered('legend');
+const told = [legend[0], legend[2], legend.at(-1)].flatMap((entry) => (entry ? [entry.data] : []));
+---
+
+<Page title="A lenda, teste" description="Uma cena de teste da lenda da Querubim.">
+	<div class="loader" data-loader aria-hidden="true">
+		<svg viewBox="-100 -100 200 200">
+			<path data-line pathLength="1" d="M-70 -70H70V70H-70Z" />
+			<path data-line pathLength="1" d="M-100 -100L100 100M100 -100L-100 100" />
+			<path
+				data-line
+				pathLength="1"
+				d="M-40 70V-10C-40 -45 -18 -62 0 -72C18 -62 40 -45 40 -10V70"
+			/>
+			<path data-line pathLength="1" d="M0 -38A38 38 0 1 1 -0.1 -38M0 -62A62 62 0 1 1 -0.1 -62" />
+			<path data-line pathLength="1" d="M-52 30H52C66 30 66 46 52 46H-52C-66 46 -66 30 -52 30Z" />
+			<path data-line pathLength="1" d="M-36 46a7 7 0 1 0 0.1 0M36 46a7 7 0 1 0 0.1 0" />
+		</svg>
+		<p>A lenda</p>
+	</div>
+
+	<section
+		data-cloud
+		data-hall={art.hall}
+		data-girl={art.girl}
+		data-boy={art.boy}
+		data-angel={art.angel}
+		aria-label="A lenda da Querubim"
+	>
+		<div class="stage">
+			<canvas aria-hidden="true"></canvas>
+			{told.map((part) => (
+				<div class="caption" data-caption>
+					<h1>{part.title}</h1>
+					<p>{part.text}</p>
+				</div>
+			))}
+		</div>
+		<img class="fallback" src={art.angel} alt={told.at(-1)?.alt ?? ''} />
+	</section>
+</Page>
+
+<script>
+	import '../scripts/cloud';
+</script>
+
+<style>
+	section {
+		height: 520svh;
+	}
+
+	.stage {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		overflow: hidden;
+	}
+
+	canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.caption {
+		position: absolute;
+		left: clamp(16px, 4vw, 56px);
+		bottom: clamp(20px, 6vh, 64px);
+		max-width: min(30em, calc(100% - 32px));
+		padding: 16px 18px;
+		background: rgb(12 10 16 / 78%);
+		opacity: 0;
+		translate: 0 16px;
+		transition:
+			opacity 0.5s,
+			translate 0.5s;
+		pointer-events: none;
+	}
+
+	.caption.on {
+		opacity: 1;
+		translate: none;
+	}
+
+	h1 {
+		font-size: clamp(30px, 4.4vw, 56px);
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	.fallback {
+		display: none;
+		width: min(560px, 90vw);
+		margin: 24px auto;
+	}
+
+	.flat {
+		height: auto;
+	}
+
+	.flat .stage {
+		position: static;
+		height: auto;
+	}
+
+	.flat canvas {
+		display: none;
+	}
+
+	.flat .caption {
+		position: static;
+		opacity: 1;
+		translate: none;
+		margin: 16px auto;
+	}
+
+	.flat .fallback {
+		display: block;
+	}
+
+	.loader {
+		position: fixed;
+		inset: 0;
+		z-index: 40;
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		gap: 12px;
+		background: var(--color-night);
+		transition:
+			opacity 0.9s 0.25s,
+			visibility 0.9s 0.25s;
+	}
+
+	.loader.done {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	svg {
+		width: min(84vmin, 560px);
+		height: auto;
+		overflow: visible;
+		fill: none;
+		stroke: var(--color-bone);
+		stroke-width: 0.35;
+		opacity: 0.75;
+	}
+
+	[data-line] {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		transition: stroke-dashoffset 0.5s ease-out;
+	}
+
+	.loader p {
+		position: absolute;
+		top: 50%;
+		translate: 0 -50%;
+		font: italic 34px var(--font-cormorant);
+	}
+</style>

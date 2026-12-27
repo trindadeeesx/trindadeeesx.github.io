@@ -1,0 +1,17 @@
+[
+	{
+		"id": "durer",
+		"order": 1,
+		"name": "Dürer",
+		"years": "1471–1528",
+		"story": [
+			"Albrecht Dürer nasceu em Nuremberg, filho de um ourives. Aos quinze anos entrou como aprendiz na oficina do pintor Michael Wolgemut, que também produzia xilogravuras para livros.",
+			"Em 1498 publicou o Apocalipse, uma série de gravuras em madeira que o fez conhecido na Europa. Em 1514 gravou em metal a Melancolia I, uma das imagens mais estudadas da arte."
+		],
+		"house": "Na Querubim, o nome dele batiza este drop porque as estampas são gravuras. Elas são da casa, não são obras dele.",
+		"sources": [
+			{ "label": "The Met", "url": "https://www.metmuseum.org/toah/hd/durr/hd_durr.htm" },
+			{ "label": "EBSCO", "url": "https://ebsco.com/research-starters/history/albrecht-durer" }
+		]
+	}
+]

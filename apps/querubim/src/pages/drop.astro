@@ -1,5 +1,12 @@
 ---
-/** The drop as a gallery: each piece is a work on the wall, with its plaque. */
+/**
+ * The drop as a museum inventory. On a wide screen: a dry numbered list that stays put and the
+ * pieces hung large beside it. On a phone: one work at a time, as before.
+ */
+import legendBand from '../assets/images/legend-bando.jpg';
+import legendStairs from '../assets/images/legend-escada.jpg';
+import sky from '../assets/images/sky.jpg';
+import { getImage } from 'astro:assets';
 import Page from '../components/Page.astro';
 import { getOrdered } from '../lib/content';
 import { photo } from '../lib/drop';
@@ -9,33 +16,91 @@ const works = await Promise.all(
 	(await getOrdered('clothes')).map(async ({ id, data }) => {
 		// The hoodie shows its back in the gallery: that is where the work is.
 		const picture = data.file === 'hoodie' ? `${data.color}-gargula` : data.color;
-		return { id, ...data, src: await photo(`${data.file}-${picture}`) };
+		return { id, ...data, src: await photo(`${data.file}-${picture}`, 720) };
 	}),
+);
+const [drop] = await getOrdered('drops');
+if (!drop) throw new Error('Falta o drop em drops.json');
+const { name, years, story, house, sources } = drop.data;
+
+// The next drops are still under the cloth: no name, no date, only a shadow of a painting.
+const covered = await Promise.all(
+	[sky, legendStairs, legendBand].map(
+		async (art) => (await getImage({ src: art, width: 480, format: 'webp', quality: 60 })).src,
+	),
 );
 ---
 
 <Page
-	title="Drop Sacristia"
-	description="Moletom, camiseta, calça e acessórios do drop Sacristia, com estampas em gravura."
+	title={`Drop ${name}`}
+	description={`Moletom, camiseta, calça e acessórios do drop ${name}, com estampas em gravura.`}
 >
 	<header>
-		<h1>Drop Sacristia</h1>
+		<h1>Drop {name}</h1>
 		<p>Uma sala só pra ele. Chega perto, mas pode tocar.</p>
 	</header>
-	<ul>
-		{works.map((work) => (
-			<li data-reveal>
-				<a href={`${home}peca/${work.id}/`}>
-					<img src={work.src} alt={work.alt} width="600" height="720" loading="lazy" />
-					<span class="plaque">
-						<b>{work.name}</b>
-						<i>{work.detail}</i>
-						<span>{money(work.price)}</span>
-					</span>
-				</a>
-			</li>
-		))}
-	</ul>
+
+	<div class="hall">
+		<nav aria-label="Inventário do drop">
+			<h2>Inventário</h2>
+			<ol>
+				{works.map((work) => (
+					<li>
+						<a href={`#peca-${work.id}`}>
+							<span>{work.name}</span>
+							<span>{money(work.price)}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+		<ul class="works">
+			{works.map((work) => (
+				<li id={`peca-${work.id}`} data-reveal>
+					<a href={`${home}peca/${work.id}/`}>
+						<img src={work.src} alt={work.alt} width="720" height="864" loading="lazy" />
+						<span class="plaque">
+							<b>{work.name}</b>
+							<i>{work.detail}</i>
+							<span>{money(work.price)}</span>
+						</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+
+	<section class="artist" aria-labelledby="artist-title">
+		<h2 id="artist-title">
+			Quem foi {name} <span>{years}</span>
+		</h2>
+		<div>
+			{story.map((part) => (
+				<p>{part}</p>
+			))}
+			<p class="house">{house}</p>
+			<p class="sources">
+				Fontes:{' '}
+				{sources.map((source) => (
+					<a href={source.url} rel="noopener" target="_blank">
+						{source.label}
+					</a>
+				))}
+			</p>
+		</div>
+	</section>
+
+	<section class="next" aria-labelledby="next-title">
+		<h2 id="next-title">Ainda cobertos</h2>
+		<ul>
+			{covered.map((src) => (
+				<li>
+					<img src={src} alt="" width="480" height="600" loading="lazy" />
+					<p>Drop ?????</p>
+				</li>
+			))}
+		</ul>
+	</section>
 </Page>
 
 <script>
@@ -62,24 +127,40 @@ const works = await Promise.all(
 		font: italic 24px var(--font-cormorant);
 	}
 
-	ul {
+	h2 {
+		font-size: clamp(32px, 4vw, 56px);
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	nav {
+		display: none;
+	}
+
+	ul,
+	ol {
+		padding: 0;
+		list-style: none;
+	}
+
+	.works {
 		display: grid;
 		gap: clamp(64px, 10vw, 140px);
 		max-width: 900px;
 		margin: 0 auto;
 		padding: 24px 24px 100px;
-		list-style: none;
 	}
 
-	li {
+	.works li {
 		width: min(460px, 100%);
+		scroll-margin-top: 90px;
 	}
 
-	li:nth-child(even) {
+	.works li:nth-child(even) {
 		justify-self: end;
 	}
 
-	a {
+	.works a {
 		display: grid;
 		gap: 18px;
 		justify-items: center;
@@ -87,7 +168,7 @@ const works = await Promise.all(
 	}
 
 	/* A gilded frame: two rings around a dark passe-partout. */
-	img {
+	.works img {
 		width: 100%;
 		height: auto;
 		padding: 10px;
@@ -119,5 +200,200 @@ const works = await Promise.all(
 
 	.plaque span {
 		font-family: var(--font-mono);
+	}
+
+	.artist,
+	.next {
+		max-width: 1500px;
+		margin: 0 auto;
+		padding: 56px clamp(18px, 3vw, 40px);
+		border-top: 1px solid rgb(243 239 232 / 25%);
+	}
+
+	.artist {
+		display: grid;
+		gap: 24px 48px;
+	}
+
+	.artist h2 span {
+		display: block;
+		margin-top: 8px;
+		font: 16px var(--font-mono);
+	}
+
+	.artist div {
+		display: grid;
+		gap: 16px;
+		max-width: 44em;
+		font-size: 20px;
+	}
+
+	.house {
+		font: italic 22px var(--font-cormorant);
+		color: var(--color-lime);
+	}
+
+	.sources {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 14px;
+		font: 13px var(--font-mono);
+	}
+
+	.next ul {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(8px, 2vw, 24px);
+		margin-top: 24px;
+	}
+
+	/* Under the cloth: the painting barely shows through the dark velvet. */
+	.next li {
+		position: relative;
+		background: #2a0f38;
+	}
+
+	.next img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		opacity: 0.45;
+		filter: blur(3px) grayscale(1);
+	}
+
+	.next li p {
+		position: absolute;
+		inset: auto 0 0;
+		padding: 10px;
+		text-align: center;
+		font: italic clamp(16px, 2.4vw, 30px) var(--font-cormorant);
+	}
+
+	@media (width >= 1000px) {
+		header {
+			max-width: 1500px;
+			padding: 32px 40px 24px;
+			text-align: left;
+		}
+
+		.hall {
+			display: grid;
+			grid-template-columns: minmax(240px, 1fr) minmax(0, 4fr);
+			gap: 32px;
+			align-items: start;
+			max-width: 1500px;
+			margin: 0 auto;
+			padding: 0 40px 80px;
+		}
+
+		nav {
+			display: block;
+			position: sticky;
+			top: 90px;
+			font: 14px var(--font-mono);
+		}
+
+		nav h2 {
+			padding-bottom: 12px;
+			font-size: 24px;
+			border-bottom: 2px solid var(--color-bone);
+		}
+
+		ol {
+			counter-reset: piece;
+		}
+
+		ol li {
+			counter-increment: piece;
+		}
+
+		ol a {
+			display: grid;
+			grid-template-columns: 2.6em minmax(0, 1fr) auto;
+			gap: 8px;
+			padding: 10px 0;
+			border-bottom: 1px solid rgb(243 239 232 / 25%);
+			text-decoration: none;
+		}
+
+		ol a::before {
+			content: counter(piece, decimal-leading-zero);
+		}
+
+		ol a:hover,
+		ol a:focus-visible {
+			color: var(--color-lime);
+		}
+
+		/* Six columns, nine works: one big one beside two, then two full rows of three. */
+		.works {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			gap: 20px;
+			max-width: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.works li,
+		.works li:nth-child(even) {
+			grid-column: span 2;
+			justify-self: stretch;
+			width: auto;
+		}
+
+		.works li:first-child {
+			grid-column: span 4;
+			grid-row: span 2;
+		}
+
+		.works a {
+			position: relative;
+			display: block;
+			height: 100%;
+		}
+
+		.works img {
+			display: block;
+			height: 100%;
+			padding: 6px;
+			border-width: 5px;
+			outline-offset: -8px;
+			object-fit: cover;
+			box-shadow: none;
+		}
+
+		.plaque {
+			position: absolute;
+			left: 14px;
+			bottom: 14px;
+			min-width: 0;
+			max-width: calc(100% - 28px);
+			padding: 8px 14px;
+			text-align: left;
+		}
+
+		.plaque i {
+			display: none;
+		}
+
+		.plaque b {
+			font-size: clamp(16px, 1.5vw, 22px);
+		}
+
+		/* The sticker sheet fills its frame to the bottom: it makes room for the plaque. */
+		.works li:last-child img {
+			padding-bottom: 72px;
+			object-fit: contain;
+		}
+
+		.works li:first-child .plaque i {
+			display: block;
+		}
+
+		.artist {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		}
 	}
 </style>

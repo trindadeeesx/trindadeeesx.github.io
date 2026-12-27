@@ -18,8 +18,8 @@ export const printNames = {
 } as const;
 
 /** Web address of one picture of the drop, at card size. */
-export async function photo(name: string) {
+export async function photo(name: string, width = 600) {
 	const source = photos[`../assets/images/clothes/${name}.jpg`];
 	if (!source) throw new Error(`Falta a foto ${name}.jpg`);
-	return (await getImage({ src: source, width: 600, format: 'webp', quality: 76 })).src;
+	return (await getImage({ src: source, width, format: 'webp', quality: 76 })).src;
 }

@@ -108,4 +108,27 @@ const kits = defineCollection({
 	}),
 });
 
-export const collections = { decks, wheels, clothes, widths, legend, shelves, sizes, kits };
+/** Each drop is named after a Renaissance artist: true facts apart from the shop's own tale. */
+const drops = defineCollection({
+	loader: file('src/content/drops.json'),
+	schema: z.object({
+		order,
+		name: z.string(),
+		years: z.string(),
+		story: z.array(z.string()),
+		house: z.string(),
+		sources: z.array(z.object({ label: z.string(), url: z.url() })),
+	}),
+});
+
+export const collections = {
+	drops,
+	decks,
+	wheels,
+	clothes,
+	widths,
+	legend,
+	shelves,
+	sizes,
+	kits,
+};
