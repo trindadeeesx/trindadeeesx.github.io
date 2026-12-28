@@ -2,8 +2,6 @@
 /** The legend as full screen paintings swept by pages of parchment; see scripts/lenda-scene.ts. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
-import boy from '../assets/images/crouch.png';
-import girl from '../assets/images/leap.png';
 import Page from '../components/Page.astro';
 import legend from '../content/legend.json';
 import { home } from '../lib/urls';
@@ -12,18 +10,30 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{
 const webp = async (src: ImageMetadata, width: number) =>
 	(await getImage({ src, width: Math.min(width, src.width), format: 'webp', quality: 90 })).src;
 
-const frames = Array.from(
-	{ length: 48 },
-	(_, i) => `${home}legend/descida/${String(i).padStart(2, '0')}.webp`,
-);
+/** The wide scenes of this test, in place of the paintings named in legend.json. */
+const SCENES: Record<string, string> = {
+	tabua: 'catedral',
+	escada: 'escada',
+	descida: 'descida-16x9',
+	bando: 'bando',
+};
+/** The two skaters: 32 frames of a loop each, made by scripts/extract-frames.mjs. */
+const loop = (name: string) =>
+	Array.from(
+		{ length: 32 },
+		(_, i) => `${home}legend/${name}/frame-${String(i + 1).padStart(2, '0')}.webp`,
+	);
+const people = [loop('celeste'), loop('ofan')];
 
 /** Screens of scroll each painting plays through, full screen, before its page comes. */
 const HOLD: Record<string, number> = { tabua: 2.2, descida: 2.8 };
 /** What stays in sight when `cover` crops a painting, as in `object-position`: x and y from 0 to 1. */
 const FOCUS: Record<string, [number, number]> = {
 	ceu: [0.2, 0.5],
+	tabua: [0.42, 0.5],
+	escada: [0.42, 0.5],
+	descida: [0.66, 0.4],
 	bando: [0.5, 0.58],
-	descida: [0.5, 0.15],
 	bencao: [0.2, 0.5],
 };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -31,8 +41,10 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const sorted = [...legend].sort((a, b) => a.order - b.order);
 const chapters = await Promise.all(
 	sorted.map(async (part, i) => {
-		const load = files[part.painting];
-		if (!load) throw new Error(`Missing painting: ${part.painting}`);
+		const scene = SCENES[part.id];
+		const name = scene ? `../assets/images/${scene}.webp` : part.painting;
+		const load = files[name];
+		if (!load) throw new Error(`Missing painting: ${name}`);
 		const painting = (await load()).default;
 		const wide = painting.width > painting.height;
 		return {
@@ -45,12 +57,6 @@ const chapters = await Promise.all(
 		};
 	}),
 );
-const people = {
-	girl: await webp(girl, 1350),
-	girlSmall: await webp(girl, 900),
-	boy: await webp(boy, 1350),
-	boySmall: await webp(boy, 900),
-};
 ---
 
 <Page title="A lenda, teste" description="Uma cena de teste da lenda da Querubim.">
@@ -73,11 +79,7 @@ const people = {
 	<section
 		class="legend"
 		data-legend
-		data-frames={JSON.stringify(frames)}
-		data-girl={people.girl}
-		data-girl-small={people.girlSmall}
-		data-boy={people.boy}
-		data-boy-small={people.boySmall}
+		data-people={JSON.stringify(people)}
 		aria-label="A lenda da Querubim"
 	>
 		<div class="stage">
@@ -99,11 +101,12 @@ const people = {
 					>
 						<span class="sr-only" role="img" aria-label={part.alt} />
 						<div class="art">
-							<img src={part.film ? frames[44] : part.big} alt="" loading="lazy" />
+							<img src={part.big} alt="" loading="lazy" />
 							{part.id === 'tabua' && (
 								<div class="people" aria-hidden="true">
-									<img src={people.girlSmall} alt="" loading="lazy" />
-									<img src={people.boySmall} alt="" loading="lazy" />
+									{people.map((frames) => (
+										<img src={frames[0]} alt="" loading="lazy" />
+									))}
 								</div>
 							)}
 						</div>
@@ -216,8 +219,20 @@ const people = {
 	}
 
 	.people img {
-		width: min(48%, 44svh);
+		width: min(48%, 56svh);
 		height: auto;
+	}
+
+	/* A fine grain of oil paint over every scene, so the new art and the rest read as one. */
+	.stage::after,
+	.legend:not(.live) .art::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+		mix-blend-mode: overlay;
+		opacity: 0.2;
+		pointer-events: none;
 	}
 
 	.opening {

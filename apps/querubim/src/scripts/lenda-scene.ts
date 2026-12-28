@@ -99,7 +99,7 @@ interface Chapter {
 	scene: THREE.Scene;
 	/** Sizes the planes; `bar` is what the header takes on top. */
 	fit(width: number, height: number, bar: number): void;
-	move(local: number): void;
+	move(local: number, time: number): void;
 }
 
 /** A value the page is built to have. */
@@ -181,69 +181,157 @@ function plane(scene: THREE.Scene, map: THREE.Texture, shade = 1) {
 
 const clamp = gsap.utils.clamp(0, 1);
 
-/**
- * Her board and his: where the middle of each pair of shoes is (`dx`), how far under it the board
- * rides (`dy`) and its length, all as shares of the figure's height, and the tilt of the shoes.
- */
-const STANCE = [
-	{ dx: 0.034, dy: 0.43, length: 0.35, roll: -0.16 },
-	{ dx: 0.011, dy: 0.4, length: 0.46, roll: 0.12 },
-];
+/** Where the shoes are in one frame, in shares of the frame's height from its middle. */
+interface Step {
+	x: number;
+	/** The soles, downwards. */
+	y: number;
+	roll: number;
+	spread: number;
+}
+
+/** Finds the two lime shoes, the only bright green in the lower part of a frame. */
+function shoes(img: HTMLImageElement): Step {
+	const width = 160;
+	const height = Math.round((width * img.naturalHeight) / img.naturalWidth);
+	const sheet = document.createElement('canvas');
+	sheet.width = width;
+	sheet.height = height;
+	const g = must(sheet.getContext('2d', { willReadFrequently: true }));
+	g.drawImage(img, 0, 0, width, height);
+	const { data } = g.getImageData(0, 0, width, height);
+	const found: [number, number][] = [];
+	for (let y = Math.round(height * 0.66); y < height; y++) {
+		for (let x = 0; x < width; x++) {
+			const at = (y * width + x) * 4;
+			const [r, green, b, a] = [0, 1, 2, 3].map((c) => must(data[at + c])) as [
+				number,
+				number,
+				number,
+				number,
+			];
+			if (a > 200 && green > 55 && green >= r * 0.97 && green > b * 1.6) found.push([x, y]);
+		}
+	}
+	if (!found.length) return { x: 0, y: 0.45, roll: 0, spread: 0.18 };
+	const across = found.map(([x]) => x);
+	const split = (Math.min(...across) + Math.max(...across)) / 2;
+	const [left, right] = [found.filter(([x]) => x <= split), found.filter(([x]) => x > split)].map(
+		(shoe) => {
+			const points = shoe.length ? shoe : found;
+			return {
+				x: points.reduce((sum, [x]) => sum + x, 0) / points.length,
+				y: Math.max(...points.map(([, y]) => y)),
+			};
+		},
+	) as [{ x: number; y: number }, { x: number; y: number }];
+	const roll = Math.atan2(left.y - right.y, Math.max(right.x - left.x, 1));
+	return {
+		x: ((left.x + right.x) / 2 - width / 2) / height,
+		y: (left.y + right.y) / 2 / height - 0.5,
+		roll: gsap.utils.clamp(-0.45, 0.45, roll),
+		spread: (right.x - left.x) / height,
+	};
+}
+
+/** How long each of the 32 frames stays: the videos last four seconds. */
+const BEAT = 125;
 
 /**
- * A painting that fills the screen. `next` fades in over it between two film frames, and the two
- * skaters stand in front of it when they are given.
+ * One of the two on a loop. It plays forth and back, as the videos do not end where they start, and
+ * carries its board under the shoes of the frame on screen.
+ */
+function skater(first: HTMLImageElement, urls: string[], offset: number, board: number) {
+	let frames = [first];
+	let steps = [shoes(first)];
+	const map = texture(first, false);
+	let asked = false;
+	return {
+		map,
+		ratio: first.naturalWidth / first.naturalHeight,
+		board,
+		/** Fetches the loop, once. */
+		async load() {
+			if (asked) return;
+			asked = true;
+			const all = await Promise.all(urls.map(image));
+			const raw = all.map(shoes);
+			// Each step leans on its neighbors, so the board does not tremble.
+			steps = raw.map((step, i) => {
+				const near = [raw[i - 1] ?? step, step, raw[i + 1] ?? step];
+				const mean = (key: keyof Step) => near.reduce((sum, s) => sum + s[key], 0) / 3;
+				return { x: mean('x'), y: mean('y'), roll: mean('roll'), spread: mean('spread') };
+			});
+			frames = all;
+		},
+		/** Shows the frame of this moment and tells where its shoes are. */
+		play(time: number): Step {
+			const cycle = Math.max(1, (frames.length - 1) * 2);
+			const at = (Math.floor(time / BEAT) + offset) % cycle;
+			const index = at < frames.length ? at : cycle - at;
+			const img = must(frames[index]);
+			if (map.image !== img) {
+				map.image = img;
+				map.needsUpdate = true;
+			}
+			return must(steps[index]);
+		},
+	};
+}
+
+type Skater = ReturnType<typeof skater>;
+
+/**
+ * A painting that fills the screen, with the two skaters floating in it when they are given. `pan`
+ * is the sweep across it on a phone held upright, where only a slice of it fits.
  */
 function painting(
 	back: THREE.Texture,
 	focus: Focus,
-	{ people = [], next }: { people?: THREE.Texture[]; next?: THREE.Texture } = {},
+	{ people = [], pan }: { people?: Skater[]; pan?: [number, number] } = {},
 ) {
 	const scene = new THREE.Scene();
 	const art = plane(scene, back);
-	const fade = next && plane(scene, next);
-	const figures = people.map((map) => plane(scene, map));
+	const figures = people.map((person) => ({ person, plane: plane(scene, person.map) }));
 	let w = 1;
 	let h = 1;
 	let over = 0;
 	/** Where each figure's board goes, in pixels from the bottom left. */
-	const feet = STANCE.map(() => ({ x: 0, y: 0, length: 0 }));
+	const feet = people.map(() => ({ x: 0, y: 0, length: 0, roll: 0 }));
 	return {
 		scene,
 		feet,
-		/** How much of the next frame shows. */
-		blend(amount: number) {
-			const top = scene.children[1] as THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
-			top.material.opacity = amount;
-		},
 		fit(width: number, height: number, bar: number) {
 			w = width;
 			h = height;
 			over = bar;
 		},
-		move(local: number) {
+		move(local: number, time: number) {
 			const drift = local - 0.5;
-			for (const layer of [art, fade]) {
-				layer?.cover(w, h, focus, 1.03 + local * 0.04, -drift * w * 0.01, -drift * h * 0.015);
-			}
 			const upright = w <= h;
-			const size = upright
-				? Math.min((h - over) * 0.85, w * 0.8)
-				: Math.min((h - over) * 0.76, w * 0.4);
-			const middle = (h - over) * (upright ? 0.5 : 0.52);
-			// She is nearer than he is, so she travels further.
-			figures.forEach((figure, i) => {
+			const at: Focus =
+				upright && pan ? [pan[0] + (pan[1] - pan[0]) * smooth(local), focus[1]] : focus;
+			art.cover(w, h, at, 1.03 + local * 0.04, -drift * w * 0.01, -drift * h * 0.015);
+			// She is above him on a tall screen, and beside him on a wide one.
+			figures.forEach(({ person, plane: figure }, i) => {
 				const near = i === 0;
-				const x = w * (upright ? (near ? 0.34 : 0.68) : near ? 0.58 : 0.82);
-				const y = middle + (near ? 1 : -1) * size * 0.06 - drift * h * (near ? 0.16 : 0.08);
-				const left = x + drift * w * (near ? -0.05 : 0.025);
-				const tallness = size * (near ? 1 + local * 0.08 : 0.9 + local * 0.03);
-				figure.place(left, y, tallness);
-				const stance = must(STANCE[i]);
+				const largest = upright
+					? Math.min((h - over) * 0.36, (w * 0.76) / person.ratio)
+					: Math.min((h - over) * 0.68, w * 0.3);
+				const tallness = largest * (near ? 1 + local * 0.06 : 0.9 + local * 0.03);
+				const x = w * (upright ? (near ? 0.44 : 0.6) : near ? 0.36 : 0.66);
+				const y = upright ? (h - over) * (near ? 0.67 : 0.3) : (h - over) * (near ? 0.55 : 0.5);
+				const left = x + drift * w * (upright ? 0 : near ? -0.03 : 0.02);
+				const up = y - drift * h * (near ? 0.08 : 0.04);
+				figure.place(left, up, tallness);
+				const step = person.play(time);
+				const length = tallness * Math.max(person.board, step.spread * 1.6);
 				Object.assign(must(feet[i]), {
-					x: left + tallness * stance.dx,
-					y: y - tallness * stance.dy,
-					length: tallness * stance.length,
+					x: left + tallness * step.x,
+					// Under the soles: the graphic faces us, so half of the deck's width shows above its middle.
+					y: up - tallness * step.y - length * 0.13,
+					length,
+					roll: step.roll,
 				});
 			});
 		},
@@ -383,7 +471,6 @@ async function start() {
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 	renderer.setClearColor('#0c0a10');
 
-	const frames = JSON.parse(must(root.dataset.frames)) as string[];
 	const sources = articles.map((article) => {
 		const art = article.dataset;
 		return {
@@ -393,49 +480,30 @@ async function start() {
 			hold: Number(art.hold),
 		};
 	});
-	const people = [
-		must(root.dataset[small ? 'girlSmall' : 'girl']),
-		must(root.dataset[small ? 'boySmall' : 'boy']),
-	];
-	const paintings = [...new Set(sources.filter((s) => s.id !== 'descida').map((s) => s.src))];
-	total = paintings.length + people.length + frames.length;
+	const loops = (JSON.parse(must(root.dataset.people)) as string[][]).map((urls) =>
+		small ? urls.map((url) => url.replace('/frame-', '/sm/frame-')) : urls,
+	);
+	const paintings = [...new Set(sources.map((s) => s.src))];
+	total = paintings.length + loops.length;
 
 	const maps = new Map(
 		await Promise.all(paintings.map(async (src) => [src, texture(await image(src))] as const)),
 	);
-	const figures = await Promise.all(people.map(async (src) => texture(await image(src))));
-	const film = await Promise.all(frames.map(image));
-	// Two textures for the whole fall: the frame on screen and the one coming.
-	const reel = texture(must(film[0]), false);
-	const coming = texture(must(film[0]), false);
-	const show = (map: THREE.Texture, frame: number) => {
-		const img = must(film[frame]);
-		if (map.image === img) return;
-		map.image = img;
-		map.needsUpdate = true;
-	};
+	// Only the first frame of each for now; the rest comes when the leap is near.
+	const figures = await Promise.all(
+		loops.map(async (urls, i) =>
+			skater(await image(must(urls[0])), urls, i * 7, i === 0 ? 0.36 : 0.44),
+		),
+	);
 
 	/** How far into its window each chapter is, from 0 to 1. */
 	const progress = sources.map(() => ({ p: 0 }));
-	const fall = sources.findIndex((source) => source.id === 'descida');
-	/** At rest the film eases onto a whole frame, so no double face stays on screen. */
-	const rest = { amount: 0 };
-	const roll = (chapter: ReturnType<typeof painting>) => {
-		const at = clamp(must(progress[fall]).p / 0.95) * (film.length - 1);
-		const settled = at + (Math.round(at) - at) * rest.amount;
-		const first = Math.floor(settled);
-		show(reel, first);
-		show(coming, Math.min(first + 1, film.length - 1));
-		chapter.blend(smooth(clamp((settled - first - 0.3) / 0.4)));
-	};
 
 	let leaping: ReturnType<typeof painting> | undefined;
-	let falling: ReturnType<typeof painting> | undefined;
 	const chapters: Chapter[] = sources.map(({ id, src, focus }) => {
-		if (id === 'descida') return (falling = painting(reel, focus, { next: coming }));
 		const map = must(maps.get(src));
 		if (id === 'tabua') return (leaping = painting(map, focus, { people: figures }));
-		return painting(map, focus);
+		return painting(map, focus, id === 'bando' ? { pan: [0.1, 0.9] } : {});
 	});
 	const camera = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1);
 
@@ -505,7 +573,7 @@ async function start() {
 	const pose = (time: number, entered: number): Pose[] => {
 		const { clientHeight: height } = stage;
 		const p = must(progress[leap]).p;
-		must(leaping).move(p);
+		must(leaping).move(p, time);
 		// Up from under the screen turning as the painting comes in, and back down the same way.
 		const away = 1 - smooth(clamp(entered));
 		const spin = -away * TAU;
@@ -523,7 +591,7 @@ async function start() {
 				// Hers: a kickflip with the nose up. His: a full shove-it with half a flip and back.
 				yaw: REST.yaw + spin + (hers ? 0 : trick * TAU),
 				pitch: REST.pitch + (hers ? trick * TAU : arc * Math.PI),
-				roll: must(STANCE[i]).roll + Math.sin(time / 910 + i) * 0.02 + (hers ? arc * 0.22 : 0),
+				roll: feet.roll + Math.sin(time / 910 + i) * 0.02 + (hers ? arc * 0.22 : 0),
 			};
 		});
 	};
@@ -548,12 +616,11 @@ async function start() {
 			0,
 			tops.findLastIndex((top) => top < view.height),
 		);
-		if (falling) roll(falling);
+		const now = performance.now();
 		const chapter = must(chapters[current]);
-		chapter.move(must(progress[current]).p);
+		chapter.move(must(progress[current]).p, now);
 		renderer.render(chapter.scene, camera);
-		const boards =
-			current === leap ? pose(performance.now(), 1 - must(tops[leap]) / view.height) : undefined;
+		const boards = current === leap ? pose(now, 1 - must(tops[leap]) / view.height) : undefined;
 		if (boards) {
 			paint(boards);
 		}
@@ -586,6 +653,17 @@ async function start() {
 		wake();
 	}).observe(stage);
 
+	// The loops are fetched a screen and a half before the leap.
+	const near = new IntersectionObserver(
+		([entry]) => {
+			if (!entry?.isIntersecting) return;
+			near.disconnect();
+			figures.forEach((figure) => void figure.load().then(draw));
+		},
+		{ rootMargin: '150% 0px' },
+	);
+	near.observe(must(windows[leap]));
+
 	const windowsSeen = new IntersectionObserver((entries) => {
 		entries.forEach((entry) => {
 			if (entry.isIntersecting) seen.add(entry.target);
@@ -612,26 +690,16 @@ async function start() {
 	root.classList.add('live');
 	resize();
 	progress.forEach((state, i) => {
-		const falls = i === fall;
 		gsap.to(state, {
 			p: 1,
 			ease: 'none',
-			onUpdate: () => {
-				if (falls) {
-					gsap.killTweensOf(rest);
-					rest.amount = 0;
-				}
-				draw();
-			},
+			onUpdate: draw,
 			scrollTrigger: {
 				trigger: must(windows[i]),
 				start: 'top top',
 				end: `+=${must(sources[i]).hold * 100}%`,
 				scrub: 1.2,
 				invalidateOnRefresh: true,
-				onScrubComplete: () => {
-					if (falls) gsap.to(rest, { amount: 1, duration: 0.3, onUpdate: draw });
-				},
 			},
 		});
 	});
@@ -697,15 +765,16 @@ async function still() {
 		if (!ready) return;
 		const frame = sheet.getBoundingClientRect();
 		paint(
-			people.map((person, i) => {
+			people.map((person) => {
 				const box = person.getBoundingClientRect();
-				const stance = must(STANCE[i]);
+				const step = shoes(person);
+				const length = box.height * Math.max(0.36, step.spread * 1.6) * 0.9;
 				return {
-					x: box.left - frame.left + box.width / 2 + box.height * stance.dx,
-					y: frame.bottom - (box.top + box.height / 2) - box.height * (stance.dy - 0.03),
-					length: box.height * stance.length * 0.85,
+					x: box.left - frame.left + box.width / 2 + box.height * step.x,
+					y: frame.bottom - box.top - box.height * (0.5 + step.y) - length * 0.13,
+					length,
 					...REST,
-					roll: stance.roll,
+					roll: step.roll,
 				};
 			}),
 		);
